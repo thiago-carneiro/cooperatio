@@ -40,6 +40,7 @@ import argparse
 import fnmatch
 import hashlib
 import json
+import math
 import os
 import posixpath
 import re
@@ -192,7 +193,7 @@ PARSERS = ("builtin-markdown", "builtin-json-canon")
 # ignored as if fully validated).
 SUPPORTED_KEYWORDS = frozenset(
     ("$schema", "$id", "title", "description", "type", "enum", "pattern",
-     "required", "properties", "additionalProperties", "items", "minimum",
+     "required", "properties", "additionalProperties", "items", "oneOf", "minimum",
      "contract_version"))
 # Every contract declares the version of its shape at its top level (since
 # v0.5.0), and this validator reads one version: a contract without it, or
@@ -276,7 +277,8 @@ DEFAULT_LAYOUT: dict = {
 # default: a cell names its dedicated rubric file, the corpus falls back to
 # the gates file; a cell names the data file of its perturbations (v0.5.0),
 # the corpus keeps its set in sensitivity.py.
-LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "version-label")
+LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "domain-assertions",
+                   "external-roots", "version-label", "finalization-max-iterations")
 LAYOUT_ARTIFACT_KEYS = (*DEFAULT_LAYOUT["artifacts"], "rubric", "perturbations")
 # The number formats a registered prior declares (v0.4.0): a token
 # of a prior method document has one value reading, in its own format. The
@@ -1001,6 +1003,32 @@ def mixed_parsers_message(base: dict, gates: dict) -> str:
             "a layout runs on exactly one of them" + hint)
 
 
+def merge_domain_assertions_layout(merged: dict, override: dict) -> None:
+    """Merge the optional cell-owned assertion config path."""
+    if "domain-assertions" not in override:
+        return
+    assertions = override["domain-assertions"]
+    if not isinstance(assertions, str) or not assertions:
+        raise InputError("layout: 'domain-assertions' has to be a non-empty path string")
+    merged["domain-assertions"] = assertions
+
+
+def merge_external_roots_layout(merged: dict, override: dict) -> None:
+    """Carry explicit roots; CheckerCore validates them against the cell once."""
+    if "external-roots" in override:
+        merged["external-roots"] = override["external-roots"]
+
+
+def merge_finalization_layout(merged: dict, override: dict) -> None:
+    """Merge a positive bound for producer/validator convergence cycles."""
+    if "finalization-max-iterations" not in override:
+        return
+    max_iterations = override["finalization-max-iterations"]
+    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int) or max_iterations < 1:
+        raise InputError("layout: 'finalization-max-iterations' has to be a positive integer")
+    merged["finalization-max-iterations"] = max_iterations
+
+
 def merge_layout(base: dict, override: dict) -> dict:
     """Overlay a layout file onto the default layout, validating its shape."""
     if not isinstance(override, dict) or override.get("version") != base["version"]:
@@ -1033,6 +1061,9 @@ def merge_layout(base: dict, override: dict) -> dict:
             raise InputError("layout: 'domain-results' has to be a list of path strings "
                              "(the result files the cell's domain gates write)")
         merged["domain-results"] = list(results)
+    merge_domain_assertions_layout(merged, override)
+    merge_external_roots_layout(merged, override)
+    merge_finalization_layout(merged, override)
     if "version-label" in override:
         if not isinstance(override["version-label"], str) or not override["version-label"]:
             raise InputError("layout: 'version-label' has to be a non-empty string (e.g. 'v2')")
@@ -1073,10 +1104,12 @@ def schema_keyword_set(schema: object, found: set[str] | None = None) -> set[str
         if key == "properties" and isinstance(value, dict):
             for subschema in value.values():
                 schema_keyword_set(subschema, found)
-        elif key == "items":
+        elif key in ("items", "oneOf"):
             subschemas = value if isinstance(value, list) else [value]
             for subschema in subschemas:
                 schema_keyword_set(subschema, found)
+        elif key == "additionalProperties" and isinstance(value, dict):
+            schema_keyword_set(value, found)
     return found
 
 
@@ -1094,7 +1127,7 @@ def type_matches(value: object, expected: str) -> bool:
     if expected == "integer":
         return isinstance(value, int) and not isinstance(value, bool)
     if expected == "number":
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
     if expected == "boolean":
         return isinstance(value, bool)
     if expected == "null":
@@ -1102,10 +1135,25 @@ def type_matches(value: object, expected: str) -> bool:
     return True
 
 
+def one_of_hits(value: object, schema: dict, path: str) -> list[str]:
+    """Validate oneOf, retaining branch paths when zero or several branches match."""
+    outcomes = [check_against_schema(value, branch, f"{path}.oneOf[{index}]")
+                for index, branch in enumerate(schema["oneOf"])]
+    if sum(not branch_hits for branch_hits in outcomes) == 1:
+        return []
+    matched = sum(not branch_hits for branch_hits in outcomes)
+    hits = [f"{path}: expected exactly one oneOf branch to match ({matched} matched)"]
+    return hits + [hit for branch_hits in outcomes for hit in branch_hits]
+
+
 def check_against_schema(value: object, schema: dict, path: str) -> list[str]:
     """Apply the supported subset of JSON Schema; unknown keywords are ignored
     here (they are a note of the keyword census, never a silent pass)."""
     hits: list[str] = []
+    if "oneOf" in schema:
+        hits = one_of_hits(value, schema, path)
+        if hits:
+            return hits
     if "type" in schema:
         types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
         if not any(type_matches(value, t) for t in types):
@@ -1123,10 +1171,14 @@ def check_against_schema(value: object, schema: dict, path: str) -> list[str]:
             if required not in value:
                 hits.append(f"{path}: required field '{required}' is missing")
         properties = schema.get("properties", {})
-        if schema.get("additionalProperties") is False:
-            for key in sorted(value):
-                if key not in properties:
-                    hits.append(f"{path}: unknown field '{key}'")
+        additional = schema.get("additionalProperties")
+        for key in sorted(value):
+            if key in properties:
+                continue
+            if additional is False:
+                hits.append(f"{path}: unknown field '{key}'")
+            elif isinstance(additional, dict):
+                hits += check_against_schema(value[key], additional, f"{path}.{key}")
         for key in sorted(properties):
             if key in value:
                 hits += check_against_schema(value[key], properties[key], f"{path}.{key}")
@@ -2292,6 +2344,17 @@ def rubric_hash(gates_text: str, gates_file: str = GATES_FILE) -> str:
     return sha256_text(body)
 
 
+def layout_external_roots(folder: Path, layout: dict) -> dict[str, Path] | None:
+    """Load explicit roots only when the layout opts into secure resolution."""
+    if "external-roots" not in layout:
+        return None
+    import path_resolution as resolution
+    try:
+        return resolution.declared_external_roots(folder, layout)
+    except resolution.PathResolutionError as exc:
+        raise InputError(str(exc)) from exc
+
+
 def provenance_inputs(folder: Path, layout: dict) -> dict[str, str]:
     """The sha256 of the inputs that define what the gates measure
     (v0.5.0): the gate section of the gates file (its '## Gates' section,
@@ -2301,16 +2364,22 @@ def provenance_inputs(folder: Path, layout: dict) -> dict[str, str]:
     gates_text = read(folder / layout["artifacts"]["gates-and-rubric"])
     gates_section = heading_section(gates_text, GATES_HEADING)
     _, artifacts = load_control_documents(folder, layout)
+    pairs = gate_map_pairs(folder, artifacts, layout_external_roots(folder, layout),
+                           layout.get("version-label"))
     return {"gates": sha256_text(gates_text if gates_section is None else gates_section),
             "canon": sha256_text(read(folder / layout["artifacts"]["canon"])),
-            "map": map_digest(gate_map_pairs(folder, artifacts))}
+            "map": map_digest(pairs)}
 
 
-def resolve_patterns(folder: Path, patterns: list[str]) -> list[str]:
-    """The files a list of declared paths names, relative to the folder. A
-    pattern with '../' is a literal path out of the folder (no wildcard
-    expansion), so a document above the folder can be measured without
-    sweeping outside it; any other pattern is a glob."""
+def resolve_patterns(folder: Path, patterns: list[str], external_roots: dict[str, Path] | None = None,
+                     version_label: str | None = None) -> list[str]:
+    """Legacy parent literals, or declared-root secure literal/glob resolution."""
+    if external_roots is not None:
+        import path_resolution as resolution
+        try:
+            return resolution.resolve_patterns(folder, patterns, external_roots, version_label)
+        except resolution.PathResolutionError as exc:
+            raise InputError(str(exc)) from exc
     out = []
     for pattern in patterns:
         if pattern.startswith("../"):
@@ -2322,11 +2391,14 @@ def resolve_patterns(folder: Path, patterns: list[str]) -> list[str]:
     return out
 
 
-def gate_map_pairs(folder: Path, artifacts: dict[str, Artifact]) -> list[tuple[str, str]]:
+def gate_map_pairs(folder: Path, artifacts: dict[str, Artifact],
+                   external_roots: dict[str, Path] | None = None,
+                   version_label: str | None = None) -> list[tuple[str, str]]:
     """The resolved map: every (gate, document path) the artifact list
     assigns, sorted and without repetition."""
     pairs = {(gate, path) for gate, arts in declared_gate_map(artifacts).items()
-             for art in arts for path in resolve_patterns(folder, artifacts[art].files)}
+             for art in arts for path in resolve_patterns(
+                 folder, artifacts[art].files, external_roots, version_label)}
     return sorted(pairs)
 
 
@@ -2758,45 +2830,57 @@ def sensitivity_row_hits(content: str, count: int) -> list[str]:
     return []
 
 
-# The contract of a domain result (v0.6.0), the one source of
-# 05-contracts/domain-result.schema.json (a test keeps the file equal).
-DOMAIN_RESULT_SCHEMA: dict = {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "$id": "domain-result.schema.json",
-    "contract_version": CONTRACT_VERSION,
-    "title": "Domain result contract",
-    "description": ("The result of one gate of the target's domain, written by the cell's own "
-                    "code and read by the validator: the gate id (d-<name>), the magnitude it "
-                    "measured, the limit it applied, the result, and the sha256 of every input "
-                    "it measured (path relative to the production folder, sha256 under the "
-                    "material's hash policy). The validator recomputes each sha256; a "
-                    "divergence makes the result stale (blocking), 'fail' is a note of the "
-                    "gate, 'tool-failure' ends the run with exit 2."),
-    "type": "object",
-    "additionalProperties": False,
-    "required": list(DOMAIN_RESULT_KEYS),
+# The dual-version contract of a domain result, kept equal to its shipped JSON.
+DOMAIN_RESULT_INPUT_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["path", "sha256"],
+    "properties": {"path": {"type": "string"},
+                   "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+DOMAIN_RESULT_V1_BRANCH = {
+    "type": "object", "additionalProperties": False, "required": list(DOMAIN_RESULT_KEYS),
     "properties": {
         "contract_version": {"type": "string", "enum": [CONTRACT_VERSION]},
         "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
-        "magnitude": {"type": "string"},
-        "limit": {"type": "string"},
+        "magnitude": {"type": "string"}, "limit": {"type": "string"},
         "result": {"type": "string", "enum": list(DOMAIN_RESULTS)},
-        "inputs": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["path", "sha256"],
-            "properties": {"path": {"type": "string"},
-                           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
-    },
-}
+        "inputs": {"type": "array", "items": DOMAIN_RESULT_INPUT_SCHEMA}}}
+DOMAIN_RESULT_V2_MEASUREMENT_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["name", "value", "unit", "scope"],
+    "properties": {
+        "name": {"type": "string"}, "value": {"type": "number"},
+        "unit": {"type": "string"}, "scope": {"type": "string"},
+        "comparison": {
+            "type": "object", "additionalProperties": False, "required": ["operator", "value"],
+            "properties": {
+                "operator": {"type": "string", "enum": ["eq", "ne", "lt", "lte", "gt", "gte"]},
+                "value": {"type": "number"}}}}}
+DOMAIN_RESULT_V2_BRANCH = {
+    "type": "object", "additionalProperties": False,
+    "required": ["format_version", "gate", "magnitude", "limit", "measurements", "result", "inputs"],
+    "properties": {
+        "format_version": {"type": "string", "enum": ["2"]},
+        "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
+        "magnitude": {"type": "string"}, "limit": {"type": "string"},
+        "measurements": {"type": "array", "items": DOMAIN_RESULT_V2_MEASUREMENT_SCHEMA},
+        "result": {"type": "string", "enum": list(DOMAIN_RESULTS)},
+        "inputs": {"type": "array", "items": DOMAIN_RESULT_INPUT_SCHEMA}}}
+DOMAIN_RESULT_SCHEMA: dict = {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "domain-result.schema.json", "contract_version": CONTRACT_VERSION,
+    "title": "Domain result contract",
+    "description": ("A domain gate result in legacy textual contract v1 or structured format v2. "
+                    "Legacy v1 keeps its original textual comparison semantics. Format v2 evaluates "
+                    "required (name, scope) measurements against external numeric assertions; human "
+                    "magnitude and limit text is derived output. Every measured input carries its "
+                    "canonical sha256; stale inputs are blocking and tool-failure exits 2."),
+    "oneOf": [DOMAIN_RESULT_V1_BRANCH, DOMAIN_RESULT_V2_BRANCH]}
 
 
 def content_digest(path: Path) -> str:
-    """The sha256 of a file under the material's hash policy: its text as
-    read() reads it (UTF-8, no BOM, LF); a file that is not UTF-8 text is
-    hashed as its bytes."""
+    """The sha256 of a file under the material's canonical hash policy."""
+    from content_identity import content_digest as canonical_content_digest
     try:
-        return sha256_text(path.read_text(encoding="utf-8-sig"))
-    except UnicodeDecodeError:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        return canonical_content_digest(path)
     except OSError as exc:
         raise InputError(f"could not read {path.name}: {exc.strerror}") from exc
 
@@ -2804,14 +2888,18 @@ def content_digest(path: Path) -> str:
 def load_domain_result(path: Path, rel: str) -> dict:
     """One result file, checked against its contract; anything else is a
     tool failure of the cell's instrument (exit 2), never a finding."""
+    repeated: list[str] = []
     try:
-        data = json.loads(read(path))
+        data = json.loads(read(path), object_pairs_hook=lambda pairs: no_repeated_keys(pairs, repeated))
     except json.JSONDecodeError as exc:
         raise InputError(f"domain result {rel}: invalid JSON ({exc.msg})") from exc
     violations = check_against_schema(data, DOMAIN_RESULT_SCHEMA, "$")
     if violations:
         raise InputError(f"domain result {rel} breaks domain-result.schema.json: "
                          + "; ".join(violations))
+    if data.get("format_version") == "2" and repeated:
+        raise InputError(f"domain result {rel}: duplicate JSON object key(s) "
+                         + ", ".join(sorted(repeated)))
     if data["result"] == "tool-failure":
         raise InputError(f"domain result {rel}: the cell's instrument of {data['gate']} "
                          f"reports a tool failure ({data['magnitude']})")
@@ -3477,7 +3565,7 @@ class RecordGates:
                 continue
             # v0.6.0: every literal path has to exist (a glob, at least one
             # file); deleting one of two literal files used to pass.
-            missing = [p for p in artifact.files if not resolve_patterns(self.folder, [p])]
+            missing = [p for p in artifact.files if not self.resolve([p])]
             if not missing:
                 continue
             joined = ", ".join(missing)
@@ -3515,7 +3603,7 @@ class RecordGates:
     def undeclared_documents(self, owners: dict[str, list[str]]) -> list[str]:
         """The Markdown documents of the folder (hidden folders excepted) no
         artifact declares and the canon does not list as outside the table."""
-        exempt = set(resolve_patterns(self.folder, self.canon.exempt_documents))
+        exempt = set(self.resolve(self.canon.exempt_documents))
         found = (p.relative_to(self.folder).as_posix() for p in self.folder.rglob("*.md"))
         return sorted(doc for doc in found if doc not in owners and doc not in exempt
                       and not any(part.startswith(".") for part in doc.split("/")))
@@ -3740,13 +3828,17 @@ class DomainGates:
         failure."""
         declared = sorted(g for g in self.gate_rows if DOMAIN_GATE.fullmatch(g))
         seen: set[str] = set()
-        for rel in resolve_patterns(self.folder, self.layout.get("domain-results", [])):
+        for rel in self.resolve(self.layout.get("domain-results", [])):
             result = load_domain_result(self.folder / rel, rel)
             gate = result["gate"]
             if gate not in declared:
                 raise InputError(f"domain result {rel} is for '{gate}', which the gate table "
                                  "does not declare")
+            if gate in seen:
+                raise InputError(f"duplicate domain result for gate '{gate}'")
             seen.add(gate)
+            self.domain_result_modes[rel] = ("structured-v2" if result.get("format_version") == "2"
+                                             else "legacy-textual")
             hits = self.domain_result_hits(gate, result)
             severity = "blocking" if hits else self.row_severity(gate)
             if not hits and result["result"] == "fail":
@@ -3758,19 +3850,49 @@ class DomainGates:
                 self.pending(self.gates_file, gate, "not measured (no domain result for this "
                              "gate under the layout key domain-results)", "a result file")
 
+    def domain_assertions(self, gate: str) -> tuple[str, tuple]:
+        """Load one v2 gate's external assertions; a malformed config is exit 2."""
+        try:
+            import domain_results as dr
+        except ImportError as exc:
+            raise InputError("structured domain results need domain_results.py next to validator.py") from exc
+        relative = self.layout.get("domain-assertions")
+        if not relative:
+            raise InputError(f"structured domain result for {gate} has no layout domain-assertions")
+        try:
+            payload = dr.strict_json_loads(read(self.folder / relative))
+            config = dr.load_assertion_config(payload)
+        except dr.DomainResultError as exc:
+            raise InputError(f"domain assertions {relative}: {exc}") from exc
+        if gate not in config:
+            raise InputError(f"domain assertions {relative}: no assertions for gate {gate}")
+        return relative, config[gate]
+
     def domain_result_hits(self, gate: str, result: dict) -> list[str]:
-        """What makes a result untrustworthy (blocking): a stale or missing
-        input, no input at all, a file of the gate row's artifacts the result
-        did not measure, and a result its own numbers contradict (rework of
-        v0.6.0: a result over the canon alone passed for the candidate)."""
+        """Check freshness and the version's own measurement contradiction rules."""
+        structured = result.get("format_version") == "2"
+        assertion_file = ""
+        assertions = ()
+        if structured:
+            assertion_file, assertions = self.domain_assertions(gate)
         hits = stale_input_hits(self.folder, result) or (
             [] if result["inputs"] else ["the result names no input it measured"])
         measured = {posixpath.normpath(item["path"]) for item in result["inputs"]}
         files = sorted({path for art in self.gate_map.get(gate, []) if art in self.artifacts
-                        for path in resolve_patterns(self.folder, self.artifacts[art].files)})
+                        for path in self.resolve(self.artifacts[art].files)})
+        if structured:
+            files.append(assertion_file)
         hits += [f"the result does not measure `{path}`, a file of the artifacts of its gate row"
                  for path in files if posixpath.normpath(path) not in measured]
-        return hits + contradiction_hits(result)
+        if not structured:
+            return hits + contradiction_hits(result)
+        if hits:
+            return hits
+        try:
+            import domain_results as dr
+            return dr.structured_result_hits(result, assertions)
+        except dr.DomainResultError as exc:
+            raise InputError(f"structured domain result for {gate}: {exc}") from exc
 
     def row_severity(self, gate: str) -> str:
         """The severity a failing domain gate carries: the optional Severity
@@ -3801,17 +3923,8 @@ class CheckerCore:
         self.rubric_hash_file = rubric_hash_file
         self.notes_file = notes_file
         self.layout = layout if layout is not None else dict(DEFAULT_LAYOUT)
-        # Every artifact path is resolved through the layout, in this
-        # constructor only: no check reads a module constant for a path.
-        self.canon_file = self.layout["artifacts"]["canon"]
-        self.artifacts_file = self.layout["artifacts"]["artifacts"]
-        self.gates_file = self.layout["artifacts"]["gates-and-rubric"]
-        self.roles_dir = self.layout["artifacts"]["roles-dir"]
-        self.sensitivity_file = self.layout["artifacts"]["sensitivity"]
-        # The rubric source is a layout key too (v0.3.0): a cell names its
-        # dedicated rubric file; the corpus has none and falls back to the
-        # "## Rubric" section of the gates file.
-        self.rubric_file = self.layout["artifacts"].get("rubric")
+        self.external_roots = layout_external_roots(folder, self.layout)
+        self.configure_control_paths()
         self.parser = layout_parser(self.layout)
         check_parser_extension(self.parser, self.layout)
         self.experiments_file = self.layout["artifacts"]["experiments"]
@@ -3821,6 +3934,7 @@ class CheckerCore:
         self.roles = {role_name(p) for p in (folder / self.roles_dir).glob("*.md")}
         self.measurements: list[Measurement] = []
         self.notes: list[Note] = []
+        self.domain_result_modes: dict[str, str] = {}
         self.current_artifact = ""
         self.cited_prior_ids: set[str] = set()
         self.handlers: dict[str, Callable[[str, str], None]] = {
@@ -3838,6 +3952,16 @@ class CheckerCore:
         # Measured once, in check_global; the determinism measurement of the
         # instrument is rendered by main(), which needs two runs to say it.
         self.global_gates = set(GLOBAL_GATES)
+
+    def configure_control_paths(self) -> None:
+        """Resolve every control-document path through the layout exactly once."""
+        self.canon_file = self.layout["artifacts"]["canon"]
+        self.artifacts_file = self.layout["artifacts"]["artifacts"]
+        self.gates_file = self.layout["artifacts"]["gates-and-rubric"]
+        self.roles_dir = self.layout["artifacts"]["roles-dir"]
+        self.sensitivity_file = self.layout["artifacts"]["sensitivity"]
+        # A cell names a dedicated rubric; the corpus falls back to the gates file.
+        self.rubric_file = self.layout["artifacts"].get("rubric")
 
     @property
     def lessons_file(self) -> str:
@@ -3918,8 +4042,13 @@ class CheckerCore:
         m = pattern.search(cell_at(row, i_cell, f"{self.gates_file}: the row of {gate}"))
         return int(m.group(1)) if m else None
 
+    def resolve(self, patterns: list[str]) -> list[str]:
+        """Resolve this cell's declared paths with its one computed root policy."""
+        return resolve_patterns(self.folder, patterns, self.external_roots,
+                                self.layout.get("version-label"))
+
     def files_of(self, artifact: str) -> list[str]:
-        return resolve_patterns(self.folder, self.artifacts[artifact].files)
+        return self.resolve(self.artifacts[artifact].files)
 
     def record(self, doc: str, gate: str, magnitude: str, limit: str, hits: list[str],
                severity: str = "high", target: str | None = None,
@@ -4024,6 +4153,15 @@ class CheckerCore:
             lines.append("Accepted but not pending: " + ", ".join(f"`{g}`" for g in idle) + ".")
         return lines
 
+    def domain_compatibility_lines(self) -> list[str]:
+        """Identify the semantics applied to each accepted domain result."""
+        lines = ["", "## Domain result compatibility", ""]
+        if not self.domain_result_modes:
+            lines.append("No domain results.")
+        else:
+            lines += [f"- `{rel}`: {mode}" for rel, mode in sorted(self.domain_result_modes.items())]
+        return lines
+
     def report(self, allowed: frozenset[str] = frozenset()) -> str:
         report_file = self.layout["artifacts"].get("report", REPORT_FILE)
         lines = ["# Validator report", "",
@@ -4039,6 +4177,7 @@ class CheckerCore:
             result = "pending" if m.passed is None else ("pass" if m.passed else "fail")
             lines.append(f"| `{m.document}` | `{m.gate}` | {m.magnitude} | {m.limit} | {result} |")
         lines += self.pending_lines(allowed)
+        lines += self.domain_compatibility_lines()
         lines += ["", "## Instrument measurement", "",
                   "`m-determinism` measures the instrument (this validator: two runs",
                   "on the same input produce the same report), not an artifact of the",
@@ -4085,9 +4224,8 @@ class SelfTest:
             raise SelfTestError(f"self-test case failed: {label}")
 
 
-def self_test() -> int:
-    """One positive and one negative case per rule; each root-cause fix adds one."""
-    t = SelfTest()
+def self_test_terms_and_anonymity(t: SelfTest) -> None:
+    """Execute the original terms_and_anonymity checks in order."""
     # p-terms: whole word, case-insensitive, outside code and link targets.
     t.expect(count_avoid_terms("a Pipeline here", ["pipeline"]) == [("pipeline", 1)], "avoid-word found")
     t.expect(count_avoid_terms("the `sprint` in code, [x](sprint.md) and a sprinter", ["sprint"]) == [],
@@ -4111,6 +4249,10 @@ def self_test() -> int:
     t.expect(anonymity_hits(f"on {dmy_sample}", []) != [], "day/month/year date")
     t.expect(anonymity_hits("built by acme-lab", ["acme-lab"]) != [], "forbidden identifier")
     t.expect(anonymity_hits("built by acme-labs", ["acme-lab"]) == [], "forbidden identifier is whole word")
+
+
+def self_test_form_and_prior_numbers(t: SelfTest) -> None:
+    """Execute the original form_and_prior_numbers checks in order."""
     # p-form.
     t.expect(form_hits("text <b>x</b>") != [], "HTML tag")
     t.expect(form_hits("a `<b>` in code and x \u2264 2 -> y") == [], "tag in code, arrows, comparisons")
@@ -4143,8 +4285,13 @@ def self_test() -> int:
              "digits inside the mark are never checked")
     t.expect(prior_ids("one [prior:000-demo] and [prior:001-other]") ==
              ["000-demo", "001-other"], "prior ids extracted")
+
+
+def self_test_prior_section_facts(t: SelfTest) -> None:
+    """Execute the original prior_section_facts checks in order."""
     # p-prior, section check: a number with a recorded-fact row is verified
     # in the union of the sections that row cites.
+    case = case_number_index("49 items, 0,546 s and 1.200 notes; section 1.10")
     facts = [RecordedFact(numbers=["49"], sections=["2.1"]),
              RecordedFact(numbers=["38", "2"], sections=["14"])]
     sections = {"2.1": case_number_index("the graph had 49 artifacts"),
@@ -4162,6 +4309,10 @@ def self_test() -> int:
              "numbers with a row are not counted as global checks")
     t.expect(prior_number_findings("section 1.10 [prior:000-demo]", case, facts, sections)[1] == 1,
              "numbers without a row are counted as global checks")
+
+
+def self_test_prior_markers(t: SelfTest) -> None:
+    """Execute the original prior_markers checks in order."""
     # p-prior-mark: the trigger phrases come from the canon's table.
     triggers = ["reference case", "reference-case", "prior instance", "of the case",
                 "the executed instance", "instance 0"]
@@ -4186,6 +4337,10 @@ def self_test() -> int:
     t.expect(re.search(trigger_pattern("instance 0"), "see instance 0 for this", re.I) is not None
              and re.search(trigger_pattern("instance 0"), "see instance 01", re.I) is None,
              "multiword trigger is whole word on both sides")
+
+
+def self_test_references_and_components(t: SelfTest) -> None:
+    """Execute the original references_and_components checks in order."""
     # p-references.
     t.expect(find_cycle({"a": ["b"], "b": ["a"]}) != [], "cycle")
     t.expect(find_cycle({"a": ["b"], "b": []}) == [], "no cycle")
@@ -4208,6 +4363,10 @@ def self_test() -> int:
              "Greek plural")
     t.expect(re.search(component_pattern("gate sensitivity test"), "the gate\nsensitivity tests", flags=re.I),
              "term across a line break")
+
+
+def self_test_limits_and_registry(t: SelfTest) -> None:
+    """Execute the original limits_and_registry checks in order."""
     # p-limit.
     gates = ("| Gate | Artifact | Magnitude | Limit | Justification |\n| --- | --- | --- | --- | --- |\n"
              "| `g` | `a` | m | 1 | [method] six words make the minimum here |\n"
@@ -4231,6 +4390,10 @@ def self_test() -> int:
             t.expect(True, "registry shape rejected")
         else:
             t.expect(False, "registry shape rejected")
+
+
+def self_test_layout_overrides(t: SelfTest) -> None:
+    """Execute the original layout_overrides checks in order."""
     # layout overlay and the parser registry.
     custom = merge_layout(DEFAULT_LAYOUT, {"version": 1, "artifacts": {"canon": "canon.md"}})
     t.expect(custom["artifacts"]["canon"] == "canon.md", "layout remaps the canon path")
@@ -4261,6 +4424,10 @@ def self_test() -> int:
         t.expect(True, "parser disagrees with the file extension")
     else:
         t.expect(False, "parser disagrees with the file extension")
+
+
+def self_test_json_canon(t: SelfTest) -> None:
+    """Execute the original json_canon checks in order."""
     # builtin-json-canon: the Canon loads from the scaffold's JSON.
     canon_json = {key: [] for key in JSON_CANON_KEYS}
     canon_json["version"] = CANON_SCHEMA_VERSION
@@ -4294,6 +4461,10 @@ def self_test() -> int:
             t.expect(True, "JSON canon that does not parse is rejected")
         else:
             t.expect(False, "JSON canon that does not parse is rejected")
+
+
+def self_test_version_layout_and_prior_pins(t: SelfTest) -> None:
+    """Execute the original version_layout_and_prior_pins checks in order."""
     try:
         merge_layout(DEFAULT_LAYOUT, {"version": 2})
     except InputError:
@@ -4314,6 +4485,10 @@ def self_test() -> int:
              "without the prior document the pin finds nothing (pending, never a pass)")
     t.expect(pin_findings({"001-designed"}, registry, {"a" * 64}) == ([], 0),
              "a designed instance is not pinned")
+
+
+def self_test_schema_and_measurements(t: SelfTest) -> None:
+    """Execute the original schema_and_measurements checks in order."""
     # p-contract-shape: keyword census and the stdlib mini-validator.
     t.expect(unsupported_keywords({"type": "string", "format": "date"}) == ["format"],
              "keyword outside the supported subset is flagged")
@@ -4339,6 +4514,22 @@ def self_test() -> int:
         "| `m-determinism` |"), "the instrument measurement names itself, not a document gate")
     t.expect("p-determinism" not in determinism_row("pass", "sha256 equal in 2 runs"),
              "the determinism row carries no gate name")
+
+
+
+def self_test() -> int:
+    """Run every original positive and negative self-test in the original order."""
+    t = SelfTest()
+    self_test_terms_and_anonymity(t)
+    self_test_form_and_prior_numbers(t)
+    self_test_prior_section_facts(t)
+    self_test_prior_markers(t)
+    self_test_references_and_components(t)
+    self_test_limits_and_registry(t)
+    self_test_layout_overrides(t)
+    self_test_json_canon(t)
+    self_test_version_layout_and_prior_pins(t)
+    self_test_schema_and_measurements(t)
     return self_test_later_rules(t)
 
 

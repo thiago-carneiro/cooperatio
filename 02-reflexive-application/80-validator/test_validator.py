@@ -1993,7 +1993,7 @@ def test_determinism_run_writes_no_bytecode_cache(tmp_path: Path) -> None:
     forces that import, now runs --determinism and leaves no cache."""
     tool = tmp_path / "tool"
     tool.mkdir()
-    for name in ("validator.py", "sensitivity.py", "perturbation_set.py"):
+    for name in ("validator.py", "sensitivity.py", "perturbation_set.py", "content_identity.py"):
         (tool / name).write_bytes(VALIDATOR.with_name(name).read_bytes())
     fixture = build_fixture(tmp_path / "cell")
     sha = hashlib.sha256((tool / "validator.py").read_bytes()).hexdigest()
@@ -2858,6 +2858,123 @@ def test_a_failed_domain_gate_is_at_least_high_unless_the_owner_decided(fixture:
          "version": "0.6.0", "summary": "s", "covers": ["d-identity"]}) + "\n")
     proc = run_validator(fixture, *layout)
     assert "| low | d-identity:" in proc.stdout, proc.stdout
+
+
+def structured_assertion_payload() -> dict:
+    """Three external assertions used by the version-2 integration fixture."""
+    scope = "declared-static-dependencies"
+    rows = [("supported_edges", "eq", 99), ("unsupported_edges", "lte", 0),
+            ("reversed_edges", "lte", 0)]
+    return {"contract_version": "1", "gates": {"d-identity": [
+        {"name": name, "scope": scope, "unit": "edge", "operator": operator, "value": bound}
+        for name, operator, bound in rows]}}
+
+
+def structured_measurements() -> list[dict]:
+    """Measurements satisfying every assertion of the version-2 fixture."""
+    scope = "declared-static-dependencies"
+    rows = [("supported_edges", 99, "eq", 99), ("unsupported_edges", 0, "lte", 0),
+            ("reversed_edges", 0, "lte", 0)]
+    return [{"name": name, "value": value, "unit": "edge", "scope": scope,
+             "comparison": {"operator": operator, "value": bound}}
+            for name, value, operator, bound in rows]
+
+
+def structured_domain_fixture(fixture: Path) -> tuple[str, ...]:
+    """Write a valid v2 result and its externally owned assertion config."""
+    domain_fixture(fixture)
+    config_path = fixture / "05-contracts" / "domain-assertions.json"
+    write(config_path, json.dumps(structured_assertion_payload(), indent=2) + "\n")
+    inputs = [{"path": path, "sha256": validator.content_digest(fixture / path)}
+              for path in ("10-doc1.md", "05-contracts/domain-assertions.json")]
+    result = {"format_version": "2", "gate": "d-identity",
+              "magnitude": "99 supported; 0 unsupported; 0 reversed",
+              "limit": "supported eq 99; unsupported lte 0; reversed lte 0",
+              "measurements": structured_measurements(), "result": "pass", "inputs": inputs}
+    write(fixture / "results" / "identity.json", json.dumps(result, indent=2) + "\n")
+    layout = fixture.parent / "domain-layout.json"
+    layout.write_text(json.dumps({"version": 1, "domain-results": ["results/*.json"],
+                                  "domain-assertions": "05-contracts/domain-assertions.json"}),
+                      encoding="utf-8")
+    return ("--layout", str(layout))
+
+
+def test_structured_v2_result_is_evaluated_and_labeled(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    proc = run_validator(fixture, *layout)
+    assert "| `results/identity.json` | `d-identity` | 99 supported" in proc.stdout
+    assert "structured-v2" in proc.stdout
+    assert "structured result says" not in proc.stdout
+
+
+def test_legacy_v1_result_keeps_textual_rules_and_compatibility_label(fixture: Path) -> None:
+    layout = domain_fixture(fixture, magnitude="7 divergent of 38")
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 1
+    assert "legacy-textual" in proc.stdout
+    assert "its magnitude 7 divergent of 38" in proc.stdout
+
+
+def test_malformed_v2_result_is_exit_2_never_a_legacy_fallback(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    result_path = fixture / "results" / "identity.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    del result["measurements"]
+    write(result_path, json.dumps(result))
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 2
+    assert "breaks domain-result.schema.json" in proc.stderr
+    assert "legacy-textual" not in proc.stdout
+
+
+def test_missing_required_v2_measurement_is_exit_2(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    result_path = fixture / "results" / "identity.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    result["measurements"] = result["measurements"][:1]
+    write(result_path, json.dumps(result))
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 2
+    assert "unsupported_edges" in proc.stderr and "reversed_edges" in proc.stderr
+
+
+def test_duplicate_domain_result_gate_is_exit_2(fixture: Path) -> None:
+    layout = domain_fixture(fixture)
+    original = (fixture / "results" / "identity.json").read_text(encoding="utf-8")
+    write(fixture / "results" / "duplicate.json", original)
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 2
+    assert "duplicate domain result for gate 'd-identity'" in proc.stderr
+
+
+def test_changed_external_assertion_file_makes_v2_result_stale(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    config_path = fixture / "05-contracts" / "domain-assertions.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["gates"]["d-identity"][0]["value"] = 98
+    write(config_path, json.dumps(config, indent=2) + "\n")
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 1
+    assert "stale domain result: input `05-contracts/domain-assertions.json` changed" in proc.stdout
+
+
+def test_v2_result_must_measure_its_external_assertion_file(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    result_path = fixture / "results" / "identity.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    result["inputs"] = result["inputs"][:1]
+    write(result_path, json.dumps(result))
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 1
+    assert "does not measure `05-contracts/domain-assertions.json`" in proc.stdout
+
+
+def test_v2_result_without_an_assertion_file_is_exit_2(fixture: Path) -> None:
+    layout = structured_domain_fixture(fixture)
+    (fixture / "05-contracts" / "domain-assertions.json").unlink()
+    proc = run_validator(fixture, *layout)
+    assert proc.returncode == 2
+    assert "domain-assertions" in proc.stderr
 
 
 def test_the_shipped_domain_result_contract_is_the_validators() -> None:

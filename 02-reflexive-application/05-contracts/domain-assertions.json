@@ -1,0 +1,28 @@
+{
+  "contract_version": "1",
+  "gates": {
+    "d-dependency-evidence": [
+      {
+        "name": "supported_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "eq",
+        "value": 99
+      },
+      {
+        "name": "unsupported_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "reversed_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "lte",
+        "value": 0
+      }
+    ]
+  }
+}
