@@ -1,0 +1,4 @@
+source=/tgdesenv/src/proj0/u4w7/src/cooperatio
+destination=/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/source-current
+exit_code=0
+result=no_differences

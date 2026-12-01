@@ -1,0 +1,16 @@
+02-reflexive-application/05-contracts/domain-assertions.json
+02-reflexive-application/05-contracts/domain-assertions.schema.json
+02-reflexive-application/05-contracts/domain-sensitivity.schema.json
+02-reflexive-application/05-contracts/finalization.schema.json
+02-reflexive-application/80-validator/content_identity.py
+02-reflexive-application/80-validator/domain_results.py
+02-reflexive-application/80-validator/domain_sensitivity.py
+02-reflexive-application/80-validator/finalization.py
+02-reflexive-application/80-validator/path_resolution.py
+02-reflexive-application/80-validator/test_content_identity.py
+02-reflexive-application/80-validator/test_domain_results.py
+02-reflexive-application/80-validator/test_domain_sensitivity.py
+02-reflexive-application/80-validator/test_finalization.py
+02-reflexive-application/80-validator/test_path_resolution.py
+docs/plans/2026-11-29-evidence-contracts.md
+docs/specs/2026-11-28-evidence-contracts-design.md
