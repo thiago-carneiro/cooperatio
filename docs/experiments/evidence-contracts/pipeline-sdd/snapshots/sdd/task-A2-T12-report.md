@@ -1,0 +1,31 @@
+# Relatório — A2-T12
+
+Status: DONE
+
+## Escopo entregue
+
+- O novo checker em [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapper.py](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapper.py) só retorna `done` quando mapa, guia completo e catálogo local existem, passam nos contratos e reconciliam exatamente IDs e atributos. Ausências reais produzem `pending`; conteúdo inválido/divergente produz `failed`.
+- `MapperCheck(library_id,status,errors,measured)` publica `measured.digest_policy`, `inputs[{artifact,path,sha256}]`, `outputs[{artifact,path,present}]`, `missing[]` e `evidence_counts{map,guide,catalog}`. O handoff contém ainda `contract_version:"1"`, `version:"v2"`, `library_id`, `status` e `errors`; seus caminhos são canônicos relativos à mapping root.
+- As nove seções H2 do modelo mais o título formam o guia completo. Sua tabela local reconcilia `library_id`, `checkout`, `root_commit`, `citation`, `symbol`, `revision`, `mode=head`, `sha256`, `digest_policy`, `scope` e `consumers`; validação global posterior continua obrigatória. Coleta recursiva cobre todos os `evidence_refs` do mapa.
+- Os contratos fechados [mapper-evidence-catalog.schema.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/mapper-evidence-catalog.schema.json) e [mapper-completion.schema.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/mapper-completion.schema.json) rejeitam campos desconhecidos. O schema legado de `library-map.schema.json` permanece inalterado e continua aceitando um mapa v1 isolado; completude agora vem do package gate, não de uma quebra do contrato antigo.
+- `write_mapper_completion` cria somente `handoffs/<library_id>.completion.json`, valida-o, é idempotente/no-op e não gera guia, catálogo, `apis/`, `estado/`, `dependencias/` ou assembly manifest.
+- Em [03-artifacts.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json), `mapper-completions` precede o artifact real `dependency-graph` e as integrações globais; public API e state passaram ao owner `integrator`. [library-mapper.md](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/04-roles/library-mapper.md) limita seus outputs a mapa+guia+catálogo+early handoff e retira projeções globais.
+
+## Fixtures e baselines negativos
+
+- trio válido: `done`; map-only e guide-only: `pending`, com outputs `[True,False,False]` / `[False,True,False]` e `missing` real; ausência isolada de guia ou catálogo: bloqueada com erro nomeado.
+- cada uma das nove seções removida, map/guide sem um ID, referência desconhecida, ID duplicado e mismatch de `library_id`/`root_commit`: `failed` com diagnóstico específico.
+- alterações independentes de citação, símbolo, hash, revisão, modo, política de digest, escopo e consumers: rejeitadas pela diferença mapa↔guia↔catálogo ou schema; testes inválidos nunca foram convertidos em "aceitáveis".
+- Os três casos históricos `tupi`, `uitp_indexer` e `xtplib_c`, identificados no JSON bruto original, foram copiados como map-only para tmp e todos retornaram `pending`, `missing=[library-map-guides, mapper-evidence-catalogs]`, `present=[True,False,False]`, sem fabricar arquivos. Os SHA-256 das fontes baseline ficaram idênticos: [A2-T12-historical-negative.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-historical-negative.log).
+
+## Evidência RED/GREEN e verificações
+
+- RED: [A2-T12-before.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-before.log), `ModuleNotFoundError: check_mapper`, exit 2.
+- GREEN focado: [A2-T12-after.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-after.log), 32 passed. Célula completa: [A2-T12-cell.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-cell.log), 167 passed.
+- Current+avaliação: [A2-T12-current.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-current.log), 438 passed; scaffold: [A2-T12-scaffold.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-scaffold.log), 58 passed; legada: [A2-T12-legacy.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-legacy.log), 293 passed, 1 deselected. Self-test: [A2-T12-self-test.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-self-test.log), 185+185 checks.
+- Todos os resultados verdes usaram `LC_ALL=C`, Python 3.9.18, `-B -m pytest -p no:cacheprovider` e basetemp sob `/tgdesenv/src/proj0/u4w7/home2/tmp`. O venv atual é 3.12; o overlay temporário somente de testes em `/tgdesenv/src/proj0/u4w7/home2/tmp/a2-t12-py39-rpds` forneceu as versões compatíveis já exigidas pela suíte, sem alterar código ou dependências do repositório. Tentativas de ambiente/coleta preservadas separadamente não contam como verdes.
+- Enforcer completo com TEST-01 e check-diff em três arquivos Python: zero violações em [A2-T12-enforcer.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-enforcer.json).
+- Diff restrito aos sete arquivos planejados: [A2-T12.diff](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12.diff); reverse-apply dry run exit 0 em [A2-T12-diff-checks.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-diff-checks.log).
+- Controle read-only em [A2-T12-checks.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-checks.log): baseline v1=118/78/40 e old-skill=44 com manifesto idêntico. Os seis extras detectados eram somente `.pytest_cache`/`.pyc` criados pela execução; foram removidos e todos os arquivos congelados mantiveram digest. Nenhum dado baseline foi editado.
+
+Nenhum mapper real da A4 foi executado; não houve avanço para A2-T13, commit, push, tag, operação de git remote ou escrita de reviewer D. Nenhum processo de teste ficou em background.

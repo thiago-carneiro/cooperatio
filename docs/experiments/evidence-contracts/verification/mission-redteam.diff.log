@@ -1,0 +1,4 @@
+source=/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/cooperatio-redteam-melhoria
+destination=/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/cooperatio-redteam-melhoria
+exit_code=0
+result=no_differences

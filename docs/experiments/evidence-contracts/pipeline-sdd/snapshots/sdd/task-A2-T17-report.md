@@ -1,0 +1,20 @@
+# Relatório — A2-T17
+
+Status: DONE_PRODUCER_SEM_REVISAO_D
+
+## Implementação
+
+- As seis projeções globais (`public-api-catalog`, `state-ownership-analysis`, `dependency-graph`, `architecture-diagrams`, `consolidated-map`, `assembly-manifest`) têm owner `integrator` em [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json). Mapper fica restrito ao trio e completion handoff; dependency-analyst fica restrito à análise/handoffs contratados.
+- [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py) valida owner, artifact e path antes da escrita, rejeita escape/aninhamento por biblioteca e serializa compare-and-write com `flock`. Catálogos e alterações de inventário compartilham a mesma fronteira; não há fallback de escrita concorrente.
+- [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/finalize.py](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/finalize.py) adapta A1 na ordem domain results → projeções/manifest → validator completo → fingerprint. Default/effective max é 3; o resultado conserva o último estado, exits 1/4, e devolve 2 para oscilação/limite com ciclo e arquivos no fingerprint.
+- `checks/final-summary.json` separa `existence`, `freshness`, `promotion`, `measurement`; um arquivo existente permanece `present`+`proposed`. O resumo é saída do integrator, não pré-requisito circular do validator. Role cards foram sincronizados, mas a restrição efetiva está no grafo e no código.
+
+## RED/GREEN e verificações
+
+- RED: módulo ausente (exit 2) em [A2-T17-before.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-before.log). A função pré-tarefa sem owner reproduziu sobrescrita global concorrente aceita, com proveniência explícita em [A2-T17-before-concurrency.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-before-concurrency.log). Autodependência do resumo e path nested tiveram RED adicional em [A2-T17-fixes-before.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-fixes-before.log).
+- GREEN Python 3.9.18/LC_ALL=C: focused **10 passed** ([A2-T17-after.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-after.log)), célula **265**, core+evaluation **380**, scaffold **44** e legado canônico **280**, todos exit 0. Self-tests: **185+185**. Digest: **7 passed; 370/370 lidos, zero divergências canônicas/mapping/assembly e zero erros**.
+- Oscilação A/B/A sai 2 no terceiro ciclo com o último fingerprint, não o melhor anterior. Refresh de snapshot antigo converge dentro do loop, não em TODO posterior; resultado sem domain refresh permanece `stale`; pending válida de owner/review não vira pass.
+- Enforcer completo: três Python `checked`, zero violações ([A2-T17-enforcer.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-enforcer.json)). Síntese e caminhos das demais suítes: [A2-T17-checks.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-checks.log) e [A2-T17-corpus-processes.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-corpus-processes.log).
+- Diff real dos seis arquivos da tarefa em [A2-T17.diff](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17.diff); forward/materialize/reverse todos exit 0 ([A2-T17-diff-checks.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-diff-checks.log)).
+
+Não escrevi revisão D nem aprovei em nome dela; não executei A2-T18, commit, push, tag ou operação remota.

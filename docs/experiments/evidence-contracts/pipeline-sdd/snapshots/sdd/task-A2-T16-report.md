@@ -1,0 +1,19 @@
+# Relatório — A2-T16
+
+Status: DONE_COM_RESSALVA_BEESUIT
+
+## Implementação
+
+- Novas métricas derivadas por `api_provenance.ProvenanceSummary`: `head`, `working_delta` e `total`, com `total=head+working_delta`. Modos aceitos são exclusivamente `head`/`working`; working exige allowlist e revisão-base, e evidência ausente/modo ou revisão inválidos preserva `unknown`, nunca zero.
+- O catálogo v2 e cada mapa v2 trazem blocos fechados de proveniência. O catálogo publica também `targets` por biblioteca; generator e checker usam a mesma evidência com `revision`/`mode`. Totais antigos combinados sem o bloco estruturado não passam, e alterações independentes de qualquer campo falham.
+- A headline do consolidado mostra `HEAD + working = total` sem promover working a HEAD. O exemplo de contrato do catálogo foi atualizado como consumidor necessário dos novos schemas.
+- Referência criada em [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/api-provenance-reference.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/api-provenance-reference.json): `tupi {head:258,working_delta:2,total:260}` e global `{head:1753,working_delta:2,total:1755}`, quatro hashes de entrada, dois registros working com path/revisão/modo e nenhuma obrigação de reproduzir esses totais em revisões v2 atuais. Uma working vem da allowlist do checker; a outra é a exceção working explícita do guia congelado. Não houve outra variação incluída ou normalizada.
+
+## Evidência RED/GREEN
+
+- RED: módulo inexistente (`exit 2`) e payload histórico global 1755/tupi 260 sem `provenance`, sem alterar o baseline: [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-before.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-before.log).
+- GREEN focado **113 passed**: [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-after.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-after.log). Recomputação independente dos hashes e métricas sem erros: [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-reference-validation.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-reference-validation.log).
+- LC_ALL=C/Python 3.9.18: célula **255 passed**, current **438 passed**, scaffold **44 passed**, legado canônico **294 passed**. Enforcer completo com TEST-01: seis arquivos, zero violações. Diff: dez arquivos, 1059 linhas, forward/reverse dry-run exit 0. Estatísticas em [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-recompute.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-recompute.json) e síntese em [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-checks.log](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-checks.log).
+- Ressalva verificável: nenhum comando, módulo, caminho ou registro `beesuit` existe no material/indexes locais consultados; portanto não foi executado nem outra suíte foi rebatizada como beesuit. Dois erros iniciais de invocação ambiental ficam em logs separados e não contam como verde.
+
+Artefatos: [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16.diff](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16.diff) e [/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-enforcer.json](/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-enforcer.json). Não avancei A2-T17, não escrevi revisão D e não executei commit, push, tag ou operação remota.
