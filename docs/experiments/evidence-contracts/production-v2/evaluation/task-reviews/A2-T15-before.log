@@ -1,0 +1,422 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting test_evidence_handoff.py ___________________
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_evidence_handoff.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_evidence_handoff.py:14: in <module>
+    import evidence_handoff
+E   ModuleNotFoundError: No module named 'evidence_handoff'
+=========================== short test summary info ============================
+ERROR test_evidence_handoff.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.25s
+
+basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-before.NRxWPq
+exit_code=2
+F............FFF.........FFF.F...                                        [100%]
+=================================== FAILURES ===================================
+______ test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon _______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_valid_trio_is_done_and_as0')
+
+    def test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon(tmp_path: Path) -> None:
+        """A valid package contains every measured declaration and one section canon."""
+        check = check_paths(write_package(tmp_path))
+    
+>       assert check.status == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+test_check_mapper.py:141: AssertionError
+________ test_symmetric_set_difference_on_either_side_blocks_done[map] _________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_symmetric_set_difference_0')
+side = 'map'
+
+    @pytest.mark.parametrize("side", ["map", "guide"])
+    def test_symmetric_set_difference_on_either_side_blocks_done(tmp_path: Path, side: str) -> None:
+        """Map and guide ids must reconcile exactly with the local catalog."""
+        map_path, guide_path, catalog_path = write_package(tmp_path)
+        if side == "map":
+            payload = valid_map()
+            payload["evidence_refs"] = []
+            map_path.write_text(json.dumps(payload), encoding="utf-8")
+        else:
+            guide_path.write_text(guide_text(valid_records()[1:]), encoding="utf-8")
+    
+        check = check_paths((map_path, guide_path, catalog_path))
+    
+        assert check.status == "failed"
+>       assert any("evidence ids diverge" in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_symmetric_set_difference_on_either_side_blocks_done.<locals>.<genexpr> at 0x15209fe33370>)
+
+test_check_mapper.py:216: AssertionError
+_______ test_symmetric_set_difference_on_either_side_blocks_done[guide] ________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_symmetric_set_difference_1')
+side = 'guide'
+
+    @pytest.mark.parametrize("side", ["map", "guide"])
+    def test_symmetric_set_difference_on_either_side_blocks_done(tmp_path: Path, side: str) -> None:
+        """Map and guide ids must reconcile exactly with the local catalog."""
+        map_path, guide_path, catalog_path = write_package(tmp_path)
+        if side == "map":
+            payload = valid_map()
+            payload["evidence_refs"] = []
+            map_path.write_text(json.dumps(payload), encoding="utf-8")
+        else:
+            guide_path.write_text(guide_text(valid_records()[1:]), encoding="utf-8")
+    
+        check = check_paths((map_path, guide_path, catalog_path))
+    
+        assert check.status == "failed"
+>       assert any("evidence ids diverge" in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_symmetric_set_difference_on_either_side_blocks_done.<locals>.<genexpr> at 0x1520a00fa810>)
+
+test_check_mapper.py:216: AssertionError
+______ test_unknown_map_reference_is_named_and_not_found_in_root_or_guide ______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_unknown_map_reference_is_0')
+
+    def test_unknown_map_reference_is_named_and_not_found_in_root_or_guide(tmp_path: Path) -> None:
+        """An undeclared reference is not silently discarded by set union."""
+        map_path, guide_path, catalog_path = write_package(tmp_path)
+        payload = valid_map()
+        payload["evidence_refs"].append("evidence:lib:unknown")
+        map_path.write_text(json.dumps(payload), encoding="utf-8")
+    
+        check = check_paths((map_path, guide_path, catalog_path))
+    
+        assert check.status == "failed"
+>       assert any("map-only ids=['evidence:lib:unknown']" in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_unknown_map_reference_is_named_and_not_found_in_root_or_guide.<locals>.<genexpr> at 0x1520a022f030>)
+
+test_check_mapper.py:229: AssertionError
+______ test_duplicate_catalog_id_is_rejected_even_when_rows_are_identical ______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_duplicate_catalog_id_is_r0')
+
+    def test_duplicate_catalog_id_is_rejected_even_when_rows_are_identical(tmp_path: Path) -> None:
+        """Set comparison never hides a duplicate evidence declaration."""
+        records = valid_records()
+        records.append(deepcopy(records[0]))
+        paths = write_package(tmp_path, records)
+        paths[1].write_text(guide_text(records), encoding="utf-8")
+    
+        check = check_paths(paths)
+    
+        assert check.status == "failed"
+>       assert any("duplicate catalog evidence id" in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_duplicate_catalog_id_is_rejected_even_when_rows_are_identical.<locals>.<genexpr> at 0x15209fc501e0>)
+
+test_check_mapper.py:271: AssertionError
+__________ test_catalog_identity_must_match_the_map[library_id-other] __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_catalog_identity_must_mat0')
+field = 'library_id', value = 'other'
+
+    @pytest.mark.parametrize("field,value", [("library_id", "other"), ("root_commit", "b" * 40)])
+    def test_catalog_identity_must_match_the_map(tmp_path: Path, field: str, value: str) -> None:
+        """Local target identity is the map identity, not the filename alone."""
+        paths = write_package(tmp_path)
+        catalog = valid_catalog()
+        catalog[field] = value
+        paths[2].write_text(json.dumps(catalog), encoding="utf-8")
+    
+        check = check_paths(paths)
+    
+        assert check.status == "failed"
+>       assert any(field in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_catalog_identity_must_match_the_map.<locals>.<genexpr> at 0x15209fc53100>)
+
+test_check_mapper.py:285: AssertionError
+_ test_catalog_identity_must_match_the_map[root_commit-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb] _
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_catalog_identity_must_mat1')
+field = 'root_commit', value = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+
+    @pytest.mark.parametrize("field,value", [("library_id", "other"), ("root_commit", "b" * 40)])
+    def test_catalog_identity_must_match_the_map(tmp_path: Path, field: str, value: str) -> None:
+        """Local target identity is the map identity, not the filename alone."""
+        paths = write_package(tmp_path)
+        catalog = valid_catalog()
+        catalog[field] = value
+        paths[2].write_text(json.dumps(catalog), encoding="utf-8")
+    
+        check = check_paths(paths)
+    
+        assert check.status == "failed"
+>       assert any(field in error for error in check.errors)
+E       assert False
+E        +  where False = any(<generator object test_catalog_identity_must_match_the_map.<locals>.<genexpr> at 0x1520a04498a0>)
+
+test_check_mapper.py:285: AssertionError
+_______ test_completion_is_local_canonical_idempotent_and_owner_bounded ________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj/test_completion_is_local_canon0')
+
+    def test_completion_is_local_canonical_idempotent_and_owner_bounded(tmp_path: Path) -> None:
+        """Only handoffs/<library>.completion.json is emitted, and only when changed."""
+        paths = write_package(tmp_path)
+        output = check_mapper.write_mapper_completion(check_paths(paths), tmp_path)
+        first_bytes = output.read_bytes()
+        first_mtime = output.stat().st_mtime_ns
+    
+        assert output == tmp_path / "handoffs" / "lib.completion.json"
+        assert check_mapper.write_mapper_completion(check_paths(paths), tmp_path) == output
+        assert output.read_bytes() == first_bytes
+        assert output.stat().st_mtime_ns == first_mtime
+        payload = json.loads(first_bytes)
+>       assert payload["status"] == "done" and payload["errors"] == []
+E       AssertionError: assert ('failed' == 'done'
+E         
+E         - done
+E         + failed)
+
+test_check_mapper.py:315: AssertionError
+=========================== short test summary info ============================
+FAILED test_check_mapper.py::test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon
+FAILED test_check_mapper.py::test_symmetric_set_difference_on_either_side_blocks_done[map]
+FAILED test_check_mapper.py::test_symmetric_set_difference_on_either_side_blocks_done[guide]
+FAILED test_check_mapper.py::test_unknown_map_reference_is_named_and_not_found_in_root_or_guide
+FAILED test_check_mapper.py::test_duplicate_catalog_id_is_rejected_even_when_rows_are_identical
+FAILED test_check_mapper.py::test_catalog_identity_must_match_the_map[library_id-other]
+FAILED test_check_mapper.py::test_catalog_identity_must_match_the_map[root_commit-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb]
+FAILED test_check_mapper.py::test_completion_is_local_canonical_idempotent_and_owner_bounded
+8 failed, 25 passed in 2.61s
+
+mapper_source_kind_basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapper-red.BY9sDj
+mapper_source_kind_exit_code=1
+F......F........                                                         [100%]
+=================================== FAILURES ===================================
+___ test_schema_accepts_project_and_external_identities_without_fake_commits ___
+
+    def test_schema_accepts_project_and_external_identities_without_fake_commits() -> None:
+        """The complete v2 graph uses both node variants and honest unknown versions."""
+        graph, handoffs = graph_and_handoffs()
+    
+        assert schema_errors("dependency-graph.schema.json", graph) == []
+>       assert schema_errors("evidence-handoff.schema.json", handoffs[0]) == []
+E       AssertionError: assert ['evidence-ha... (4 matched)'] == []
+E         
+E         Left contains 4 more items, first extra item: 'evidence-handoff.schema.json: $.records[0]: expected exactly one oneOf branch to match (4 matched)'
+E         Use -v to get more diff
+
+test_dependency_contracts.py:126: AssertionError
+________ test_ast_scanner_emits_exact_external_consumer_provider_edges _________
+
+    def test_ast_scanner_emits_exact_external_consumer_provider_edges() -> None:
+        """Only real static imports produce the two canonical external providers."""
+        edges, records = dependencies.build_python_import_edges(source_set(), BASE_REVISION)
+    
+        assert [(row["consumer"], row["provider"], row["kind"], row["scope"]) for row in edges] == [
+            ("pyitp", "external:itp-bindings", "import", "external"),
+            ("pyitp", "external:numpy", "import", "external"),
+        ]
+        assert [row["edge_id"] for row in edges] == [
+            "pyitp->external:itp-bindings:import",
+            "pyitp->external:numpy:import",
+        ]
+        assert len(records) == 4
+        assert [row["citation"] for row in records] == [
+            "pyitp.py:2", "pyitp.py:3", "pyitp.py:4", "pyitp.py:5",
+        ]
+        assert not any(row["imported_module"] in {"numpy_extra", "itp_bindings"} for row in records)
+        assert not any(row["provider"] == "itp" for row in edges)
+        assert all(row["sha256"] == dependencies.content_digest_bytes(SUPPORTED_SOURCE) for row in records)
+>       assert all(row["revision"] == BASE_REVISION for row in records)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_dependency_contracts.py:191: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x14afabee4b80>
+
+>   assert all(row["revision"] == BASE_REVISION for row in records)
+               ^^^^^^^^^^^^^^^
+E   KeyError: 'revision'
+
+test_dependency_contracts.py:191: KeyError
+=========================== short test summary info ============================
+FAILED test_dependency_contracts.py::test_schema_accepts_project_and_external_identities_without_fake_commits
+FAILED test_dependency_contracts.py::test_ast_scanner_emits_exact_external_consumer_provider_edges
+2 failed, 14 passed in 0.34s
+
+dependency_v2_basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-dependency-red.FmsPqn
+dependency_v2_exit_code=1
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___ test_dependency_inputs_use_project_and_external_discriminated_identities ___
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_dependency_inputs_use_pro0')
+
+    def test_dependency_inputs_use_project_and_external_discriminated_identities(tmp_path: Path) -> None:
+        """External package nodes need package_id, while project claims use library_id."""
+        graph_path, handoff_path = dependency_paths(tmp_path)
+        report = check_mapping.MappingReport()
+    
+>       check_mapping.gather_dependency_inputs(report, graph_path, [handoff_path])
+
+test_check_mapping.py:387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+report = MappingReport(findings=[], evidence={}, claims=[], snapshots={}, citation_stats=defaultdict(<class 'collections.Counte... relation_errors=0, coverage={}, manifest={}, input_files=defaultdict(<class 'set'>, {'d-citation-resolution': set()}))
+graph_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_dependency_inputs_use_pro0/dependency-graph.json')
+data_path = [PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_dependency_inputs_use_pro0/pyitp.dependency-evidence.json')]
+
+    def gather_dependency_inputs(
+        report: MappingReport,
+        graph_path: Path,
+        data_path: Path,
+    ) -> None:
+        """Include graph claims and their extra evidence without emitting its gate."""
+>       report.input_files["d-citation-resolution"].update({graph_path, data_path})
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+check_mapping.py:609: TypeError
+_________ test_handoff_record_carries_origin_and_schema_domain_inputs __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_handoff_record_carries_or0')
+
+    def test_handoff_record_carries_origin_and_schema_domain_inputs(tmp_path: Path) -> None:
+        """Each resolved evidence row retains dependency ownership and measured source metadata."""
+        graph_path, handoff_path = dependency_paths(tmp_path)
+        handoff = dependency_handoff_payload()
+        handoff["records"] = [{
+            "evidence_id": "evidence:dependency:pyitp:pyitp.py:1:numpy",
+            "citation": "pyitp.py:1", "symbol": "import numpy as np", "source_kind": "code-source",
+            "revision": ROOT_COMMIT, "mode": "head", "sha256": "c" * 64,
+            "digest_policy": content_identity.CONTENT_IDENTITY_POLICY, "scope": "external",
+            "consumer": "pyitp", "provider": "external:numpy", "kind": "import",
+            "classification": "extra", "classification_reason": "Measured static import.",
+            "consumers": [], "unused_reason": "This graph fixture has no import edges.",
+        }]
+        handoff_path.write_text(json.dumps(handoff), encoding="utf-8")
+        report = check_mapping.MappingReport()
+        report.inventory_roots = {"pyitp": ROOT_COMMIT}
+    
+>       check_mapping.gather_dependency_inputs(report, graph_path, [handoff_path])
+
+test_check_mapping.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+report = MappingReport(findings=[], evidence={}, claims=[], snapshots={}, citation_stats=defaultdict(<class 'collections.Counte... relation_errors=0, coverage={}, manifest={}, input_files=defaultdict(<class 'set'>, {'d-citation-resolution': set()}))
+graph_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_handoff_record_carries_or0/dependency-graph.json')
+data_path = [PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_handoff_record_carries_or0/pyitp.dependency-evidence.json')]
+
+    def gather_dependency_inputs(
+        report: MappingReport,
+        graph_path: Path,
+        data_path: Path,
+    ) -> None:
+        """Include graph claims and their extra evidence without emitting its gate."""
+>       report.input_files["d-citation-resolution"].update({graph_path, data_path})
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+check_mapping.py:609: TypeError
+__________ test_lateral_python_dependency_data_is_not_a_json_fallback __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_lateral_python_dependency0')
+
+    def test_lateral_python_dependency_data_is_not_a_json_fallback(tmp_path: Path) -> None:
+        """The former executable auxiliary module is never imported as a fallback."""
+        graph_path, _handoff_path = dependency_paths(tmp_path)
+        python_path = tmp_path / "dependency_graph_data.py"
+        python_path.write_text("raise RuntimeError('must not execute')\n", encoding="utf-8")
+        report = check_mapping.MappingReport()
+    
+>       check_mapping.gather_dependency_inputs(report, graph_path, [python_path])
+
+test_check_mapping.py:429: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+report = MappingReport(findings=[], evidence={}, claims=[], snapshots={}, citation_stats=defaultdict(<class 'collections.Counte... relation_errors=0, coverage={}, manifest={}, input_files=defaultdict(<class 'set'>, {'d-citation-resolution': set()}))
+graph_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_lateral_python_dependency0/dependency-graph.json')
+data_path = [PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_lateral_python_dependency0/dependency_graph_data.py')]
+
+    def gather_dependency_inputs(
+        report: MappingReport,
+        graph_path: Path,
+        data_path: Path,
+    ) -> None:
+        """Include graph claims and their extra evidence without emitting its gate."""
+>       report.input_files["d-citation-resolution"].update({graph_path, data_path})
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+check_mapping.py:609: TypeError
+_____ test_evidence_readme_references_handoff_and_original_mapper_catalog ______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_evidence_readme_reference0')
+
+    def test_evidence_readme_references_handoff_and_original_mapper_catalog(tmp_path: Path) -> None:
+        """Generated evidence documentation points to both sides of the JSON boundary."""
+        graph_path, handoff_path = dependency_paths(tmp_path)
+        report = check_mapping.MappingReport()
+>       check_mapping.gather_dependency_inputs(report, graph_path, [handoff_path])
+
+test_check_mapping.py:440: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+report = MappingReport(findings=[], evidence={}, claims=[], snapshots={}, citation_stats=defaultdict(<class 'collections.Counte... relation_errors=0, coverage={}, manifest={}, input_files=defaultdict(<class 'set'>, {'d-citation-resolution': set()}))
+graph_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_evidence_readme_reference0/dependency-graph.json')
+data_path = [PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F/test_evidence_readme_reference0/pyitp.dependency-evidence.json')]
+
+    def gather_dependency_inputs(
+        report: MappingReport,
+        graph_path: Path,
+        data_path: Path,
+    ) -> None:
+        """Include graph claims and their extra evidence without emitting its gate."""
+>       report.input_files["d-citation-resolution"].update({graph_path, data_path})
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+check_mapping.py:609: TypeError
+=========================== short test summary info ============================
+FAILED test_check_mapping.py::test_dependency_inputs_use_project_and_external_discriminated_identities
+FAILED test_check_mapping.py::test_handoff_record_carries_origin_and_schema_domain_inputs
+FAILED test_check_mapping.py::test_lateral_python_dependency_data_is_not_a_json_fallback
+FAILED test_check_mapping.py::test_evidence_readme_references_handoff_and_original_mapper_catalog
+4 failed, 24 deselected in 0.42s
+
+json_boundary_basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-mapping-red.vI9T9F
+json_boundary_exit_code=1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_handoff_digest_mismatch_is_named_during_source_validation ________
+
+    def test_handoff_digest_mismatch_is_named_during_source_validation() -> None:
+        """The declared canonical digest must match the source bytes actually read."""
+        record = evidence_record()
+        record.sha256 = "0" * 64
+        source = check_mapping.SourceText(
+            text="first\nexpected_symbol(value);\n", sha256="c" * 64, mode="head",
+            checkout="itp", revision=ROOT_COMMIT, relative_path="Fontes/example.c",
+        )
+    
+        error = check_mapping.validate_citation(record, source)
+    
+>       assert "sha256" in error and record.evidence_id in error
+E       AssertionError: assert ('sha256' in '')
+
+test_check_mapping.py:433: AssertionError
+=========================== short test summary info ============================
+FAILED test_check_mapping.py::test_handoff_digest_mismatch_is_named_during_source_validation
+1 failed in 0.20s
+
+digest_mutation_basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T15-digest-red.kDrrFo
+digest_mutation_exit_code=1

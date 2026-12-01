@@ -1,0 +1,1792 @@
+{
+  "contract_version": "1",
+  "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+  "byte_budget": 268435456,
+  "total_bytes": 876880,
+  "regular_file_count": 97,
+  "instrument_digests": {
+    "instrument:bin/git": "1436eb1e8c5644777084c8034ae971f4ca031ac7d689a0965081d2652844ba1a",
+    "instrument:cell/02-canon.json": "236bfbef17a6c2473ccffa24f2206d36e8e9866a4f17c877bcbfad32c32ddd75",
+    "instrument:cell/03-artifacts.json": "0b6ff8d7a7c0c267def393fdd99c2fa4ce1b05fa263b06190a6b909b6a082e5e",
+    "instrument:cell/04-roles/dependency-analyst.md": "6b8721c5dbf01a05c9e9adaeba3183102785e4642866fa2874f59fdb37a1e44c",
+    "instrument:cell/04-roles/evidence-verifier.md": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484",
+    "instrument:cell/04-roles/independent-reviewer.md": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700",
+    "instrument:cell/04-roles/integrator.md": "71b3708449300d95da61d50cf4ebe7deebeded5d6b39572b27b9ffe12d982a27",
+    "instrument:cell/04-roles/inventory-cartographer.md": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7",
+    "instrument:cell/04-roles/library-mapper.md": "3d77b5254d90fa8a24f38da6d45d68ceab3590541cdfac5112042989315582a0",
+    "instrument:cell/06-gates.md": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a",
+    "instrument:cell/07-rubric.md": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f",
+    "instrument:cell/07-rubric.sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4",
+    "instrument:cell/08-validator/api_provenance.py": "72f9d34da59385c1a60e9b9709df103295a1d0e435d196a3484ad8b88a9ff98d",
+    "instrument:cell/08-validator/check_inventory.py": "527ecf1bf15ef7e1cdb8418f53fef99e51078ecffb40ea3e9b3a46ab8d3a25c5",
+    "instrument:cell/08-validator/check_mapper.py": "0f4a6bae6a9d185f470a991911c51d28f293a82444360b6119a9210bd4c63571",
+    "instrument:cell/08-validator/check_mapping.py": "05fd0d0c280cd65cd446e48e4dad29654803fe76d253127716284bf157bc2dc5",
+    "instrument:cell/08-validator/check_review_findings.py": "c5763bd53525f64cf3270104cb25d70cc683ef2b4f5b7e5013e9c59252732c65",
+    "instrument:cell/08-validator/content_identity.py": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab",
+    "instrument:cell/08-validator/dependency_contracts.py": "dd7db08a2972dfe28792380bd3c5b339b8a0d3db9da6499497bad071055f8bce",
+    "instrument:cell/08-validator/domain-mutants.json": "58f99a993315a33065b554bf7298c9e73187cbf14118108f171e7c11861fc494",
+    "instrument:cell/08-validator/domain_mutations.py": "798ad4f6605dd82d94c47897ccf8aa10dba84c4a0621e6ed934cfab3681e2db8",
+    "instrument:cell/08-validator/domain_results.py": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0",
+    "instrument:cell/08-validator/domain_sensitivity.py": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167",
+    "instrument:cell/08-validator/evidence_handoff.py": "bd83a58ebea5adc9d47875d729ac40e3ff358fc959a17628a5e340a59ab64fc1",
+    "instrument:cell/08-validator/finalization.py": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9",
+    "instrument:cell/08-validator/owner_coverage.py": "4ac2a94819f5cf5c6b54a4480677524ccd6e07be2108d47a79f6d7cb5fb63562",
+    "instrument:cell/08-validator/path_resolution.py": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f",
+    "instrument:cell/08-validator/perturbation_set.py": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f",
+    "instrument:cell/08-validator/perturbations.json": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac",
+    "instrument:cell/08-validator/sensitivity.py": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c",
+    "instrument:cell/08-validator/validator.py": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f",
+    "instrument:cell/09-engine/README.md": "d7073ad6c86cb5a52c991ac3b45c6500b89af1a662dbbec335d12a25631519ea",
+    "instrument:cell/09-engine/assembly.py": "36ab13783e97d3cbc13f1b5ad6877788dda031ab5f8d2ae0bcb73f87d011b467",
+    "instrument:cell/09-engine/audit_bundle.py": "f0e1973daccb1a2ec657ded0879a25e8fb32067925b3b27fbacdbc734742cbc3",
+    "instrument:cell/09-engine/check_diagrams.py": "7944d61f6aa525e9c1d3f6522219c7cccde9f6aac22c5be9006959b874ea051e",
+    "instrument:cell/09-engine/finalize.py": "e881c99567589a5444f90110008a1b3223d541cf0e287e764b7064449a491a25",
+    "instrument:cell/09-engine/replay.py": "e46227130a732a4cc49b865868d20da168d8074c2c955b2004cf5aeb80962f9c",
+    "instrument:cell/layout.json": "5a41f5a8892d3dfdf50963cc167dc4ff9f42d5118f5840eda5a7e376414016a5",
+    "instrument:cell/open-notes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "instrument:cell/priors.json": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96",
+    "instrument:cell/state/notes-status.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "instrument:cell/state/owner-decisions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "instrument:cell/state/round-record.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "instrument:sources/pyitp/.fixture-identity.json": "d24da72793915e4630e512976af22f1cfaaf69ddd5add8b5e8d52d89d648738f",
+    "instrument:sources/pyitp/.head-manifest.json": "ec91c991c76591cd6846270f653c9e90683d1610378ad86fd81c2d3fb2b47dea",
+    "instrument:sources/tupi/.fixture-identity.json": "bd4a51bdc4b02e0b448da86906de48d3c8005f2c182b40176992f1f8394b3bc6",
+    "instrument:sources/tupi/.head-manifest.json": "db55014c9b6dc9433140d97986cebbb9c3b48e795feaad780be7fe22a543fb1a"
+  },
+  "working_deltas": [
+    {
+      "id": "contract:cell/05-contracts/02-canon.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/02-canon.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "6d4690457e4fdadff5dcdce5c83c67a2afae350a5cd25e66f81ba5c23bde3b47"
+    },
+    {
+      "id": "contract:cell/05-contracts/acceptance-record.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/acceptance-record.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "b88fbd6010db2c1331ff39895585bc368ed70b3593132ee6e331777897317ec7"
+    },
+    {
+      "id": "contract:cell/05-contracts/assembly-manifest.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/assembly-manifest.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "b4d5f81b40fd6dd8b1c8b39fb4a8727ffc996869604824bd55b2ca1498c7fce8"
+    },
+    {
+      "id": "contract:cell/05-contracts/audit-manifest.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/audit-manifest.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "4c6361da4ef45a8e564f966822c654fd31a2b82b63dc878c0f4fe13c7410f802"
+    },
+    {
+      "id": "contract:cell/05-contracts/bundle-roots.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/bundle-roots.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "3f31e61d9f8643c3b03548e6134ae857e21a01c2ef5392d1303e9d57b9b03ebe"
+    },
+    {
+      "id": "contract:cell/05-contracts/contract-examples.json",
+      "source_root": "cell",
+      "path": "05-contracts/contract-examples.json",
+      "base_revision": "unknown",
+      "working_sha256": "5601ffbf960134e25827bf770053fc156da6a1bbedc93433163f872dd2d7b1f5"
+    },
+    {
+      "id": "contract:cell/05-contracts/dependency-edge.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/dependency-edge.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "febf54bdab9201082452037d9dd4c62484532ec85e52bb4b20c1590b5b1ddea4"
+    },
+    {
+      "id": "contract:cell/05-contracts/dependency-graph.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/dependency-graph.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696"
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-assertions.json",
+      "source_root": "cell",
+      "path": "05-contracts/domain-assertions.json",
+      "base_revision": "unknown",
+      "working_sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-assertions.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/domain-assertions.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd"
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-result.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/domain-result.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-sensitivity.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/domain-sensitivity.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896"
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence-handoff.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/evidence-handoff.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "48905c1481256022668e30378b46491bbacb761a97c0470665ae8a64caa5f39e"
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence-report.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/evidence-report.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347"
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/evidence.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e"
+    },
+    {
+      "id": "contract:cell/05-contracts/finalization.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/finalization.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd"
+    },
+    {
+      "id": "contract:cell/05-contracts/library-inventory.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/library-inventory.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "id": "contract:cell/05-contracts/library-map.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/library-map.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "id": "contract:cell/05-contracts/mapper-completion.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/mapper-completion.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "73eb3503fc41b78cca8c004b8137d371bbc04420dd4697b9e78a5f17ae67150c"
+    },
+    {
+      "id": "contract:cell/05-contracts/mapper-evidence-catalog.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/mapper-evidence-catalog.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "ff8071c1019e01c264a0093c2e51af76eec4150e5f2b0fcb423238125d6d71a8"
+    },
+    {
+      "id": "contract:cell/05-contracts/notes-status.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/notes-status.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
+    },
+    {
+      "id": "contract:cell/05-contracts/notes.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/notes.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
+    },
+    {
+      "id": "contract:cell/05-contracts/owner-decisions.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/owner-decisions.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065"
+    },
+    {
+      "id": "contract:cell/05-contracts/public-api-catalog.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/public-api-catalog.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "c3684d008432351310a25972f9e63202cb62b0e76d4c01ea976bd921c67b50df"
+    },
+    {
+      "id": "contract:cell/05-contracts/registry.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/registry.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "eae02e1446fd32db521c65c760cac370e361c58e312ba1005ab4e020f8dc7973"
+    },
+    {
+      "id": "contract:cell/05-contracts/round-record.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/round-record.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
+    },
+    {
+      "id": "contract:cell/05-contracts/state-ownership.schema.json",
+      "source_root": "cell",
+      "path": "05-contracts/state-ownership.schema.json",
+      "base_revision": "unknown",
+      "working_sha256": "12fc92f1f5f3aaccc096396ca2efffb9797e44070b8ab56e932a63f3a233352a"
+    },
+    {
+      "id": "evidence:inventory:pyitp:1",
+      "source_root": "pyitp",
+      "path": "CMakeLists.txt",
+      "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "working_sha256": "3e0790df24c5400a22c94fd8affc2be2527db785cf07e7d8c844974e54bda09e"
+    },
+    {
+      "id": "evidence:inventory:tupi:1",
+      "source_root": "tupi",
+      "path": "CMakeLists.txt",
+      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "working_sha256": "1b97311fa380f932057a7e59ce525f1c63d5f73f7387b0a2392376f24a3a537c"
+    },
+    {
+      "id": "instrument:bin/git",
+      "source_root": "bin",
+      "path": "git",
+      "base_revision": "unknown",
+      "working_sha256": "1436eb1e8c5644777084c8034ae971f4ca031ac7d689a0965081d2652844ba1a"
+    },
+    {
+      "id": "instrument:cell/02-canon.json",
+      "source_root": "cell",
+      "path": "02-canon.json",
+      "base_revision": "unknown",
+      "working_sha256": "236bfbef17a6c2473ccffa24f2206d36e8e9866a4f17c877bcbfad32c32ddd75"
+    },
+    {
+      "id": "instrument:cell/03-artifacts.json",
+      "source_root": "cell",
+      "path": "03-artifacts.json",
+      "base_revision": "unknown",
+      "working_sha256": "0b6ff8d7a7c0c267def393fdd99c2fa4ce1b05fa263b06190a6b909b6a082e5e"
+    },
+    {
+      "id": "instrument:cell/04-roles/dependency-analyst.md",
+      "source_root": "cell",
+      "path": "04-roles/dependency-analyst.md",
+      "base_revision": "unknown",
+      "working_sha256": "6b8721c5dbf01a05c9e9adaeba3183102785e4642866fa2874f59fdb37a1e44c"
+    },
+    {
+      "id": "instrument:cell/04-roles/evidence-verifier.md",
+      "source_root": "cell",
+      "path": "04-roles/evidence-verifier.md",
+      "base_revision": "unknown",
+      "working_sha256": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484"
+    },
+    {
+      "id": "instrument:cell/04-roles/independent-reviewer.md",
+      "source_root": "cell",
+      "path": "04-roles/independent-reviewer.md",
+      "base_revision": "unknown",
+      "working_sha256": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700"
+    },
+    {
+      "id": "instrument:cell/04-roles/integrator.md",
+      "source_root": "cell",
+      "path": "04-roles/integrator.md",
+      "base_revision": "unknown",
+      "working_sha256": "71b3708449300d95da61d50cf4ebe7deebeded5d6b39572b27b9ffe12d982a27"
+    },
+    {
+      "id": "instrument:cell/04-roles/inventory-cartographer.md",
+      "source_root": "cell",
+      "path": "04-roles/inventory-cartographer.md",
+      "base_revision": "unknown",
+      "working_sha256": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7"
+    },
+    {
+      "id": "instrument:cell/04-roles/library-mapper.md",
+      "source_root": "cell",
+      "path": "04-roles/library-mapper.md",
+      "base_revision": "unknown",
+      "working_sha256": "3d77b5254d90fa8a24f38da6d45d68ceab3590541cdfac5112042989315582a0"
+    },
+    {
+      "id": "instrument:cell/06-gates.md",
+      "source_root": "cell",
+      "path": "06-gates.md",
+      "base_revision": "unknown",
+      "working_sha256": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a"
+    },
+    {
+      "id": "instrument:cell/07-rubric.md",
+      "source_root": "cell",
+      "path": "07-rubric.md",
+      "base_revision": "unknown",
+      "working_sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f"
+    },
+    {
+      "id": "instrument:cell/07-rubric.sha256",
+      "source_root": "cell",
+      "path": "07-rubric.sha256",
+      "base_revision": "unknown",
+      "working_sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4"
+    },
+    {
+      "id": "instrument:cell/08-validator/api_provenance.py",
+      "source_root": "cell",
+      "path": "08-validator/api_provenance.py",
+      "base_revision": "unknown",
+      "working_sha256": "72f9d34da59385c1a60e9b9709df103295a1d0e435d196a3484ad8b88a9ff98d"
+    },
+    {
+      "id": "instrument:cell/08-validator/check_inventory.py",
+      "source_root": "cell",
+      "path": "08-validator/check_inventory.py",
+      "base_revision": "unknown",
+      "working_sha256": "527ecf1bf15ef7e1cdb8418f53fef99e51078ecffb40ea3e9b3a46ab8d3a25c5"
+    },
+    {
+      "id": "instrument:cell/08-validator/check_mapper.py",
+      "source_root": "cell",
+      "path": "08-validator/check_mapper.py",
+      "base_revision": "unknown",
+      "working_sha256": "0f4a6bae6a9d185f470a991911c51d28f293a82444360b6119a9210bd4c63571"
+    },
+    {
+      "id": "instrument:cell/08-validator/check_mapping.py",
+      "source_root": "cell",
+      "path": "08-validator/check_mapping.py",
+      "base_revision": "unknown",
+      "working_sha256": "05fd0d0c280cd65cd446e48e4dad29654803fe76d253127716284bf157bc2dc5"
+    },
+    {
+      "id": "instrument:cell/08-validator/check_review_findings.py",
+      "source_root": "cell",
+      "path": "08-validator/check_review_findings.py",
+      "base_revision": "unknown",
+      "working_sha256": "c5763bd53525f64cf3270104cb25d70cc683ef2b4f5b7e5013e9c59252732c65"
+    },
+    {
+      "id": "instrument:cell/08-validator/content_identity.py",
+      "source_root": "cell",
+      "path": "08-validator/content_identity.py",
+      "base_revision": "unknown",
+      "working_sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+    },
+    {
+      "id": "instrument:cell/08-validator/dependency_contracts.py",
+      "source_root": "cell",
+      "path": "08-validator/dependency_contracts.py",
+      "base_revision": "unknown",
+      "working_sha256": "dd7db08a2972dfe28792380bd3c5b339b8a0d3db9da6499497bad071055f8bce"
+    },
+    {
+      "id": "instrument:cell/08-validator/domain-mutants.json",
+      "source_root": "cell",
+      "path": "08-validator/domain-mutants.json",
+      "base_revision": "unknown",
+      "working_sha256": "58f99a993315a33065b554bf7298c9e73187cbf14118108f171e7c11861fc494"
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_mutations.py",
+      "source_root": "cell",
+      "path": "08-validator/domain_mutations.py",
+      "base_revision": "unknown",
+      "working_sha256": "798ad4f6605dd82d94c47897ccf8aa10dba84c4a0621e6ed934cfab3681e2db8"
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_results.py",
+      "source_root": "cell",
+      "path": "08-validator/domain_results.py",
+      "base_revision": "unknown",
+      "working_sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_sensitivity.py",
+      "source_root": "cell",
+      "path": "08-validator/domain_sensitivity.py",
+      "base_revision": "unknown",
+      "working_sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+    },
+    {
+      "id": "instrument:cell/08-validator/evidence_handoff.py",
+      "source_root": "cell",
+      "path": "08-validator/evidence_handoff.py",
+      "base_revision": "unknown",
+      "working_sha256": "bd83a58ebea5adc9d47875d729ac40e3ff358fc959a17628a5e340a59ab64fc1"
+    },
+    {
+      "id": "instrument:cell/08-validator/finalization.py",
+      "source_root": "cell",
+      "path": "08-validator/finalization.py",
+      "base_revision": "unknown",
+      "working_sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+    },
+    {
+      "id": "instrument:cell/08-validator/owner_coverage.py",
+      "source_root": "cell",
+      "path": "08-validator/owner_coverage.py",
+      "base_revision": "unknown",
+      "working_sha256": "4ac2a94819f5cf5c6b54a4480677524ccd6e07be2108d47a79f6d7cb5fb63562"
+    },
+    {
+      "id": "instrument:cell/08-validator/path_resolution.py",
+      "source_root": "cell",
+      "path": "08-validator/path_resolution.py",
+      "base_revision": "unknown",
+      "working_sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+    },
+    {
+      "id": "instrument:cell/08-validator/perturbation_set.py",
+      "source_root": "cell",
+      "path": "08-validator/perturbation_set.py",
+      "base_revision": "unknown",
+      "working_sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
+    },
+    {
+      "id": "instrument:cell/08-validator/perturbations.json",
+      "source_root": "cell",
+      "path": "08-validator/perturbations.json",
+      "base_revision": "unknown",
+      "working_sha256": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac"
+    },
+    {
+      "id": "instrument:cell/08-validator/sensitivity.py",
+      "source_root": "cell",
+      "path": "08-validator/sensitivity.py",
+      "base_revision": "unknown",
+      "working_sha256": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c"
+    },
+    {
+      "id": "instrument:cell/08-validator/validator.py",
+      "source_root": "cell",
+      "path": "08-validator/validator.py",
+      "base_revision": "unknown",
+      "working_sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f"
+    },
+    {
+      "id": "instrument:cell/09-engine/README.md",
+      "source_root": "cell",
+      "path": "09-engine/README.md",
+      "base_revision": "unknown",
+      "working_sha256": "d7073ad6c86cb5a52c991ac3b45c6500b89af1a662dbbec335d12a25631519ea"
+    },
+    {
+      "id": "instrument:cell/09-engine/assembly.py",
+      "source_root": "cell",
+      "path": "09-engine/assembly.py",
+      "base_revision": "unknown",
+      "working_sha256": "36ab13783e97d3cbc13f1b5ad6877788dda031ab5f8d2ae0bcb73f87d011b467"
+    },
+    {
+      "id": "instrument:cell/09-engine/audit_bundle.py",
+      "source_root": "cell",
+      "path": "09-engine/audit_bundle.py",
+      "base_revision": "unknown",
+      "working_sha256": "f0e1973daccb1a2ec657ded0879a25e8fb32067925b3b27fbacdbc734742cbc3"
+    },
+    {
+      "id": "instrument:cell/09-engine/check_diagrams.py",
+      "source_root": "cell",
+      "path": "09-engine/check_diagrams.py",
+      "base_revision": "unknown",
+      "working_sha256": "7944d61f6aa525e9c1d3f6522219c7cccde9f6aac22c5be9006959b874ea051e"
+    },
+    {
+      "id": "instrument:cell/09-engine/finalize.py",
+      "source_root": "cell",
+      "path": "09-engine/finalize.py",
+      "base_revision": "unknown",
+      "working_sha256": "e881c99567589a5444f90110008a1b3223d541cf0e287e764b7064449a491a25"
+    },
+    {
+      "id": "instrument:cell/09-engine/replay.py",
+      "source_root": "cell",
+      "path": "09-engine/replay.py",
+      "base_revision": "unknown",
+      "working_sha256": "e46227130a732a4cc49b865868d20da168d8074c2c955b2004cf5aeb80962f9c"
+    },
+    {
+      "id": "instrument:cell/layout.json",
+      "source_root": "cell",
+      "path": "layout.json",
+      "base_revision": "unknown",
+      "working_sha256": "5a41f5a8892d3dfdf50963cc167dc4ff9f42d5118f5840eda5a7e376414016a5"
+    },
+    {
+      "id": "instrument:cell/open-notes.json",
+      "source_root": "cell",
+      "path": "open-notes.json",
+      "base_revision": "unknown",
+      "working_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "id": "instrument:cell/priors.json",
+      "source_root": "cell",
+      "path": "priors.json",
+      "base_revision": "unknown",
+      "working_sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96"
+    },
+    {
+      "id": "instrument:cell/state/notes-status.jsonl",
+      "source_root": "cell",
+      "path": "state/notes-status.jsonl",
+      "base_revision": "unknown",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "instrument:cell/state/owner-decisions.jsonl",
+      "source_root": "cell",
+      "path": "state/owner-decisions.jsonl",
+      "base_revision": "unknown",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "instrument:cell/state/round-record.jsonl",
+      "source_root": "cell",
+      "path": "state/round-record.jsonl",
+      "base_revision": "unknown",
+      "working_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "instrument:sources/pyitp/.fixture-identity.json",
+      "source_root": "sources/pyitp",
+      "path": ".fixture-identity.json",
+      "base_revision": "unknown",
+      "working_sha256": "d24da72793915e4630e512976af22f1cfaaf69ddd5add8b5e8d52d89d648738f"
+    },
+    {
+      "id": "instrument:sources/pyitp/.head-manifest.json",
+      "source_root": "sources/pyitp",
+      "path": ".head-manifest.json",
+      "base_revision": "unknown",
+      "working_sha256": "ec91c991c76591cd6846270f653c9e90683d1610378ad86fd81c2d3fb2b47dea"
+    },
+    {
+      "id": "instrument:sources/tupi/.fixture-identity.json",
+      "source_root": "sources/tupi",
+      "path": ".fixture-identity.json",
+      "base_revision": "unknown",
+      "working_sha256": "bd4a51bdc4b02e0b448da86906de48d3c8005f2c182b40176992f1f8394b3bc6"
+    },
+    {
+      "id": "instrument:sources/tupi/.head-manifest.json",
+      "source_root": "sources/tupi",
+      "path": ".head-manifest.json",
+      "base_revision": "unknown",
+      "working_sha256": "db55014c9b6dc9433140d97986cebbb9c3b48e795feaad780be7fe22a543fb1a"
+    },
+    {
+      "id": "map-input:aux/mapper-tupi-evidence.json",
+      "source_root": "aux",
+      "path": "mapper-tupi-evidence.json",
+      "base_revision": "unknown",
+      "working_sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e"
+    },
+    {
+      "id": "map-input:mapping/apis/public-apis.json",
+      "source_root": "mapping",
+      "path": "apis/public-apis.json",
+      "base_revision": "unknown",
+      "working_sha256": "828611a2d0f6dee828129c572b4f4320b8bb90b3f73174547e31caa468051077"
+    },
+    {
+      "id": "map-input:mapping/assembly-manifest.json",
+      "source_root": "mapping",
+      "path": "assembly-manifest.json",
+      "base_revision": "unknown",
+      "working_sha256": "511e42ee9553d5e5e36750bf65d384ce065fcc886e6d4b28ff4c1e0707500867"
+    },
+    {
+      "id": "map-input:mapping/bibliotecas/tupi.map.json",
+      "source_root": "mapping",
+      "path": "bibliotecas/tupi.map.json",
+      "base_revision": "unknown",
+      "working_sha256": "a379527f49468f488e8fe9d4413cfaeae853e6ecd80f987f302654ae19633192"
+    },
+    {
+      "id": "map-input:mapping/bibliotecas/tupi.md",
+      "source_root": "mapping",
+      "path": "bibliotecas/tupi.md",
+      "base_revision": "unknown",
+      "working_sha256": "27e545df83f692d1ed8e1e63c37f5bfdf226e1150570accb41343cbe01680531"
+    },
+    {
+      "id": "map-input:mapping/consolidado/acoplamento.md",
+      "source_root": "mapping",
+      "path": "consolidado/acoplamento.md",
+      "base_revision": "unknown",
+      "working_sha256": "8514abe4cc63d8aefe733e09f3863a2033376752ff81abd6ddd961db9f711226"
+    },
+    {
+      "id": "map-input:mapping/consolidado/index.md",
+      "source_root": "mapping",
+      "path": "consolidado/index.md",
+      "base_revision": "unknown",
+      "working_sha256": "261877a683f5ebb1a7b81fdddcd0df6610eded0b5db62368cd99fbea563c8de1"
+    },
+    {
+      "id": "map-input:mapping/dependencias/dependency-graph.json",
+      "source_root": "mapping",
+      "path": "dependencias/dependency-graph.json",
+      "base_revision": "unknown",
+      "working_sha256": "830104a1b320665ef3bac69de7cfbd41759b6b4d6d82d375e3f3f2736126ca5a"
+    },
+    {
+      "id": "map-input:mapping/diagramas/camadas.mmd",
+      "source_root": "mapping",
+      "path": "diagramas/camadas.mmd",
+      "base_revision": "unknown",
+      "working_sha256": "ccaef67f8fe741f168ba8bf1ac9a13af2f6917af8faeaf876d8fa156d8c5048e"
+    },
+    {
+      "id": "map-input:mapping/diagramas/camadas.svg",
+      "source_root": "mapping",
+      "path": "diagramas/camadas.svg",
+      "base_revision": "unknown",
+      "working_sha256": "705ee165897f636ae47feb1728bee70cb007f7aa529fe17bd80d6f9e88a331c1"
+    },
+    {
+      "id": "map-input:mapping/diagramas/dependencias.mmd",
+      "source_root": "mapping",
+      "path": "diagramas/dependencias.mmd",
+      "base_revision": "unknown",
+      "working_sha256": "80efe040b2df98c57952515be1dff41e833f133e9576a0d87aa1155403a6f112"
+    },
+    {
+      "id": "map-input:mapping/diagramas/dependencias.svg",
+      "source_root": "mapping",
+      "path": "diagramas/dependencias.svg",
+      "base_revision": "unknown",
+      "working_sha256": "53eeb746321d1db7a33b1f9043b84ddfa8eabd6811db4149b21d693a8604c847"
+    },
+    {
+      "id": "map-input:mapping/estado/state-ownership.json",
+      "source_root": "mapping",
+      "path": "estado/state-ownership.json",
+      "base_revision": "unknown",
+      "working_sha256": "500f05b82496d2c63ed8f5d86e73440f0bfe5600760f2b7ac7d4d2e4584784fa"
+    },
+    {
+      "id": "map-input:mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "source_root": "mapping",
+      "path": "evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "base_revision": "unknown",
+      "working_sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e"
+    },
+    {
+      "id": "map-input:mapping/handoffs/pyitp.dependency-evidence.json",
+      "source_root": "mapping",
+      "path": "handoffs/pyitp.dependency-evidence.json",
+      "base_revision": "unknown",
+      "working_sha256": "22bc2a9bf290416499f2dee24500d079d294754ed846642e84cbfbbe08b4a74c"
+    },
+    {
+      "id": "map-input:mapping/handoffs/tupi.completion.json",
+      "source_root": "mapping",
+      "path": "handoffs/tupi.completion.json",
+      "base_revision": "unknown",
+      "working_sha256": "8153bf2583f61ae3351e9776f891c6e3c92ce89c370f6ab0b6dc43f6bd8c6940"
+    },
+    {
+      "id": "map-input:mapping/inventario/README.md",
+      "source_root": "mapping",
+      "path": "inventario/README.md",
+      "base_revision": "unknown",
+      "working_sha256": "9acd80fb92e6dbf7904ed89b35d1f335f5aa0573baa61ccf23e3d65db41efe3c"
+    },
+    {
+      "id": "map-input:mapping/inventario/bibliotecas.json",
+      "source_root": "mapping",
+      "path": "inventario/bibliotecas.json",
+      "base_revision": "unknown",
+      "working_sha256": "d8f7ed79690572815af0a0ea1ea4c650f6d5967f5a721981944d61c8d8ed066f"
+    },
+    {
+      "id": "map-input:mapping/open-notes.json",
+      "source_root": "mapping",
+      "path": "open-notes.json",
+      "base_revision": "unknown",
+      "working_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "files": [
+    {
+      "id": "map-input:aux/mapper-tupi-evidence.json",
+      "kind": "map-input",
+      "source_root": "aux",
+      "source_revision": "unknown",
+      "path": "mapper-tupi-evidence.json",
+      "bundle_path": "aux/mapper-tupi-evidence.json",
+      "mode": "working",
+      "sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e",
+      "bytes": 2063
+    },
+    {
+      "id": "instrument:bin/git",
+      "kind": "instrument",
+      "source_root": "bin",
+      "source_revision": "unknown",
+      "path": "git",
+      "bundle_path": "bin/git",
+      "mode": "working",
+      "sha256": "1436eb1e8c5644777084c8034ae971f4ca031ac7d689a0965081d2652844ba1a",
+      "bytes": 867
+    },
+    {
+      "id": "instrument:cell/02-canon.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "02-canon.json",
+      "bundle_path": "cell/02-canon.json",
+      "mode": "working",
+      "sha256": "236bfbef17a6c2473ccffa24f2206d36e8e9866a4f17c877bcbfad32c32ddd75",
+      "bytes": 10860
+    },
+    {
+      "id": "instrument:cell/03-artifacts.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "03-artifacts.json",
+      "bundle_path": "cell/03-artifacts.json",
+      "mode": "working",
+      "sha256": "0b6ff8d7a7c0c267def393fdd99c2fa4ce1b05fa263b06190a6b909b6a082e5e",
+      "bytes": 12335
+    },
+    {
+      "id": "instrument:cell/04-roles/dependency-analyst.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/dependency-analyst.md",
+      "bundle_path": "cell/04-roles/dependency-analyst.md",
+      "mode": "working",
+      "sha256": "6b8721c5dbf01a05c9e9adaeba3183102785e4642866fa2874f59fdb37a1e44c",
+      "bytes": 1627
+    },
+    {
+      "id": "instrument:cell/04-roles/evidence-verifier.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/evidence-verifier.md",
+      "bundle_path": "cell/04-roles/evidence-verifier.md",
+      "mode": "working",
+      "sha256": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484",
+      "bytes": 1764
+    },
+    {
+      "id": "instrument:cell/04-roles/independent-reviewer.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/independent-reviewer.md",
+      "bundle_path": "cell/04-roles/independent-reviewer.md",
+      "mode": "working",
+      "sha256": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700",
+      "bytes": 1639
+    },
+    {
+      "id": "instrument:cell/04-roles/integrator.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/integrator.md",
+      "bundle_path": "cell/04-roles/integrator.md",
+      "mode": "working",
+      "sha256": "71b3708449300d95da61d50cf4ebe7deebeded5d6b39572b27b9ffe12d982a27",
+      "bytes": 2242
+    },
+    {
+      "id": "instrument:cell/04-roles/inventory-cartographer.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/inventory-cartographer.md",
+      "bundle_path": "cell/04-roles/inventory-cartographer.md",
+      "mode": "working",
+      "sha256": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7",
+      "bytes": 1509
+    },
+    {
+      "id": "instrument:cell/04-roles/library-mapper.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "04-roles/library-mapper.md",
+      "bundle_path": "cell/04-roles/library-mapper.md",
+      "mode": "working",
+      "sha256": "3d77b5254d90fa8a24f38da6d45d68ceab3590541cdfac5112042989315582a0",
+      "bytes": 2205
+    },
+    {
+      "id": "contract:cell/05-contracts/02-canon.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/02-canon.schema.json",
+      "bundle_path": "cell/05-contracts/02-canon.schema.json",
+      "mode": "working",
+      "sha256": "6d4690457e4fdadff5dcdce5c83c67a2afae350a5cd25e66f81ba5c23bde3b47",
+      "bytes": 3283
+    },
+    {
+      "id": "contract:cell/05-contracts/acceptance-record.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/acceptance-record.schema.json",
+      "bundle_path": "cell/05-contracts/acceptance-record.schema.json",
+      "mode": "working",
+      "sha256": "b88fbd6010db2c1331ff39895585bc368ed70b3593132ee6e331777897317ec7",
+      "bytes": 1049
+    },
+    {
+      "id": "contract:cell/05-contracts/assembly-manifest.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/assembly-manifest.schema.json",
+      "bundle_path": "cell/05-contracts/assembly-manifest.schema.json",
+      "mode": "working",
+      "sha256": "b4d5f81b40fd6dd8b1c8b39fb4a8727ffc996869604824bd55b2ca1498c7fce8",
+      "bytes": 1895
+    },
+    {
+      "id": "contract:cell/05-contracts/audit-manifest.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/audit-manifest.schema.json",
+      "bundle_path": "cell/05-contracts/audit-manifest.schema.json",
+      "mode": "working",
+      "sha256": "4c6361da4ef45a8e564f966822c654fd31a2b82b63dc878c0f4fe13c7410f802",
+      "bytes": 2731
+    },
+    {
+      "id": "contract:cell/05-contracts/bundle-roots.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/bundle-roots.schema.json",
+      "bundle_path": "cell/05-contracts/bundle-roots.schema.json",
+      "mode": "working",
+      "sha256": "3f31e61d9f8643c3b03548e6134ae857e21a01c2ef5392d1303e9d57b9b03ebe",
+      "bytes": 1780
+    },
+    {
+      "id": "contract:cell/05-contracts/contract-examples.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/contract-examples.json",
+      "bundle_path": "cell/05-contracts/contract-examples.json",
+      "mode": "working",
+      "sha256": "5601ffbf960134e25827bf770053fc156da6a1bbedc93433163f872dd2d7b1f5",
+      "bytes": 13975
+    },
+    {
+      "id": "contract:cell/05-contracts/dependency-edge.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/dependency-edge.schema.json",
+      "bundle_path": "cell/05-contracts/dependency-edge.schema.json",
+      "mode": "working",
+      "sha256": "febf54bdab9201082452037d9dd4c62484532ec85e52bb4b20c1590b5b1ddea4",
+      "bytes": 950
+    },
+    {
+      "id": "contract:cell/05-contracts/dependency-graph.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/dependency-graph.schema.json",
+      "bundle_path": "cell/05-contracts/dependency-graph.schema.json",
+      "mode": "working",
+      "sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696",
+      "bytes": 4794
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-assertions.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/domain-assertions.json",
+      "bundle_path": "cell/05-contracts/domain-assertions.json",
+      "mode": "working",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f",
+      "bytes": 3322
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-assertions.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/domain-assertions.schema.json",
+      "bundle_path": "cell/05-contracts/domain-assertions.schema.json",
+      "mode": "working",
+      "sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd",
+      "bytes": 1529
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-result.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/domain-result.schema.json",
+      "bundle_path": "cell/05-contracts/domain-result.schema.json",
+      "mode": "working",
+      "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c",
+      "bytes": 4381
+    },
+    {
+      "id": "contract:cell/05-contracts/domain-sensitivity.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/domain-sensitivity.schema.json",
+      "bundle_path": "cell/05-contracts/domain-sensitivity.schema.json",
+      "mode": "working",
+      "sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896",
+      "bytes": 8446
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence-handoff.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/evidence-handoff.schema.json",
+      "bundle_path": "cell/05-contracts/evidence-handoff.schema.json",
+      "mode": "working",
+      "sha256": "48905c1481256022668e30378b46491bbacb761a97c0470665ae8a64caa5f39e",
+      "bytes": 5392
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence-report.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/evidence-report.schema.json",
+      "bundle_path": "cell/05-contracts/evidence-report.schema.json",
+      "mode": "working",
+      "sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347",
+      "bytes": 2617
+    },
+    {
+      "id": "contract:cell/05-contracts/evidence.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/evidence.schema.json",
+      "bundle_path": "cell/05-contracts/evidence.schema.json",
+      "mode": "working",
+      "sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e",
+      "bytes": 891
+    },
+    {
+      "id": "contract:cell/05-contracts/finalization.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/finalization.schema.json",
+      "bundle_path": "cell/05-contracts/finalization.schema.json",
+      "mode": "working",
+      "sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd",
+      "bytes": 4258
+    },
+    {
+      "id": "contract:cell/05-contracts/library-inventory.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/library-inventory.schema.json",
+      "bundle_path": "cell/05-contracts/library-inventory.schema.json",
+      "mode": "working",
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb",
+      "bytes": 2769
+    },
+    {
+      "id": "contract:cell/05-contracts/library-map.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/library-map.schema.json",
+      "bundle_path": "cell/05-contracts/library-map.schema.json",
+      "mode": "working",
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202",
+      "bytes": 5168
+    },
+    {
+      "id": "contract:cell/05-contracts/mapper-completion.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/mapper-completion.schema.json",
+      "bundle_path": "cell/05-contracts/mapper-completion.schema.json",
+      "mode": "working",
+      "sha256": "73eb3503fc41b78cca8c004b8137d371bbc04420dd4697b9e78a5f17ae67150c",
+      "bytes": 2740
+    },
+    {
+      "id": "contract:cell/05-contracts/mapper-evidence-catalog.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/mapper-evidence-catalog.schema.json",
+      "bundle_path": "cell/05-contracts/mapper-evidence-catalog.schema.json",
+      "mode": "working",
+      "sha256": "ff8071c1019e01c264a0093c2e51af76eec4150e5f2b0fcb423238125d6d71a8",
+      "bytes": 2299
+    },
+    {
+      "id": "contract:cell/05-contracts/notes-status.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/notes-status.schema.json",
+      "bundle_path": "cell/05-contracts/notes-status.schema.json",
+      "mode": "working",
+      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd",
+      "bytes": 4092
+    },
+    {
+      "id": "contract:cell/05-contracts/notes.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/notes.schema.json",
+      "bundle_path": "cell/05-contracts/notes.schema.json",
+      "mode": "working",
+      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18",
+      "bytes": 2105
+    },
+    {
+      "id": "contract:cell/05-contracts/owner-decisions.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/owner-decisions.schema.json",
+      "bundle_path": "cell/05-contracts/owner-decisions.schema.json",
+      "mode": "working",
+      "sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065",
+      "bytes": 1611
+    },
+    {
+      "id": "contract:cell/05-contracts/public-api-catalog.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/public-api-catalog.schema.json",
+      "bundle_path": "cell/05-contracts/public-api-catalog.schema.json",
+      "mode": "working",
+      "sha256": "c3684d008432351310a25972f9e63202cb62b0e76d4c01ea976bd921c67b50df",
+      "bytes": 3219
+    },
+    {
+      "id": "contract:cell/05-contracts/registry.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/registry.schema.json",
+      "bundle_path": "cell/05-contracts/registry.schema.json",
+      "mode": "working",
+      "sha256": "eae02e1446fd32db521c65c760cac370e361c58e312ba1005ab4e020f8dc7973",
+      "bytes": 3900
+    },
+    {
+      "id": "contract:cell/05-contracts/round-record.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/round-record.schema.json",
+      "bundle_path": "cell/05-contracts/round-record.schema.json",
+      "mode": "working",
+      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8",
+      "bytes": 6893
+    },
+    {
+      "id": "contract:cell/05-contracts/state-ownership.schema.json",
+      "kind": "contract",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "05-contracts/state-ownership.schema.json",
+      "bundle_path": "cell/05-contracts/state-ownership.schema.json",
+      "mode": "working",
+      "sha256": "12fc92f1f5f3aaccc096396ca2efffb9797e44070b8ab56e932a63f3a233352a",
+      "bytes": 1807
+    },
+    {
+      "id": "instrument:cell/06-gates.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "06-gates.md",
+      "bundle_path": "cell/06-gates.md",
+      "mode": "working",
+      "sha256": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a",
+      "bytes": 10367
+    },
+    {
+      "id": "instrument:cell/07-rubric.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "07-rubric.md",
+      "bundle_path": "cell/07-rubric.md",
+      "mode": "working",
+      "sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f",
+      "bytes": 5330
+    },
+    {
+      "id": "instrument:cell/07-rubric.sha256",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "07-rubric.sha256",
+      "bundle_path": "cell/07-rubric.sha256",
+      "mode": "working",
+      "sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4",
+      "bytes": 65
+    },
+    {
+      "id": "instrument:cell/08-validator/api_provenance.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/api_provenance.py",
+      "bundle_path": "cell/08-validator/api_provenance.py",
+      "mode": "working",
+      "sha256": "72f9d34da59385c1a60e9b9709df103295a1d0e435d196a3484ad8b88a9ff98d",
+      "bytes": 8566
+    },
+    {
+      "id": "instrument:cell/08-validator/check_inventory.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/check_inventory.py",
+      "bundle_path": "cell/08-validator/check_inventory.py",
+      "mode": "working",
+      "sha256": "527ecf1bf15ef7e1cdb8418f53fef99e51078ecffb40ea3e9b3a46ab8d3a25c5",
+      "bytes": 20950
+    },
+    {
+      "id": "instrument:cell/08-validator/check_mapper.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/check_mapper.py",
+      "bundle_path": "cell/08-validator/check_mapper.py",
+      "mode": "working",
+      "sha256": "0f4a6bae6a9d185f470a991911c51d28f293a82444360b6119a9210bd4c63571",
+      "bytes": 14209
+    },
+    {
+      "id": "instrument:cell/08-validator/check_mapping.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/check_mapping.py",
+      "bundle_path": "cell/08-validator/check_mapping.py",
+      "mode": "working",
+      "sha256": "05fd0d0c280cd65cd446e48e4dad29654803fe76d253127716284bf157bc2dc5",
+      "bytes": 76280
+    },
+    {
+      "id": "instrument:cell/08-validator/check_review_findings.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/check_review_findings.py",
+      "bundle_path": "cell/08-validator/check_review_findings.py",
+      "mode": "working",
+      "sha256": "c5763bd53525f64cf3270104cb25d70cc683ef2b4f5b7e5013e9c59252732c65",
+      "bytes": 6693
+    },
+    {
+      "id": "instrument:cell/08-validator/content_identity.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/content_identity.py",
+      "bundle_path": "cell/08-validator/content_identity.py",
+      "mode": "working",
+      "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab",
+      "bytes": 754
+    },
+    {
+      "id": "instrument:cell/08-validator/dependency_contracts.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/dependency_contracts.py",
+      "bundle_path": "cell/08-validator/dependency_contracts.py",
+      "mode": "working",
+      "sha256": "dd7db08a2972dfe28792380bd3c5b339b8a0d3db9da6499497bad071055f8bce",
+      "bytes": 14524
+    },
+    {
+      "id": "instrument:cell/08-validator/domain-mutants.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/domain-mutants.json",
+      "bundle_path": "cell/08-validator/domain-mutants.json",
+      "mode": "working",
+      "sha256": "58f99a993315a33065b554bf7298c9e73187cbf14118108f171e7c11861fc494",
+      "bytes": 30108
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_mutations.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/domain_mutations.py",
+      "bundle_path": "cell/08-validator/domain_mutations.py",
+      "mode": "working",
+      "sha256": "798ad4f6605dd82d94c47897ccf8aa10dba84c4a0621e6ed934cfab3681e2db8",
+      "bytes": 30362
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_results.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/domain_results.py",
+      "bundle_path": "cell/08-validator/domain_results.py",
+      "mode": "working",
+      "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0",
+      "bytes": 8298
+    },
+    {
+      "id": "instrument:cell/08-validator/domain_sensitivity.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/domain_sensitivity.py",
+      "bundle_path": "cell/08-validator/domain_sensitivity.py",
+      "mode": "working",
+      "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167",
+      "bytes": 18487
+    },
+    {
+      "id": "instrument:cell/08-validator/evidence_handoff.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/evidence_handoff.py",
+      "bundle_path": "cell/08-validator/evidence_handoff.py",
+      "mode": "working",
+      "sha256": "bd83a58ebea5adc9d47875d729ac40e3ff358fc959a17628a5e340a59ab64fc1",
+      "bytes": 10656
+    },
+    {
+      "id": "instrument:cell/08-validator/finalization.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/finalization.py",
+      "bundle_path": "cell/08-validator/finalization.py",
+      "mode": "working",
+      "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9",
+      "bytes": 5225
+    },
+    {
+      "id": "instrument:cell/08-validator/owner_coverage.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/owner_coverage.py",
+      "bundle_path": "cell/08-validator/owner_coverage.py",
+      "mode": "working",
+      "sha256": "4ac2a94819f5cf5c6b54a4480677524ccd6e07be2108d47a79f6d7cb5fb63562",
+      "bytes": 3573
+    },
+    {
+      "id": "instrument:cell/08-validator/path_resolution.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/path_resolution.py",
+      "bundle_path": "cell/08-validator/path_resolution.py",
+      "mode": "working",
+      "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f",
+      "bytes": 6102
+    },
+    {
+      "id": "instrument:cell/08-validator/perturbation_set.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/perturbation_set.py",
+      "bundle_path": "cell/08-validator/perturbation_set.py",
+      "mode": "working",
+      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f",
+      "bytes": 20847
+    },
+    {
+      "id": "instrument:cell/08-validator/perturbations.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/perturbations.json",
+      "bundle_path": "cell/08-validator/perturbations.json",
+      "mode": "working",
+      "sha256": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac",
+      "bytes": 5961
+    },
+    {
+      "id": "instrument:cell/08-validator/sensitivity.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/sensitivity.py",
+      "bundle_path": "cell/08-validator/sensitivity.py",
+      "mode": "working",
+      "sha256": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c",
+      "bytes": 31713
+    },
+    {
+      "id": "instrument:cell/08-validator/validator.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "08-validator/validator.py",
+      "bundle_path": "cell/08-validator/validator.py",
+      "mode": "working",
+      "sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f",
+      "bytes": 263049
+    },
+    {
+      "id": "instrument:cell/09-engine/README.md",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/README.md",
+      "bundle_path": "cell/09-engine/README.md",
+      "mode": "working",
+      "sha256": "d7073ad6c86cb5a52c991ac3b45c6500b89af1a662dbbec335d12a25631519ea",
+      "bytes": 6629
+    },
+    {
+      "id": "instrument:cell/09-engine/assembly.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/assembly.py",
+      "bundle_path": "cell/09-engine/assembly.py",
+      "mode": "working",
+      "sha256": "36ab13783e97d3cbc13f1b5ad6877788dda031ab5f8d2ae0bcb73f87d011b467",
+      "bytes": 51643
+    },
+    {
+      "id": "instrument:cell/09-engine/audit_bundle.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/audit_bundle.py",
+      "bundle_path": "cell/09-engine/audit_bundle.py",
+      "mode": "working",
+      "sha256": "f0e1973daccb1a2ec657ded0879a25e8fb32067925b3b27fbacdbc734742cbc3",
+      "bytes": 31051
+    },
+    {
+      "id": "instrument:cell/09-engine/check_diagrams.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/check_diagrams.py",
+      "bundle_path": "cell/09-engine/check_diagrams.py",
+      "mode": "working",
+      "sha256": "7944d61f6aa525e9c1d3f6522219c7cccde9f6aac22c5be9006959b874ea051e",
+      "bytes": 9374
+    },
+    {
+      "id": "instrument:cell/09-engine/finalize.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/finalize.py",
+      "bundle_path": "cell/09-engine/finalize.py",
+      "mode": "working",
+      "sha256": "e881c99567589a5444f90110008a1b3223d541cf0e287e764b7064449a491a25",
+      "bytes": 13210
+    },
+    {
+      "id": "instrument:cell/09-engine/replay.py",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "09-engine/replay.py",
+      "bundle_path": "cell/09-engine/replay.py",
+      "mode": "working",
+      "sha256": "e46227130a732a4cc49b865868d20da168d8074c2c955b2004cf5aeb80962f9c",
+      "bytes": 15424
+    },
+    {
+      "id": "instrument:cell/layout.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "layout.json",
+      "bundle_path": "cell/layout.json",
+      "mode": "working",
+      "sha256": "5a41f5a8892d3dfdf50963cc167dc4ff9f42d5118f5840eda5a7e376414016a5",
+      "bytes": 1732
+    },
+    {
+      "id": "instrument:cell/open-notes.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "open-notes.json",
+      "bundle_path": "cell/open-notes.json",
+      "mode": "working",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "id": "instrument:cell/priors.json",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "priors.json",
+      "bundle_path": "cell/priors.json",
+      "mode": "working",
+      "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96",
+      "bytes": 22
+    },
+    {
+      "id": "instrument:cell/state/notes-status.jsonl",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "state/notes-status.jsonl",
+      "bundle_path": "cell/state/notes-status.jsonl",
+      "mode": "working",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "id": "instrument:cell/state/owner-decisions.jsonl",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "state/owner-decisions.jsonl",
+      "bundle_path": "cell/state/owner-decisions.jsonl",
+      "mode": "working",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "id": "instrument:cell/state/round-record.jsonl",
+      "kind": "instrument",
+      "source_root": "cell",
+      "source_revision": "unknown",
+      "path": "state/round-record.jsonl",
+      "bundle_path": "cell/state/round-record.jsonl",
+      "mode": "working",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "id": "map-input:mapping/apis/public-apis.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "apis/public-apis.json",
+      "bundle_path": "mapping/apis/public-apis.json",
+      "mode": "working",
+      "sha256": "828611a2d0f6dee828129c572b4f4320b8bb90b3f73174547e31caa468051077",
+      "bytes": 643
+    },
+    {
+      "id": "map-input:mapping/assembly-manifest.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "assembly-manifest.json",
+      "bundle_path": "mapping/assembly-manifest.json",
+      "mode": "working",
+      "sha256": "511e42ee9553d5e5e36750bf65d384ce065fcc886e6d4b28ff4c1e0707500867",
+      "bytes": 155
+    },
+    {
+      "id": "map-input:mapping/bibliotecas/tupi.map.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "bibliotecas/tupi.map.json",
+      "bundle_path": "mapping/bibliotecas/tupi.map.json",
+      "mode": "working",
+      "sha256": "a379527f49468f488e8fe9d4413cfaeae853e6ecd80f987f302654ae19633192",
+      "bytes": 927
+    },
+    {
+      "id": "map-input:mapping/bibliotecas/tupi.md",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "bibliotecas/tupi.md",
+      "bundle_path": "mapping/bibliotecas/tupi.md",
+      "mode": "working",
+      "sha256": "27e545df83f692d1ed8e1e63c37f5bfdf226e1150570accb41343cbe01680531",
+      "bytes": 2106
+    },
+    {
+      "id": "map-input:mapping/consolidado/acoplamento.md",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "consolidado/acoplamento.md",
+      "bundle_path": "mapping/consolidado/acoplamento.md",
+      "mode": "working",
+      "sha256": "8514abe4cc63d8aefe733e09f3863a2033376752ff81abd6ddd961db9f711226",
+      "bytes": 19
+    },
+    {
+      "id": "map-input:mapping/consolidado/index.md",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "consolidado/index.md",
+      "bundle_path": "mapping/consolidado/index.md",
+      "mode": "working",
+      "sha256": "261877a683f5ebb1a7b81fdddcd0df6610eded0b5db62368cd99fbea563c8de1",
+      "bytes": 23
+    },
+    {
+      "id": "map-input:mapping/dependencias/dependency-graph.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "dependencias/dependency-graph.json",
+      "bundle_path": "mapping/dependencias/dependency-graph.json",
+      "mode": "working",
+      "sha256": "830104a1b320665ef3bac69de7cfbd41759b6b4d6d82d375e3f3f2736126ca5a",
+      "bytes": 2065
+    },
+    {
+      "id": "map-input:mapping/diagramas/camadas.mmd",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "diagramas/camadas.mmd",
+      "bundle_path": "mapping/diagramas/camadas.mmd",
+      "mode": "working",
+      "sha256": "ccaef67f8fe741f168ba8bf1ac9a13af2f6917af8faeaf876d8fa156d8c5048e",
+      "bytes": 351
+    },
+    {
+      "id": "map-input:mapping/diagramas/camadas.svg",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "diagramas/camadas.svg",
+      "bundle_path": "mapping/diagramas/camadas.svg",
+      "mode": "working",
+      "sha256": "705ee165897f636ae47feb1728bee70cb007f7aa529fe17bd80d6f9e88a331c1",
+      "bytes": 3454
+    },
+    {
+      "id": "map-input:mapping/diagramas/dependencias.mmd",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "diagramas/dependencias.mmd",
+      "bundle_path": "mapping/diagramas/dependencias.mmd",
+      "mode": "working",
+      "sha256": "80efe040b2df98c57952515be1dff41e833f133e9576a0d87aa1155403a6f112",
+      "bytes": 273
+    },
+    {
+      "id": "map-input:mapping/diagramas/dependencias.svg",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "diagramas/dependencias.svg",
+      "bundle_path": "mapping/diagramas/dependencias.svg",
+      "mode": "working",
+      "sha256": "53eeb746321d1db7a33b1f9043b84ddfa8eabd6811db4149b21d693a8604c847",
+      "bytes": 3063
+    },
+    {
+      "id": "map-input:mapping/estado/state-ownership.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "estado/state-ownership.json",
+      "bundle_path": "mapping/estado/state-ownership.json",
+      "mode": "working",
+      "sha256": "500f05b82496d2c63ed8f5d86e73440f0bfe5600760f2b7ac7d4d2e4584784fa",
+      "bytes": 66
+    },
+    {
+      "id": "map-input:mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "bundle_path": "mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "mode": "working",
+      "sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e",
+      "bytes": 2063
+    },
+    {
+      "id": "map-input:mapping/handoffs/pyitp.dependency-evidence.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "handoffs/pyitp.dependency-evidence.json",
+      "bundle_path": "mapping/handoffs/pyitp.dependency-evidence.json",
+      "mode": "working",
+      "sha256": "22bc2a9bf290416499f2dee24500d079d294754ed846642e84cbfbbe08b4a74c",
+      "bytes": 2205
+    },
+    {
+      "id": "map-input:mapping/handoffs/tupi.completion.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "handoffs/tupi.completion.json",
+      "bundle_path": "mapping/handoffs/tupi.completion.json",
+      "mode": "working",
+      "sha256": "8153bf2583f61ae3351e9776f891c6e3c92ce89c370f6ab0b6dc43f6bd8c6940",
+      "bytes": 1337
+    },
+    {
+      "id": "map-input:mapping/inventario/README.md",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "inventario/README.md",
+      "bundle_path": "mapping/inventario/README.md",
+      "mode": "working",
+      "sha256": "9acd80fb92e6dbf7904ed89b35d1f335f5aa0573baa61ccf23e3d65db41efe3c",
+      "bytes": 55
+    },
+    {
+      "id": "map-input:mapping/inventario/bibliotecas.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "inventario/bibliotecas.json",
+      "bundle_path": "mapping/inventario/bibliotecas.json",
+      "mode": "working",
+      "sha256": "d8f7ed79690572815af0a0ea1ea4c650f6d5967f5a721981944d61c8d8ed066f",
+      "bytes": 1411
+    },
+    {
+      "id": "map-input:mapping/open-notes.json",
+      "kind": "map-input",
+      "source_root": "mapping",
+      "source_revision": "unknown",
+      "path": "open-notes.json",
+      "bundle_path": "mapping/open-notes.json",
+      "mode": "working",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "id": "instrument:sources/pyitp/.fixture-identity.json",
+      "kind": "instrument",
+      "source_root": "sources/pyitp",
+      "source_revision": "unknown",
+      "path": ".fixture-identity.json",
+      "bundle_path": "sources/pyitp/.fixture-identity.json",
+      "mode": "working",
+      "sha256": "d24da72793915e4630e512976af22f1cfaaf69ddd5add8b5e8d52d89d648738f",
+      "bytes": 111
+    },
+    {
+      "id": "instrument:sources/pyitp/.head-manifest.json",
+      "kind": "instrument",
+      "source_root": "sources/pyitp",
+      "source_revision": "unknown",
+      "path": ".head-manifest.json",
+      "bundle_path": "sources/pyitp/.head-manifest.json",
+      "mode": "working",
+      "sha256": "ec91c991c76591cd6846270f653c9e90683d1610378ad86fd81c2d3fb2b47dea",
+      "bytes": 37
+    },
+    {
+      "id": "evidence:inventory:pyitp:1",
+      "kind": "source",
+      "source_root": "pyitp",
+      "source_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "path": "CMakeLists.txt",
+      "bundle_path": "sources/pyitp/CMakeLists.txt",
+      "mode": "working",
+      "sha256": "3e0790df24c5400a22c94fd8affc2be2527db785cf07e7d8c844974e54bda09e",
+      "bytes": 27
+    },
+    {
+      "id": "evidence:dependency:pyitp:pyitp.py:1:itp",
+      "kind": "source",
+      "source_root": "pyitp",
+      "source_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "path": "pyitp.py",
+      "bundle_path": "sources/pyitp/pyitp.py",
+      "mode": "head",
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad",
+      "bytes": 45
+    },
+    {
+      "id": "instrument:sources/tupi/.fixture-identity.json",
+      "kind": "instrument",
+      "source_root": "sources/tupi",
+      "source_revision": "unknown",
+      "path": ".fixture-identity.json",
+      "bundle_path": "sources/tupi/.fixture-identity.json",
+      "mode": "working",
+      "sha256": "bd4a51bdc4b02e0b448da86906de48d3c8005f2c182b40176992f1f8394b3bc6",
+      "bytes": 111
+    },
+    {
+      "id": "instrument:sources/tupi/.head-manifest.json",
+      "kind": "instrument",
+      "source_root": "sources/tupi",
+      "source_revision": "unknown",
+      "path": ".head-manifest.json",
+      "bundle_path": "sources/tupi/.head-manifest.json",
+      "mode": "working",
+      "sha256": "db55014c9b6dc9433140d97986cebbb9c3b48e795feaad780be7fe22a543fb1a",
+      "bytes": 42
+    },
+    {
+      "id": "evidence:inventory:tupi:1",
+      "kind": "source",
+      "source_root": "tupi",
+      "source_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "path": "CMakeLists.txt",
+      "bundle_path": "sources/tupi/CMakeLists.txt",
+      "mode": "working",
+      "sha256": "1b97311fa380f932057a7e59ce525f1c63d5f73f7387b0a2392376f24a3a537c",
+      "bytes": 26
+    },
+    {
+      "id": "evidence:tupi:module",
+      "kind": "source",
+      "source_root": "tupi",
+      "source_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "path": "Include/api.h",
+      "bundle_path": "sources/tupi/Include/api.h",
+      "mode": "head",
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645",
+      "bytes": 48
+    }
+  ]
+}

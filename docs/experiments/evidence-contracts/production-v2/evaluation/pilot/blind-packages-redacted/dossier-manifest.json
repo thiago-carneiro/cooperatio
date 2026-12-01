@@ -1,0 +1,30 @@
+{
+  "contract_version": "1",
+  "parts": [
+    {
+      "line_count": 369,
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-01.json",
+      "record_count": 35,
+      "sha256": "a6f7d0a57f921b966f35e11d8e739ccc5aa21a826264e7d34033dd47892bc404"
+    },
+    {
+      "line_count": 579,
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-02.json",
+      "record_count": 35,
+      "sha256": "7c5a79b1110a2e41441ccc051d30da3cd31ebb338153a2be9e2769623d0d233c"
+    },
+    {
+      "line_count": 501,
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-03.json",
+      "record_count": 35,
+      "sha256": "01bb7b08dc8fcfef8eaef880f4af76b52a01e6daef539e99a18bb5187760ed86"
+    },
+    {
+      "line_count": 579,
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-04.json",
+      "record_count": 35,
+      "sha256": "c505e0b81cedc7d509d7a9cf2857d2ccabd2c88d6a9936dbf3c7e2a5c2e5dcd1"
+    }
+  ],
+  "record_count": 140
+}

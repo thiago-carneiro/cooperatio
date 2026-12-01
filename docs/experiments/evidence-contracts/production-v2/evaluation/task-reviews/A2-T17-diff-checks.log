@@ -1,0 +1,10 @@
+forward_dry_run_exit=0
+forward_materialize_exit=0
+reverse_dry_run_exit=0
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/04-roles/integrator.md
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/04-roles/dependency-analyst.md
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/finalize.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_finalize.py
+diff_lines=2110

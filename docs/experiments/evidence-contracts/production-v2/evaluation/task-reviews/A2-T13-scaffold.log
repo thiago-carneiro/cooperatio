@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.18, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7
+collected 58 items
+
+src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py ..... [  8%]
+.......................................                                  [ 75%]
+src/cooperatio/skills/cooperatio-teamwork/scripts/test_install.py ...... [ 86%]
+........                                                                 [100%]
+
+============================== 58 passed in 9.38s ==============================
+
+exit_code=0

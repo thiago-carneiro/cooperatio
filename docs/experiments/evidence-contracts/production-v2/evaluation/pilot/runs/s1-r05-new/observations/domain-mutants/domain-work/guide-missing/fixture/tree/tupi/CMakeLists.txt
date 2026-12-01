@@ -1,0 +1,1 @@
+project(tupi LANGUAGES C)

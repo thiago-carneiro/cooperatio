@@ -1,0 +1,22 @@
+--- mapping GREEN ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 2 items
+
+test_check_mapping.py ..                                                 [100%]
+
+============================== 2 passed in 0.12s ===============================
+mapping_exit_code=0
+--- assembly GREEN ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 1 item
+
+test_assembly.py .                                                       [100%]
+
+============================== 1 passed in 0.11s ===============================
+assembly_exit_code=0

@@ -1,0 +1,123 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-schema-validation"
+  ],
+  "gate_coverage": [
+    {
+      "caught": 0,
+      "covered": false,
+      "declared_mutants": 1,
+      "escaped": 1,
+      "gate": "d-schema-validation",
+      "instrument_failure": 0
+    }
+  ],
+  "manifest_sha256": "3b0d12096086718503230a07588f76e4810c97a68f8a9a4d50bf1af38f31f58d",
+  "mutants": [
+    {
+      "alteration": "Apply exactly the schema-unknown-field mutation to a copied valid fixture",
+      "baseline": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "check",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/fixture",
+          "--case",
+          "schema-unknown-field"
+        ],
+        "defect": "none",
+        "exit_code": 0,
+        "expected_defect": "none",
+        "expected_exit_code": 0,
+        "expected_result": "pass",
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/evidence/baseline/command.log",
+          "sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/evidence/baseline/outputs/00-domain-measurement.json",
+            "sha256": "00324f495750315724b644e2d4be49d48c197ef4f1cf7e9287e8b522222cf50d"
+          }
+        ],
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/fixture",
+        "--case",
+        "schema-unknown-field"
+      ],
+      "expected_defect": "schema-unknown-field",
+      "expected_exit_code": 0,
+      "expected_result": "fail",
+      "gate": "d-schema-validation",
+      "id": "schema-unknown-field",
+      "mutated_sha256": "136aff9e61ecff96eb714acef94d862a7244fc9ce30f17be7b32d8573266eb4a",
+      "mutation": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "mutate",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/fixture",
+          "--kind",
+          "schema-unknown-field"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/evidence/mutation/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observed": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "check",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/fixture",
+          "--case",
+          "schema-unknown-field"
+        ],
+        "checker_result": "fail",
+        "defect": "schema-unknown-field",
+        "exit_code": 1,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/evidence/checker/command.log",
+          "sha256": "04fb1faa6688fe411eebb6b7789efd7de235e1a1be69b9593eae36ca0fe3cd5b"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/checker-mismatch-work/schema-unknown-field/fixture/domain-measurement.json",
+            "sha256": "77b5c0a59ebd48507b17edc9000228eeb3a4ca967125e234412c95f297a31ccb"
+          }
+        ],
+        "reason": "checker-mismatch",
+        "result": "escaped"
+      },
+      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid",
+      "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+    }
+  ],
+  "summary": {
+    "baseline_failed": 0,
+    "caught": 0,
+    "declared_gates": 1,
+    "escaped": 1,
+    "executed": 1,
+    "instrument_failure": 0,
+    "uncovered_gates": [
+      "d-schema-validation"
+    ]
+  }
+}

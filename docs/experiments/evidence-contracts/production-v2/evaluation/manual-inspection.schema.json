@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Blind manual inspection for the Cooperatio old/new pilot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "records"],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["blind_id", "flags", "finding", "evidence_path", "confidence"],
+        "properties": {
+          "blind_id": {"type": "string", "minLength": 1},
+          "flags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": ["false-import-match", "false-citation-match", "scope-misclassification"]
+            }
+          },
+          "finding": {"type": "string", "minLength": 1},
+          "evidence_path": {"type": "string", "minLength": 1},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    }
+  }
+}

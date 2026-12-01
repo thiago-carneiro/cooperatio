@@ -1,0 +1,9 @@
+A0-T04 structural preflight
+plan=/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/plans/2026-11-29-evidence-contracts.md
+73:### Task A0-T01: Freeze prediction, grading and alternating schedule
+238:### Task A0-T02: Prove baseline preservation and record independent old-skill identity
+365:### Task A0-T03: Implement independent run execution with complete run.json records
+A0-T04 exact-heading grep exit=1
+## feature/evidence-contracts
+?? docs/plans/
+?? docs/specs/

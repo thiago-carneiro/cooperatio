@@ -1,0 +1,4 @@
+escaped exit=1
+wrong-defect exit=1
+checker-mismatch exit=1
+instrument-failure exit=2

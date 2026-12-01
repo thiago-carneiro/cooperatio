@@ -1,0 +1,53 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_final_summary_is_an_output_not_a_validator_prerequisite _________
+
+    def test_final_summary_is_an_output_not_a_validator_prerequisite() -> None:
+        """The closing record cannot make its own first validation permanently pending."""
+        definitions = artifact_graph()
+>       assert "final-summary" not in definitions
+E       AssertionError: assert 'final-summary' not in {'acceptance-record': {'command': None, 'depends_on': ['owner-decisions', 'library-inventory', 'consolidated-map', 'ev..._on': ['cell-canon'], 'gates': ['p-references', 'p-contract-shape', 'p-declared'], 'name': 'cell-artifacts', ...}, ...}
+
+test_finalize.py:113: AssertionError
+=========================== short test summary info ============================
+FAILED test_finalize.py::test_final_summary_is_an_output_not_a_validator_prerequisite
+1 failed in 0.20s
+
+exit_code=1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_mapper_package_and_handoff_paths_remain_library_scoped __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T17-path-red/test_mapper_package_and_handof0')
+
+    def test_mapper_package_and_handoff_paths_remain_library_scoped(tmp_path: Path) -> None:
+        """The mapper trio/handoff are writable only below their contracted directories."""
+        map_path = tmp_path / "bibliotecas" / "lib.map.json"
+        assert assembly.write_if_changed(
+            map_path, "{}\n", owner="library-mapper",
+            artifact="library-maps", mapping_root=tmp_path,
+        )
+        handoff_path = tmp_path / "handoffs" / "lib.completion.json"
+        assert assembly.write_if_changed(
+            handoff_path, "{}\n", owner="library-mapper",
+            artifact="mapper-completions", mapping_root=tmp_path,
+        )
+    
+        with pytest.raises(assembly.AssemblyError, match="path"):
+            assembly.write_if_changed(
+                tmp_path / "bibliotecas" / ".." / "apis" / "lib.map.json", "{}\n",
+                owner="library-mapper", artifact="library-maps", mapping_root=tmp_path,
+            )
+        with pytest.raises(assembly.AssemblyError, match="path"):
+>           assembly.write_if_changed(
+                tmp_path / "bibliotecas" / "nested" / "lib.map.json", "{}\n",
+                owner="library-mapper", artifact="library-maps", mapping_root=tmp_path,
+            )
+E           Failed: DID NOT RAISE <class 'assembly.AssemblyError'>
+
+test_finalize.py:151: Failed
+=========================== short test summary info ============================
+FAILED test_finalize.py::test_mapper_package_and_handoff_paths_remain_library_scoped
+1 failed in 0.28s
+
+exit_code=1

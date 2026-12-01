@@ -1,0 +1,7 @@
+baseline=118; cell=78; map=40
+old_skill_files=50; manifest_identity_equal=False
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError
+Python 3.9.18
+exit_code=1

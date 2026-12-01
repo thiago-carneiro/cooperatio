@@ -1,0 +1,478 @@
+{
+  "contract_version": "1",
+  "divergent_cases": [],
+  "full_domain_regression_hashes": [
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  ],
+  "history": [
+    {
+      "replacement_of": null,
+      "run_id": "s1-r01-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r01-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r02-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r02-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r03-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r03-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r04-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r04-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r05-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s1-r05-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r01-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r01-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r02-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r02-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r03-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r03-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r04-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r04-old"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r05-new"
+    },
+    {
+      "replacement_of": null,
+      "run_id": "s2-r05-old"
+    }
+  ],
+  "prediction_flags": {
+    "P1": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P2": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P3": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P4": {
+      "new_defect_caught": 10,
+      "old_defect_observed": 10
+    },
+    "P5": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P6": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P7": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P8": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    }
+  },
+  "record_count": 20,
+  "replacement_count": 0,
+  "runs": [
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 1,
+      "replacement_of": null,
+      "run_id": "s1-r01-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 1,
+      "replacement_of": null,
+      "run_id": "s1-r01-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 2,
+      "replacement_of": null,
+      "run_id": "s1-r02-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 2,
+      "replacement_of": null,
+      "run_id": "s1-r02-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 3,
+      "replacement_of": null,
+      "run_id": "s1-r03-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 3,
+      "replacement_of": null,
+      "run_id": "s1-r03-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 4,
+      "replacement_of": null,
+      "run_id": "s1-r04-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 4,
+      "replacement_of": null,
+      "run_id": "s1-r04-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 5,
+      "replacement_of": null,
+      "run_id": "s1-r05-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 5,
+      "replacement_of": null,
+      "run_id": "s1-r05-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 1,
+      "replacement_of": null,
+      "run_id": "s2-r01-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 1,
+      "replacement_of": null,
+      "run_id": "s2-r01-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 2,
+      "replacement_of": null,
+      "run_id": "s2-r02-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 2,
+      "replacement_of": null,
+      "run_id": "s2-r02-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 3,
+      "replacement_of": null,
+      "run_id": "s2-r03-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 3,
+      "replacement_of": null,
+      "run_id": "s2-r03-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 4,
+      "replacement_of": null,
+      "run_id": "s2-r04-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 4,
+      "replacement_of": null,
+      "run_id": "s2-r04-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "failures": [],
+      "passes": true,
+      "repetition": 5,
+      "replacement_of": null,
+      "run_id": "s2-r05-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "failures": [],
+      "passes": true,
+      "repetition": 5,
+      "replacement_of": null,
+      "run_id": "s2-r05-old",
+      "scenario": 2
+    }
+  ],
+  "scenario_arm": {
+    "1:new": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 15,
+        "median": 13,
+        "min": 11,
+        "numeric_count": 5,
+        "sample_variance": 2.5
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "1:old": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 15,
+        "median": 13,
+        "min": 11,
+        "numeric_count": 5,
+        "sample_variance": 2.5
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "2:new": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 15,
+        "median": 13,
+        "min": 11,
+        "numeric_count": 5,
+        "sample_variance": 2.5
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "2:old": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 15,
+        "median": 13,
+        "min": 11,
+        "numeric_count": 5,
+        "sample_variance": 2.5
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    }
+  },
+  "scheduled_run_count": 20
+}

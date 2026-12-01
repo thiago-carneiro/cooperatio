@@ -1,0 +1,8 @@
+{"A4_allowed": false, "status": "blocked"}
+
+pilot_gate_exit_code=2
+expected_exit_code=2
+runs_root_preexisting=false
+manual_records=0
+entry_gate_helper_initial_exit=1 (local SyntaxError in one-off evidence writer; no run or frozen file executed/changed)
+entry_gate_helper_retry_exit=0

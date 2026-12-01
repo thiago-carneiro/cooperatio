@@ -1,0 +1,13 @@
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_inventory.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_review_findings.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_inventory.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_review_findings.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_domain_result_emission.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/check_diagrams.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+
+reverse_apply_dry_run_exit=0

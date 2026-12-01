@@ -1,0 +1,7 @@
+baseline=118; cell=78; map=40
+old_skill_files=44; manifest_identity_equal=True
+test_cache_byproducts_removed; frozen_file_digests_unchanged=true
+historical_missing_guides=["missing contracted guide 'tupi.md'", "missing contracted guide 'uitp_indexer.md'", "missing contracted guide 'xtplib_c.md'"]
+read_only_checks=OK
+Python 3.9.18
+exit_code=0

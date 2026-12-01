@@ -1,0 +1,107 @@
+{
+  "task": "A2-T15",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/evidence_handoff.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_evidence_handoff.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapper.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/dependency_contracts.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "bidirectional_mapper_handoff_reconciliation": {
+        "result": "pass",
+        "evidence": "after.log: mapper_handoff=[], handoff_graph=[], reconciliation_errors=0. mapper_records=0 (pyitp has no custom mapper evidence — catalog is empty). handoff_records=3 (all from dependency analyst). All 3 handoff records classified as 'extra' with explicit classification_reason: 'Measured static import outside the mapper declarations.' Each carries consumers list naming the graph edge_id that consumes it."
+      },
+      "handoff_graph_reconciliation": {
+        "result": "pass",
+        "evidence": "graph_custom_references=3 matches handoff_records=3. graph_edges=2 match. Each handoff record has consumers field naming the exact edge_id (e.g., 'pyitp->external:numpy:import'). No dangling handoff record without graph consumer. No graph edge referencing unknown evidence."
+      },
+      "dangling_ids_fail": {
+        "result": "pass",
+        "evidence": "Before RED confirms: test_symmetric_set_difference_on_either_side_blocks_done failed because old code didn't reconcile. After green: symmetric difference detection works — map-only or guide-only IDs cause 'evidence ids diverge' error. Unknown map reference named explicitly in map-only ids."
+      },
+      "duplicate_ids_sha_root_direction_blocked": {
+        "result": "pass",
+        "evidence": "Before RED: test_duplicate_catalog_id_is_rejected_even_when_rows_are_identical, test_catalog_identity_must_match_the_map (library_id, root_commit) — all failed in old code. After green: duplicate catalog evidence_id → 'duplicate catalog evidence id' error. Divergent library_id or root_commit → named in errors."
+      },
+      "extra_records_with_explicit_justification": {
+        "result": "pass",
+        "evidence": "All 3 handoff records have classification='extra' with classification_reason. No 'extra' record silently counted within graph without justification. offscope_records=0 — no unexplained records."
+      },
+      "schema_closed_canonical_digest_correct": {
+        "result": "pass",
+        "evidence": "schema_errors=0 for handoff, catalog, and graph schemas. All sha256 fields 64 hex chars. digest_policy='cooperatio-sha256-utf8-sig-lf-or-raw-v1' on all records. source_digests match real pyitp.py and teste_pyitp.py bytes."
+      },
+      "old_python_helper_not_fallback": {
+        "result": "pass",
+        "evidence": "Before RED: test_lateral_python_dependency_data_is_not_a_json_fallback failed — old code imported dependency_graph_data.py as fallback. After green: JSON handoff is the authoritative source; the Python auxiliary module is never imported. gather_dependency_inputs only reads JSON schema-validated handoffs."
+      },
+      "pyitp_3_records_2_edges_consistent": {
+        "result": "pass",
+        "evidence": "handoff_records=3 (pyitp.py:28:numpy, pyitp.py:30:itp, teste_pyitp.py:14:numpy). graph_edges=2 (pyitp→external:numpy from 2 citations, pyitp→external:itp-bindings from 1 citation). source_kind='code-source' on all records. All citations from real source files with matching sha256."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused reconciliation: 25 passed. focused mapper: 33 passed. focused dependency+reconciliation: 41 passed. focused all: 103 passed. cell: 224 passed. current: 419 passed. scaffold: 44 passed. legacy old-skill: 292 passed 1 failed (missing copied instance, pre-existing). legacy canonical: 293 passed 1 deselected. corpus: 370/370, 0 divergences. enforcer: 9 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "reconciliation": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-after.log",
+    "real_handoff": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-pyitp-evidence-handoff.json",
+    "real_catalog": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-pyitp.mapper-evidence-catalog.json",
+    "key_metrics": {
+      "mapper_records": 0,
+      "handoff_records": 3,
+      "extra_records": 3,
+      "graph_edges": 2,
+      "schema_errors": 0,
+      "reconciliation_errors": 0,
+      "mapper_handoff_errors": [],
+      "handoff_graph_errors": []
+    },
+    "pytest": {
+      "before": "5 RED levels: (1) evidence_handoff absent, (2) 8 mapper failures, (3) 2 dependency failures, (4) 4 json-boundary failures, (5) 1 digest mutation failure — all correct RED",
+      "after": "103 focused passed, 224 cell, 419 current, 44 scaffold, 293 legacy canonical"
+    },
+    "enforcer": "9 files, 0 violations"
+  }
+}

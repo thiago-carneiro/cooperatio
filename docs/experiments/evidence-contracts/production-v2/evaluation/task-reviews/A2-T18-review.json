@@ -1,0 +1,91 @@
+{
+  "task": "A2-T18",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_domain_mutations.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_sensitivity.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "six_d_gates_all_covered": {
+        "result": "pass",
+        "evidence": "d-citation-resolution: 2/2, d-coverage: 4/4, d-dependency-evidence: 5/5, d-diagram-consistency: 1/1, d-review-findings: 1/1, d-schema-validation: 3/3. Total: 16/16 executed, 16/16 caught. uncovered_gates=[]."
+      },
+      "sixteen_mutants_with_specific_defects_not_generic": {
+        "result": "pass",
+        "evidence": "All 16 mutants have reason='specific-defect-observed' (not generic). Each mutant has a distinct named defect: guide-missing, generated-reference-outside-head, duplicate-api-id, unitary-magnitude, nonutf8-digest-divergence, owner-exclusion-open, owner-exclusion-no-cover, unsupported-edge, reversed-edge, pyitp-local-false-edge, diagram-node-missing, review-high-open, schema-unknown-field, handoff-orphan, handoff-graph-invented, working-outside-allowlist. NO generic catch-all that always fails."
+      },
+      "baseline_first_all_valid": {
+        "result": "pass",
+        "evidence": "All 16 mutants have baseline with expected_exit_code=0, expected_result='pass', expected_defect='none'. baseline_failed=0 in summary. valid-control.log confirms positive control passes on valid fixture before each mutation."
+      },
+      "zero_escaped_instrument_failure_wrong_defect": {
+        "result": "pass",
+        "evidence": "escaped=0, instrument_failure=0, baseline_failed=0. All 16 caught with specific-defect-observed. checker_mismatch=0, wrong_defect=0 across all gates in independent.json."
+      },
+      "negative_controls_rejected": {
+        "result": "pass",
+        "evidence": "controls.log: escaped exit=1, wrong-defect exit=1, checker-mismatch exit=1, instrument-failure exit=2. All 4 negative control exit codes verified — none accepted as pass."
+      },
+      "schema_valid_manifest_digest_matches": {
+        "result": "pass",
+        "evidence": "schema draft07_errors=[], subset_errors=[], unsupported_keywords=[]. manifest_digest_matches=true. canonical_copy_matches=true. contracts: 54 passed."
+      },
+      "independent_verification_pass": {
+        "result": "pass",
+        "evidence": "A2-T18-independent.json verification_pass=true. Source/order/log/output hashes recomputed and match canonical copy. source_report_sha256=b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 12 passed. runner: exit 0, 16/16 caught. cell: 277 passed. current: 380 passed. scaffold: 44 passed. legacy: 280 passed (240 core + 40 scaffold). corpus: 7 passed. enforcer: 3 files, 0 violations. processes: 0 residual."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "canonical_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json",
+    "independent_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-independent.json",
+    "key_metrics": {
+      "executed": 16,
+      "caught": 16,
+      "escaped": 0,
+      "instrument_failure": 0,
+      "baseline_failed": 0,
+      "uncovered_gates": [],
+      "gates_covered": 6
+    },
+    "mutant_defects": [
+      "guide-missing, generated-reference-outside-head, duplicate-api-id, unitary-magnitude, nonutf8-digest-divergence, owner-exclusion-open, owner-exclusion-no-cover, unsupported-edge, reversed-edge, pyitp-local-false-edge, diagram-node-missing, review-high-open, schema-unknown-field, handoff-orphan, handoff-graph-invented, working-outside-allowlist"
+    ],
+    "negative_controls": "escaped(wrong-defect)→exit1, checker-mismatch→exit1, instrument-failure→exit2 — all rejected",
+    "pytest": {
+      "before": "ModuleNotFoundError: domain_mutations (correct RED). First matrix: 13/16 with 3 defects requiring iteration",
+      "after": "runner exit 0, 16/16 caught. focused 12 passed in final round."
+    },
+    "suites": "cell 277, current 380, scaffold 44, legacy 280, corpus 7 — all green",
+    "enforcer": "3 files, 0 violations"
+  }
+}

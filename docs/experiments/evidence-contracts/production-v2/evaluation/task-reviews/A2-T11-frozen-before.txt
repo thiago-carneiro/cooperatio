@@ -1,0 +1,6 @@
+6240b20cc48cef4f005cda137a301195f4a48752b470ade5d5270f0ba90f80e1  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/evidencias/source-snapshots.json
+658bcbbbd51679f8122ceab24e6272fb3bd64a050acef70d522fa8162206171b  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/verify-r2/corpus-hashes.json
+e30cec3dbe47cde733e8ddec4571c7082b207f5ea8e29dcef961047285cc6e3e  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/check_mapping.py
+788181b1fcae13874e6b191a3c52b24ee38e5d7553296c6f040d6e538b520b15  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json
+6e467033135d72fb2f046a1167f307820a54b0cd20573d13fc5d23b11687e15a  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T10-v1-fresh-manifest.json
+c977110be3e171fa786b7154d0b398b5f2ff3aa4b0c2ebd27e3ccb3b924c3cfd  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T10-old-skill-fresh-manifest.json

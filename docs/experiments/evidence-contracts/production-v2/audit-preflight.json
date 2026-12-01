@@ -1,0 +1,44 @@
+{
+  "contract_version": "1",
+  "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+  "measurement_order": "all-sources-measured-before-bundle-write",
+  "pre_copy": {
+    "regular_file_count": 97,
+    "total_bytes": 876880,
+    "byte_budget": 268435456,
+    "within_budget": true,
+    "by_kind": {
+      "contract": {
+        "regular_file_count": 27,
+        "total_bytes": 97896
+      },
+      "instrument": {
+        "regular_file_count": 47,
+        "total_bytes": 756556
+      },
+      "map-input": {
+        "regular_file_count": 19,
+        "total_bytes": 22282
+      },
+      "source": {
+        "regular_file_count": 4,
+        "total_bytes": 146
+      }
+    },
+    "by_mode": {
+      "head": {
+        "regular_file_count": 2,
+        "total_bytes": 93
+      },
+      "working": {
+        "regular_file_count": 95,
+        "total_bytes": 876787
+      }
+    },
+    "errors": []
+  },
+  "frozen_bundle": {
+    "regular_file_count": 100,
+    "total_bytes": 951093
+  }
+}

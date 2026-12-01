@@ -1,0 +1,25 @@
+{
+  "A4_allowed": false,
+  "contract_version": "1",
+  "inputs": {
+    "legacy_suite_log": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-suite.json",
+      "sha256": "a671c301f7b82eb997fe4ab0d4c088204497cffe0faf42d33cc1607b2aea5a9b"
+    },
+    "regeneration_manifest": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
+      "sha256": "68cb754b458ae9a3f00eccadd6fb9b1e5bcc1291d3d918f5c153d779a161d55f"
+    },
+    "verdict": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+      "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
+    }
+  },
+  "reasons": [
+    "pilot-not-objective-pass",
+    "pilot-structural-failure-present",
+    "pilot-divergent-cases-present",
+    "pilot-prediction-unsupported:P8"
+  ],
+  "status": "blocked"
+}

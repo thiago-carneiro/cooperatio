@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "state-ownership.schema.json",
+  "contract_version": "1",
+  "title": "State and ownership analysis",
+  "description": "Registra ownership, lifetime e estado mutável de objetos sem inferir disciplina de concorrência que o código não evidencia.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "objects"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_key", "library_id", "object_name", "opaque", "mutable_fields", "owner", "create_operation", "destroy_operation", "borrowed_references", "thread_safety", "evidence_refs"],
+        "properties": {
+          "object_key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+          "object_name": {"type": "string", "pattern": "\\S"},
+          "opaque": {"type": "boolean"},
+          "mutable_fields": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+          "owner": {"type": "string", "pattern": "\\S"},
+          "create_operation": {"type": ["string", "null"]},
+          "destroy_operation": {"type": ["string", "null"]},
+          "borrowed_references": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+          "thread_safety": {"type": "string", "enum": ["documented-safe", "documented-unsafe", "not-established"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    }
+  }
+}

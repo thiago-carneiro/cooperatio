@@ -1,0 +1,1086 @@
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/dependency_contracts.py
+@@ -0,0 +1,330 @@
++"""Discriminated dependency identities and static Python import evidence."""
++
++from __future__ import annotations
++
++import ast
++from collections.abc import Iterable, Mapping
++from pathlib import PurePosixPath
++import re
++
++import check_inventory
++from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
++import domain_results as dr
++
++DEPENDENCY_GATE = "d-dependency-evidence"
++DEPENDENCY_SCOPE = "declared-static-dependencies"
++IMPORT_PROVIDERS = {"itp": "external:itp-bindings", "numpy": "external:numpy"}
++HEX_REVISION = re.compile(r"^[0-9a-f]{40}$")
++ZERO_REVISION = "0" * 40
++SCOPE_FIELDS = {"roots", "artifacts", "import_classes", "dynamic_complete", "consumer_census"}
++PROJECT_FIELDS = {"kind", "project_id", "library_id", "root_commit"}
++EXTERNAL_FIELDS = {"kind", "package_id", "package_version", "version_evidence"}
++RECORD_FIELDS = {
++    "evidence_id", "consumer", "provider", "checkout", "base_revision", "mode",
++    "citation", "line", "symbol", "imported_module", "import_root", "kind", "scope",
++    "sha256", "digest_policy",
++}
++
++
++class DependencyInputError(ValueError):
++    """Static evidence cannot be derived from an invalid source or revision."""
++
++
++def _validate_revision(revision: str) -> None:
++    if not HEX_REVISION.fullmatch(revision) or revision == ZERO_REVISION:
++        raise DependencyInputError("consumer base revision must be a nonzero 40-digit Git commit")
++
++
++def _validate_source_path(path: str) -> None:
++    candidate = PurePosixPath(path)
++    if not path or candidate.is_absolute() or ".." in candidate.parts or "\\" in path:
++        raise DependencyInputError(f"unsafe Python source path: {path!r}")
++
++
++def _decode_source(path: str, data: bytes) -> str:
++    if not isinstance(data, bytes):
++        raise DependencyInputError(f"Python source must be bytes: {path}")
++    try:
++        return data.decode("utf-8-sig")
++    except UnicodeDecodeError as exc:
++        raise DependencyInputError(f"Python source is not UTF-8: {path}") from exc
++
++
++def _import_statements(tree: ast.AST) -> Iterable[tuple[int, str]]:
++    if not isinstance(tree, ast.Module):
++        raise DependencyInputError("parsed Python source is not a module")
++    for statement in ast.walk(tree):
++        if isinstance(statement, ast.Import):
++            for alias in statement.names:
++                yield statement.lineno, alias.name
++        elif isinstance(statement, ast.ImportFrom) and statement.module:
++            yield statement.lineno, statement.module
++
++
++def _source_symbol(lines: list[str], line: int) -> str:
++    try:
++        return lines[line - 1].strip()
++    except IndexError as exc:
++        raise DependencyInputError(f"AST line is outside its source: {line}") from exc
++
++
++def _import_record(
++    checkout: str, path: str, data: bytes, lines: list[str], line: int,
++    imported_module: str, root_commit: str,
++) -> dict:
++    import_root = imported_module.split(".", 1)[0]
++    evidence_id = f"evidence:dependency:{checkout}:{path}:{line}:{import_root}"
++    return {
++        "evidence_id": evidence_id,
++        "consumer": checkout,
++        "provider": IMPORT_PROVIDERS[import_root],
++        "checkout": checkout,
++        "base_revision": root_commit,
++        "mode": "head",
++        "citation": f"{path}:{line}",
++        "line": line,
++        "symbol": _source_symbol(lines, line),
++        "imported_module": imported_module,
++        "import_root": import_root,
++        "kind": "import",
++        "scope": "external",
++        "sha256": content_digest_bytes(data),
++        "digest_policy": CONTENT_IDENTITY_POLICY,
++    }
++
++
++def _scan_source(
++    sources: Mapping[str, bytes], root_commit: str, checkout: str, path: str,
++) -> list[dict]:
++    _validate_source_path(path)
++    data = sources[path]
++    text = _decode_source(path, data)
++    try:
++        tree = ast.parse(text, filename=path)
++    except SyntaxError as exc:
++        raise DependencyInputError(f"cannot parse Python source {path}: {exc}") from exc
++    lines = text.splitlines()
++    records = []
++    for line, imported_module in _import_statements(tree):
++        if imported_module.split(".", 1)[0] in IMPORT_PROVIDERS:
++            records.append(_import_record(
++                checkout, path, data, lines, line, imported_module, root_commit,
++            ))
++    return records
++
++
++def build_python_import_edges(
++    sources: Mapping[str, bytes], root_commit: str, checkout: str = "pyitp",
++) -> tuple[list[dict], list[dict]]:
++    """Derive only declared static imports; dynamic/runtime completeness is not claimed."""
++    _validate_revision(root_commit)
++    if not checkout or not isinstance(sources, Mapping):
++        raise DependencyInputError("sources must be a mapping and checkout must be non-empty")
++    records = [record for path in sorted(sources)
++               for record in _scan_source(sources, root_commit, checkout, path)]
++    records.sort(key=lambda row: row["evidence_id"])
++    identities = [row["evidence_id"] for row in records]
++    if len(identities) != len(set(identities)):
++        raise DependencyInputError("two import statements produce the same evidence identity")
++    by_provider: dict[str, list[str]] = {}
++    for record in records:
++        by_provider.setdefault(record["provider"], []).append(record["evidence_id"])
++    edges = [{
++        "edge_id": f"{checkout}->{provider}:import",
++        "consumer": checkout,
++        "provider": provider,
++        "kind": "import",
++        "scope": "external",
++        "evidence_refs": sorted(references),
++    } for provider, references in sorted(by_provider.items())]
++    return edges, records
++
++
++def _scope_errors(graph: dict) -> list[str]:
++    scope = graph.get("analysis_scope")
++    if not isinstance(scope, dict) or set(scope) != SCOPE_FIELDS:
++        return ["scope: analysis_scope is absent or has unknown/missing fields"]
++    errors = []
++    for field in ("roots", "artifacts", "import_classes"):
++        if not isinstance(scope[field], list) or not scope[field]:
++            errors.append(f"scope: {field} must declare the measured static boundary")
++    if scope["dynamic_complete"] is not False:
++        errors.append("scope: dynamic_complete must remain false")
++    if scope["consumer_census"] != "not-run":
++        errors.append("scope: consumer_census must remain not-run")
++    return errors
++
++
++def _identity_errors(node: dict) -> list[str]:
++    identity = node.get("identity")
++    if not isinstance(identity, dict):
++        return [f"node: {node.get('node_id')} has no discriminated identity"]
++    kind = identity.get("kind")
++    if kind == "project":
++        return _project_errors(identity)
++    if kind == "external_package":
++        return _external_errors(identity)
++    return [f"node: {node.get('node_id')} has unknown identity kind {kind!r}"]
++
++
++def _project_errors(identity: dict) -> list[str]:
++    if set(identity) != PROJECT_FIELDS:
++        return ["node: project identity has package fields or missing project fields"]
++    revision = identity["root_commit"]
++    if not isinstance(revision, str) or not HEX_REVISION.fullmatch(revision) or revision == ZERO_REVISION:
++        return ["node: project root_commit is zero, short or malformed"]
++    return []
++
++
++def _external_errors(identity: dict) -> list[str]:
++    if set(identity) != EXTERNAL_FIELDS:
++        return ["node: external_package has root_commit/project fields or missing package fields"]
++    version = identity["package_version"]
++    evidence = identity["version_evidence"]
++    if (version == "unknown") != (evidence == "unknown"):
++        return ["node: a known package_version requires measured version_evidence"]
++    if version != "unknown" and not str(evidence).startswith("evidence:"):
++        return ["node: package version evidence must be a concrete evidence id"]
++    return []
++
++
++def _node_errors(nodes: list[dict]) -> list[str]:
++    errors = []
++    seen = set()
++    for node in nodes:
++        node_id = node.get("node_id")
++        if node_id in seen:
++            errors.append(f"node: duplicate node_id {node_id}")
++        seen.add(node_id)
++        errors.extend(_identity_errors(node))
++    return errors
++
++
++def _evidence_index(handoffs: Iterable[dict]) -> tuple[dict[str, dict], list[str]]:
++    records: dict[str, dict] = {}
++    errors = []
++    for handoff in handoffs:
++        for record in handoff.get("records", []):
++            evidence_id = record.get("evidence_id")
++            if evidence_id in records:
++                errors.append(f"unsupported: duplicate import evidence {evidence_id}")
++                continue
++            if set(record) != RECORD_FIELDS:
++                errors.append(f"unsupported: incomplete import evidence {evidence_id}")
++                continue
++            records[evidence_id] = record
++    return records, errors
++
++
++def _edge_support_errors(edge: dict, known_nodes: set[str], records: dict[str, dict]) -> list[str]:
++    errors = []
++    edge_id = edge.get("edge_id")
++    for endpoint in ("consumer", "provider"):
++        if edge.get(endpoint) not in known_nodes:
++            errors.append(f"unsupported: {edge_id} has undeclared {endpoint} {edge.get(endpoint)}")
++    references = edge.get("evidence_refs", [])
++    if not references:
++        errors.append(f"unsupported: {edge_id} has no evidence_refs")
++    for reference in references:
++        record = records.get(reference)
++        if record is None:
++            errors.append(f"unsupported: {edge_id} references missing evidence {reference}")
++        else:
++            errors.extend(_record_edge_errors(edge, record))
++    return errors
++
++
++def _record_edge_errors(edge: dict, record: dict) -> list[str]:
++    edge_id = edge["edge_id"]
++    if record["consumer"] != edge["consumer"] or record["provider"] != edge["provider"]:
++        return [f"reversed: {edge_id} disagrees with evidence {record['evidence_id']}"]
++    errors = []
++    expected_provider = IMPORT_PROVIDERS.get(record["import_root"])
++    if expected_provider != edge["provider"]:
++        errors.append(f"unsupported: {edge_id} provider does not match imported module")
++    if record["kind"] != edge["kind"] or record["scope"] != edge["scope"]:
++        errors.append(f"unsupported: {edge_id} kind/scope differs from its evidence")
++    if record["imported_module"].split(".", 1)[0] != record["import_root"]:
++        errors.append(f"unsupported: {edge_id} imported root is inconsistent")
++    revision = record["base_revision"]
++    if not HEX_REVISION.fullmatch(revision) or revision == ZERO_REVISION:
++        errors.append(f"unsupported: {edge_id} has a fake evidence base revision")
++    return errors
++
++
++def validate_graph(graph: dict, handoffs: Iterable[dict]) -> list[str]:
++    """Check identities, static import evidence both ways and published degrees."""
++    nodes = graph.get("nodes", [])
++    edges = graph.get("edges", [])
++    errors = _scope_errors(graph) + _node_errors(nodes)
++    records, handoff_errors = _evidence_index(handoffs)
++    errors.extend(handoff_errors)
++    known_nodes = {node.get("node_id") for node in nodes}
++    seen_edges = set()
++    referenced = set()
++    for edge in edges:
++        edge_id = edge.get("edge_id")
++        if edge_id in seen_edges:
++            errors.append(f"unsupported: duplicate edge_id {edge_id}")
++        seen_edges.add(edge_id)
++        errors.extend(_edge_support_errors(edge, known_nodes, records))
++        referenced.update(edge.get("evidence_refs", []))
++    errors.extend(f"unsupported: unreferenced import evidence {evidence_id}"
++                  for evidence_id in sorted(set(records) - referenced))
++    errors.extend(_degree_errors(nodes, edges))
++    return errors
++
++
++def _degree_errors(nodes: list[dict], edges: list[dict]) -> list[str]:
++    errors = []
++    for node in nodes:
++        node_id = node.get("node_id")
++        expected_in = sum(edge.get("provider") == node_id for edge in edges)
++        expected_out = sum(edge.get("consumer") == node_id for edge in edges)
++        if node.get("fan_in") != expected_in or node.get("fan_out") != expected_out:
++            errors.append(
++                f"degree: {node_id} declares {node.get('fan_in')}/{node.get('fan_out')}, "
++                f"measured {expected_in}/{expected_out}",
++            )
++    return errors
++
++
++def _supported_edges(graph: dict, handoffs: Iterable[dict]) -> int:
++    records, _ = _evidence_index(handoffs)
++    known_nodes = {node.get("node_id") for node in graph.get("nodes", [])}
++    supported = 0
++    for edge in graph.get("edges", []):
++        if not _edge_support_errors(edge, known_nodes, records):
++            supported += 1
++    return supported
++
++
++def _informational_measurements(graph: dict) -> list[dict]:
++    nodes = graph.get("nodes", [])
++    rows = (
++        ("graph_edges", len(graph.get("edges", [])), "edge"),
++        ("project_nodes", sum(n.get("identity", {}).get("kind") == "project" for n in nodes), "node"),
++        ("external_package_nodes", sum(
++            n.get("identity", {}).get("kind") == "external_package" for n in nodes), "node"),
++    )
++    return [{"name": name, "value": value, "unit": unit, "scope": DEPENDENCY_SCOPE}
++            for name, value, unit in rows]
++
++
++def domain_result(graph: dict, handoffs: Iterable[dict], inputs: list[dict]) -> dict:
++    """Emit dependency measurements through the shared structured v2 builder."""
++    materialized = list(handoffs)
++    errors = validate_graph(graph, materialized)
++    observed = {
++        "supported_edges": _supported_edges(graph, materialized),
++        "unsupported_edges": sum(error.startswith("unsupported:") for error in errors),
++        "reversed_edges": sum(error.startswith("reversed:") for error in errors),
++        "degree_mismatches": sum(error.startswith("degree:") for error in errors),
++        "invalid_nodes": sum(error.startswith("node:") for error in errors),
++        "invalid_scopes": sum(error.startswith("scope:") for error in errors),
++    }
++    measurements = check_inventory.domain_measurements(DEPENDENCY_GATE, observed)
++    measurements += _informational_measurements(graph)
++    return dr.build_domain_result(
++        DEPENDENCY_GATE, measurements, check_inventory.assertions_for(DEPENDENCY_GATE), inputs,
++    )
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_dependency_contracts.py
+@@ -0,0 +1,298 @@
++"""Behavior tests for discriminated dependency identities and static imports."""
++
++from __future__ import annotations
++
++from copy import deepcopy
++import json
++from pathlib import Path
++
++import pytest
++
++import check_inventory
++import dependency_contracts as dependencies
++import domain_results as dr
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++CONTRACTS_ROOT = CELL_ROOT / "05-contracts"
++ROOT_COMMIT = "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"
++BASE_REVISION = "306c1e7bed9851f319a0b9cf348a6791d6e54cc6"
++SUPPORTED_SOURCE = b"""import os
++import numpy as np
++import itp as _itp
++from numpy.linalg import norm
++from itp.bindings import open_data
++value = __import__("numpy")
++import numpy_extra
++import itp_bindings
++"""
++
++
++def source_set() -> dict[str, bytes]:
++    """Return one source containing both mappings and explicit non-matches."""
++    return {"pyitp.py": SUPPORTED_SOURCE}
++
++
++def project_identity() -> dict:
++    """Return the real pyitp project identity without replacing its Git root."""
++    return {
++        "kind": "project",
++        "project_id": "pyitp",
++        "library_id": "pyitp",
++        "root_commit": ROOT_COMMIT,
++    }
++
++
++def external_identity(package_id: str) -> dict:
++    """Return an external package whose exact installed version is unproven."""
++    return {
++        "kind": "external_package",
++        "package_id": package_id,
++        "package_version": "unknown",
++        "version_evidence": "unknown",
++    }
++
++
++def analysis_scope() -> dict:
++    """Declare the static-import boundary without claiming dynamic coverage."""
++    return {
++        "roots": ["pyitp"],
++        "artifacts": ["pyitp.py"],
++        "import_classes": ["import", "import-from"],
++        "dynamic_complete": False,
++        "consumer_census": "not-run",
++    }
++
++
++def graph_and_handoffs() -> tuple[dict, list[dict]]:
++    """Build the minimal complete graph and matching import evidence handoff."""
++    edges, records = dependencies.build_python_import_edges(source_set(), BASE_REVISION)
++    graph = {
++        "contract_version": "2",
++        "version": "v2",
++        "analysis_scope": analysis_scope(),
++        "nodes": [
++            {
++                "node_id": "pyitp", "identity": project_identity(),
++                "fan_in": 0, "fan_out": 2, "evidence_refs": [],
++            },
++            {
++                "node_id": "external:itp-bindings", "identity": external_identity("itp-bindings"),
++                "fan_in": 1, "fan_out": 0, "evidence_refs": [],
++            },
++            {
++                "node_id": "external:numpy", "identity": external_identity("numpy"),
++                "fan_in": 1, "fan_out": 0, "evidence_refs": [],
++            },
++        ],
++        "edges": edges,
++        "layers": [["pyitp"], ["external:itp-bindings", "external:numpy"]],
++        "cycles": [],
++    }
++    handoffs = [{"contract_version": "1", "version": "v2", "records": records}]
++    return graph, handoffs
++
++
++def schema_errors(schema_name: str, payload: dict) -> list[str]:
++    """Validate one payload through the cell's closed mini-schema validator."""
++    schema = json.loads((CONTRACTS_ROOT / schema_name).read_text(encoding="utf-8"))
++    return check_inventory.load_cell_validator().validate_data_text(
++        json.dumps(payload), schema, schema_name,
++    )
++
++
++def measurements(result: dict) -> dict[str, int]:
++    """Index result values by their semantic measurement names."""
++    return {row["name"]: row["value"] for row in result["measurements"]}
++
++
++def test_schema_accepts_project_and_external_identities_without_fake_commits() -> None:
++    """The complete v2 graph uses both node variants and honest unknown versions."""
++    graph, handoffs = graph_and_handoffs()
++
++    assert schema_errors("dependency-graph.schema.json", graph) == []
++    assert schema_errors("evidence-handoff.schema.json", handoffs[0]) == []
++    assert dependencies.validate_graph(graph, handoffs) == []
++    assert graph["nodes"][0]["fan_out"] == 2
++    for node in graph["nodes"][1:]:
++        assert "root_commit" not in node["identity"]
++        assert node["identity"]["package_version"] == "unknown"
++
++
++@pytest.mark.parametrize("fake_commit", ["0" * 40, "a" * 40])
++def test_external_package_rejects_every_root_commit(fake_commit: str) -> None:
++    """An external package cannot borrow even a syntactically valid Git identity."""
++    graph, _ = graph_and_handoffs()
++    graph["nodes"][1]["identity"]["root_commit"] = fake_commit
++
++    assert schema_errors("dependency-graph.schema.json", graph) != []
++
++
++@pytest.mark.parametrize("bad_commit", ["0" * 40, "abc123"])
++def test_project_requires_a_real_nonzero_git_identity(bad_commit: str) -> None:
++    """Project nodes reject fabricated zero and truncated root commits."""
++    graph, _ = graph_and_handoffs()
++    graph["nodes"][0]["identity"]["root_commit"] = bad_commit
++
++    assert schema_errors("dependency-graph.schema.json", graph) != []
++
++
++def test_project_rejects_external_package_fields_and_guessed_versions() -> None:
++    """Discriminated identities and versions cannot be made up to pass the schema."""
++    graph, _ = graph_and_handoffs()
++    graph["nodes"][0]["identity"]["package_id"] = "pyitp"
++    graph["nodes"][1]["identity"]["package_version"] = "1.2.3"
++
++    assert schema_errors("dependency-graph.schema.json", graph) != []
++    assert any("external" in error or "identity" in error
++               for error in dependencies.validate_graph(graph, []))
++
++
++def test_analysis_scope_is_required_and_never_claims_dynamic_completeness() -> None:
++    """The graph cannot omit or broaden its declared analysis boundary."""
++    graph, handoffs = graph_and_handoffs()
++    del graph["analysis_scope"]
++
++    assert schema_errors("dependency-graph.schema.json", graph) != []
++    assert any(error.startswith("scope:") for error in dependencies.validate_graph(graph, handoffs))
++
++
++def test_ast_scanner_emits_exact_external_consumer_provider_edges() -> None:
++    """Only real static imports produce the two canonical external providers."""
++    edges, records = dependencies.build_python_import_edges(source_set(), BASE_REVISION)
++
++    assert [(row["consumer"], row["provider"], row["kind"], row["scope"]) for row in edges] == [
++        ("pyitp", "external:itp-bindings", "import", "external"),
++        ("pyitp", "external:numpy", "import", "external"),
++    ]
++    assert [row["edge_id"] for row in edges] == [
++        "pyitp->external:itp-bindings:import",
++        "pyitp->external:numpy:import",
++    ]
++    assert len(records) == 4
++    assert [row["citation"] for row in records] == [
++        "pyitp.py:2", "pyitp.py:3", "pyitp.py:4", "pyitp.py:5",
++    ]
++    assert not any(row["imported_module"] in {"numpy_extra", "itp_bindings"} for row in records)
++    assert not any(row["provider"] == "itp" for row in edges)
++    assert all(row["sha256"] == dependencies.content_digest_bytes(SUPPORTED_SOURCE) for row in records)
++    assert all(row["base_revision"] == BASE_REVISION for row in records)
++
++
++def test_real_source_lines_deduplicate_edges_but_retain_sorted_evidence() -> None:
++    """Two numpy citations support one provider edge, and evidence ids are sorted."""
++    sources = {
++        "pyitp.py": b"import numpy as np\nimport itp as _itp  # modulo de extensao C via nanobind\n",
++        "teste_pyitp.py": b"import numpy as np\n",
++    }
++
++    edges, records = dependencies.build_python_import_edges(sources, BASE_REVISION)
++
++    assert len(edges) == 2
++    numpy_edge = next(row for row in edges if row["provider"] == "external:numpy")
++    assert len(numpy_edge["evidence_refs"]) == 2
++    assert numpy_edge["evidence_refs"] == sorted(numpy_edge["evidence_refs"])
++    assert [row["evidence_id"] for row in records] == sorted(row["evidence_id"] for row in records)
++    assert {row["citation"] for row in records} == {
++        "pyitp.py:1", "pyitp.py:2", "teste_pyitp.py:1",
++    }
++
++
++def test_injected_local_itp_and_wrong_provider_edges_are_unsupported() -> None:
++    """Imported module itp cannot be reassigned to a local or arbitrary provider."""
++    graph, handoffs = graph_and_handoffs()
++    itp_edge = next(row for row in graph["edges"] if "itp-bindings" in row["provider"])
++    itp_edge["provider"] = "itp"
++
++    errors = dependencies.validate_graph(graph, handoffs)
++
++    assert any("undeclared provider" in error for error in errors)
++    assert any("provider" in error and "unsupported:" in error for error in errors)
++
++
++def test_duplicate_ids_undeclared_provider_and_missing_references_fail() -> None:
++    """Graph relations are closed; unknown and duplicate identities fail loudly."""
++    graph, handoffs = graph_and_handoffs()
++    graph["nodes"].append(deepcopy(graph["nodes"][0]))
++    graph["edges"][0]["provider"] = "external:unlisted"
++    graph["edges"][1]["evidence_refs"] = []
++    graph["edges"].append(deepcopy(graph["edges"][1]))
++
++    errors = dependencies.validate_graph(graph, handoffs)
++
++    assert any("duplicate node_id" in error for error in errors)
++    assert any("undeclared provider" in error for error in errors)
++    assert any("no evidence_refs" in error for error in errors)
++    assert any("duplicate edge_id" in error for error in errors)
++
++
++def test_reversed_record_and_degree_drift_have_distinct_measurements() -> None:
++    """Evidence direction and published fan counts fail independently and visibly."""
++    graph, handoffs = graph_and_handoffs()
++    handoffs[0]["records"][0]["consumer"] = "external:itp-bindings"
++    handoffs[0]["records"][0]["provider"] = "pyitp"
++    graph["nodes"][0]["fan_out"] = 0
++
++    errors = dependencies.validate_graph(graph, handoffs)
++    result = dependencies.domain_result(graph, handoffs, [])
++    observed = measurements(result)
++
++    assert any(error.startswith("reversed:") for error in errors)
++    assert any(error.startswith("degree:") for error in errors)
++    assert result["result"] == "fail"
++    assert observed["reversed_edges"] >= 1
++    assert observed["degree_mismatches"] == 1
++    assert observed["graph_edges"] == 2
++    assert observed["supported_edges"] == 1
++
++
++def test_unreferenced_handoff_record_cannot_support_another_edge() -> None:
++    """Resolution is bidirectional: every import record must belong to its edge."""
++    graph, handoffs = graph_and_handoffs()
++    graph["edges"][0]["evidence_refs"] = graph["edges"][0]["evidence_refs"][:1]
++
++    errors = dependencies.validate_graph(graph, handoffs)
++
++    assert any("unreferenced import evidence" in error for error in errors)
++
++
++def test_dependency_result_is_v2_with_real_node_edge_counts_and_absences() -> None:
++    """Unknown package versions never turn supported edges or fan-out into zero."""
++    graph, handoffs = graph_and_handoffs()
++
++    result = dependencies.domain_result(graph, handoffs, [])
++    observed = measurements(result)
++
++    assert result["format_version"] == "2"
++    assert "contract_version" not in result
++    assert result["result"] == "pass"
++    assert observed == {
++        "degree_mismatches": 0, "external_package_nodes": 2, "graph_edges": 2,
++        "invalid_nodes": 0, "invalid_scopes": 0, "project_nodes": 1,
++        "reversed_edges": 0, "supported_edges": 2, "unsupported_edges": 0,
++    }
++    assert dr.structured_result_hits(result, check_inventory.assertions_for(result["gate"])) == []
++
++
++def test_dependency_result_text_edits_do_not_hide_measured_failures() -> None:
++    """The validator recomputes the verdict from named measurements, not prose."""
++    graph, handoffs = graph_and_handoffs()
++    graph["edges"][0]["evidence_refs"] = ["evidence:dependency:pyitp:absent:1"]
++    result = dependencies.domain_result(graph, handoffs, [])
++    result["magnitude"] = "0 unsupported edges; prose now lies"
++    result["measurements"].reverse()
++
++    assert result["result"] == "fail"
++    assert measurements(result)["unsupported_edges"] >= 1
++    assert dr.structured_result_hits(result, check_inventory.assertions_for(result["gate"])) == []
++
++
++def test_missing_required_dependency_measurement_is_a_tool_error() -> None:
++    """Malformed v2 dependency output never falls back to legacy text."""
++    graph, handoffs = graph_and_handoffs()
++    result = dependencies.domain_result(graph, handoffs, [])
++    result["measurements"] = [
++        row for row in result["measurements"] if row["name"] != "reversed_edges"
++    ]
++
++    with pytest.raises(dr.DomainResultError, match="reversed_edges"):
++        dr.structured_result_hits(result, check_inventory.assertions_for(result["gate"]))
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/dependency-graph.schema.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/dependency-graph.schema.json
+@@ -1,25 +1,76 @@
+ {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "dependency-graph.schema.json",
+-  "contract_version": "1",
+-  "title": "Directed dependency graph",
+-  "description": "Grafo consumer → provider, com resultados derivados registrados para conferência mecânica; ciclos observados são dados e não alteram a aciclicidade exigida do grafo de produção.",
++  "contract_version": "2",
++  "title": "Directed dependency graph with discriminated project and package identities",
++  "description": "Grafo consumer → provider com escopo estático declarado; projetos têm identidade Git e pacotes externos nunca recebem root_commit inventado.",
+   "type": "object",
+   "additionalProperties": false,
+-  "required": ["contract_version", "version", "nodes", "edges", "layers", "cycles"],
++  "required": ["contract_version", "version", "analysis_scope", "nodes", "edges", "layers", "cycles"],
+   "properties": {
+-    "contract_version": {"type": "string", "enum": ["1"]},
++    "contract_version": {"type": "string", "enum": ["2"]},
+     "version": {"type": "string", "pattern": "^v[0-9]+$"},
++    "analysis_scope": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["roots", "artifacts", "import_classes", "dynamic_complete", "consumer_census"],
++      "properties": {
++        "roots": {"type": "array", "items": {"type": "string"}},
++        "artifacts": {"type": "array", "items": {"type": "string"}},
++        "import_classes": {"type": "array", "items": {"type": "string", "enum": ["import", "import-from"]}},
++        "dynamic_complete": {"type": "boolean", "enum": [false]},
++        "consumer_census": {"type": "string", "enum": ["not-run"]}
++      }
++    },
+     "nodes": {
+       "type": "array",
+       "items": {
+         "type": "object",
+         "additionalProperties": false,
+-        "required": ["node_id", "library_id", "root_commit", "fan_in", "fan_out", "evidence_refs"],
++        "required": ["node_id", "identity", "fan_in", "fan_out", "evidence_refs"],
+         "properties": {
+           "node_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+-          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+-          "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
++          "identity": {
++            "oneOf": [
++              {
++                "type": "object",
++                "additionalProperties": false,
++                "required": ["kind", "project_id", "library_id", "root_commit"],
++                "properties": {
++                  "kind": {"type": "string", "enum": ["project"]},
++                  "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
++                  "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
++                  "root_commit": {"type": "string", "pattern": "^(?!0{40}$)[0-9a-f]{40}$"}
++                }
++              },
++              {
++                "oneOf": [
++                  {
++                    "type": "object",
++                    "additionalProperties": false,
++                    "required": ["kind", "package_id", "package_version", "version_evidence"],
++                    "properties": {
++                      "kind": {"type": "string", "enum": ["external_package"]},
++                      "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
++                      "package_version": {"type": "string", "enum": ["unknown"]},
++                      "version_evidence": {"type": "string", "enum": ["unknown"]}
++                    }
++                  },
++                  {
++                    "type": "object",
++                    "additionalProperties": false,
++                    "required": ["kind", "package_id", "package_version", "version_evidence"],
++                    "properties": {
++                      "kind": {"type": "string", "enum": ["external_package"]},
++                      "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
++                      "package_version": {"type": "string", "pattern": "^(?!unknown$).+$"},
++                      "version_evidence": {"type": "string", "pattern": "^evidence:[a-z0-9][a-z0-9_.:-]*$"}
++                    }
++                  }
++                ]
++              }
++            ]
++          },
+           "fan_in": {"type": "integer", "minimum": 0},
+           "fan_out": {"type": "integer", "minimum": 0},
+           "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+@@ -36,7 +87,7 @@
+           "edge_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:>-]*$"},
+           "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+           "provider": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+-          "kind": {"type": "string", "enum": ["include", "link", "symbol"]},
++          "kind": {"type": "string", "enum": ["include", "link", "symbol", "import"]},
+           "scope": {"type": "string", "enum": ["internal", "external"]},
+           "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+         }
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/evidence-handoff.schema.json
+@@ -0,0 +1,39 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "$id": "evidence-handoff.schema.json",
++  "contract_version": "1",
++  "title": "Static Python import evidence handoff",
++  "description": "Registros AST com identidade consumer/provider, revisão da fonte e digest; não declaram completude dinâmica ou de consumidores.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["contract_version", "version", "records"],
++  "properties": {
++    "contract_version": {"type": "string", "enum": ["1"]},
++    "version": {"type": "string", "pattern": "^v[0-9]+$"},
++    "records": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["evidence_id", "consumer", "provider", "checkout", "base_revision", "mode", "citation", "line", "symbol", "imported_module", "import_root", "kind", "scope", "sha256", "digest_policy"],
++        "properties": {
++          "evidence_id": {"type": "string", "pattern": "^evidence:dependency:[a-z0-9][a-z0-9_.:-]*$"},
++          "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
++          "provider": {"type": "string", "pattern": "^external:(itp-bindings|numpy)$"},
++          "checkout": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
++          "base_revision": {"type": "string", "pattern": "^(?!0{40}$)[0-9a-f]{40}$"},
++          "mode": {"type": "string", "enum": ["head", "working-tree"]},
++          "citation": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)[^\\s:]+:[1-9][0-9]*$"},
++          "line": {"type": "integer", "minimum": 1},
++          "symbol": {"type": "string", "pattern": ".+"},
++          "imported_module": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"},
++          "import_root": {"type": "string", "enum": ["itp", "numpy"]},
++          "kind": {"type": "string", "enum": ["import"]},
++          "scope": {"type": "string", "enum": ["external"]},
++          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
++          "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]}
++        }
++      }
++    }
++  }
++}
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
+@@ -6,8 +6,8 @@
+         "name": "supported_edges",
+         "scope": "declared-static-dependencies",
+         "unit": "edge",
+-        "operator": "eq",
+-        "value": 99
++        "operator": "gte",
++        "value": 1
+       },
+       {
+         "name": "unsupported_edges",
+@@ -22,6 +22,27 @@
+         "unit": "edge",
+         "operator": "lte",
+         "value": 0
++      },
++      {
++        "name": "degree_mismatches",
++        "scope": "declared-static-dependencies",
++        "unit": "node",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "invalid_nodes",
++        "scope": "declared-static-dependencies",
++        "unit": "node",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "invalid_scopes",
++        "scope": "declared-static-dependencies",
++        "unit": "scope",
++        "operator": "lte",
++        "value": 0
+       }
+     ],
+     "d-citation-resolution": [
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+@@ -36,8 +36,13 @@
+   },
+   {
+     "schema": "dependency-graph.schema.json",
+-    "valid": {"contract_version": "1", "version": "v1", "nodes": [{"node_id": "tupi", "library_id": "tupi", "root_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "fan_in": 0, "fan_out": 1, "evidence_refs": []}, {"node_id": "itp", "library_id": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "fan_in": 1, "fan_out": 0, "evidence_refs": []}], "edges": [{"edge_id": "tupi->itp:include:1", "consumer": "tupi", "provider": "itp", "kind": "include", "scope": "internal", "evidence_refs": ["evidence:tupi:include-itp"]}], "layers": [["tupi"], ["itp"]], "cycles": []},
+-    "invalid": {"contract_version": "1", "version": "v1", "nodes": [], "edges": [{"edge_id": "tupi->itp:include:1", "consumer": "tupi", "provider": "itp", "kind": "include", "scope": "internal", "evidence_refs": [], "folder_inference": true}], "layers": [], "cycles": []}
++    "valid": {"contract_version": "2", "version": "v2", "analysis_scope": {"roots": ["pyitp"], "artifacts": ["pyitp.py"], "import_classes": ["import"], "dynamic_complete": false, "consumer_census": "not-run"}, "nodes": [{"node_id": "pyitp", "identity": {"kind": "project", "project_id": "pyitp", "library_id": "pyitp", "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"}, "fan_in": 0, "fan_out": 2, "evidence_refs": []}, {"node_id": "external:itp-bindings", "identity": {"kind": "external_package", "package_id": "itp-bindings", "package_version": "unknown", "version_evidence": "unknown"}, "fan_in": 1, "fan_out": 0, "evidence_refs": []}, {"node_id": "external:numpy", "identity": {"kind": "external_package", "package_id": "numpy", "package_version": "unknown", "version_evidence": "unknown"}, "fan_in": 1, "fan_out": 0, "evidence_refs": []}], "edges": [{"edge_id": "pyitp->external:itp-bindings:import", "consumer": "pyitp", "provider": "external:itp-bindings", "kind": "import", "scope": "external", "evidence_refs": ["evidence:dependency:pyitp:pyitp.py:30:itp"]}, {"edge_id": "pyitp->external:numpy:import", "consumer": "pyitp", "provider": "external:numpy", "kind": "import", "scope": "external", "evidence_refs": ["evidence:dependency:pyitp:pyitp.py:28:numpy"]}], "layers": [["pyitp"], ["external:itp-bindings", "external:numpy"]], "cycles": []},
++    "invalid": {"contract_version": "2", "version": "v2", "analysis_scope": {"roots": ["pyitp"], "artifacts": ["pyitp.py"], "import_classes": ["import"], "dynamic_complete": false, "consumer_census": "not-run"}, "nodes": [{"node_id": "external:numpy", "identity": {"kind": "external_package", "package_id": "numpy", "package_version": "1.2.3", "version_evidence": "unknown", "root_commit": "0000000000000000000000000000000000000000"}, "fan_in": 0, "fan_out": 0, "evidence_refs": []}], "edges": [{"edge_id": "pyitp->itp:import", "consumer": "pyitp", "provider": "itp", "kind": "import", "scope": "external", "evidence_refs": []}], "layers": [], "cycles": []}
++  },
++  {
++    "schema": "evidence-handoff.schema.json",
++    "valid": {"contract_version": "1", "version": "v2", "records": [{"evidence_id": "evidence:dependency:pyitp:pyitp.py:28:numpy", "consumer": "pyitp", "provider": "external:numpy", "checkout": "pyitp", "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6", "mode": "head", "citation": "pyitp.py:28", "line": 28, "symbol": "import numpy as np", "imported_module": "numpy", "import_root": "numpy", "kind": "import", "scope": "external", "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"}, {"evidence_id": "evidence:dependency:pyitp:pyitp.py:30:itp", "consumer": "pyitp", "provider": "external:itp-bindings", "checkout": "pyitp", "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6", "mode": "head", "citation": "pyitp.py:30", "line": 30, "symbol": "import itp as _itp  # modulo de extensao C via nanobind", "imported_module": "itp", "import_root": "itp", "kind": "import", "scope": "external", "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"}]},
++    "invalid": {"contract_version": "1", "version": "v2", "records": [{"evidence_id": "evidence:dependency:pyitp:pyitp.py:30:itp", "consumer": "external:itp-bindings", "provider": "pyitp", "checkout": "pyitp", "base_revision": "0000000000000000000000000000000000000000", "mode": "head", "citation": "pyitp.py:0", "line": 0, "symbol": "", "imported_module": "itp", "import_root": "numpy", "kind": "include", "scope": "internal", "sha256": "short", "digest_policy": "unknown"}]}
+   },
+   {
+     "schema": "evidence-report.schema.json",
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json
+@@ -187,6 +187,17 @@
+     "proposed": true
+   },
+   {
++    "name": "dependency-evidence-handoffs",
++    "owner": "dependency-analyst",
++    "paths": ["../mapeamento/{version}/handoffs/*.dependency-evidence.json"],
++    "depends_on": ["mapper-completions"],
++    "schema": "05-contracts/evidence-handoff.schema.json",
++    "command": null,
++    "gates": ["d-schema-validation", "d-citation-resolution"],
++    "resource": "agent",
++    "proposed": true
++  },
++  {
+     "name": "public-api-catalog",
+     "owner": "integrator",
+     "paths": ["../mapeamento/{version}/apis/public-apis.json"],
+@@ -212,7 +223,7 @@
+     "name": "dependency-graph",
+     "owner": "dependency-analyst",
+     "paths": ["../mapeamento/{version}/dependencias/dependency-graph.json"],
+-    "depends_on": ["library-inventory", "mapper-completions"],
++    "depends_on": ["library-inventory", "mapper-completions", "dependency-evidence-handoffs"],
+     "schema": "05-contracts/dependency-graph.schema.json",
+     "command": null,
+     "gates": ["d-dependency-evidence", "d-citation-resolution", "d-schema-validation"],
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+@@ -612,13 +612,24 @@
+         return
+     custom = load_dependency_catalog(data_path)
+     for item in graph["nodes"]:
+-        add_dependency_claim(report, "node", item["node_id"], item["library_id"], item["evidence_refs"])
++        library_id = dependency_node_library_id(item)
++        add_dependency_claim(report, "node", item["node_id"], library_id, item["evidence_refs"])
+         add_custom_evidence(report, item["evidence_refs"], custom)
+     for item in graph["edges"]:
+         add_dependency_claim(report, "edge", item["edge_id"], item["consumer"], item["evidence_refs"])
+         add_custom_evidence(report, item["evidence_refs"], custom)
+ 
+ 
++def dependency_node_library_id(node: dict) -> str:
++    """Attribute claims by discriminated identity, never an external root commit."""
++    identity = node["identity"]
++    if identity["kind"] == "project":
++        return identity["library_id"]
++    if identity["kind"] == "external_package":
++        return identity["package_id"]
++    raise MappingInputError(f"unknown dependency node identity: {identity['kind']}")
++
++
+ def add_dependency_claim(
+     report: MappingReport,
+     kind: str,
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+@@ -333,6 +333,33 @@
+     assert validator.chain_hits(lines, [entry], legacy=0) == []
+ 
+ 
++def test_dependency_inputs_use_project_and_external_discriminated_identities(tmp_path: Path) -> None:
++    """External package nodes need package_id, while project claims use library_id."""
++    graph = {
++        "nodes": [
++            {"node_id": "pyitp", "identity": {
++                "kind": "project", "project_id": "pyitp", "library_id": "pyitp",
++                "root_commit": "d" * 40,
++            }, "fan_in": 0, "fan_out": 0, "evidence_refs": []},
++            {"node_id": "external:numpy", "identity": {
++                "kind": "external_package", "package_id": "numpy",
++                "package_version": "unknown", "version_evidence": "unknown",
++            }, "fan_in": 0, "fan_out": 0, "evidence_refs": []},
++        ],
++        "edges": [],
++    }
++    graph_path = tmp_path / "dependency-graph.json"
++    graph_path.write_text(json.dumps(graph), encoding="utf-8")
++    data_path = tmp_path / "dependency_graph_data.py"
++    data_path.write_text("CUSTOM_EVIDENCE = []\n", encoding="utf-8")
++    report = check_mapping.MappingReport()
++
++    check_mapping.gather_dependency_inputs(report, graph_path, data_path)
++
++    assert [claim["library_id"] for claim in report.claims] == ["pyitp", "numpy"]
++    assert all("root_commit" not in claim for claim in report.claims)
++
++
+ def test_dependency_records_do_not_pollute_map_root_catalog_comparison() -> None:
+     """Dependency evidence may share a library without being added to its map refs."""
+     report = check_mapping.MappingReport()
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+@@ -36,6 +36,7 @@
+     "mapper-completions",
+     "public-api-catalog",
+     "state-ownership-analysis",
++    "dependency-evidence-handoffs",
+     "dependency-graph",
+     "architecture-diagrams",
+     "consolidated-map",
+@@ -398,14 +399,25 @@
+     return node_id.replace("\\", "\\\\").replace('"', '\\"')
+ 
+ 
++def graph_display_label(node: dict) -> str:
++    """Label nodes by id and declared identity without displaying a fake commit."""
++    identity = node["identity"]
++    if identity["kind"] == "project":
++        return f"{node['node_id']} ({identity['library_id']})"
++    if identity["kind"] == "external_package":
++        return f"{node['node_id']} ({identity['package_id']})"
++    raise AssemblyError(f"unknown graph node identity: {identity['kind']}")
++
++
+ def mermaid_lines(graph: dict, layered: bool) -> list[str]:
+     """Emit graph IDs and directed edge IDs in deterministic order."""
+     lines = ["flowchart LR"]
+-    nodes = sorted(node["node_id"] for node in graph["nodes"])
++    nodes = sorted(graph["nodes"], key=lambda node: node["node_id"])
+     if layered:
+         lines.extend(layered_mermaid_nodes(graph))
+     else:
+-        lines.extend(f'  {node}["{mermaid_label(node)}"]' for node in nodes)
++        lines.extend(f'  {node["node_id"]}["{mermaid_label(graph_display_label(node))}"]'
++                     for node in nodes)
+     for edge in sorted(graph["edges"], key=lambda item: item["edge_id"]):
+         lines.append(f"  {edge['consumer']} -->|{edge['edge_id']}| {edge['provider']}")
+     return lines
+@@ -413,7 +425,7 @@
+ 
+ def layered_mermaid_nodes(graph: dict) -> list[str]:
+     """Group real graph nodes by the graph's declared layer lists."""
+-    known = {node["node_id"] for node in graph["nodes"]}
++    known = graph_nodes_by_id(graph)
+     lines: list[str] = []
+     assigned: set[str] = set()
+     for index, layer in enumerate(graph["layers"], start=1):
+@@ -421,11 +433,11 @@
+         for node in sorted(layer):
+             if node not in known or node in assigned:
+                 raise AssemblyError(f"invalid or duplicate layer node: {node}")
+-            lines.append(f'    {node}["{mermaid_label(node)}"]')
++            lines.append(f'    {node}["{mermaid_label(graph_display_label(known[node]))}"]')
+             assigned.add(node)
+         lines.append("  end")
+-    if assigned != known:
+-        raise AssemblyError(f"nodes absent from graph layers: {sorted(known - assigned)}")
++    if assigned != set(known):
++        raise AssemblyError(f"nodes absent from graph layers: {sorted(set(known) - assigned)}")
+     return lines
+ 
+ 
+@@ -433,13 +445,14 @@
+     """Render the same graph with deterministic Graphviz layout, not coordinates."""
+     lines = ["digraph mapping {", "  rankdir=LR;", '  node [shape=box,fontsize=10];',
+              '  edge [fontsize=8];']
+-    layers = graph["layers"] if layered else [sorted(n["node_id"] for n in graph["nodes"])]
++    nodes = graph_nodes_by_id(graph)
++    layers = graph["layers"] if layered else [sorted(nodes)]
+     for index, layer in enumerate(layers, start=1):
+         lines.append(f"  subgraph cluster_{index} {{")
+         if layered:
+             lines.append(f'    label="layer {index}";')
+         for node in sorted(layer):
+-            lines.append(f'    "{node}" [label="{mermaid_label(node)}"];')
++            lines.append(f'    "{node}" [label="{mermaid_label(graph_display_label(nodes[node]))}"];')
+         lines.append("  }")
+     for edge in sorted(graph["edges"], key=lambda item: item["edge_id"]):
+         lines.append(f'  "{edge["consumer"]}" -> "{edge["provider"]}" [tooltip="{edge["edge_id"]}"];')
+@@ -532,7 +545,8 @@
+     ordered = sorted(graph["nodes"], key=lambda n: (-(n["fan_in"] + n["fan_out"]), n["node_id"]))
+     for node in ordered:
+         refs = ", ".join(f"`{ref}`" for ref in node["evidence_refs"])
+-        lines.append(f"| `{node['node_id']}` | {node['fan_in']} | {node['fan_out']} | {refs} |")
++        label = mermaid_label(graph_display_label(node))
++        lines.append(f"| `{label}` | {node['fan_in']} | {node['fan_out']} | {refs} |")
+     return lines
+ 
+ 
+@@ -595,9 +609,10 @@
+         "As camadas acima são as listas do [grafo estruturado](../dependencias/dependency-graph.json); "
+         "as camadas locais de cada projeto estão na navegação por biblioteca. Não se fundem esses dois níveis.", "",
+         "## Fan-in/fan-out e acoplamento", "", *fan_table(graph), "",
+-        "A leitura de client↔provider, as 99 arestas e os 150 claims de acoplamento estão em "
+-        "[acoplamento.md](acoplamento.md). `pyitp` tem zero arestas no grafo, apesar de seu guia documentar o provider "
+-        "nanobind externo: essa ausência não é complementada por inferência nesta consolidação.", "",
++        f"A leitura de client↔provider e as {len(graph['edges'])} arestas evidenciadas estão em "
++        "[acoplamento.md](acoplamento.md), junto aos claims dos mapas. O escopo declarado do grafo cobre "
++        "imports estáticos identificados no código; `dynamic_complete=false` e `consumer_census=not-run` "
++        "não permitem inferir completude dinâmica ou uma ausência global de consumidores.", "",
+         "## Catálogos globais", "",
+         "A consolidação reúne as [public APIs](../apis/public-apis.json) e o [state ownership](../estado/state-ownership.json) "
+         "de todos os dez mapas, preservando os `evidence_refs`:", "", *catalog_summary(apis, states), "",
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+@@ -153,11 +153,23 @@
+ 
+ 
+ def graph_fixture() -> dict:
+-    """Create two nodes connected in the consumer-to-provider direction."""
++    """Create two project nodes connected in the consumer-to-provider direction."""
+     return {
++        "contract_version": "2",
++        "version": "v2",
++        "analysis_scope": {
++            "roots": ["consumer"], "artifacts": ["dependency-graph.json"],
++            "import_classes": ["import"], "dynamic_complete": False, "consumer_census": "not-run",
++        },
+         "nodes": [
+-            {"node_id": "consumer", "fan_in": 0, "fan_out": 1, "evidence_refs": []},
+-            {"node_id": "provider", "fan_in": 1, "fan_out": 0, "evidence_refs": []},
++            {"node_id": "consumer", "identity": {
++                "kind": "project", "project_id": "consumer", "library_id": "consumer",
++                "root_commit": "a" * 40,
++            }, "fan_in": 0, "fan_out": 1, "evidence_refs": []},
++            {"node_id": "provider", "identity": {
++                "kind": "project", "project_id": "provider", "library_id": "provider",
++                "root_commit": "b" * 40,
++            }, "fan_in": 1, "fan_out": 0, "evidence_refs": []},
+         ],
+         "edges": [{"edge_id": "consumer->provider:include:1", "consumer": "consumer",
+                    "provider": "provider", "kind": "include", "scope": "internal", "evidence_refs": []}],
+@@ -173,6 +185,20 @@
+     path.write_text(assembly.json_text(graph), encoding="utf-8")
+ 
+ 
++def test_external_display_label_uses_package_id_not_a_git_commit() -> None:
++    """Projection labels model an external package without inventing provenance."""
++    node = {
++        "node_id": "external:numpy",
++        "identity": {
++            "kind": "external_package", "package_id": "numpy",
++            "package_version": "unknown", "version_evidence": "unknown",
++        },
++    }
++
++    assert assembly.graph_display_label(node) == "external:numpy (numpy)"
++    assert "root_commit" not in assembly.mermaid_lines({**graph_fixture(), "nodes": [node]}, False)[1]
++
++
+ def test_generated_diagrams_have_exact_graph_ids_and_fresh_images(tmp_path: Path) -> None:
+     """Both source and SVG metadata match every graph identity."""
+     graph = graph_fixture()
+@@ -199,7 +225,7 @@
+     write_graph(tmp_path, graph)
+     assembly.build_diagrams(tmp_path, graph)
+     path = tmp_path / "diagramas" / "dependencias.mmd"
+-    text = path.read_text(encoding="utf-8").replace('  provider["provider"]\n', "")
++    text = path.read_text(encoding="utf-8").replace('  provider["provider (provider)"]\n', "")
+     path.write_text(text, encoding="utf-8")
+ 
+     errors = check_diagrams.measure(tmp_path, graph)

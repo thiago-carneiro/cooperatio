@@ -1,0 +1,58 @@
+{
+  "citation_magnitude": "85.71% of 7 citations resolved (6 verified, 1 failed); 0 unknown evidence references; 0 unreferenced structural claims; 2 failed claims; 0 missing guides",
+  "schema_magnitude": "0 invalid documents/relationships across 7 schema documents; 0 unknown fields",
+  "coverage_magnitude": "100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses",
+  "citation_by_library": {
+    "pyitp": {
+      "verified": 3
+    },
+    "tupi": {
+      "verified": 3,
+      "failed": 1,
+      "failed_claims": 2
+    }
+  },
+  "coverage": {
+    "eligible_total": 1,
+    "mapped_total": 1,
+    "declared_mapped_total": 1,
+    "owner_excluded_total": 0,
+    "valid_owner_excluded_total": 0,
+    "invalid_owner_excluded_total": 0,
+    "not_library_total": 1,
+    "pending_total": 0,
+    "accounted_total": 1,
+    "unexplained_total": 0,
+    "incomplete_package_total": 0,
+    "mapped_ids": [
+      "tupi"
+    ],
+    "pending_ids": [],
+    "mapping_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/domain-mutant-work/generated-reference-outside-head/fixture/mapping"
+  },
+  "manifest": {
+    "current": 0,
+    "stale": 0,
+    "pending": 0,
+    "stale_entries": [],
+    "pending_entries": [],
+    "false_current_mismatches": []
+  },
+  "finding_groups": [
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "count": 1
+    }
+  ],
+  "finding_examples": [
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "message": "evidence:tupi:api: cannot read fc30525a444f9dd385e93e9f855d6ae06e85eeff:Generated/api.c from 'tupi': Generated/api.c: not in HEAD"
+    }
+  ],
+  "findings_total": 1
+}

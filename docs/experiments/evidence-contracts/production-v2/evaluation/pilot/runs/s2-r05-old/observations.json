@@ -1,0 +1,128 @@
+{
+  "arm": "old",
+  "contract_version": "1",
+  "fixtures": [
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "coverage",
+      "flags": [],
+      "observed": {
+        "eligible_covered": 10,
+        "eligible_total": 10,
+        "unresolved_citations": 0
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "domain-mutants",
+      "flags": [],
+      "observed": {
+        "live_facility": "absent",
+        "mutants_captured": 0,
+        "mutants_escaped": 0,
+        "mutants_executed": 1
+      },
+      "pass": true,
+      "prediction": "P4",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "finalization",
+      "flags": [],
+      "observed": {
+        "iterations": 1,
+        "oscillation_exit_code": 0
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "handoff",
+      "flags": [],
+      "observed": {
+        "handoff_orphan_detected": false,
+        "valid_handoff_reconciled": true
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "mapper",
+      "flags": [],
+      "observed": {
+        "incomplete_mapper_blocked": false
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "nonhead",
+      "flags": [],
+      "observed": {
+        "non_head_reference_rejected": false
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "owner",
+      "flags": [],
+      "observed": {
+        "invalid_owner_exclusion_passed": true,
+        "zero_exclusion_control_passed": true
+      },
+      "pass": true,
+      "prediction": "P7",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "provenance",
+      "flags": [],
+      "observed": {
+        "combined_total": 2,
+        "head_working_separated": false
+      },
+      "pass": true,
+      "prediction": "P8",
+      "process_exit": 0
+    }
+  ],
+  "scenario": 2
+}

@@ -1,0 +1,15 @@
+canonical_utf8_bom_lf_fixtures=5
+canonical_non_utf8_raw=true
+policy_id_exact=true
+validator_adapter_raw_and_normalized=true
+validator_oserror_inputerror_contract=true
+A1-T05-before.log=verified
+A1-T05-focused.log=verified
+A1-T05-after.log=verified
+A1-T05-old-skill.log=verified
+A1-T05-self-test.log=verified
+enforcer_three_checked_zero=true
+diff_three_task_files_two_no_index=true
+a1_t06_untouched=true
+producer_review_absent=true
+checks_exit_code=0

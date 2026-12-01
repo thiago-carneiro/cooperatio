@@ -1,0 +1,39 @@
+verification=read-only process inspection; no process killed
+current_audit_pgid=620771
+residual_pilot_and_blind_processes:
+residual_count=0
+observed_completed_background_pids=594740,595569,607300
+pid_594740_alive=false
+pid_595569_alive=false
+pid_607300_alive=false
+--- top 30 process snapshot (verification only) ---
+    PID    PPID    PGID STAT                  STARTED COMMAND
+      1       0       1 Ss   Tue Nov 24 17:15:30 2026 /usr/lib/systemd/systemd --switched-root --system --deserialize 18
+      2       0       0 S    Tue Nov 24 17:15:30 2026 [kthreadd]
+      3       2       0 I<   Tue Nov 24 17:15:30 2026 [rcu_gp]
+      4       2       0 I<   Tue Nov 24 17:15:30 2026 [rcu_par_gp]
+      5       2       0 I<   Tue Nov 24 17:15:30 2026 [slub_flushwq]
+      7       2       0 I<   Tue Nov 24 17:15:30 2026 [kworker/0:0H-events_highpri]
+     11       2       0 I<   Tue Nov 24 17:15:30 2026 [mm_percpu_wq]
+     12       2       0 S    Tue Nov 24 17:15:30 2026 [rcu_tasks_rude_]
+     13       2       0 S    Tue Nov 24 17:15:30 2026 [rcu_tasks_trace]
+     14       2       0 S    Tue Nov 24 17:15:30 2026 [ksoftirqd/0]
+     15       2       0 I    Tue Nov 24 17:15:30 2026 [rcu_sched]
+     16       2       0 S    Tue Nov 24 17:15:30 2026 [migration/0]
+     17       2       0 S    Tue Nov 24 17:15:30 2026 [watchdog/0]
+     18       2       0 S    Tue Nov 24 17:15:30 2026 [cpuhp/0]
+     19       2       0 S    Tue Nov 24 17:15:30 2026 [cpuhp/1]
+     20       2       0 S    Tue Nov 24 17:15:30 2026 [watchdog/1]
+     21       2       0 S    Tue Nov 24 17:15:30 2026 [migration/1]
+     22       2       0 S    Tue Nov 24 17:15:30 2026 [ksoftirqd/1]
+     24       2       0 I<   Tue Nov 24 17:15:30 2026 [kworker/1:0H-events_highpri]
+     25       2       0 S    Tue Nov 24 17:15:30 2026 [cpuhp/2]
+     26       2       0 S    Tue Nov 24 17:15:30 2026 [watchdog/2]
+     27       2       0 S    Tue Nov 24 17:15:30 2026 [migration/2]
+     28       2       0 S    Tue Nov 24 17:15:30 2026 [ksoftirqd/2]
+     30       2       0 I<   Tue Nov 24 17:15:30 2026 [kworker/2:0H-events_highpri]
+     31       2       0 S    Tue Nov 24 17:15:30 2026 [cpuhp/3]
+     32       2       0 S    Tue Nov 24 17:15:30 2026 [watchdog/3]
+     33       2       0 S    Tue Nov 24 17:15:30 2026 [migration/3]
+     34       2       0 S    Tue Nov 24 17:15:30 2026 [ksoftirqd/3]
+     36       2       0 I<   Tue Nov 24 17:15:30 2026 [kworker/3:0H-events_highpri]

@@ -1,0 +1,6 @@
+0db3ddd8ff004ba994d7bc44e3dd2d7f0e92efcfbea481eaf9d8974c9a6ee983  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json
+dfe64dbd6905c6f4e5e7ef8cb2fc8ce2d6c51fba95a8fd86733478148948d2e5  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-manifest.json
+cb02e1977fc8a9a190913e7337d82b1c99baf954b81e430d4dd5e37e0c769487  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/snapshot-sha256.txt
+42522071f945b10b484c70c2c959694ab5ea4675bc860140104c68616ceab106  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/metrics.json
+b1f60dc426ebba42280295c8ec7792ec449d64e8f61a95ead01a96cfd0c36d8e  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json
+d14dc12325308818a03445e64ed3dfda5161bb836b0777b7a5c3bdd20d109cec  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T01-review.json

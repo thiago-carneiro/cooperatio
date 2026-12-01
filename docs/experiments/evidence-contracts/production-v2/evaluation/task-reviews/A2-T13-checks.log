@@ -1,0 +1,10 @@
+dependency-graph.schema.json: errors=[]
+evidence-handoff.schema.json: errors=[]
+semantic_errors= []
+result_matches= True
+edges= [('pyitp', 'external:itp-bindings'), ('pyitp', 'external:numpy')]
+citations= ['pyitp.py:28', 'pyitp.py:30', 'teste_pyitp.py:14']
+measurements= {'degree_mismatches': 0, 'external_package_nodes': 2, 'graph_edges': 2, 'invalid_nodes': 0, 'invalid_scopes': 0, 'project_nodes': 1, 'reversed_edges': 0, 'supported_edges': 2, 'unsupported_edges': 0}
+mapping_root_top_level= ['evaluation']
+
+exit_code=0

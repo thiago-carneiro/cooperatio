@@ -1,0 +1,11 @@
+frozen_hash_ok=evidence-report sha256=28b3574e18bafe16019a40244c15834cbbcf61d8985ed96b24814bac654ee96f
+frozen_hash_ok=public-api-catalog sha256=5d3cc4f62a368e3d8dc3456a1ee6a60d33fabf0984b01d0b57822ee9265bee14
+frozen_hash_ok=tupi-guide sha256=49a7291221b68f124f713a185ad0c3938d77ecd3e12cbd3efd307d008bf7a5c9
+frozen_hash_ok=tupi-map sha256=218c633726a069f6826c1856338fc0831b79d4daf7d6ccae417193051af040b5
+tupi_recomputed={'head': 258, 'working_delta': 2, 'total': 260}
+global_recomputed={'head': 1753, 'working_delta': 2, 'total': 1755}
+validation_errors=[]
+baseline_files_modified=0
+current_v2_totals_required=false
+
+exit_code=0

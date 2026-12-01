@@ -1,0 +1,38 @@
+[
+  {"name": "forbidden-word inserted", "document": "00-brief.md", "old": "## Non-negotiables", "new": "## Non-negotiables of the pipeline", "gate": "p-terms"},
+  {"name": "absolute-path inserted", "document": "00-brief.md", "old": "## Owner decisions", "new": "## Owner decisions (see /etc/brief.txt)", "gate": "p-anonymity"},
+  {"name": "html-comment inserted", "document": "00-brief.md", "old": "## Non-negotiables", "new": "## Non-negotiables <!-- hidden -->", "gate": "p-form"},
+  {"name": "unbacked-efficacy inserted", "document": "00-brief.md", "old": "- A validade do método neste alvo", "new": "- The method pays off. A validade do método neste alvo", "gate": "p-efficacy-mark"},
+  {"name": "brief-canon-link broken", "document": "00-brief.md", "old": "Canon: [02-canon.json](02-canon.json)", "new": "Canon: [02-canon.json](missing-canon.json)", "gate": "p-canon-link"},
+
+  {"name": "inventory-decides deleted", "document": "04-roles/inventory-cartographer.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+  {"name": "mapper-decides deleted", "document": "04-roles/library-mapper.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+  {"name": "dependency-decides deleted", "document": "04-roles/dependency-analyst.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+  {"name": "verifier-decides deleted", "document": "04-roles/evidence-verifier.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+  {"name": "integrator-decides deleted", "document": "04-roles/integrator.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+  {"name": "reviewer-decides deleted", "document": "04-roles/independent-reviewer.md", "old": "**Decides:**", "new": "**Also:**", "gate": "p-card"},
+
+  {"name": "inventory-canon broken", "document": "04-roles/inventory-cartographer.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+  {"name": "mapper-canon broken", "document": "04-roles/library-mapper.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+  {"name": "dependency-canon broken", "document": "04-roles/dependency-analyst.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+  {"name": "verifier-canon broken", "document": "04-roles/evidence-verifier.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+  {"name": "integrator-canon broken", "document": "04-roles/integrator.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+  {"name": "reviewer-canon broken", "document": "04-roles/independent-reviewer.md", "old": "Canon: [02-canon.json](../02-canon.json)", "new": "Canon: [02-canon.json](../missing-canon.json)", "gate": "p-canon-link"},
+
+  {"name": "inventory-html inserted", "document": "04-roles/inventory-cartographer.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+  {"name": "mapper-html inserted", "document": "04-roles/library-mapper.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+  {"name": "dependency-html inserted", "document": "04-roles/dependency-analyst.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+  {"name": "verifier-html inserted", "document": "04-roles/evidence-verifier.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+  {"name": "integrator-html inserted", "document": "04-roles/integrator.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+  {"name": "reviewer-html inserted", "document": "04-roles/independent-reviewer.md", "old": "**Notes it emits:**", "new": "**Notes it emits:** <!-- hidden -->", "gate": "p-form"},
+
+  {"name": "engine-forbidden-word inserted", "document": "09-engine/README.md", "old": "## Montagem incremental por hashes", "new": "## Montagem incremental por hashes without pipeline", "gate": "p-terms"},
+  {"name": "engine-html inserted", "document": "09-engine/README.md", "old": "## Montagem incremental por hashes", "new": "## Montagem incremental por hashes <!-- hidden -->", "gate": "p-form"},
+  {"name": "missing-command-path inserted", "document": "03-artifacts.json", "old": "\"command\": null", "new": "\"command\": \"python3 missing-control-script.py\"", "gate": "p-references"},
+  {"name": "gate-map-divergence inserted", "document": "06-gates.md", "old": "| `p-terms` | `cell-brief`,", "new": "| `p-terms` | `cell-cards`,", "gate": "p-references"},
+  {"name": "unjustified-limit inserted", "document": "06-gates.md", "old": "[brief] jargão canônico evita traduções caseiras e deriva entre todos os papéis participantes", "new": "short", "gate": "p-limit"},
+  {"name": "schema-version broken", "document": "05-contracts/acceptance-record.schema.json", "old": "\"contract_version\": \"1\"", "new": "\"contract_version\": \"2\"", "gate": "p-contract-shape"},
+  {"name": "artifact-ownership duplicated", "document": "03-artifacts.json", "old": "\"paths\": [\"05-contracts/*.schema.json\"]", "new": "\"paths\": [\"02-canon.json\"]", "gate": "p-declared"},
+  {"name": "rubric-changed after-freeze", "document": "07-rubric.md", "old": "Cada dimensão recebe score inteiro de 1 a 5", "new": "Cada dimensão recebe score arbitrário de 1 a 5", "gate": "p-frozen-rubric", "needs_rubric_hash": true},
+  {"name": "untracked-note-state inserted", "document": "state/notes-status.jsonl", "old": "", "new": "{\"ref\":\"notes:1\",\"status\":\"open\",\"summary\":\"State without a corresponding note.\"}\n", "gate": "p-notes", "needs_notes": true}
+]

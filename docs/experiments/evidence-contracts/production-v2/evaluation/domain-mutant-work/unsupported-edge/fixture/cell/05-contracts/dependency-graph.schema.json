@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dependency-graph.schema.json",
+  "contract_version": "2",
+  "title": "Directed dependency graph with discriminated project and package identities",
+  "description": "Grafo consumer → provider com escopo estático declarado; projetos têm identidade Git e pacotes externos nunca recebem root_commit inventado.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "analysis_scope", "nodes", "edges", "layers", "cycles"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["2"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "analysis_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roots", "artifacts", "import_classes", "dynamic_complete", "consumer_census"],
+      "properties": {
+        "roots": {"type": "array", "items": {"type": "string"}},
+        "artifacts": {"type": "array", "items": {"type": "string"}},
+        "import_classes": {"type": "array", "items": {"type": "string", "enum": ["import", "import-from"]}},
+        "dynamic_complete": {"type": "boolean", "enum": [false]},
+        "consumer_census": {"type": "string", "enum": ["not-run"]}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_id", "identity", "fan_in", "fan_out", "evidence_refs"],
+        "properties": {
+          "node_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "identity": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "project_id", "library_id", "root_commit"],
+                "properties": {
+                  "kind": {"type": "string", "enum": ["project"]},
+                  "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+                  "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+                  "root_commit": {"type": "string", "pattern": "^(?!0{40}$)[0-9a-f]{40}$"}
+                }
+              },
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "package_id", "package_version", "version_evidence"],
+                    "properties": {
+                      "kind": {"type": "string", "enum": ["external_package"]},
+                      "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
+                      "package_version": {"type": "string", "enum": ["unknown"]},
+                      "version_evidence": {"type": "string", "enum": ["unknown"]}
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "package_id", "package_version", "version_evidence"],
+                    "properties": {
+                      "kind": {"type": "string", "enum": ["external_package"]},
+                      "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
+                      "package_version": {"type": "string", "pattern": "^(?!unknown$).+$"},
+                      "version_evidence": {"type": "string", "pattern": "^evidence:[a-z0-9][a-z0-9_.:-]*$"}
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "fan_in": {"type": "integer", "minimum": 0},
+          "fan_out": {"type": "integer", "minimum": 0},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["edge_id", "consumer", "provider", "kind", "scope", "evidence_refs"],
+        "properties": {
+          "edge_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:>-]*$"},
+          "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "provider": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "kind": {"type": "string", "enum": ["include", "link", "symbol", "import"]},
+          "scope": {"type": "string", "enum": ["internal", "external"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "layers": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+    "cycles": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}
+  }
+}

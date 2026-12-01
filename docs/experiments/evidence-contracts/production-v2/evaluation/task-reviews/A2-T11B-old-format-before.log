@@ -1,0 +1,9 @@
+d-citation-resolution: contract_version=1 format_version=None keys=['contract_version', 'gate', 'inputs', 'limit', 'magnitude', 'result']
+d-schema-validation: contract_version=1 format_version=None keys=['contract_version', 'gate', 'inputs', 'limit', 'magnitude', 'result']
+d-coverage: contract_version=1 format_version=None keys=['contract_version', 'gate', 'inputs', 'limit', 'magnitude', 'result']
+inventory d-schema-validation: contract_version=1 format_version=None
+d-diagram-consistency: contract_version=1 format_version=None
+review_checker_present=False
+legacy_emitters_confirmed=5
+
+legacy_shape_probe_exit=0

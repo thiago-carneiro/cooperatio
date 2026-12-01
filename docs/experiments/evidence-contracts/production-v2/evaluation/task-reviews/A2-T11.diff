@@ -1,0 +1,553 @@
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/assembly-manifest.schema.json b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/assembly-manifest.schema.json
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/assembly-manifest.schema.json
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/assembly-manifest.schema.json
+@@ -1,15 +1,16 @@
+ {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "assembly-manifest.schema.json",
+-  "contract_version": "1",
++  "contract_version": "2",
+   "title": "Incremental assembly manifest",
+   "description": "Manifest hash da montagem; position_key é única por artefato e status stale/pending nunca pode ser apresentado como current.",
+   "type": "object",
+   "additionalProperties": false,
+-  "required": ["contract_version", "version", "topological_order", "entries"],
++  "required": ["contract_version", "version", "digest_policy", "topological_order", "entries"],
+   "properties": {
+-    "contract_version": {"type": "string", "enum": ["1"]},
++    "contract_version": {"type": "string", "enum": ["2"]},
+     "version": {"type": "string", "pattern": "^v[0-9]+$"},
++    "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]},
+     "topological_order": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}},
+     "entries": {
+       "type": "array",
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+@@ -81,7 +81,7 @@
+   },
+   {
+     "schema": "assembly-manifest.schema.json",
+-    "valid": {"contract_version": "1", "version": "v1", "topological_order": ["library-inventory", "assembly-manifest"], "entries": [{"artifact": "assembly-manifest", "path": "assembly-manifest.json", "position_key": "v1:assembly-manifest", "inputs": [{"path": "consolidado/index.md", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "output_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "status": "current"}]},
++    "valid": {"contract_version": "2", "version": "v1", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1", "topological_order": ["library-inventory", "assembly-manifest"], "entries": [{"artifact": "assembly-manifest", "path": "assembly-manifest.json", "position_key": "v1:assembly-manifest", "inputs": [{"path": "consolidado/index.md", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "output_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "status": "current"}]},
+     "invalid": {"contract_version": "1", "version": "v1", "topological_order": ["assembly-manifest", "assembly-manifest"], "entries": [{"artifact": "assembly manifest", "path": "/assembly-manifest.json", "position_key": "", "inputs": [], "output_sha256": "short", "status": "green"}]}
+   }
+ ]
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+@@ -18,6 +18,7 @@
+ from typing import Callable, Iterable
+ 
+ import check_inventory
++from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
+ 
+ CELL_ROOT = Path(__file__).resolve().parents[1]
+ DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
+@@ -262,8 +263,8 @@
+ 
+ 
+ def source_digest(data: bytes) -> str:
+-    """Hash normalized evidence source text, including legacy source comments."""
+-    return hashlib.sha256(decode_source(data).encode("utf-8")).hexdigest()
++    """Return the canonical identity of evidence source bytes."""
++    return content_digest_bytes(data)
+ 
+ 
+ def load_json(path: Path) -> tuple[dict | None, str]:
+@@ -1087,9 +1088,10 @@
+ def source_snapshot_payload(report: MappingReport) -> dict:
+     """Serialize source-level hashes that working-tree result hashes cannot replace."""
+     entries = [{"checkout": source.checkout, "revision": source.revision, "mode": source.mode,
+-                "path": source.relative_path, "sha256": source.sha256}
++                "path": source.relative_path, "sha256": source.sha256,
++                "digest_policy": CONTENT_IDENTITY_POLICY}
+                for source in sorted(report.snapshots.values(), key=lambda row: (row.checkout, row.relative_path))]
+-    return {"contract_version": "1", "sources": entries}
++    return {"contract_version": "2", "sources": entries}
+ 
+ 
+ def write_json(path: Path, payload: object) -> None:
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+@@ -10,6 +10,7 @@
+ 
+ import check_inventory
+ import check_mapping
++import content_identity
+ 
+ 
+ ROOT_COMMIT = "a" * 40
+@@ -139,6 +140,27 @@
+     )
+ 
+     assert check_mapping.validate_citation(record, source) == ""
++    assert check_mapping.source_digest(data) == content_identity.content_digest_bytes(data)
++
++
++def test_source_snapshots_declare_the_canonical_digest_policy() -> None:
++    """Every emitted source identity declares how its digest was measured."""
++    data = "// comentario \xe7\nexpected_symbol(value);\n".encode("latin-1")
++    source = check_mapping.SourceText(
++        check_mapping.decode_source(data), check_mapping.source_digest(data),
++        "head", "itp", "b" * 40, "Fontes/example.c",
++    )
++    report = check_mapping.MappingReport()
++    report.snapshots["itp:Fontes/example.c"] = source
++
++    payload = check_mapping.source_snapshot_payload(report)
++
++    assert payload["contract_version"] == "2"
++    assert payload["sources"] == [{
++        "checkout": "itp", "revision": "b" * 40, "mode": "head",
++        "path": "Fontes/example.c", "sha256": content_identity.content_digest_bytes(data),
++        "digest_policy": content_identity.CONTENT_IDENTITY_POLICY,
++    }]
+ 
+ 
+ def test_out_of_range_line_is_a_failed_citation() -> None:
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+@@ -6,16 +6,22 @@
+ import argparse
+ from collections import Counter
+ from copy import deepcopy
+-import hashlib
+ import html
+ import json
+ import os
+ from pathlib import Path
+ import re
+ import subprocess
++import sys
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++VALIDATOR_ROOT = CELL_ROOT / "08-validator"
++if str(VALIDATOR_ROOT) not in sys.path:
++    sys.path.insert(0, str(VALIDATOR_ROOT))
++
+ import check_diagrams
+-
+-CELL_ROOT = Path(__file__).resolve().parents[1]
++from content_identity import CONTENT_IDENTITY_POLICY, content_digest
++
+ DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
+ CANON_PATH = CELL_ROOT / "02-canon.json"
+ MANDATORY_GUIDE_SECTIONS = (
+@@ -80,14 +86,8 @@
+ 
+ 
+ def file_sha256(path: Path) -> str:
+-    """Use the validator policy: normalized UTF-8 text or raw non-UTF-8 bytes."""
+-    data = path.read_bytes()
+-    try:
+-        text = data.decode("utf-8-sig")
+-    except UnicodeDecodeError:
+-        return hashlib.sha256(data).hexdigest()
+-    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+-    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
++    """Return the canonical content identity of one measured file."""
++    return content_digest(path)
+ 
+ 
+ def json_text(payload: object) -> str:
+@@ -819,8 +819,9 @@
+     """Write the deterministic manifest after all integration-owned outputs exist."""
+     definitions = artifact_definitions()
+     payload = {
+-        "contract_version": "1",
++        "contract_version": "2",
+         "version": "v2",
++        "digest_policy": CONTENT_IDENTITY_POLICY,
+         "topological_order": list(PRODUCTION_ORDER),
+         "entries": manifest_entries(mapping_root, definitions),
+     }
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+@@ -274,3 +274,23 @@
+     legacy = tmp_path / "legacy.c"
+     legacy.write_bytes(b"// comentario \xe1\n")
+     assert assembly.file_sha256(legacy) == hashlib.sha256(legacy.read_bytes()).hexdigest()
++
++
++def test_manifest_declares_canonical_identity_policy(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """The v2 manifest and its closed schema name the digest policy explicitly."""
++    monkeypatch.setattr(assembly, "artifact_definitions", lambda: {})
++    monkeypatch.setattr(assembly, "manifest_entries", lambda _root, _definitions: [])
++
++    assert assembly.build_manifest(tmp_path)
++
++    payload = json.loads((tmp_path / "assembly-manifest.json").read_text(encoding="utf-8"))
++    schema = json.loads(
++        (assembly.CELL_ROOT / "05-contracts/assembly-manifest.schema.json").read_text(encoding="utf-8")
++    )
++    assert payload["contract_version"] == "2"
++    assert payload["digest_policy"] == "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    assert schema["contract_version"] == "2"
++    assert "digest_policy" in schema["required"]
++    assert schema["properties"]["digest_policy"]["enum"] == [payload["digest_policy"]]
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py
+@@ -26,10 +26,10 @@
+     "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/"
+     "baseline-v1/cell/08-validator/check_mapping.py"
+ )
+-DEFAULT_VALIDATOR_ROOT = Path(
+-    "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator"
+-)
+-DEFAULT_OUTPUT = EVALUATION_ROOT / "baseline/digest-corpus-a1.json"
++CELL_ROOT = (EVALUATION_ROOT.parents[2] / "production-cell-mapeamento-v2").resolve()
++DEFAULT_VALIDATOR_ROOT = CELL_ROOT / "08-validator"
++DEFAULT_ENGINE_ROOT = CELL_ROOT / "09-engine"
++DEFAULT_OUTPUT = EVALUATION_ROOT / "baseline/digest-corpus-a2.json"
+ DEFAULT_WORK_ROOT = Path("/tgdesenv/src/proj0/u4w7/home2/tmp")
+ 
+ 
+@@ -88,20 +88,39 @@
+         sys.path.remove(str(path.parent))
+ 
+ 
+-def load_current_policies(validator_root: Path) -> tuple[Callable, Callable, str]:
+-    """Load the canonical policy and its real validator adapter."""
++def load_current_consumers(validator_root: Path, engine_root: Path) -> dict:
++    """Load all three real v2 adapters and their shared canonical module."""
++    sys.path.insert(0, str(engine_root))
+     sys.path.insert(0, str(validator_root))
+     try:
++        import assembly
++        import check_mapping
+         import content_identity
+         import validator
+ 
+-        return (
+-            content_identity.content_digest_bytes,
+-            validator.content_digest,
+-            content_identity.CONTENT_IDENTITY_POLICY,
+-        )
++        modules = {
++            "canonical": content_identity,
++            "mapping": check_mapping,
++            "validator": validator,
++            "assembly": assembly,
++        }
++        return {
++            "new_digest": content_identity.content_digest_bytes,
++            "mapping_adapter": check_mapping.source_digest,
++            "validator_adapter": validator.content_digest,
++            "assembly_adapter": assembly.file_sha256,
++            "policy_id": content_identity.CONTENT_IDENTITY_POLICY,
++            "shared": (
++                check_mapping.content_digest_bytes is content_identity.content_digest_bytes
++                and assembly.content_digest is content_identity.content_digest
++            ),
++            "module_paths": {
++                name: str(Path(module.__file__).resolve()) for name, module in modules.items()
++            },
++        }
+     finally:
+         sys.path.remove(str(validator_root))
++        sys.path.remove(str(engine_root))
+ 
+ 
+ def read_records(sources: list[dict], tree_root: Path, external_root: Path) -> list[dict]:
+@@ -117,15 +136,17 @@
+     return records
+ 
+ 
+-def attach_validator_digests(records: list[dict], adapter: Callable, work_root: Path) -> None:
+-    """Run the real Path adapter on the same bytes used by the canonical policy."""
+-    with tempfile.TemporaryDirectory(prefix="a1-t06-adapter-", dir=work_root) as temp_dir:
++def attach_consumer_digests(records: list[dict], adapters: dict[str, Callable], work_root: Path) -> None:
++    """Run all real Path and bytes adapters on the same original source bytes."""
++    with tempfile.TemporaryDirectory(prefix="a2-t11-adapters-", dir=work_root) as temp_dir:
+         fixture = Path(temp_dir) / "source.bytes"
+         for record in records:
+             if "data" not in record:
+                 continue
+             fixture.write_bytes(record["data"])
+-            record["validator_digest"] = adapter(fixture)
++            record["mapping_digest"] = adapters["mapping"](record["data"])
++            record["validator_digest"] = adapters["validator"](fixture)
++            record["assembly_digest"] = adapters["assembly"](fixture)
+ 
+ 
+ def measure_source(record: dict, old_digest: Callable, new_digest: Callable) -> dict:
+@@ -143,7 +164,9 @@
+         "sha256": record["sha256"],
+         "old_policy_digest": old_digest(data),
+         "canonical_digest": new_digest(data),
++        "mapping_digest": record["mapping_digest"],
+         "validator_digest": record["validator_digest"],
++        "assembly_digest": record["assembly_digest"],
+         "non_utf8": non_utf8,
+     }
+ 
+@@ -161,6 +184,14 @@
+         "old_policy_divergence_paths": [],
+         "old_policy_divergence_records": [],
+         "canonical_validator_divergence_records": [],
++        "mapping_policy_divergence_records": [],
++        "assembly_policy_divergence_records": [],
++        "three_consumer_divergence_records": [],
++        "mapping_policy_divergences": 0,
++        "assembly_policy_divergences": 0,
++        "three_consumer_divergences": 0,
++        "three_consumer_agreements": 0,
++        "historical_snapshot_changes": 0,
+         "changed_snapshot_identities": [],
+         "changed_snapshot_records": [],
+         "stored_source_digest_mismatches": [],
+@@ -181,6 +212,16 @@
+         summary["old_policy_divergence_paths"].append(source_label(measurement))
+     if measurement["canonical_digest"] != measurement["validator_digest"]:
+         summary["canonical_validator_divergence_records"].append(measurement)
++    if measurement["canonical_digest"] != measurement["mapping_digest"]:
++        summary["mapping_policy_divergence_records"].append(measurement)
++    if measurement["canonical_digest"] != measurement["assembly_digest"]:
++        summary["assembly_policy_divergence_records"].append(measurement)
++    digests = {
++        measurement["canonical_digest"], measurement["mapping_digest"],
++        measurement["validator_digest"], measurement["assembly_digest"],
++    }
++    if len(digests) > 1:
++        summary["three_consumer_divergence_records"].append(measurement)
+     if measurement["canonical_digest"] != measurement["sha256"]:
+         summary["changed_snapshot_identities"].append(source_identity(measurement))
+         summary["changed_snapshot_records"].append(measurement)
+@@ -191,7 +232,7 @@
+     old_digest: Callable[[bytes], str],
+     new_digest: Callable[[bytes], str],
+ ) -> dict:
+-    """Compare the old defect and current canonical/validator convergence."""
++    """Compare the old defect with all three current real consumers."""
+     summary = empty_summary(len(records))
+     for record in records:
+         if "error" in record:
+@@ -203,6 +244,12 @@
+     canonical_divergences = len(summary["canonical_validator_divergence_records"])
+     summary["canonical_validator_divergences"] = canonical_divergences
+     summary["canonical_validator_agreements"] = summary["read_total"] - canonical_divergences
++    summary["mapping_policy_divergences"] = len(summary["mapping_policy_divergence_records"])
++    summary["assembly_policy_divergences"] = len(summary["assembly_policy_divergence_records"])
++    three_divergences = len(summary["three_consumer_divergence_records"])
++    summary["three_consumer_divergences"] = three_divergences
++    summary["three_consumer_agreements"] = summary["read_total"] - three_divergences
++    summary["historical_snapshot_changes"] = len(summary["changed_snapshot_records"])
+     return summary
+ 
+ 
+@@ -234,6 +281,8 @@
+         ]
+         and not summary["missing_old_policy_divergences"],
+         "canonical/validator divergence": summary["canonical_validator_divergences"] == 0,
++        "three-consumer divergence": summary["three_consumer_divergences"] == 0,
++        "consumers do not import one content_identity module": summary["shared_content_identity"],
+         "unexpected or missing canonical snapshot identity": not summary[
+             "unexpected_changed_snapshot_identities"
+         ]
+@@ -259,11 +308,18 @@
+     historical = json.loads(arguments.historical.read_text(encoding="utf-8"))
+     records = read_records(sources, arguments.tree_root, arguments.external_checkout_root)
+     old_digest = load_old_policy(arguments.old_mapping)
+-    new_digest, validator_adapter, policy_id = load_current_policies(arguments.validator_root)
+-    attach_validator_digests(records, validator_adapter, arguments.work_root)
+-    summary = corpus_summary(records, old_digest, new_digest)
++    consumers = load_current_consumers(arguments.validator_root, arguments.engine_root)
++    adapters = {
++        "mapping": consumers["mapping_adapter"],
++        "validator": consumers["validator_adapter"],
++        "assembly": consumers["assembly_adapter"],
++    }
++    attach_consumer_digests(records, adapters, arguments.work_root)
++    summary = corpus_summary(records, old_digest, consumers["new_digest"])
+     add_historical_comparison(summary, historical)
+-    summary["content_identity_policy"] = policy_id
++    summary["content_identity_policy"] = consumers["policy_id"]
++    summary["shared_content_identity"] = consumers["shared"]
++    summary["consumer_module_paths"] = consumers["module_paths"]
+     summary["head_read_policy"] = "git-show-only"
+     summary["old_mapping_policy_path"] = str(arguments.old_mapping)
+     summary["snapshots_path"] = str(arguments.snapshots)
+@@ -283,6 +339,13 @@
+         "old_policy_divergence_paths",
+         "canonical_validator_divergences",
+         "canonical_validator_agreements",
++        "mapping_policy_divergences",
++        "assembly_policy_divergences",
++        "three_consumer_divergences",
++        "three_consumer_agreements",
++        "historical_snapshot_changes",
++        "content_identity_policy",
++        "shared_content_identity",
+         "unexpected_changed_snapshot_identities",
+         "missing_changed_snapshot_identities",
+         "stored_source_digest_mismatches",
+@@ -299,6 +362,7 @@
+     parser.add_argument("--historical", type=Path, default=DEFAULT_HISTORICAL)
+     parser.add_argument("--old-mapping", type=Path, default=DEFAULT_OLD_MAPPING)
+     parser.add_argument("--validator-root", type=Path, default=DEFAULT_VALIDATOR_ROOT)
++    parser.add_argument("--engine-root", type=Path, default=DEFAULT_ENGINE_ROOT)
+     parser.add_argument("--tree-root", type=Path, required=True)
+     parser.add_argument("--external-checkout-root", type=Path, required=True)
+     parser.add_argument("--work-root", type=Path, default=DEFAULT_WORK_ROOT)
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py
+--- a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py
+@@ -6,12 +6,17 @@
+ import json
+ import subprocess
+ import sys
++import tempfile
+ from pathlib import Path
+ 
+ import pytest
+ 
+ EVALUATION_ROOT = Path(__file__).resolve().parent
+-RESULT_PATH = EVALUATION_ROOT / "baseline/digest-corpus-a1.json"
++RESULT_PATH = EVALUATION_ROOT / "baseline/digest-corpus-a2.json"
++A1_RESULT_PATH = EVALUATION_ROOT / "baseline/digest-corpus-a1.json"
++CELL_ROOT = (
++    EVALUATION_ROOT.parents[2] / "production-cell-mapeamento-v2"
++).resolve()
+ SNAPSHOTS_PATH = Path(
+     "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/"
+     "baseline-v1/map/evidencias/source-snapshots.json"
+@@ -115,6 +120,96 @@
+     assert divergences == EXPECTED_OLD_PATHS
+ 
+ 
++def load_real_v2_consumers():
++    """Import the three distributed v2 consumers and their one policy module."""
++    validator_root = CELL_ROOT / "08-validator"
++    engine_root = CELL_ROOT / "09-engine"
++    sys.path.insert(0, str(engine_root))
++    sys.path.insert(0, str(validator_root))
++    try:
++        import assembly
++        import check_mapping
++        import content_identity
++        import validator
++
++        return content_identity, check_mapping, validator, assembly
++    finally:
++        sys.path.remove(str(validator_root))
++        sys.path.remove(str(engine_root))
++
++
++def measure_real_consumers(records: list[dict], old_digest, consumers, work_root: Path) -> list[dict]:
++    """Measure every consumer against exactly the same original snapshot bytes."""
++    canonical, mapping, validator_adapter, engine = consumers
++    measurements = []
++    with tempfile.TemporaryDirectory(prefix="a2-t11-red-", dir=work_root) as temp_dir:
++        fixture = Path(temp_dir) / "source.bytes"
++        for record in records:
++            data = record["data"]
++            fixture.write_bytes(data)
++            measurements.append({
++                **{key: record[key] for key in ("checkout", "revision", "mode", "path")},
++                "sha256": record["sha256"],
++                "old": old_digest(data),
++                "canonical": canonical.content_digest_bytes(data),
++                "mapping": mapping.source_digest(data),
++                "validator": validator_adapter.content_digest(fixture),
++                "assembly": engine.file_sha256(fixture),
++                "non_utf8": _is_non_utf8(data),
++            })
++    return measurements
++
++
++def _is_non_utf8(data: bytes) -> bool:
++    """Classify bytes under the canonical policy without decoding a fallback."""
++    try:
++        data.decode("utf-8-sig")
++    except UnicodeDecodeError:
++        return True
++    return False
++
++
++def test_three_real_consumers_converge_on_all_sources() -> None:
++    """The real mapping, validator and engine share identity on the whole corpus."""
++    import digest_corpus_probe as probe
++
++    consumers = load_real_v2_consumers()
++    canonical, mapping, _validator_adapter, engine = consumers
++    sources = json.loads(SNAPSHOTS_PATH.read_text(encoding="utf-8"))["sources"]
++    records = probe.read_records(sources, TREE_ROOT, EXTERNAL_ROOT)
++    old_digest = probe.load_old_policy(OLD_MAPPING_PATH)
++    measurements = measure_real_consumers(records, old_digest, consumers, probe.DEFAULT_WORK_ROOT)
++    old_paths = [source_label(row) for row in measurements if row["old"] != row["canonical"]]
++    new_paths = [
++        source_label(row) for row in measurements
++        if len({row["canonical"], row["mapping"], row["validator"], row["assembly"]}) > 1
++    ]
++    historical_changes = [row for row in measurements if row["canonical"] != row["sha256"]]
++    shared_imports = (
++        getattr(mapping, "content_digest_bytes", None) is canonical.content_digest_bytes
++        and getattr(engine, "content_digest", None) is canonical.content_digest
++    )
++    previous = json.loads(A1_RESULT_PATH.read_text(encoding="utf-8"))["sources"]
++    previous_by_identity = {
++        tuple(row[key] for key in ("checkout", "revision", "mode", "path")): row
++        for row in previous
++    }
++    old_identity_mismatches = [
++        source_label(row) for row in measurements
++        if row["sha256"] != previous_by_identity[
++            tuple(row[key] for key in ("checkout", "revision", "mode", "path"))
++        ]["sha256"]
++    ]
++    print(f"three_way_divergences={len(new_paths)}/{len(measurements)}")
++    print(f"mapping_shared_imports={shared_imports}")
++    assert len(records) == len(measurements) == 370
++    assert sum(row["non_utf8"] for row in measurements) == 8
++    assert old_paths == EXPECTED_OLD_PATHS
++    assert len(historical_changes) == 8
++    assert old_identity_mismatches == []
++    assert (new_paths, shared_imports) == ([], True)
++
++
+ def test_real_corpus_has_8_old_divergences_and_370_canonical_agreements() -> None:
+     summary = json.loads(RESULT_PATH.read_text(encoding="utf-8"))
+     assert summary["recorded_total"] == summary["read_total"] == 370
+@@ -123,6 +218,21 @@
+     assert summary["old_policy_divergence_paths"] == EXPECTED_OLD_PATHS
+     assert summary["canonical_validator_agreements"] == 370
+     assert summary["canonical_validator_divergences"] == 0
++    assert summary["mapping_policy_divergences"] == 0
++    assert summary["assembly_policy_divergences"] == 0
++    assert summary["three_consumer_agreements"] == 370
++    assert summary["three_consumer_divergences"] == 0
++    assert summary["historical_snapshot_changes"] == 8
++    assert summary["content_identity_policy"] == "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    assert summary["shared_content_identity"] is True
++    assert Path(summary["consumer_module_paths"]["canonical"]) == (
++        CELL_ROOT / "08-validator/content_identity.py"
++    )
++    previous = json.loads(A1_RESULT_PATH.read_text(encoding="utf-8"))
++    identity_keys = ("checkout", "revision", "mode", "path", "sha256")
++    assert [
++        tuple(row[key] for key in identity_keys) for row in summary["sources"]
++    ] == [tuple(row[key] for key in identity_keys) for row in previous["sources"]]
+     assert set(summary["unexpected_changed_snapshot_identities"]) == set()
+     assert summary["missing_changed_snapshot_identities"] == []
+     assert summary["stored_source_digest_mismatches"] == []
+@@ -142,10 +252,13 @@
+         "sha256": old_digest(invalid_utf8),
+         "data": invalid_utf8,
+         "validator_digest": canonical_digest(invalid_utf8),
++        "mapping_digest": canonical_digest(invalid_utf8),
++        "assembly_digest": canonical_digest(invalid_utf8),
+     }
+     summary = probe.corpus_summary([source], old_digest, canonical_digest)
+     assert summary["old_policy_divergences"] == 1
+     assert summary["canonical_validator_divergences"] == 0
++    assert summary["three_consumer_divergences"] == 0
+     assert summary["non_utf8_total"] == 1
+     assert summary["sources"][0]["canonical_digest"] != source["sha256"]
+ 

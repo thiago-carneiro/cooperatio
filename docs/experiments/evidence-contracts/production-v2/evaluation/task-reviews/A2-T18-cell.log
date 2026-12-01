@@ -1,0 +1,117 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting 08-validator/test_api_provenance.py _____________
+import file mismatch:
+imported module 'test_api_provenance' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_api_provenance.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+____________ ERROR collecting 08-validator/test_check_inventory.py _____________
+import file mismatch:
+imported module 'test_check_inventory' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_check_inventory.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_inventory.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+______________ ERROR collecting 08-validator/test_check_mapper.py ______________
+import file mismatch:
+imported module 'test_check_mapper' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapper.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_____________ ERROR collecting 08-validator/test_check_mapping.py ______________
+import file mismatch:
+imported module 'test_check_mapping' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapping.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________ ERROR collecting 08-validator/test_check_review_findings.py __________
+import file mismatch:
+imported module 'test_check_review_findings' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_check_review_findings.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_review_findings.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_______________ ERROR collecting 08-validator/test_contracts.py ________________
+import file mismatch:
+imported module 'test_contracts' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_contracts.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+__________ ERROR collecting 08-validator/test_dependency_contracts.py __________
+import file mismatch:
+imported module 'test_dependency_contracts' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_dependency_contracts.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_dependency_contracts.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________ ERROR collecting 08-validator/test_domain_result_emission.py _________
+import file mismatch:
+imported module 'test_domain_result_emission' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_domain_result_emission.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_domain_result_emission.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+____________ ERROR collecting 08-validator/test_evidence_handoff.py ____________
+import file mismatch:
+imported module 'test_evidence_handoff' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_evidence_handoff.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_evidence_handoff.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_____________ ERROR collecting 08-validator/test_owner_coverage.py _____________
+import file mismatch:
+imported module 'test_owner_coverage' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_owner_coverage.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+___________ ERROR collecting 08-validator/test_sensitivity_notes.py ____________
+import file mismatch:
+imported module 'test_sensitivity_notes' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/08-validator/test_sensitivity_notes.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_sensitivity_notes.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________________ ERROR collecting 09-engine/test_assembly.py __________________
+import file mismatch:
+imported module 'test_assembly' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/09-engine/test_assembly.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+______________ ERROR collecting 09-engine/test_check_diagrams.py _______________
+import file mismatch:
+imported module 'test_check_diagrams' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/09-engine/test_check_diagrams.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_check_diagrams.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________________ ERROR collecting 09-engine/test_finalize.py __________________
+import file mismatch:
+imported module 'test_finalize' has this __file__ attribute:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/cell/09-engine/test_finalize.py
+which is not the same as the test file we want to collect:
+  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_finalize.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+=========================== short test summary info ============================
+ERROR 08-validator/test_api_provenance.py
+ERROR 08-validator/test_check_inventory.py
+ERROR 08-validator/test_check_mapper.py
+ERROR 08-validator/test_check_mapping.py
+ERROR 08-validator/test_check_review_findings.py
+ERROR 08-validator/test_contracts.py
+ERROR 08-validator/test_dependency_contracts.py
+ERROR 08-validator/test_domain_result_emission.py
+ERROR 08-validator/test_evidence_handoff.py
+ERROR 08-validator/test_owner_coverage.py
+ERROR 08-validator/test_sensitivity_notes.py
+ERROR 09-engine/test_assembly.py
+ERROR 09-engine/test_check_diagrams.py
+ERROR 09-engine/test_finalize.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 14 errors during collection !!!!!!!!!!!!!!!!!!!
+14 errors in 1.37s

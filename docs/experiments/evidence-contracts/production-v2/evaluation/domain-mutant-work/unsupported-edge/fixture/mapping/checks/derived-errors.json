@@ -1,0 +1,11 @@
+{
+  "dependency": [
+    "unsupported: record evidence:dependency:pyitp:pyitp.py:2:numpy: graph consumer pyitp->external:numpy:import does not reference it",
+    "unsupported: pyitp->external:numpy:import has no evidence_refs",
+    "unsupported: unreferenced import evidence evidence:dependency:pyitp:pyitp.py:2:numpy"
+  ],
+  "diagram": [
+    "camadas: SVG is stale or has divergent graph metadata",
+    "dependencias: SVG is stale or has divergent graph metadata"
+  ]
+}

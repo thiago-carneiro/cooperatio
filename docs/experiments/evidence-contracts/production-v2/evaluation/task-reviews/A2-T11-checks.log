@@ -1,0 +1,9 @@
+resolve: recorded=370 read=370 non_utf8=8 old=8 new=0 historical_changes=8
+identity: old_sha256_preserved=true old_policy_digests_preserved=true shared_module=true
+frozen: v1_files=118 unchanged=true old_skill_files=44 unchanged=true
+frozen: A1_and_inputs_sha256_before_after_equal=true map_v2_children=evaluation_only
+cell: files=62 manifest_contract=2 digest_policy=cooperatio-sha256-utf8-sig-lf-or-raw-v1
+checks_exit=0
+exit_code=0
+validator_missing_path=InputError message=could not read a2-t11-definitely-missing-source: No such file or directory
+input_error_probe_exit_code=0

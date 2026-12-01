@@ -1,0 +1,505 @@
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/finalization.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/finalization.py
+new file mode 100644
+index 0000000..524c68d
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/finalization.py
+@@ -0,0 +1,109 @@
++"""Run full producer/validator cycles until a repeated, write-free state."""
++
++from __future__ import annotations
++
++import copy
++from dataclasses import dataclass
++from typing import Callable
++
++DEFAULT_MAX_ITERATIONS = 3
++FINGERPRINT_KEYS = frozenset(("domain_results", "manifest", "report", "exit_code"))
++DIMENSION_KEYS = frozenset(("existence", "freshness", "promotion", "measurement"))
++TOOL_FAILURE_EXIT = 2
++
++
++class FinalizationError(ValueError):
++    """Raised when the iteration bound or reporting adapter is invalid."""
++
++
++@dataclass(frozen=True)
++class FinalizationResult:
++    """Complete finalization history, including the adapter's separate states."""
++
++    max_iterations: int
++    cycles: list[dict[str, object]]
++    converged: bool
++    reason: str
++    exit_code: int
++    final_fingerprint: dict[str, str]
++    dimensions: dict[str, dict[str, str]] | None = None
++
++
++def validate_max_iterations(max_iterations: int) -> None:
++    """Reject an unusable bound before any producer can mutate state."""
++    if isinstance(max_iterations, bool) or not isinstance(max_iterations, int):
++        raise FinalizationError("max_iterations must be a positive integer")
++    if max_iterations < 1:
++        raise FinalizationError("max_iterations must be a positive integer")
++
++
++def validated_fingerprint(value: dict[str, str]) -> dict[str, str]:
++    """Require all four components so exits and content cannot diverge unseen."""
++    if not isinstance(value, dict) or set(value) != FINGERPRINT_KEYS:
++        raise FinalizationError("fingerprint must contain exactly its four components")
++    if not all(isinstance(component, str) for component in value.values()):
++        raise FinalizationError("every fingerprint component must be a string")
++    return dict(value)
++
++
++def run_cycle(rebuild_domains: Callable[[], bool], refresh_manifest: Callable[[], bool],
++              run_validator: Callable[[], int], fingerprint: Callable[[int], dict[str, str]],
++              iteration: int) -> tuple[dict[str, object], dict[str, str]]:
++    """Rebuild domains before the manifest, then fully revalidate and hash."""
++    domain_wrote = rebuild_domains()
++    manifest_wrote = refresh_manifest()
++    validator_exit = run_validator()
++    current = validated_fingerprint(fingerprint(validator_exit))
++    cycle = {"iteration": iteration, "domain_wrote": domain_wrote,
++             "manifest_wrote": manifest_wrote, "validator_exit": validator_exit,
++             "fingerprint": current}
++    return cycle, current
++
++
++def build_result(max_iterations: int, cycles: list[dict[str, object]], converged: bool,
++                 reason: str, exit_code: int) -> FinalizationResult:
++    """Return the actual last cycle; never select an earlier best attempt."""
++    return FinalizationResult(max_iterations, cycles, converged, reason, exit_code,
++                              dict(cycles[-1]["fingerprint"]))
++
++
++def run_finalization(rebuild_domains: Callable[[], bool], refresh_manifest: Callable[[], bool],
++                     run_validator: Callable[[], int],
++                     fingerprint: Callable[[int], dict[str, str]],
++                     max_iterations: int = DEFAULT_MAX_ITERATIONS) -> FinalizationResult:
++    """Repeat only writes or changed fingerprints, with deterministic failures."""
++    validate_max_iterations(max_iterations)
++    cycles: list[dict[str, object]] = []
++    seen = set()
++    previous: dict[str, str] | None = None
++    for iteration in range(1, max_iterations + 1):
++        cycle, current = run_cycle(rebuild_domains, refresh_manifest, run_validator,
++                                   fingerprint, iteration)
++        cycles.append(cycle)
++        quiet = not cycle["domain_wrote"] and not cycle["manifest_wrote"]
++        if current == previous and quiet:
++            return build_result(max_iterations, cycles, True, "converged", cycle["validator_exit"])
++        identity = tuple(sorted(current.items()))
++        if current != previous and identity in seen:
++            return build_result(max_iterations, cycles, False, "oscillation", TOOL_FAILURE_EXIT)
++        seen.add(identity)
++        previous = current
++    return build_result(max_iterations, cycles, False, "iteration-limit", TOOL_FAILURE_EXIT)
++
++
++def validated_dimensions(dimensions: dict[str, dict[str, str]] | None) -> dict:
++    """Keep existence, freshness, promotion and measurement independent."""
++    if not isinstance(dimensions, dict) or set(dimensions) != DIMENSION_KEYS:
++        raise FinalizationError("dimensions must contain exactly the four audit dimensions")
++    if not all(isinstance(states, dict) for states in dimensions.values()):
++        raise FinalizationError("every dimensions entry must be an object")
++    return copy.deepcopy(dimensions)
++
++
++def finalization_record(result: FinalizationResult) -> dict:
++    """Serialize every attempt and the final state without claiming acceptance."""
++    dimensions = validated_dimensions(result.dimensions)
++    return {"contract_version": "1", "max_iterations": result.max_iterations,
++            "cycles": copy.deepcopy(result.cycles), "converged": result.converged,
++            "reason": result.reason, "exit_code": result.exit_code,
++            "final_fingerprint": dict(result.final_fingerprint), "dimensions": dimensions}
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_finalization.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_finalization.py
+new file mode 100644
+index 0000000..33a6708
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_finalization.py
+@@ -0,0 +1,206 @@
++"""Behavior and closed-contract tests for bounded finalization."""
++
++from __future__ import annotations
++
++import copy
++import dataclasses
++import json
++from pathlib import Path
++
++import jsonschema
++import pytest
++
++import finalization as fz
++import validator
++
++SCHEMA_PATH = Path(__file__).parents[1] / "05-contracts" / "finalization.schema.json"
++
++
++class FinalizationHarness:
++    """Small deterministic producer/validator state machine."""
++
++    def __init__(self, tokens: list[str], domain_writes: list[bool] | None = None,
++                 manifest_writes: list[bool] | None = None,
++                 exit_codes: list[int] | None = None) -> None:
++        self.tokens = tokens
++        self.domain_writes = domain_writes or [False] * len(tokens)
++        self.manifest_writes = manifest_writes or [False] * len(tokens)
++        self.exit_codes = exit_codes or [0] * len(tokens)
++        self.events: list[str] = []
++        self.freshness_history = ["stale"]
++        self.freshness = "stale"
++
++    def _position(self) -> int:
++        return len(self.events) // 4
++
++    def rebuild_domains(self) -> bool:
++        position = self._position()
++        self.events.append("domains")
++        return self.domain_writes[position]
++
++    def refresh_manifest(self) -> bool:
++        position = self._position()
++        self.events.append("manifest")
++        self.freshness = "current"
++        self.freshness_history.append("current")
++        return self.manifest_writes[position]
++
++    def run_validator(self) -> int:
++        position = self._position()
++        self.events.append("validator")
++        return self.exit_codes[position]
++
++    def fingerprint(self, exit_code: int) -> dict[str, str]:
++        position = self._position()
++        self.events.append("fingerprint")
++        token = self.tokens[position]
++        return {"domain_results": f"domains-{token}", "manifest": f"manifest-{token}",
++                "report": f"report-{token}", "exit_code": str(exit_code)}
++
++
++def run_machine(harness: FinalizationHarness, max_iterations: int = 3) -> fz.FinalizationResult:
++    """Run the public interface against one deterministic harness."""
++    return fz.run_finalization(harness.rebuild_domains, harness.refresh_manifest,
++                               harness.run_validator, harness.fingerprint, max_iterations)
++
++
++def audit_dimensions(freshness: str = "current", measurement: str = "pass") -> dict:
++    """Return four intentionally disjoint dimensions of a proposed artifact."""
++    return {"existence": {"artifact": "present"}, "freshness": {"artifact": freshness},
++            "promotion": {"artifact": "proposed"}, "measurement": {"artifact": measurement}}
++
++
++def complete_record(result: fz.FinalizationResult, dimensions: dict | None = None) -> dict:
++    """Attach adapter-owned audit dimensions and build the public JSON record."""
++    supplied = audit_dimensions() if dimensions is None else dimensions
++    return fz.finalization_record(dataclasses.replace(result, dimensions=supplied))
++
++
++def load_schema() -> dict:
++    return json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
++
++
++def validation_hits(record: dict) -> tuple[list, list]:
++    """Validate through both Draft-07 and the existing supported subset."""
++    schema = load_schema()
++    draft_hits = list(jsonschema.Draft7Validator(schema).iter_errors(record))
++    subset_hits = validator.check_against_schema(record, schema, "$finalization")
++    assert validator.unsupported_keywords(schema) == []
++    return draft_hits, subset_hits
++
++
++def test_refresh_then_revalidation_converges_after_two_cycles() -> None:
++    harness = FinalizationHarness(["A", "A"], [True, False], [True, False])
++    result = run_machine(harness)
++    assert result.converged is True
++    assert result.reason == "converged"
++    assert result.exit_code == 0
++    assert len(result.cycles) == 2
++    assert result.cycles[0]["domain_wrote"] is True
++    assert result.cycles[0]["manifest_wrote"] is True
++    assert result.cycles[1]["domain_wrote"] is False
++    assert result.cycles[1]["manifest_wrote"] is False
++    assert result.cycles[0]["fingerprint"] == result.cycles[1]["fingerprint"]
++    assert harness.events == ["domains", "manifest", "validator", "fingerprint"] * 2
++    assert harness.freshness_history == ["stale", "current", "current"]
++    assert complete_record(result)["max_iterations"] == 3
++
++
++@pytest.mark.parametrize("exit_code,measurement", [(1, "fail"), (4, "pending")])
++def test_stable_exit_and_previous_audit_state_survive_identical_hashes(
++        exit_code: int, measurement: str) -> None:
++    harness = FinalizationHarness(["same", "same"], exit_codes=[exit_code, exit_code])
++    dimensions = audit_dimensions(freshness="stale", measurement=measurement)
++    previous_dimensions = copy.deepcopy(dimensions)
++    result = run_machine(harness)
++    record = complete_record(result, dimensions)
++    assert result.converged is True
++    assert result.exit_code == exit_code
++    assert len(result.cycles) == 2
++    assert record["dimensions"] == previous_dimensions
++    assert dimensions == previous_dimensions
++    assert record["dimensions"]["freshness"] == {"artifact": "stale"}
++    assert record["dimensions"]["promotion"] == {"artifact": "proposed"}
++
++
++def test_changing_inputs_stop_after_exactly_three_cycles_with_exit_two() -> None:
++    harness = FinalizationHarness(["A", "B", "C"], [True] * 3, [True] * 3)
++    result = run_machine(harness)
++    assert result.converged is False
++    assert result.reason == "iteration-limit"
++    assert result.exit_code == 2
++    assert len(result.cycles) == 3
++    assert result.max_iterations == 3
++    assert harness.events.count("validator") == 3
++    assert result.final_fingerprint["domain_results"] == "domains-C"
++
++
++def test_fingerprint_aba_is_oscillation_not_a_selected_best_cycle() -> None:
++    harness = FinalizationHarness(["A", "B", "A"], [True] * 3, [False] * 3)
++    result = run_machine(harness, max_iterations=5)
++    assert result.converged is False
++    assert result.reason == "oscillation"
++    assert result.exit_code == 2
++    assert len(result.cycles) == 3
++    assert [cycle["fingerprint"]["manifest"] for cycle in result.cycles] == [
++        "manifest-A", "manifest-B", "manifest-A"]
++    assert result.final_fingerprint == result.cycles[-1]["fingerprint"]
++
++
++def test_one_round_limit_is_honored_and_recorded() -> None:
++    harness = FinalizationHarness(["only"])
++    result = run_machine(harness, max_iterations=1)
++    record = complete_record(result)
++    assert result.exit_code == 2
++    assert result.reason == "iteration-limit"
++    assert len(result.cycles) == 1
++    assert record["max_iterations"] == 1
++    assert harness.events == ["domains", "manifest", "validator", "fingerprint"]
++
++
++@pytest.mark.parametrize("limit", [0, -1, 1.5, "3", True, None])
++def test_invalid_limit_fails_before_any_callback(limit: object) -> None:
++    harness = FinalizationHarness(["unused"])
++    with pytest.raises(fz.FinalizationError, match="max_iterations"):
++        run_machine(harness, max_iterations=limit)
++    assert harness.events == []
++
++
++def test_schema_accepts_a_complete_closed_record() -> None:
++    result = run_machine(FinalizationHarness(["A", "A"]))
++    draft_hits, subset_hits = validation_hits(complete_record(result))
++    assert draft_hits == []
++    assert subset_hits == []
++
++
++def test_schema_rejects_a_record_without_cycles() -> None:
++    record = complete_record(run_machine(FinalizationHarness(["A", "A"])))
++    del record["cycles"]
++    draft_hits, subset_hits = validation_hits(record)
++    assert draft_hits
++    assert subset_hits
++
++
++def test_schema_rejects_nonconvergence_mislabeled_as_converged() -> None:
++    result = run_machine(FinalizationHarness(["A", "B", "A"]))
++    record = complete_record(result)
++    record["converged"] = True
++    draft_hits, subset_hits = validation_hits(record)
++    assert draft_hits
++    assert subset_hits
++
++
++def test_schema_rejects_an_unknown_record_field() -> None:
++    record = complete_record(run_machine(FinalizationHarness(["A", "A"])))
++    record["accepted"] = True
++    draft_hits, subset_hits = validation_hits(record)
++    assert draft_hits
++    assert subset_hits
++
++
++def test_record_requires_exactly_the_four_adapter_dimensions() -> None:
++    result = run_machine(FinalizationHarness(["A", "A"]))
++    with pytest.raises(fz.FinalizationError, match="dimensions"):
++        fz.finalization_record(result)
++    with pytest.raises(fz.FinalizationError, match="dimensions"):
++        complete_record(result, {"existence": {}, "freshness": {}, "promotion": {}})
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/finalization.schema.json b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/finalization.schema.json
+new file mode 100644
+index 0000000..16b033e
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/finalization.schema.json
+@@ -0,0 +1,172 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "$id": "finalization.schema.json",
++  "contract_version": "1",
++  "title": "Bounded finalization record",
++  "description": "Every full rebuild/refresh/validation attempt, the effective iteration bound, exact four-component fingerprints and independent audit dimensions. Stable fail and pending exits survive convergence; oscillation and exhaustion are tool failures.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": [
++    "contract_version",
++    "max_iterations",
++    "cycles",
++    "converged",
++    "reason",
++    "exit_code",
++    "final_fingerprint",
++    "dimensions"
++  ],
++  "properties": {
++    "contract_version": {
++      "type": "string",
++      "enum": ["1"]
++    },
++    "max_iterations": {
++      "type": "integer",
++      "minimum": 1
++    },
++    "cycles": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "iteration",
++          "domain_wrote",
++          "manifest_wrote",
++          "validator_exit",
++          "fingerprint"
++        ],
++        "properties": {
++          "iteration": {
++            "type": "integer",
++            "minimum": 1
++          },
++          "domain_wrote": {
++            "type": "boolean"
++          },
++          "manifest_wrote": {
++            "type": "boolean"
++          },
++          "validator_exit": {
++            "type": "integer",
++            "enum": [0, 1, 2, 4]
++          },
++          "fingerprint": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": ["domain_results", "manifest", "report", "exit_code"],
++            "properties": {
++              "domain_results": {
++                "type": "string"
++              },
++              "manifest": {
++                "type": "string"
++              },
++              "report": {
++                "type": "string"
++              },
++              "exit_code": {
++                "type": "string"
++              }
++            }
++          }
++        }
++      }
++    },
++    "converged": {
++      "type": "boolean"
++    },
++    "reason": {
++      "type": "string",
++      "enum": ["converged", "oscillation", "iteration-limit"]
++    },
++    "exit_code": {
++      "type": "integer",
++      "enum": [0, 1, 2, 4]
++    },
++    "final_fingerprint": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["domain_results", "manifest", "report", "exit_code"],
++      "properties": {
++        "domain_results": {
++          "type": "string"
++        },
++        "manifest": {
++          "type": "string"
++        },
++        "report": {
++          "type": "string"
++        },
++        "exit_code": {
++          "type": "string"
++        }
++      }
++    },
++    "dimensions": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["existence", "freshness", "promotion", "measurement"],
++      "properties": {
++        "existence": {
++          "type": "object",
++          "additionalProperties": {
++            "type": "string",
++            "enum": ["present", "missing"]
++          }
++        },
++        "freshness": {
++          "type": "object",
++          "additionalProperties": {
++            "type": "string",
++            "enum": ["current", "stale", "pending"]
++          }
++        },
++        "promotion": {
++          "type": "object",
++          "additionalProperties": {
++            "type": "string",
++            "enum": ["proposed", "accepted"]
++          }
++        },
++        "measurement": {
++          "type": "object",
++          "additionalProperties": {
++            "type": "string",
++            "enum": ["pass", "fail", "pending", "tool-failure"]
++          }
++        }
++      }
++    }
++  },
++  "oneOf": [
++    {
++      "type": "object",
++      "required": ["converged", "reason"],
++      "properties": {
++        "converged": {
++          "enum": [true]
++        },
++        "reason": {
++          "enum": ["converged"]
++        }
++      }
++    },
++    {
++      "type": "object",
++      "required": ["converged", "reason", "exit_code"],
++      "properties": {
++        "converged": {
++          "enum": [false]
++        },
++        "reason": {
++          "enum": ["oscillation", "iteration-limit"]
++        },
++        "exit_code": {
++          "enum": [2]
++        }
++      }
++    }
++  ]
++}

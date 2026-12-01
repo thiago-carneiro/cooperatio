@@ -1,0 +1,54 @@
+{
+  "A4_allowed": false,
+  "acceptance_allowed": false,
+  "advance_condition": "Measure new v2 coverage/citations and obtain independent D/high review; the blocked pilot remains an antecedent NO-GO.",
+  "authorized_outputs": [
+    "mapeamento/v2/checks/coverage.json",
+    "mapeamento/v2/checks/citation-resolution.json"
+  ],
+  "calibration_only": true,
+  "candidate_production_allowed": true,
+  "contract_version": "1",
+  "coverage_summary": {
+    "full_stage_candidate_required": true,
+    "inputs": [
+      "mapeamento/v2/checks/coverage.json",
+      "mapeamento/v2/checks/citation-resolution.json"
+    ],
+    "kind": "coverage-summary",
+    "measured_in_this_task": false,
+    "upstream_stages_required": [
+      "inventory",
+      "library-maps-guides-catalogs",
+      "dependency-analysis",
+      "integration",
+      "domain-results",
+      "finalization"
+    ]
+  },
+  "improvement_proven": false,
+  "independent_review_complete": false,
+  "inputs": {
+    "legacy_suite_log": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-suite.json",
+      "sha256": "a671c301f7b82eb997fe4ab0d4c088204497cffe0faf42d33cc1607b2aea5a9b"
+    },
+    "owner_decision": {
+      "line": 1,
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/state/owner-decisions.jsonl",
+      "record_sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2",
+      "sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2"
+    },
+    "regeneration_manifest": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
+      "sha256": "68cb754b458ae9a3f00eccadd6fb9b1e5bcc1291d3d918f5c153d779a161d55f"
+    },
+    "verdict": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+      "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
+    }
+  },
+  "kind": "p8-calibration-candidate",
+  "reasons": [],
+  "status": "authorized"
+}

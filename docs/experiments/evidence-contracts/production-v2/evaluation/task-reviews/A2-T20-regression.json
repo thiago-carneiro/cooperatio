@@ -1,0 +1,100 @@
+{
+  "contract_version": "1",
+  "task": "A2-T20",
+  "scope": "small-fixture-only; full 370-source replay not ascertained",
+  "positive": {
+    "command": [
+      "/u/u4w7/.venv/bin/python",
+      "-B",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/replay.py",
+      "--bundle",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+      "--output",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/replay.json"
+    ],
+    "checker_argv": [
+      "/u/u4w7/.venv/bin/python",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/cell/08-validator/check_mapping.py",
+      "--mapping-root",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/mapping",
+      "--auxiliary-root",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/aux",
+      "--source-bundle",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+      "--summary-json",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/replay-outputs/mapping-summary.json"
+    ],
+    "exit_code": 0,
+    "bundle_digest": "0f85b0b42c799be1c04bf310b89508ea7ca52439e693a891cb7a1b7632bd4bdc",
+    "summary_sha256": "1a68ffe9a95e6a7853f7a74ac71b945cd4b6ed578ccd75bbedd77da37299fdee",
+    "citation_magnitude": "100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides",
+    "schema_magnitude": "0 invalid documents/relationships across 6 schema documents; 0 unknown fields",
+    "coverage_magnitude": "100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses",
+    "findings_total": 0,
+    "stdout_sha256": "7a1b281da7833d39d9aaef24e5b39f167d8860424eef921c2c7b476e059aa2c2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "record_sha256": "b5a50a8313db0d964bb2108ba975e6006a6e8feb0c45794b9cc60516b33d13d9"
+  },
+  "negative_source": {
+    "command": [
+      "/u/u4w7/.venv/bin/python",
+      "-B",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/replay.py",
+      "--bundle",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/removed-input/bundle",
+      "--output",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/removed-input/replay.json"
+    ],
+    "exit_code": 2,
+    "error": {
+      "type": "ReplayError",
+      "message": "missing regular bundle file: sources/tupi/Include/api.h"
+    },
+    "record_sha256": "77b56323534b5c6fac6c91f7ba9a4054e3f1e63088bd204c5017be11832389e5"
+  },
+  "negative_checker": {
+    "exit_code": 2,
+    "error": {
+      "type": "ReplayError",
+      "message": "missing regular bundle file: cell/08-validator/check_mapping.py"
+    },
+    "record_sha256": "a2f26da1b1ebf54c80166a9dee16b7b8967d6e9c4e592746cd42d0afeac9cf49"
+  },
+  "bundle": {
+    "declared_payload_files": 97,
+    "declared_payload_bytes": 876880,
+    "declared_source_blobs": 4,
+    "head_source_blobs": 2,
+    "working_source_blobs": 2,
+    "symlinks": 0,
+    "bundle_digest": "0f85b0b42c799be1c04bf310b89508ea7ca52439e693a891cb7a1b7632bd4bdc",
+    "logical_roots": [
+      "auxiliary",
+      "bin",
+      "cell",
+      "mapping",
+      "sources",
+      "tree"
+    ]
+  },
+  "path_closure": {
+    "logical_roots": true,
+    "auxiliary_python_path": true,
+    "absolute_parent_undeclared_and_symlinks_rejected": true
+  },
+  "missing_output_control": "zero process exit without required summary returns fail/1",
+  "tests": {
+    "focused": 63,
+    "cell": 309,
+    "a0_a1": 311,
+    "enforcer_violations": 0,
+    "python39_replay_exit": 0
+  },
+  "baseline_regression": {
+    "regeneration_performed": false,
+    "old_skill_verified_files": 44,
+    "old_skill_errors": [],
+    "v1_metadata_source_entries": 370,
+    "note": "v1 metadata count is not a replay completion claim"
+  }
+}

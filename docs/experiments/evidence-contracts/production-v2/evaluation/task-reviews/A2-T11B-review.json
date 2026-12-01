@@ -1,0 +1,99 @@
+{
+  "task": "A2-T11B",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11B-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11B-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11B.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_inventory.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_review_findings.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/check_diagrams.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "all_five_emitters_converted": {
+        "result": "pass",
+        "evidence": "4 emitter files + domain_assertions.json: check_inventory.py (d-schema-validation inventory), check_mapping.py (d-citation-resolution, d-schema-validation, d-coverage), check_review_findings.py (d-review-findings), check_diagrams.py (d-diagram-consistency). d-dependency-evidence reserved for A2-T13 per plan. All use build_domain_result from domain_results.py with format_version='2'."
+      },
+      "format_version_2_with_name_scope_unit_finite": {
+        "result": "pass",
+        "evidence": "Independent test: check_inventory.domain_result() produces format_version='2', measurements with name/scope/unit/value where value is int (finite). comparison objects with operator+value present. zero→0 (not 'unknown'). 6 gates declared in domain-assertions.json with specific operators and values (lte 0 for all)."
+      },
+      "magnitude_derived_not_verdict_source": {
+        "result": "pass",
+        "evidence": "Independent test confirmed: edit magnitude/limit text → verdict unchanged (evaluate_measurements recomputes from structured data, not from string). check_inventory pass/fail both match evaluate_measurements output. No consumer parses magnitude string for verdict."
+      },
+      "missing_measurements_tool_failure": {
+        "result": "pass",
+        "evidence": "Independent test: remove one measurement → DomainResultError raised by evaluate_measurements. No fallback to partial pass or magnitude. test_missing_two_required_measurements_is_a_tool_failure parametrized over 4 gates confirms."
+      },
+      "scope_first_failure_first_tested": {
+        "result": "pass",
+        "evidence": "test_emitters_generate_complete_v2_results parametrized over 4 gates. test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness tests reversed measurement order → same verdict. All tests pass (24/24 in after.log)."
+      },
+      "legacy_v1_preserved": {
+        "result": "pass",
+        "evidence": "old-format-before.log confirms 5 legacy emitters used contract_version='1' format. Core domain_results module preserves legacy-textual mode via domain_result_mode(). No existing v1 domain results weakened. current suite: all green."
+      },
+      "d_dependency_evidence_not_accused": {
+        "result": "pass",
+        "evidence": "d-dependency-evidence has 3 assertions in domain-assertions.json but no emitter produces its domain result yet — correctly reserved for A2-T13 per plan."
+      },
+      "frozen_intact_all_suites_green": {
+        "result": "pass",
+        "evidence": "frozen: v1 118 unchanged, old-skill 44 unchanged, 6 frozen file hashes identical. self-test: 2×185 passed. current suite: all green. cell-validator: all green. cell-engine: all green. legacy: 279 passed. corpus: 370/370, 0 divergences. enforcer: 4 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "emitters_converted": [
+      "check_inventory.py → d-schema-validation (inventory co-family)",
+      "check_mapping.py → d-citation-resolution, d-schema-validation, d-coverage",
+      "check_review_findings.py → d-review-findings",
+      "check_diagrams.py → d-diagram-consistency"
+    ],
+    "emitter_reserved": [
+      "d-dependency-evidence → A2-T13 (not converted yet, per plan)"
+    ],
+    "independent_verification": {
+      "check_inventory_pass": "measurements: [(invalid_documents,0), (unknown_fields,0)], result=pass",
+      "check_inventory_fail": "measurements: [(invalid_documents,2), (unknown_fields,5)], result=fail",
+      "verdict_from_measurements": "evaluate_measurements output matches result field (not magnitude string)",
+      "human_text_edit": "magnitude/limit text changed → verdict unchanged",
+      "missing_measurement": "DomainResultError raised (not silent pass)",
+      "zero_legitimate": "values=[0,0] preserved as integers"
+    },
+    "pytest": {
+      "before": "5 failed (TypeError: domain_result missing 'inputs' param) + 14 errors (FileNotFoundError in test setup) — correct RED: old emitters not converted",
+      "after": "24 passed in 1.21s (emission tests + cell-validator + cell-engine + core + legacy all green)",
+      "self_tests": "core 185 + cell 185"
+    },
+    "enforcer": "4 files, 0 violations",
+    "frozen": "v1 118 unchanged, old-skill 44 unchanged, 6 frozen hashes identical"
+  }
+}

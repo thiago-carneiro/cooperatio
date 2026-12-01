@@ -1,0 +1,209 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "domain-sensitivity.schema.json",
+  "contract_version": "1",
+  "title": "Baseline-first live domain sensitivity report",
+  "description": "Closed evidence for each domain mutant, including the immediately preceding valid baseline, exact expected/observed defect, command logs, output hashes and per-gate coverage. Escapes, uncovered gates and instrument failures never count as caught.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "manifest_sha256", "declared_gates", "gate_coverage", "mutants", "summary"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "declared_gates": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"}
+    },
+    "gate_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "declared_mutants", "caught", "escaped", "instrument_failure", "covered"],
+        "properties": {
+          "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
+          "declared_mutants": {"type": "integer", "minimum": 0},
+          "caught": {"type": "integer", "minimum": 0},
+          "escaped": {"type": "integer", "minimum": 0},
+          "instrument_failure": {"type": "integer", "minimum": 0},
+          "covered": {"type": "boolean"}
+        }
+      }
+    },
+    "mutants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "gate", "source_fixture", "source_sha256", "alteration",
+          "checker_argv", "expected_exit_code", "expected_result", "expected_defect",
+          "observed", "baseline", "mutation", "mutated_sha256"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+          "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
+          "source_fixture": {"type": "string", "pattern": "^/"},
+          "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "alteration": {"type": "string", "pattern": ".+"},
+          "checker_argv": {"type": "array", "items": {"type": "string"}},
+          "expected_exit_code": {"type": "integer"},
+          "expected_result": {"type": "string", "pattern": ".+"},
+          "expected_defect": {"type": "string", "pattern": ".+"},
+          "mutated_sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "baseline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "argv", "expected_exit_code", "expected_result", "expected_defect",
+              "exit_code", "result", "defect", "log", "outputs"
+            ],
+            "properties": {
+              "argv": {"type": "array", "items": {"type": "string"}},
+              "expected_exit_code": {"type": "integer", "enum": [0]},
+              "expected_result": {"type": "string", "enum": ["pass"]},
+              "expected_defect": {"type": "string", "pattern": ".+"},
+              "exit_code": {"type": ["integer", "null"]},
+              "result": {"type": ["string", "null"]},
+              "defect": {"type": ["string", "null"]},
+              "log": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {"type": "string", "pattern": "^/"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["path", "sha256"],
+                  "properties": {
+                    "path": {"type": "string", "pattern": "^/"},
+                    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                  }
+                }
+              }
+            }
+          },
+          "mutation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["argv", "exit_code", "log"],
+            "properties": {
+              "argv": {"type": "array", "items": {"type": "string"}},
+              "exit_code": {"type": ["integer", "null"]},
+              "log": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {"type": "string", "pattern": "^/"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }
+              }
+            }
+          },
+          "observed": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result", "reason", "exit_code", "checker_result", "defect",
+              "argv", "log", "outputs"
+            ],
+            "properties": {
+              "result": {"type": "string", "enum": ["caught", "escaped", "instrument-failure"]},
+              "reason": {"type": "string", "pattern": ".+"},
+              "exit_code": {"type": ["integer", "null"]},
+              "checker_result": {"type": ["string", "null"]},
+              "defect": {"type": ["string", "null"]},
+              "argv": {"type": "array", "items": {"type": "string"}},
+              "log": {
+                "type": ["object", "null"],
+                "additionalProperties": false,
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {"type": "string", "pattern": "^/"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["path", "sha256"],
+                  "properties": {
+                    "path": {"type": "string", "pattern": "^/"},
+                    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["mutated_sha256", "baseline", "observed"],
+            "properties": {
+              "mutated_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "baseline": {
+                "type": "object",
+                "required": ["exit_code"],
+                "properties": {"exit_code": {"type": "integer", "enum": [0]}}
+              },
+              "observed": {
+                "type": "object",
+                "required": ["result", "log"],
+                "properties": {
+                  "result": {"type": "string", "enum": ["caught"]},
+                  "log": {"type": "object"}
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["observed"],
+            "properties": {
+              "observed": {
+                "type": "object",
+                "required": ["result"],
+                "properties": {
+                  "result": {"type": "string", "enum": ["escaped", "instrument-failure"]}
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_gates", "executed", "caught", "escaped", "instrument_failure",
+        "baseline_failed", "uncovered_gates"
+      ],
+      "properties": {
+        "declared_gates": {"type": "integer", "minimum": 1},
+        "executed": {"type": "integer", "minimum": 0},
+        "caught": {"type": "integer", "minimum": 0},
+        "escaped": {"type": "integer", "minimum": 0},
+        "instrument_failure": {"type": "integer", "minimum": 0},
+        "baseline_failed": {"type": "integer", "minimum": 0},
+        "uncovered_gates": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"}
+        }
+      }
+    }
+  }
+}

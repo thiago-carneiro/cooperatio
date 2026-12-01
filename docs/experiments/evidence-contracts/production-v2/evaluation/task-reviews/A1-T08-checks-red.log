@@ -1,0 +1,14 @@
+A1-T08-focused.log=17 passed; exit=0
+A1-T08-after.log=341 passed; exit=0
+A1-T08-scaffold.log=42 passed; exit=0
+A1-T08-evaluation.log=18 passed; exit=0
+A1-T08-legacy.log=279 passed, 1 deselected; exit=0
+A1-T08-self-test.log=all 185 checks passed; exit=0
+enforcer_files=2 violations=0 TEST-01=active
+schema=draft-07-valid supported-subset=true
+convergence_cycles=2 preserved_exit=4 identical_hashes=true audit_state_unchanged=true
+iteration_limit_cycles=3 exit=2
+frozen_old_skill_files=44 unchanged=true; frozen_baseline=118 unchanged=true
+Traceback (most recent call last):
+  File "<stdin>", line 77, in <module>
+AssertionError

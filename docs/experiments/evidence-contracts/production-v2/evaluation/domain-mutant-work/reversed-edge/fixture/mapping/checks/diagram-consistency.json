@@ -1,0 +1,77 @@
+{
+  "format_version": "2",
+  "gate": "d-diagram-consistency",
+  "magnitude": "divergent_edges=2 edge; divergent_ids=0 id; graph_edges=2 edge; graph_nodes=3 node; stale_images=2 image",
+  "limit": "divergent_ids lte 0 id; divergent_edges lte 0 edge; stale_images lte 0 image",
+  "measurements": [
+    {
+      "name": "divergent_edges",
+      "value": 2,
+      "unit": "edge",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "divergent_ids",
+      "value": 0,
+      "unit": "id",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "graph_edges",
+      "value": 2,
+      "unit": "edge",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "graph_nodes",
+      "value": 3,
+      "unit": "node",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "stale_images",
+      "value": 2,
+      "unit": "image",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "fail",
+  "inputs": [
+    {
+      "path": "../mapping/dependencias/dependency-graph.json",
+      "sha256": "d1422b5552d80d5cc846e7cde67e6d6cccef32102d84159e2f971ea67693ec22"
+    },
+    {
+      "path": "../mapping/diagramas/camadas.mmd",
+      "sha256": "ccaef67f8fe741f168ba8bf1ac9a13af2f6917af8faeaf876d8fa156d8c5048e"
+    },
+    {
+      "path": "../mapping/diagramas/camadas.svg",
+      "sha256": "705ee165897f636ae47feb1728bee70cb007f7aa529fe17bd80d6f9e88a331c1"
+    },
+    {
+      "path": "../mapping/diagramas/dependencias.mmd",
+      "sha256": "80efe040b2df98c57952515be1dff41e833f133e9576a0d87aa1155403a6f112"
+    },
+    {
+      "path": "../mapping/diagramas/dependencias.svg",
+      "sha256": "53eeb746321d1db7a33b1f9043b84ddfa8eabd6811db4149b21d693a8604c847"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    }
+  ]
+}

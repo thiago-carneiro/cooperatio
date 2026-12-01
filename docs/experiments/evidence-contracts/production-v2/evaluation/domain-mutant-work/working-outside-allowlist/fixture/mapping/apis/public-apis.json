@@ -1,0 +1,36 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "provenance": {
+    "head": 0,
+    "working_delta": 1,
+    "total": 1
+  },
+  "targets": [
+    {
+      "library_id": "tupi",
+      "provenance": {
+        "head": 0,
+        "working_delta": 1,
+        "total": 1
+      }
+    }
+  ],
+  "apis": [
+    {
+      "api_key": "tupi:function-run",
+      "library_id": "tupi",
+      "module_id": "public-core",
+      "symbol": "run",
+      "kind": "function",
+      "signature": "void run(void)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:not-allowlisted-working"
+      ]
+    }
+  ]
+}

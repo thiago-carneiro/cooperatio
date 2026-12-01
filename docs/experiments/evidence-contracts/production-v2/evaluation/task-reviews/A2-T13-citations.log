@@ -1,0 +1,18 @@
+HEAD=306c1e7bed9851f319a0b9cf348a6791d6e54cc6
+    24	import itertools
+    25	import struct
+    26	from typing import Dict, Iterable, Iterator, List, Optional, Sequence
+    27	
+    28	import numpy as np
+    29	
+    30	import itp as _itp  # modulo de extensao C via nanobind
+    31	
+    32	
+    10	import time
+    11	import gc
+    12	import os
+    13	import shutil
+    14	import numpy as np
+    15	
+    16	if len(sys.argv) < 3:
+    17	    print("AVISO: Parametros insuficientes.")

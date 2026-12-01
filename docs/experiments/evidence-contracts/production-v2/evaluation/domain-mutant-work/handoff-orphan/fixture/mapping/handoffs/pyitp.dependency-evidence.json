@@ -1,0 +1,92 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "handoff_id": "pyitp-dependency-evidence",
+  "producer": "dependency-analyst",
+  "owner": "dependency-analyst",
+  "library_id": "pyitp",
+  "mapper_catalog": "evidencias/catalogs/pyitp.mapper-evidence-catalog.json",
+  "origin": {
+    "kind": "checkout",
+    "library_id": "pyitp",
+    "checkout": "pyitp",
+    "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6"
+  },
+  "records": [
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:1:itp",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "pyitp.py:1",
+      "line": 1,
+      "symbol": "import itp",
+      "source_kind": "code-source",
+      "imported_module": "itp",
+      "import_root": "itp",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "classification": "extra",
+      "classification_reason": "Measured static import outside the mapper declarations.",
+      "consumers": [
+        "pyitp",
+        "external:itp-bindings",
+        "pyitp->external:itp-bindings:import"
+      ],
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:2:numpy",
+      "consumer": "pyitp",
+      "provider": "external:numpy",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "pyitp.py:2",
+      "line": 2,
+      "symbol": "import numpy as np",
+      "source_kind": "code-source",
+      "imported_module": "numpy",
+      "import_root": "numpy",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "classification": "extra",
+      "classification_reason": "Measured static import outside the mapper declarations.",
+      "consumers": [
+        "pyitp",
+        "external:numpy",
+        "pyitp->external:numpy:import"
+      ],
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:orphan",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "pyitp.py:1",
+      "line": 1,
+      "symbol": "import itp",
+      "source_kind": "code-source",
+      "imported_module": "itp",
+      "import_root": "itp",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "classification": "extra",
+      "classification_reason": "Measured static import outside the mapper declarations.",
+      "consumers": [
+        "pyitp",
+        "external:itp-bindings",
+        "pyitp->external:itp-bindings:import"
+      ],
+      "unused_reason": null
+    }
+  ]
+}

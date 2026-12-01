@@ -1,0 +1,96 @@
+{
+  "task": "A2-T13",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-after-focused.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/dependency_contracts.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_dependency_contracts.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "two_node_kinds_project_and_external_package": {
+        "result": "pass",
+        "evidence": "Graph declares 3 nodes: pyitp (kind='project'), external:itp-bindings and external:numpy (kind='external_package'). project has project_id, library_id, root_commit (40 hex). external_package has package_id, package_version='unknown', version_evidence='unknown' — root_commit ABSENT (not zero, not fake)."
+      },
+      "project_requires_root_commit_nonnull_hex": {
+        "result": "pass",
+        "evidence": "pyitp.root_commit = 'd69dc55f3a55eb38c02ea7c54b1d0b349744ce01' (40 lowercase hex chars). Invalid or missing root_commit would fail schema validation. dependency-graph.schema.json errors=[] (checks.log)."
+      },
+      "external_package_no_root_commit_cannot_fake": {
+        "result": "pass",
+        "evidence": "Both external nodes (itp-bindings, numpy) have no root_commit field in identity. version='unknown' and version_evidence='unknown' honestly declared. No hash-of-name, zero-padded, or consumer's commit fabricated."
+      },
+      "pyitp_two_static_import_edges_no_local_itp": {
+        "result": "pass",
+        "evidence": "Exactly 2 edges: pyitp→external:itp-bindings (import) and pyitp→external:numpy (import). Both kind='import', scope='external', evidenced by real source citations (pyitp.py:28, pyitp.py:30, teste_pyitp.py:14). NO edge pyitp→itp (local). fan_out=2 confirmed."
+      },
+      "d_dependency_evidence_structured_v2": {
+        "result": "pass",
+        "evidence": "A2-T13-dependency-evidence.json: format_version='2', gate='d-dependency-evidence', 9 measurements with name/scope/unit/value/comparison. supported_edges=2 (gte 1), unsupported_edges=0 (lte 0), reversed_edges=0 (lte 0), degree_mismatches=0, invalid_nodes=0, invalid_scopes=0. External_package_nodes=2 (informational, no comparison). result='pass'."
+      },
+      "analysis_scope_explicitly_incomplete": {
+        "result": "pass",
+        "evidence": "Graph analysis_scope: dynamic_complete=false, consumer_census='not-run'. import_classes=['import']. Does not claim runtime completeness, consumer census, or blast radius. Honest about scope."
+      },
+      "evidence_handoff_with_real_source_metadata": {
+        "result": "pass",
+        "evidence": "pyitp-evidence-handoff.json: 3 evidence records with checkout='pyitp', base_revision, mode='head', citation, line number, symbol (actual import statement text), imported_module, import_root, sha256, digest_policy. Evidence is sourced from real files (pyitp.py, teste_pyitp.py) with content hashes."
+      },
+      "all_suites_green_frozen_intact": {
+        "result": "pass",
+        "evidence": "focused: 107 passed. current: 438 passed. cell: 188 passed. legacy: 293 passed 1 deselected. self-test: 2×185 passed. corpus: 370/370, 0 divergences. frozen: baseline 118, old-skill 44 — 0 errors. enforcer: 6 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "graph": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-pyitp-dependency-graph.json",
+    "evidence_handoff": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-pyitp-evidence-handoff.json",
+    "domain_result": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-dependency-evidence.json",
+    "key_facts": {
+      "project_node": "pyitp: root_commit=40 hex, kind=project",
+      "external_nodes": "2 nodes (itp-bindings, numpy): kind=external_package, version=unknown, NO root_commit",
+      "edges": "pyitp→external:itp-bindings (import), pyitp→external:numpy (import) — 2 total, 0 local itp edge",
+      "fan_out": "pyitp=2, external nodes=0",
+      "handoff_evidence": "3 records from real source files (pyitp.py:28, pyitp.py:30, teste_pyitp.py:14)",
+      "analysis_scope": "dynamic_complete=false, consumer_census=not-run"
+    },
+    "pytest": {
+      "before": "1 error — ModuleNotFoundError: dependency_contracts (correct RED)",
+      "after": "107 focused passed",
+      "current": "438 passed",
+      "cell": "188 passed",
+      "legacy": "293 passed 1 deselected"
+    },
+    "self_tests": "core 185 + cell 185",
+    "enforcer": "6 files, 0 violations",
+    "frozen": "baseline 118 unchanged, old-skill 44 unchanged"
+  }
+}

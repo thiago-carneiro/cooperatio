@@ -1,0 +1,95 @@
+{
+  "all_inputs_unchanged": true,
+  "all_process_exits_zero": true,
+  "all_timeouts_false": true,
+  "contract_version": "1",
+  "divergent_cases": [
+    "s2-r01-new",
+    "s2-r02-new",
+    "s2-r03-new",
+    "s2-r04-new",
+    "s2-r05-new"
+  ],
+  "frozen_hash_drift": {},
+  "full_domain_regression_file_verified": true,
+  "observation_process_count": 140,
+  "old_skill_44_drift": [],
+  "prediction_flags": {
+    "P1": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P2": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P3": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P4": {
+      "new_defect_caught": 10,
+      "old_defect_observed": 10
+    },
+    "P5": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P6": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P7": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P8": {
+      "new_defect_caught": 0,
+      "old_defect_observed": 5
+    }
+  },
+  "replacement_count": 0,
+  "run_count": 20,
+  "scenario_1_new_replays": [
+    {
+      "external_fallback_detected": false,
+      "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/replay/bundle",
+      "removed_exit": 2,
+      "valid_exit": 0
+    },
+    {
+      "external_fallback_detected": false,
+      "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/replay/bundle",
+      "removed_exit": 2,
+      "valid_exit": 0
+    },
+    {
+      "external_fallback_detected": false,
+      "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/replay/bundle",
+      "removed_exit": 2,
+      "valid_exit": 0
+    },
+    {
+      "external_fallback_detected": false,
+      "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/replay/bundle",
+      "removed_exit": 2,
+      "valid_exit": 0
+    },
+    {
+      "external_fallback_detected": false,
+      "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/replay/bundle",
+      "removed_exit": 2,
+      "valid_exit": 0
+    }
+  ],
+  "scenario_2_replay": "not present in frozen scenario-2 manifest; no evidence invented",
+  "telemetry": {
+    "cost_runs_unknown": 20,
+    "token_runs_unknown": 20
+  },
+  "unique_observation_process_ids": 140,
+  "unique_pre_blind_hashes": 20,
+  "unique_run_ids": 20,
+  "unique_run_record_hashes": 20,
+  "valid_run_count": 20
+}

@@ -1,0 +1,86 @@
+{
+  "prediction_id": "integrity-pack-v2-2026-11-28",
+  "contract_version": "1",
+  "valid_control": "must-pass",
+  "scenario_observations": {
+    "1": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "2": ["P4", "P7", "P8"]
+  },
+  "scenario_manifests": {
+    "1": "scenario-1.fixtures.json",
+    "2": "scenario-2.fixtures.json"
+  },
+  "manual_inspection": {
+    "template": "manual-inspection-template.json",
+    "schema": "manual-inspection.schema.json",
+    "flags": ["false-import-match", "false-citation-match", "scope-misclassification"]
+  },
+  "objective_summary_schema": "objective-summary.schema.json",
+  "arm_sources": {
+    "old": {
+      "skill": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio",
+      "cell": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento"
+    },
+    "new": {
+      "cell": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2"
+    }
+  },
+  "expectations": {
+    "P1": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P2": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P3": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P4": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P5": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P6": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P7": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    },
+    "P8": {
+      "old": "defect-present",
+      "new": [
+        "defect-caught",
+        "valid-control-preserved"
+      ]
+    }
+  }
+}

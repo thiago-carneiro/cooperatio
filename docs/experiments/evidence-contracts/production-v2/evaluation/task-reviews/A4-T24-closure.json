@@ -1,0 +1,82 @@
+{
+  "contract_version": "1",
+  "task": "A4-T24",
+  "finish_state": "FAILED_INCOMPLETE_PENDING",
+  "evaluation_status": "calibration-candidate, not accepted",
+  "token_budget_additional": 60000,
+  "consumed_additional_tokens": "unknown",
+  "consumption_reason": "No per-source input+output token telemetry was exposed for this session; zero is not inferred.",
+  "stopped_by_token_budget": false,
+  "stopped_by_owner_close_request": true,
+  "acceptance_allowed": false,
+  "A4_allowed": false,
+  "improvement_proven": false,
+  "production": {
+    "maps_completed": 0,
+    "guides_completed": 0,
+    "catalogs_completed": 0,
+    "preflight_json_created": false,
+    "run_production_created": false,
+    "validated_artifacts": [
+      {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/production_preflight.py",
+        "tests": "6 passed",
+        "log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A4-T24-before.log"
+      }
+    ],
+    "inconsistent_work": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A4-T24-mapper-provenance-tests.log",
+      "passed": 31,
+      "failed": 3,
+      "valid": false
+    }
+  },
+  "unfinished_targets": [
+    "itp",
+    "tupi",
+    "uitp_indexer",
+    "xtplib_c",
+    "ent_itp",
+    "sai_itp",
+    "ent_geovation_sai_geovation",
+    "pyitp",
+    "itp-external",
+    "templates"
+  ],
+  "scope_exclusions_unchanged": [
+    "docs",
+    "itp-cli-tools",
+    "makeover"
+  ],
+  "p8": {
+    "state": "unmeasured/pending",
+    "coverage_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+    "coverage_exists": false,
+    "citation_resolution_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+    "citation_resolution_exists": false,
+    "reason": "No real ten-target map+guide+catalog package was produced; no fake pass was emitted."
+  },
+  "no_go_preserved": {
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+    "A4_allowed": false,
+    "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76",
+    "modified_in_close": false
+  },
+  "current_v2_team": {
+    "complete_consistent": false,
+    "state_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-candidate.json",
+    "file_count": 197,
+    "manifest_sha256": "fef732070952c15a02894ed9ff3fdeff16a85637314aa3274484510a8885d61a",
+    "entry_doc": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/README.md"
+  },
+  "readonly_close_records": {
+    "status": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A4-T24-status.log",
+    "diff": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A4-T24.diff"
+  },
+  "processes": {
+    "residual_count": 0,
+    "killed_pids": [],
+    "note": "All launched commands were foreground and reaped; the only pgrep match was the completed probe shell itself."
+  },
+  "advanced_tasks": []
+}

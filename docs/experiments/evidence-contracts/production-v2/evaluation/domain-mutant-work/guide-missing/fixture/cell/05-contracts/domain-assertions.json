@@ -1,0 +1,143 @@
+{
+  "contract_version": "1",
+  "gates": {
+    "d-dependency-evidence": [
+      {
+        "name": "supported_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "gte",
+        "value": 1
+      },
+      {
+        "name": "unsupported_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "reversed_edges",
+        "scope": "declared-static-dependencies",
+        "unit": "edge",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "degree_mismatches",
+        "scope": "declared-static-dependencies",
+        "unit": "node",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "invalid_nodes",
+        "scope": "declared-static-dependencies",
+        "unit": "node",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "invalid_scopes",
+        "scope": "declared-static-dependencies",
+        "unit": "scope",
+        "operator": "lte",
+        "value": 0
+      }
+    ],
+    "d-citation-resolution": [
+      {
+        "name": "unresolved_citations",
+        "scope": "declared-static-mapping",
+        "unit": "citation",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "failed_claims",
+        "scope": "declared-static-mapping",
+        "unit": "claim",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "missing_guides",
+        "scope": "declared-static-mapping",
+        "unit": "guide",
+        "operator": "lte",
+        "value": 0
+      }
+    ],
+    "d-schema-validation": [
+      {
+        "name": "invalid_documents",
+        "scope": "declared-static-mapping",
+        "unit": "document",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "unknown_fields",
+        "scope": "declared-static-mapping",
+        "unit": "field",
+        "operator": "lte",
+        "value": 0
+      }
+    ],
+    "d-coverage": [
+      {
+        "name": "unexplained_eligible",
+        "scope": "declared-static-mapping",
+        "unit": "identity",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "incomplete_packages",
+        "scope": "declared-static-mapping",
+        "unit": "package",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "invalid_owner_exclusions",
+        "scope": "declared-static-mapping",
+        "unit": "exclusion",
+        "operator": "lte",
+        "value": 0
+      }
+    ],
+    "d-diagram-consistency": [
+      {
+        "name": "divergent_ids",
+        "scope": "declared-static-mapping",
+        "unit": "id",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "divergent_edges",
+        "scope": "declared-static-mapping",
+        "unit": "edge",
+        "operator": "lte",
+        "value": 0
+      },
+      {
+        "name": "stale_images",
+        "scope": "declared-static-mapping",
+        "unit": "image",
+        "operator": "lte",
+        "value": 0
+      }
+    ],
+    "d-review-findings": [
+      {
+        "name": "uncovered_open_high_blocking",
+        "scope": "declared-static-mapping",
+        "unit": "note",
+        "operator": "lte",
+        "value": 0
+      }
+    ]
+  }
+}

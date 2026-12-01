@@ -1,0 +1,62 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "tupi",
+  "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+  "evidence": [
+    {
+      "evidence_id": "evidence:tupi:module",
+      "library_id": "tupi",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:1",
+      "symbol": "module_marker",
+      "source_kind": "code-header",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "dependency-analysis",
+        "library-maps"
+      ]
+    },
+    {
+      "evidence_id": "evidence:tupi:not-allowlisted-working",
+      "library_id": "tupi",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:2",
+      "symbol": "run",
+      "source_kind": "code-header",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "working",
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "dependency-analysis",
+        "library-maps"
+      ]
+    },
+    {
+      "evidence_id": "evidence:tupi:root",
+      "library_id": "tupi",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:3",
+      "symbol": "root_marker",
+      "source_kind": "code-header",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "dependency-analysis",
+        "library-maps"
+      ]
+    }
+  ]
+}

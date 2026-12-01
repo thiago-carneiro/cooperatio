@@ -1,0 +1,32 @@
+[
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+    "status": "checked",
+    "violations": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot_gate.py",
+    "status": "checked",
+    "violations": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py",
+    "status": "checked",
+    "violations": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_run_arm.py",
+    "status": "checked",
+    "violations": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_pilot_gate.py",
+    "status": "checked",
+    "violations": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py",
+    "status": "checked",
+    "violations": 0
+  }
+]

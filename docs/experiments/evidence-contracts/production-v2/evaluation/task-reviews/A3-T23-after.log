@@ -1,0 +1,38 @@
+A3-T23 closure: PASS for scaffold and candidate-calibration preparation only.
+
+RED evidence: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-before.log
+- Configurable version label missing: 1 failed.
+- Objective/calibration authorization module missing: collection exit 2.
+
+GREEN suites (same interpreter, LC_ALL inherited or set to C):
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-core.log: 406 passed, exit_code=0. Includes generic scaffold, determinism behaviors, domain helpers and core self-tests.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-evaluation-focused.log: 60 passed, exit_code=0. Includes 10 authorization tests and the real 370-source three-consumer digest behavior.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-v2-cell.log: 309 passed, exit_code=0. Includes mapper/handoff, sensitive outputs and review wiring of the final cell.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-selected.log: 279 passed, 1 deselected, exit_code=0; deselection is the A0-scoped absent external instances/004 fixture.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-self-tests.log: frozen prediction schedule and cell validator 185 checks, both exit_code=0.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-core-determinism.log: m-determinism=pass and self-test=185; full corpus exit 1 from the separately reported sensitivity-note mismatch is not claimed green.
+
+Scaffold regeneration: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json
+- Fresh v2 evaluation-only cell; first exit 0, second exit 2, unchanged after refusal.
+- All six common instruments byte-identical to the final cell copies.
+- v1 cell, evaluation baseline and final v2 cell before/after tree hashes equal; no staging residual.
+- Actual final v2 cell was not regenerated, deleted or overwritten; existing role cards, artifact graph and handoff/review wiring were verified by its 309-test suite.
+
+Gate outcomes: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-authorization.log
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/production-authorization.json: status=blocked, A4_allowed=false, exit 2 because the antecedent pilot NO-GO/P8 failure remains.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-authorization.json: status=authorized for candidate production only, A4_allowed=false, acceptance_allowed=false.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json: unchanged sha256 fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76, status=blocked, A4_allowed=false.
+
+Closure checks: ALL_CHECKS=PASS in /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-closure-checks.log
+- Owner schema/scope and genesis chain pass; final-round-budget and production-exclusions remain open.
+- Missing evidence returns exit 2 and emits no output.
+- No production map, coverage/citation result or independent D review was produced.
+
+Diagnostic commands not used as green evidence are retained:
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-evaluation.log collected nested fixture copies (not independent suites) and was replaced by the explicit top-level suite above.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-determinism.log used the specialized final-cell layout with extra evaluation keys; focused core/cell tests provide the contracted determinism evidence.
+- /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-checks.log stopped because its selected prior manifest did not inventory runner/grader sources; /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-closure-checks.log uses actual run-record identities.
+
+Enforcer: all four changed Python files checked with TEST-01, zero violations; four-file diff check also zero violations.
+Processes: residual_processes=[].
+No A4-T24/full-map run, no D review, no commit, push, tag or remote action.

@@ -1,0 +1,51 @@
+{
+  "task": "A2-T11",
+  "rules_applied": [
+    "PARSE-01",
+    "FUNC-01",
+    "NAME-01",
+    "IMPORT-01",
+    "TEST-01",
+    "DIP-01"
+  ],
+  "reports": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py",
+      "status": "checked",
+      "violations": [],
+      "total": 0
+    }
+  ],
+  "total": 0,
+  "independent_D_review_written": false
+}

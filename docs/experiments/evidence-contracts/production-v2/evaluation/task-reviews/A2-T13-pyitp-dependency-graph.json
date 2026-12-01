@@ -1,0 +1,89 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "analysis_scope": {
+    "roots": [
+      "pyitp"
+    ],
+    "artifacts": [
+      "pyitp.py",
+      "teste_pyitp.py"
+    ],
+    "import_classes": [
+      "import"
+    ],
+    "dynamic_complete": false,
+    "consumer_census": "not-run"
+  },
+  "nodes": [
+    {
+      "node_id": "pyitp",
+      "identity": {
+        "kind": "project",
+        "project_id": "pyitp",
+        "library_id": "pyitp",
+        "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"
+      },
+      "fan_in": 0,
+      "fan_out": 2,
+      "evidence_refs": []
+    },
+    {
+      "node_id": "external:itp-bindings",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "itp-bindings",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": []
+    },
+    {
+      "node_id": "external:numpy",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "numpy",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": []
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "pyitp->external:itp-bindings:import",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:30:itp"
+      ]
+    },
+    {
+      "edge_id": "pyitp->external:numpy:import",
+      "consumer": "pyitp",
+      "provider": "external:numpy",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:28:numpy",
+        "evidence:dependency:pyitp:teste_pyitp.py:14:numpy"
+      ]
+    }
+  ],
+  "layers": [
+    [
+      "pyitp"
+    ],
+    [
+      "external:itp-bindings",
+      "external:numpy"
+    ]
+  ],
+  "cycles": []
+}

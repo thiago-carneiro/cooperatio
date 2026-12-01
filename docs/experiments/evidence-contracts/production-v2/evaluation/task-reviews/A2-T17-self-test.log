@@ -1,0 +1,5 @@
+self-test: all 185 checks passed
+self-test: all 185 checks passed
+
+core_exit=0 cell_exit=0
+exit_code=0

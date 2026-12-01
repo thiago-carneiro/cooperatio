@@ -1,0 +1,7 @@
+d-citation-resolution: pass
+d-schema-validation: fail
+d-coverage: fail
+100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides
+11 invalid documents/relationships across 7 schema documents; 0 unknown fields
+0.00% of 1 eligible identities accounted (0 real maps, 0 valid owner exclusions); 1 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses
+finding-groups: 3; occurrences: 13

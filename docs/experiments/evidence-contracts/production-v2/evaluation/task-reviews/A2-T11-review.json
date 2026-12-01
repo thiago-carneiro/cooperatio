@@ -1,0 +1,117 @@
+{
+  "task": "A2-T11",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T11.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "three_consumers_same_digest_not_just_same_import_name": {
+        "result": "pass",
+        "evidence": "corpus.log: three_consumer_divergences=0, three_consumer_agreements=370, mapping_policy_divergences=0, assembly_policy_divergences=0. All 3 consumers (check_mapping.content_digest_bytes, validator.content_digest, assembly.content_digest) produce identical SHA-256 on all 370 sources. shared_content_identity=true — they import the same content_identity module, not reimplemented copies."
+      },
+      "utf8_bom_lf_non_utf8_raw_correct": {
+        "result": "pass",
+        "evidence": "8 non_utf8 sources correctly hashed raw (not Latin-1 roundtrip). 362 UTF-8 sources normalized (BOM removed, CRLF→LF). All converge across 3 consumers. A1-T06 already proved the canonical policy; A2-T11 proves all consumers share it."
+      },
+      "oserror_to_inputerror_in_all_consumers": {
+        "result": "pass",
+        "evidence": "checks.log: validator_missing_path=InputError message='could not read a2-t11-definitely-missing-source: No such file or directory'. Independent test confirmed v2 validator.content_digest(Path('/nonexistent')) raises InputError, not FileNotFoundError. input_error_probe_exit_code=0."
+      },
+      "source_snapshot_identity_unchanged_outside_8_policy_changes": {
+        "result": "pass",
+        "evidence": "stored_source_digest_mismatches=[], historical_snapshot_changes=8, unexpected_changed_snapshot_identities=[], missing_changed_snapshot_identities=[]. All 370 source identities preserved across A1→A2; only the 8 non-UTF-8 sha256 values changed (expected policy change)."
+      },
+      "old_8_divergences_preserved_exactly": {
+        "result": "pass",
+        "evidence": "old_policy_divergence_paths unchanged from A1-T06: same 8 paths (LibEngine:mod_Paralelismo_c.f90, ent_itp:Comum/Makefile, ent_itp:Comum/tgmake_usr_fs_set_ambiente.sh, ent_itp:Comum/tgmake_usr_gera.sh, ent_itp:Websintesi/Fontes/Makefile, itp-external:uitp_indexer.c, sai_itp:Comum/Makefile, sai_itp:Comum/tgmake_usr_gera.sh). old_policy_divergences=8, old_policy_agreements=362."
+      },
+      "zero_new_divergence": {
+        "result": "pass",
+        "evidence": "canonical_validator_divergences=0 (same as A1-T06). No new divergence introduced by wiring the 3 consumers."
+      },
+      "no_pythonpath_dependency_in_cell": {
+        "result": "pass",
+        "evidence": "v2 cell self-test: 185 passed (core: 185 passed). cell tests: 88 passed (check_inventory, check_mapping, contracts, sensitivity_notes — all using content_identity without PYTHONPATH to core). scaffold suite: 42 passed. current suite: 438 passed (includes new mapping/assembly tests)."
+      },
+      "frozen_intact": {
+        "result": "pass",
+        "evidence": "frozen-before.txt and frozen-after.txt: 6/6 hashes identical (source-snapshots.json, corpus-hashes.json, check_mapping.py old-frozen, digest-corpus-a1.json, v1-fresh-manifest.json, old-skill-fresh-manifest.json). legacy: 279 passed 1 deselected."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "corpus": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json",
+      "key_metrics": {
+        "three_consumer_divergences": 0,
+        "three_consumer_agreements": 370,
+        "mapping_policy_divergences": 0,
+        "assembly_policy_divergences": 0,
+        "shared_content_identity": true,
+        "old_policy_divergences": 8,
+        "old_policy_agreements": 362,
+        "canonical_validator_divergences": 0,
+        "historical_snapshot_changes": 8,
+        "unexpected_changed_snapshot_identities": [],
+        "read_errors": []
+      }
+    },
+    "independent_review": {
+      "all_3_consumers_import_content_identity": true,
+      "oserror_to_inputerror": "InputError: could not read a2-t11-missing: No such file or directory",
+      "a1_vs_a2_consistency": "same 8 divergences, same 0 canonical→validator, same 8 historical changes"
+    },
+    "pytest": {
+      "before": "1 failed — three_way_divergences=8/370, mapping_shared_imports=False (correct RED: mapping and assembly use old local hash policy)",
+      "after": "1 passed — corpus probe confirms 0 divergences",
+      "current_suite": "438 passed",
+      "cell": "88 passed",
+      "scaffold": "42 passed",
+      "legacy": "279 passed 1 deselected"
+    },
+    "self_tests": "core 185 + v2 cell 185 — both passed",
+    "enforcer": "6 files, 0 violations",
+    "frozen": "6/6 before/after hashes identical"
+  }
+}

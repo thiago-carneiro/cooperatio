@@ -1,0 +1,110 @@
+{
+  "task": "A0-T03",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T03-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T03-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T03.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "run_one_per_run_execution": {
+        "result": "pass",
+        "evidence": "run_one() cria run_dir como output_root/run_id, chama runner(request, run_dir), coleta observed, mescla com campos de identidade (run_id, scenario, arm, repetition, order), escreve run.json com sort_keys=True + indent=2, e retorna o registro completo. Recusa reuso: RunError('refusing to reuse') se run_dir já existe."
+      },
+      "run_json_with_outputs_predictions_ordering_time": {
+        "result": "pass",
+        "evidence": "REQUIRED_RUN_FIELDS (25 campos) cobre todos os campos exigidos: run_id, scenario, arm, repetition, order, parent_snapshot, code_snapshot, skill_content_sha256, input_manifest_sha256, answer_key_sha256, command_manifest, environment, locale, fixtures, domain_mutants, digests, external_nodes, external_edges, coverage, finalization, replay, tokens, cost_usd, duration_ms, logs, manual_inspection. Review independente confirmou que complete runner preenche todos e validate_run_record retorna []."
+      },
+      "unknown_not_zero_tokens": {
+        "result": "pass",
+        "evidence": "tokens None→'unknown', tokens key ausente→'unknown', cost_usd None→'unknown', cost_usd key ausente→'unknown'. Valor legítimo zero (tokens=0, cost=0) é preservado como 0, não convertido para 'unknown'."
+      },
+      "schedule_and_replacement": {
+        "result": "pass",
+        "evidence": "build_schedule() mantido dos tasks anteriores: 20 runs únicos, alternados. replacement_of é escopo de A3 (subprocess adapter); T03 não exige implementação agora."
+      },
+      "reuse_refused": {
+        "result": "pass",
+        "evidence": "run_dir.exists() → RunError('refusing to reuse'). Nenhum run.json anterior é sobrescrito ou apagado. Testado e confirmado."
+      },
+      "python_3_9_floor": {
+        "result": "pass",
+        "evidence": "from __future__ import annotations presente. Sem match/case, sem type aliases, sem walrus operator. typing.Callable usado. Compatível com 3.9+."
+      },
+      "tests_12_green": {
+        "result": "pass",
+        "evidence": "12 passed in 0.39s (7 test_evaluate.py + 5 test_capture_baseline.py vizinhos). Todos os 4 testes originais de T01 preservados, 2 novos de T03 (run_one + validate_run_record), 1 de integração com subprocess (separate_processes), 5 vizinhos intactos."
+      },
+      "diff_limited_to_task_files": {
+        "result": "pass",
+        "evidence": "diff restrito a evaluate.py (182 linhas, +74 novas) e test_evaluate.py (120 linhas, +73 novas). Nenhum arquivo de baseline, core, ou old-skill alterado."
+      },
+      "self_test_preserved": {
+        "result": "pass",
+        "evidence": "--self-test ainda emite 'schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen' com exit 0."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "SUGGESTION",
+        "detail": "run_one não valida que o runner retornou todos os REQUIRED_RUN_FIELDS antes de escrever run.json — a validação é post-hoc via validate_run_record(). Runner incompleto produz run.json com campos ausentes. Design choice aceitável (separação de responsabilidades), mas considere adicionar uma assertion opcional no run_one para early failure em modo debug."
+      },
+      {
+        "severity": "SUGGESTION",
+        "detail": "test_run_one_fake_runners_use_separate_processes usa subprocess com PID como identidade de separação. PID != PID prova processos distintos, mas não é semanticamente uma identidade de run — dois subprocessos podem teoricamente ter o mesmo PID se o SO reciclar entre os dois spawns (extremamente improvável, mas não impossível em sistemas com wraparound rápido). O teste real de A3 deve usar sessão/proc group, não PIDs."
+      },
+      {
+        "severity": "SUGGESTION",
+        "detail": "O write de run.json não é atômico — write_text() pode deixar arquivo parcial em caso de crash. Para produção (A3), considere write para arquivo temporário + rename atômico."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "findings": [],
+  "evidence": {
+    "pytest": {
+      "before": "2 failed — AttributeError: module 'evaluate' has no attribute 'run_one' / 'validate_run_record' (correct: RED because new functions absent)",
+      "after": "12 passed in 0.39s (7 T03 + 5 neighbor)",
+      "exit_code": 0
+    },
+    "self_test": {
+      "output": "schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen",
+      "exit_code": 0
+    },
+    "enforcer": {
+      "evaluate.py": "checked, 0 violations",
+      "test_evaluate.py": "checked, 0 violations"
+    },
+    "independent_review_script": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A0-T03-review-verify-v2.py",
+      "result": "ALL INDEPENDENT REVIEW CHECKS PASSED",
+      "checks": {
+        "run_one_reuse_refused": true,
+        "unknown_to_string_not_zero": true,
+        "legitimate_zero_preserved": true,
+        "validate_all_25_fields": true,
+        "run_json_sort_keys_deterministic": true,
+        "order_preserved_20_runs": true,
+        "run_ids_clean": true,
+        "self_test_exit_0": true
+      }
+    }
+  }
+}

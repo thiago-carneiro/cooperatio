@@ -1,0 +1,57 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-schema-validation"
+  ],
+  "mutants": [
+    {
+      "alteration": "Apply exactly the schema-unknown-field mutation to a copied valid fixture",
+      "baseline_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "{work}",
+        "--case",
+        "schema-unknown-field"
+      ],
+      "baseline_expected": {
+        "defect": "none",
+        "exit_code": 0,
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "{work}",
+        "--case",
+        "schema-unknown-field"
+      ],
+      "expected": {
+        "defect": "schema-unknown-field",
+        "exit_code": 0,
+        "result": "fail"
+      },
+      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid",
+      "gate": "d-schema-validation",
+      "id": "schema-unknown-field",
+      "mutation_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "mutate",
+        "--work",
+        "{work}",
+        "--kind",
+        "schema-unknown-field"
+      ],
+      "outputs": [
+        "domain-measurement.json"
+      ]
+    }
+  ]
+}

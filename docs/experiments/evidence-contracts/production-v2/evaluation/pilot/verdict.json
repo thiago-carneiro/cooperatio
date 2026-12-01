@@ -1,0 +1,808 @@
+{
+  "A4_allowed": false,
+  "contract_version": "1",
+  "failures": [
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "s2-r01-new"
+    },
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "s2-r02-new"
+    },
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "s2-r03-new"
+    },
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "s2-r04-new"
+    },
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "s2-r05-new"
+    },
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "s2-r01-new"
+    },
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "s2-r02-new"
+    },
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "s2-r03-new"
+    },
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "s2-r04-new"
+    },
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "s2-r05-new"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "run_id": "blind-0e944bc84137"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "false-citation-match: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-10fb32207474"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-10fb32207474"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "false-citation-match: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-12809b9d12cb"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-12809b9d12cb"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay; the replay row appears in the adjacent dossier part). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "run_id": "blind-30bdf643026b"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "run_id": "blind-351899198610"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "false-citation-match: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-409fc6ac9b77"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-409fc6ac9b77"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "run_id": "blind-84ffcbb61aff"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "false-citation-match: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-adcc5deb99b7"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-adcc5deb99b7"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "false-citation-match: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-d569f4a6057f"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "run_id": "blind-d569f4a6057f"
+    },
+    {
+      "code": "manual-structural-flag",
+      "finding": "scope-misclassification: Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "run_id": "blind-e9f66e5b8425"
+    }
+  ],
+  "manual_disagreements": [
+    {
+      "blind_id": "blind-0e944bc84137",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-10fb32207474",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-12809b9d12cb",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-30bdf643026b",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay; the replay row appears in the adjacent dossier part). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-351899198610",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-409fc6ac9b77",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-84ffcbb61aff",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-adcc5deb99b7",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-d569f4a6057f",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-e9f66e5b8425",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    }
+  ],
+  "objective_summary": {
+    "contract_version": "1",
+    "divergent_cases": [
+      "s2-r01-new",
+      "s2-r02-new",
+      "s2-r03-new",
+      "s2-r04-new",
+      "s2-r05-new"
+    ],
+    "full_domain_regression_hashes": [
+      "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76"
+    ],
+    "history": [
+      {
+        "replacement_of": null,
+        "run_id": "s1-r01-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r01-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r02-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r02-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r03-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r03-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r04-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r04-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r05-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r05-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r01-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r01-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r02-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r02-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r03-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r03-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r04-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r04-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r05-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r05-old"
+      }
+    ],
+    "prediction_flags": {
+      "P1": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P2": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P3": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P4": {
+        "new_defect_caught": 10,
+        "old_defect_observed": 10
+      },
+      "P5": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P6": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P7": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P8": {
+        "new_defect_caught": 0,
+        "old_defect_observed": 5
+      }
+    },
+    "record_count": 20,
+    "replacement_count": 0,
+    "runs": [
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s1-r01-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s1-r01-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s1-r02-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s1-r02-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s1-r03-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s1-r03-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s1-r04-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s1-r04-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s1-r05-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s1-r05-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r01-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r01-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s2-r01-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s2-r01-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r02-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r02-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s2-r02-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s2-r02-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r03-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r03-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s2-r03-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s2-r03-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r04-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r04-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s2-r04-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s2-r04-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r05-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r05-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s2-r05-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s2-r05-old",
+        "scenario": 2
+      }
+    ],
+    "scenario_arm": {
+      "1:new": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 11430,
+          "median": 11127,
+          "min": 10879,
+          "numeric_count": 5,
+          "sample_variance": 49314.7
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "1:old": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 1664,
+          "median": 1512,
+          "min": 1464,
+          "numeric_count": 5,
+          "sample_variance": 6760.8
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "2:new": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [
+          "s2-r01-new",
+          "s2-r02-new",
+          "s2-r03-new",
+          "s2-r04-new",
+          "s2-r05-new"
+        ],
+        "duration_ms": {
+          "max": 9870,
+          "median": 9813,
+          "min": 9412,
+          "numeric_count": 5,
+          "sample_variance": 52614.5
+        },
+        "passes": 0,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "2:old": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 2052,
+          "median": 2002,
+          "min": 1849,
+          "numeric_count": 5,
+          "sample_variance": 8610.3
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      }
+    },
+    "scheduled_run_count": 20
+  },
+  "prediction_flags": {
+    "P1": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P2": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P3": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P4": {
+      "new_defect_caught": 10,
+      "old_defect_observed": 10
+    },
+    "P5": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P6": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P7": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P8": {
+      "new_defect_caught": 0,
+      "old_defect_observed": 5
+    }
+  },
+  "status": "blocked"
+}

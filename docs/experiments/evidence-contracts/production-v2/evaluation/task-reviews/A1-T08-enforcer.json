@@ -1,0 +1,16 @@
+[
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/finalization.py",
+    "status": "checked",
+    "rules_applied": ["PARSE-01", "FUNC-01", "NAME-01", "IMPORT-01", "TEST-01", "DIP-01"],
+    "violations": [],
+    "total": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_finalization.py",
+    "status": "checked",
+    "rules_applied": ["PARSE-01", "FUNC-01", "NAME-01", "IMPORT-01", "TEST-01", "DIP-01"],
+    "violations": [],
+    "total": 0
+  }
+]

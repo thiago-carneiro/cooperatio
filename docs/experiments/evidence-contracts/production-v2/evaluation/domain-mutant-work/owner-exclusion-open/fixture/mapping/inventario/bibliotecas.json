@@ -1,0 +1,56 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "projects": [
+    {
+      "library_id": "tupi",
+      "canonical_name": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "checkouts": [
+        {
+          "path": "tupi",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "excluded-by-owner",
+      "map_path": "bibliotecas/tupi.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": "production-exclusions",
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:1",
+          "symbol": "tupi",
+          "source_kind": "build",
+          "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff"
+        }
+      ]
+    },
+    {
+      "library_id": "pyitp",
+      "canonical_name": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "checkouts": [
+        {
+          "path": "pyitp",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "not-library",
+      "coverage_status": "excluded-by-not-library",
+      "map_path": null,
+      "exclusion_kind": "not-library",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:1",
+          "symbol": "pyitp",
+          "source_kind": "build",
+          "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6"
+        }
+      ]
+    }
+  ]
+}

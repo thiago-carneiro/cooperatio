@@ -1,0 +1,159 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "evidence": [
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:1:itp",
+      "checkout": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "citation": "pyitp.py:1",
+      "symbol": "import itp",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:2:numpy",
+      "checkout": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "citation": "pyitp.py:2",
+      "symbol": "import numpy as np",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:pyitp:1",
+      "checkout": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "citation": "CMakeLists.txt:1",
+      "symbol": "pyitp",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:tupi:1",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "CMakeLists.txt:1",
+      "symbol": "tupi",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:api",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:2",
+      "symbol": "run",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:module",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:1",
+      "symbol": "module_marker",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:root",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Include/api.h:3",
+      "symbol": "root_marker",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim:dependency:edge:pyitp--external:itp-bindings:import",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:pyitp--external:numpy:import",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:external:itp-bindings",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:external:numpy",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:pyitp",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp",
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:pyitp",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:pyitp:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:tupi",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:tupi:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:function-run",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:api"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:function-run",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:api"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:module:public-core",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:module"
+      ],
+      "resolution": "verified"
+    }
+  ],
+  "summary": {
+    "evidence_total": 7,
+    "claims_total": 10,
+    "verified": 10,
+    "failed": 0,
+    "pending": 0
+  }
+}

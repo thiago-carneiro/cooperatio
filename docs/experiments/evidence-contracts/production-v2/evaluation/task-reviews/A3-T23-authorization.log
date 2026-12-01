@@ -1,0 +1,8 @@
+[objective A4 authorization against preserved blocked verdict]
+{"A4_allowed": false, "status": "blocked"}
+exit_code=2
+
+[owner-scoped candidate calibration authorization]
+{"A4_allowed": false, "status": "authorized"}
+exit_code=0
+gate_exit_assertions=pass

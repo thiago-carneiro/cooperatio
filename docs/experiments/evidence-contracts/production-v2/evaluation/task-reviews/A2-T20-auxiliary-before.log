@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 1 item
+
+docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_replay.py F [100%]
+
+=================================== FAILURES ===================================
+__________ test_auxiliary_python_path_cannot_name_an_external_helper ___________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-auxiliary-red/test_auxiliary_python_path_can0')
+
+    def test_auxiliary_python_path_cannot_name_an_external_helper(tmp_path: Path) -> None:
+        """Auxiliary interpreter paths obey the same closed root as source blobs."""
+        isolated = copy_only_bundle(tmp_path)
+        roots_path = isolated / "bundle-roots.json"
+        payload = json.loads(roots_path.read_text(encoding="utf-8"))
+        payload["auxiliary"]["python_path"] = ["/original/checkouts/helper"]
+        roots_path.write_text(json.dumps(payload), encoding="utf-8")
+    
+>       with pytest.raises(replay.ReplayError, match="unsafe|ambiguous"):
+E       Failed: DID NOT RAISE <class 'replay.ReplayError'>
+
+docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_replay.py:167: Failed
+----------------------------- Captured stdout call -----------------------------
+measured_regular_files=97
+measured_bytes=875729; byte_budget=268435456
+audit_bundle=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-auxiliary-red/test_auxiliary_python_path_can0/original/audit-bundle
+=========================== short test summary info ============================
+FAILED docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_replay.py::test_auxiliary_python_path_cannot_name_an_external_helper
+============================== 1 failed in 2.86s ===============================

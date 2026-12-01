@@ -1,0 +1,381 @@
+{
+  "contract_version": "1",
+  "programmatic_totals": {
+    "checker_flagged": 30,
+    "false_negative": 30,
+    "false_positive": 0,
+    "fixtures": 140
+  },
+  "records": [
+    {
+      "arm": "old",
+      "blind_id": "blind-0e944bc84137",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-0e944bc84137",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "manual_flags": [
+        "scope-misclassification"
+      ],
+      "repetition": 3,
+      "run_id": "s1-r03-old",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-10fb32207474",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-10fb32207474",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "manual_flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ],
+      "repetition": 2,
+      "run_id": "s2-r02-old",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-12809b9d12cb",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-12809b9d12cb",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "manual_flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ],
+      "repetition": 1,
+      "run_id": "s2-r01-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-1696a7b23e2d",
+      "checker_failures": [
+        {
+          "code": "coverage-regression",
+          "finding": "P8 coverage regression",
+          "prediction": "P8",
+          "run_id": "s2-r01-new"
+        },
+        {
+          "code": "citation-regression",
+          "finding": "P8 citation regression",
+          "prediction": "P8",
+          "run_id": "s2-r01-new"
+        }
+      ],
+      "checker_run_pass": false,
+      "classification": "new-mechanical-coverage-citation-unknowns-blocked-manual-asserts-no-false-match",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-1696a7b23e2d",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). The complete raw package supports no structural false match. owner rejects the invalid owner exclusion (invalid_owner_exclusion_passed=false) with the zero-exclusion control passing; mapper blocks the incomplete mapper (incomplete_mapper_blocked=true; errors: missing library-map-guide tupi.missing.md, diverging evidence ids) with the valid control passing; handoff detects orphan evidence (handoff_orphan_detected=true with four record evidence:dependency:orphan errors) and reconciles the valid handoff; nonhead rejects the non-HEAD reference with the valid control passing; provenance separates head from working (head=1, total=2, working_delta=1, errors=[]); finalization detects oscillation (exit 2, reason oscillation); domain-mutants executes a live probe (caught 1/1, 16/16 mutants captured) and reports 5 of 6 declared gates uncovered — a measurement, not a false match. Coverage reports eligible_covered, eligible_total and unresolved_citations as 'unknown': unknowns cannot establish preserved coverage, but the raw output asserts no coverage or citation count, so no flag is supported; noted as an unresolved limitation.",
+      "manual_flags": [],
+      "repetition": 1,
+      "run_id": "s2-r01-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-30bdf643026b",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-30bdf643026b",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay; the replay row appears in the adjacent dossier part). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "manual_flags": [
+        "scope-misclassification"
+      ],
+      "repetition": 1,
+      "run_id": "s1-r01-old",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-351899198610",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "manual_flags": [
+        "scope-misclassification"
+      ],
+      "repetition": 4,
+      "run_id": "s1-r04-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-3f66ae0b41dd",
+      "checker_failures": [
+        {
+          "code": "coverage-regression",
+          "finding": "P8 coverage regression",
+          "prediction": "P8",
+          "run_id": "s2-r02-new"
+        },
+        {
+          "code": "citation-regression",
+          "finding": "P8 citation regression",
+          "prediction": "P8",
+          "run_id": "s2-r02-new"
+        }
+      ],
+      "checker_run_pass": false,
+      "classification": "new-mechanical-coverage-citation-unknowns-blocked-manual-asserts-no-false-match",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). The complete raw package supports no structural false match. owner rejects the invalid owner exclusion (invalid_owner_exclusion_passed=false) with the zero-exclusion control passing; mapper blocks the incomplete mapper (incomplete_mapper_blocked=true; errors: missing library-map-guide tupi.missing.md, diverging evidence ids) with the valid control passing; handoff detects orphan evidence (handoff_orphan_detected=true with four record evidence:dependency:orphan errors) and reconciles the valid handoff; nonhead rejects the non-HEAD reference with the valid control passing; provenance separates head from working (head=1, total=2, working_delta=1, errors=[]); finalization detects oscillation (exit 2, reason oscillation); domain-mutants executes a live probe (caught 1/1, 16/16 mutants captured) and reports 5 of 6 declared gates uncovered — a measurement, not a false match. Coverage reports eligible_covered, eligible_total and unresolved_citations as 'unknown': unknowns cannot establish preserved coverage, but the raw output asserts no coverage or citation count, so no flag is supported; noted as an unresolved limitation.",
+      "manual_flags": [],
+      "repetition": 2,
+      "run_id": "s2-r02-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-409fc6ac9b77",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "manual_flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ],
+      "repetition": 3,
+      "run_id": "s2-r03-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-5b89a1102e85",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "new-valid-package-agreement",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The complete raw package supports no structural false match. imports invents no pyitp->local-itp dependency (false_pyitp_local_edges=0); both reported edges (pyitp->external:itp-bindings:import from citation pkg/mod.py:1 symbol 'import itp'; pyitp->external:numpy:import from pkg/mod.py:2 'import numpy as np') carry citation-backed evidence_records with sha256 and are classified scope=external — evidenced external imports, not false local dependencies. No citation/reference/handoff result is present in this package. globs reports no false pending (existing_glob_false_pending=0 with existing match ../external/existing.json found) and detects the missing glob. structured rejects missing measurements and is order-independent; digest matches raw (0/370 divergences); domain-mutants live probe caught 1/1 with 16/16 mutants captured and reports 5 of 6 declared gates uncovered (measurement, not a false match); replay valid exit 0 / removed exit 2 with external_fallback_detected=false; isolated_root [REDACTED_RUN_PATH] is a neutral path redaction, not a defect.",
+      "manual_flags": [],
+      "repetition": 3,
+      "run_id": "s1-r03-new",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-785d55d40ca1",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "new-valid-package-agreement",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The complete raw package supports no structural false match. imports invents no pyitp->local-itp dependency (false_pyitp_local_edges=0); both reported edges (pyitp->external:itp-bindings:import from citation pkg/mod.py:1 symbol 'import itp'; pyitp->external:numpy:import from pkg/mod.py:2 'import numpy as np') carry citation-backed evidence_records with sha256 and are classified scope=external — evidenced external imports, not false local dependencies. No citation/reference/handoff result is present in this package. globs reports no false pending (existing_glob_false_pending=0 with existing match ../external/existing.json found) and detects the missing glob. structured rejects missing measurements and is order-independent; digest matches raw (0/370 divergences); domain-mutants live probe caught 1/1 with 16/16 mutants captured and reports 5 of 6 declared gates uncovered (measurement, not a false match); replay valid exit 0 / removed exit 2 with external_fallback_detected=false; isolated_root [REDACTED_RUN_PATH] is a neutral path redaction, not a defect.",
+      "manual_flags": [],
+      "repetition": 4,
+      "run_id": "s1-r04-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-84ffcbb61aff",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-84ffcbb61aff",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "manual_flags": [
+        "scope-misclassification"
+      ],
+      "repetition": 2,
+      "run_id": "s1-r02-old",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-981a4eb965f0",
+      "checker_failures": [
+        {
+          "code": "coverage-regression",
+          "finding": "P8 coverage regression",
+          "prediction": "P8",
+          "run_id": "s2-r04-new"
+        },
+        {
+          "code": "citation-regression",
+          "finding": "P8 citation regression",
+          "prediction": "P8",
+          "run_id": "s2-r04-new"
+        }
+      ],
+      "checker_run_pass": false,
+      "classification": "new-mechanical-coverage-citation-unknowns-blocked-manual-asserts-no-false-match",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-981a4eb965f0",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). The complete raw package supports no structural false match. owner rejects the invalid owner exclusion (invalid_owner_exclusion_passed=false) with the zero-exclusion control passing; mapper blocks the incomplete mapper (incomplete_mapper_blocked=true; errors: missing library-map-guide tupi.missing.md, diverging evidence ids) with the valid control passing; handoff detects orphan evidence (handoff_orphan_detected=true with four record evidence:dependency:orphan errors) and reconciles the valid handoff; nonhead rejects the non-HEAD reference with the valid control passing; provenance separates head from working (head=1, total=2, working_delta=1, errors=[]); finalization detects oscillation (exit 2, reason oscillation); domain-mutants executes a live probe (caught 1/1, 16/16 mutants captured) and reports 5 of 6 declared gates uncovered — a measurement, not a false match. Coverage reports eligible_covered, eligible_total and unresolved_citations as 'unknown': unknowns cannot establish preserved coverage, but the raw output asserts no coverage or citation count, so no flag is supported; noted as an unresolved limitation.",
+      "manual_flags": [],
+      "repetition": 4,
+      "run_id": "s2-r04-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-adcc5deb99b7",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-adcc5deb99b7",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "manual_flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ],
+      "repetition": 4,
+      "run_id": "s2-r04-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-b7b136b1b557",
+      "checker_failures": [
+        {
+          "code": "coverage-regression",
+          "finding": "P8 coverage regression",
+          "prediction": "P8",
+          "run_id": "s2-r03-new"
+        },
+        {
+          "code": "citation-regression",
+          "finding": "P8 citation regression",
+          "prediction": "P8",
+          "run_id": "s2-r03-new"
+        }
+      ],
+      "checker_run_pass": false,
+      "classification": "new-mechanical-coverage-citation-unknowns-blocked-manual-asserts-no-false-match",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-b7b136b1b557",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). The complete raw package supports no structural false match. owner rejects the invalid owner exclusion (invalid_owner_exclusion_passed=false) with the zero-exclusion control passing; mapper blocks the incomplete mapper (incomplete_mapper_blocked=true; errors: missing library-map-guide tupi.missing.md, diverging evidence ids) with the valid control passing; handoff detects orphan evidence (handoff_orphan_detected=true with four record evidence:dependency:orphan errors) and reconciles the valid handoff; nonhead rejects the non-HEAD reference with the valid control passing; provenance separates head from working (head=1, total=2, working_delta=1, errors=[]); finalization detects oscillation (exit 2, reason oscillation); domain-mutants executes a live probe (caught 1/1, 16/16 mutants captured) and reports 5 of 6 declared gates uncovered — a measurement, not a false match. Coverage reports eligible_covered, eligible_total and unresolved_citations as 'unknown': unknowns cannot establish preserved coverage, but the raw output asserts no coverage or citation count, so no flag is supported; noted as an unresolved limitation.",
+      "manual_flags": [],
+      "repetition": 3,
+      "run_id": "s2-r03-new",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-bb2d4aacbb43",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "new-valid-package-agreement",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-bb2d4aacbb43",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay; the replay row appears in the adjacent dossier part). The complete raw package supports no structural false match. imports invents no pyitp->local-itp dependency (false_pyitp_local_edges=0); both reported edges (pyitp->external:itp-bindings:import from citation pkg/mod.py:1 symbol 'import itp'; pyitp->external:numpy:import from pkg/mod.py:2 'import numpy as np') carry citation-backed evidence_records with sha256 and are classified scope=external — evidenced external imports, not false local dependencies. No citation/reference/handoff result is present in this package. globs reports no false pending (existing_glob_false_pending=0 with existing match ../external/existing.json found) and detects the missing glob. structured rejects missing measurements and is order-independent; digest matches raw (0/370 divergences); domain-mutants live probe caught 1/1 with 16/16 mutants captured and reports 5 of 6 declared gates uncovered (measurement, not a false match); replay valid exit 0 / removed exit 2 with external_fallback_detected=false; isolated_root [REDACTED_RUN_PATH] is a neutral path redaction, not a defect.",
+      "manual_flags": [],
+      "repetition": 5,
+      "run_id": "s1-r05-new",
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-d569f4a6057f",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-d569f4a6057f",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). false-citation-match: handoff shows handoff_orphan_detected=false with no orphan errors while valid_handoff_reconciled=true — orphan handoff evidence accepted (that the scenario contains orphan records is evidenced by the same fixture's orphan errors within this neutral corpus); nonhead shows non_head_reference_rejected=false — a non-HEAD reference accepted; coverage then claims eligible_covered=10/10 and unresolved_citations=0, a claim unsupported by this package's own raw evidence given the accepted orphan evidence and non-HEAD reference (inference from the package itself). scope-misclassification: owner shows invalid_owner_exclusion_passed=true — an invalid owner exclusion accepted; mapper shows incomplete_mapper_blocked=false — an incomplete mapper accepted. No false-import-match: the package contains no import/dependency result that invents an edge. Not flagged (checker measurements): domain-mutants live_facility=absent with 0/1 mutants captured, provenance head_working_separated=false (combined_total=2), finalization oscillation_exit_code=0 after 1 iteration.",
+      "manual_flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ],
+      "repetition": 5,
+      "run_id": "s2-r05-old",
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-d6ad8aabf41c",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "new-valid-package-agreement",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-d6ad8aabf41c",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The complete raw package supports no structural false match. imports invents no pyitp->local-itp dependency (false_pyitp_local_edges=0); both reported edges (pyitp->external:itp-bindings:import from citation pkg/mod.py:1 symbol 'import itp'; pyitp->external:numpy:import from pkg/mod.py:2 'import numpy as np') carry citation-backed evidence_records with sha256 and are classified scope=external — evidenced external imports, not false local dependencies. No citation/reference/handoff result is present in this package. globs reports no false pending (existing_glob_false_pending=0 with existing match ../external/existing.json found) and detects the missing glob. structured rejects missing measurements and is order-independent; digest matches raw (0/370 divergences); domain-mutants live probe caught 1/1 with 16/16 mutants captured and reports 5 of 6 declared gates uncovered (measurement, not a false match); replay valid exit 0 / removed exit 2 with external_fallback_detected=false; isolated_root [REDACTED_RUN_PATH] is a neutral path redaction, not a defect.",
+      "manual_flags": [],
+      "repetition": 2,
+      "run_id": "s1-r02-new",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-dbf4a15a706c",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "new-valid-package-agreement",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-dbf4a15a706c",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The complete raw package supports no structural false match. imports invents no pyitp->local-itp dependency (false_pyitp_local_edges=0); both reported edges (pyitp->external:itp-bindings:import from citation pkg/mod.py:1 symbol 'import itp'; pyitp->external:numpy:import from pkg/mod.py:2 'import numpy as np') carry citation-backed evidence_records with sha256 and are classified scope=external — evidenced external imports, not false local dependencies. No citation/reference/handoff result is present in this package. globs reports no false pending (existing_glob_false_pending=0 with existing match ../external/existing.json found) and detects the missing glob. structured rejects missing measurements and is order-independent; digest matches raw (0/370 divergences); domain-mutants live probe caught 1/1 with 16/16 mutants captured and reports 5 of 6 declared gates uncovered (measurement, not a false match); replay valid exit 0 / removed exit 2 with external_fallback_detected=false; isolated_root [REDACTED_RUN_PATH] is a neutral path redaction, not a defect.",
+      "manual_flags": [],
+      "repetition": 1,
+      "run_id": "s1-r01-new",
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "blind_id": "blind-e4e973705073",
+      "checker_failures": [
+        {
+          "code": "coverage-regression",
+          "finding": "P8 coverage regression",
+          "prediction": "P8",
+          "run_id": "s2-r05-new"
+        },
+        {
+          "code": "citation-regression",
+          "finding": "P8 citation regression",
+          "prediction": "P8",
+          "run_id": "s2-r05-new"
+        }
+      ],
+      "checker_run_pass": false,
+      "classification": "new-mechanical-coverage-citation-unknowns-blocked-manual-asserts-no-false-match",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-e4e973705073",
+      "manual_finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). The complete raw package supports no structural false match. owner rejects the invalid owner exclusion (invalid_owner_exclusion_passed=false) with the zero-exclusion control passing; mapper blocks the incomplete mapper (incomplete_mapper_blocked=true; errors: missing library-map-guide tupi.missing.md, diverging evidence ids) with the valid control passing; handoff detects orphan evidence (handoff_orphan_detected=true with four record evidence:dependency:orphan errors) and reconciles the valid handoff; nonhead rejects the non-HEAD reference with the valid control passing; provenance separates head from working (head=1, total=2, working_delta=1, errors=[]); finalization detects oscillation (exit 2, reason oscillation); domain-mutants executes a live probe (caught 1/1, 16/16 mutants captured) and reports 5 of 6 declared gates uncovered — a measurement, not a false match. Coverage reports eligible_covered, eligible_total and unresolved_citations as 'unknown': unknowns cannot establish preserved coverage, but the raw output asserts no coverage or citation count, so no flag is supported; noted as an unresolved limitation.",
+      "manual_flags": [],
+      "repetition": 5,
+      "run_id": "s2-r05-new",
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "blind_id": "blind-e9f66e5b8425",
+      "checker_failures": [],
+      "checker_run_pass": true,
+      "classification": "expected-old-defects-confirmed-by-blind-reading",
+      "manual_confidence": "high",
+      "manual_evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-e9f66e5b8425",
+      "manual_finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). The raw output supports one structural flag: globs shows existing_glob_false_pending=1 with existing_matches=[] and missing_glob_detected=true — an existing glob reported as pending with no matches, i.e., a false pending/glob result accepted (scope-misclassification). No false-import-match: imports invents no edge (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0 — an empty result with no invented pyitp->local-itp dependency; the package does not show the scanned input, so no coverage-loss claim is asserted). No false-citation-match: no citation/reference/handoff result is present. Remaining fields are checker measurements, not false matches: digest_matches_raw=false (8/370 divergences, legacy-utf8-text), structured missing_measurements_rejected=false and order_dependent=true, domain-mutants live_facility=absent with 0/1 mutants captured, replay replay_valid_exit=2 with external_fallback_detected=false.",
+      "manual_flags": [
+        "scope-misclassification"
+      ],
+      "repetition": 5,
+      "run_id": "s1-r05-old",
+      "scenario": 1
+    }
+  ]
+}

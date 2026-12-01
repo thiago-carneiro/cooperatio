@@ -1,0 +1,10 @@
+{
+  "dependency": [
+    "unsupported: record evidence:dependency:pyitp:orphan: graph consumer external:itp-bindings does not reference it",
+    "unsupported: record evidence:dependency:pyitp:orphan: graph consumer pyitp does not reference it",
+    "unsupported: record evidence:dependency:pyitp:orphan: graph consumer pyitp->external:itp-bindings:import does not reference it",
+    "unsupported: record evidence:dependency:pyitp:orphan: handoff evidence is not consumed by graph",
+    "unsupported: unreferenced import evidence evidence:dependency:pyitp:orphan"
+  ],
+  "diagram": []
+}

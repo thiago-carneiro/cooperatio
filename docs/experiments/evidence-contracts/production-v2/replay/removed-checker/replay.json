@@ -1,0 +1,18 @@
+{
+  "contract_version": "1",
+  "status": "error",
+  "exit_code": 2,
+  "bundle_digest": "0f85b0b42c799be1c04bf310b89508ea7ca52439e693a891cb7a1b7632bd4bdc",
+  "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/removed-checker/bundle",
+  "coverage": {
+    "scope": "small-fixture",
+    "full_corpus_replay": false,
+    "full_corpus_status": "not-ascertained"
+  },
+  "commands": [],
+  "error": {
+    "type": "ReplayError",
+    "message": "missing regular bundle file: cell/08-validator/check_mapping.py"
+  },
+  "external_fallback_detected": false
+}

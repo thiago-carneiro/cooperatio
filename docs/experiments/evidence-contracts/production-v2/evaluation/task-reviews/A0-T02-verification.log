@@ -1,0 +1,6 @@
+baseline=118 cell=78 map=40 old_skill=44 old_skill_independent=true
+new_core_prechange=5 byte_identity=true
+old_controls=CR2,IM1,IM4,IM2 frozen_results_equal=true external_maps=10 d_perturbations=0
+answer_key_hash=true t01_review_approved=true a1_entry_gate=true LC_ALL=C
+verification=PASS
+core_implementation_diff_exit=0

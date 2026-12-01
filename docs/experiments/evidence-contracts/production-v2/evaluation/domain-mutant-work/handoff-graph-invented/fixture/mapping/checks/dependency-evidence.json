@@ -1,0 +1,109 @@
+{
+  "format_version": "2",
+  "gate": "d-dependency-evidence",
+  "magnitude": "degree_mismatches=0 node; external_package_nodes=2 node; graph_edges=2 edge; invalid_nodes=0 node; invalid_scopes=0 scope; project_nodes=1 node; reversed_edges=0 edge; supported_edges=1 edge; unsupported_edges=2 edge",
+  "limit": "supported_edges gte 1 edge; unsupported_edges lte 0 edge; reversed_edges lte 0 edge; degree_mismatches lte 0 node; invalid_nodes lte 0 node; invalid_scopes lte 0 scope",
+  "measurements": [
+    {
+      "name": "degree_mismatches",
+      "value": 0,
+      "unit": "node",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "external_package_nodes",
+      "value": 2,
+      "unit": "node",
+      "scope": "declared-static-dependencies"
+    },
+    {
+      "name": "graph_edges",
+      "value": 2,
+      "unit": "edge",
+      "scope": "declared-static-dependencies"
+    },
+    {
+      "name": "invalid_nodes",
+      "value": 0,
+      "unit": "node",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "invalid_scopes",
+      "value": 0,
+      "unit": "scope",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "project_nodes",
+      "value": 1,
+      "unit": "node",
+      "scope": "declared-static-dependencies"
+    },
+    {
+      "name": "reversed_edges",
+      "value": 0,
+      "unit": "edge",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "supported_edges",
+      "value": 1,
+      "unit": "edge",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "gte",
+        "value": 1
+      }
+    },
+    {
+      "name": "unsupported_edges",
+      "value": 2,
+      "unit": "edge",
+      "scope": "declared-static-dependencies",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "fail",
+  "inputs": [
+    {
+      "path": "../mapping/handoffs/pyitp.dependency-evidence.json",
+      "sha256": "22bc2a9bf290416499f2dee24500d079d294754ed846642e84cbfbbe08b4a74c"
+    },
+    {
+      "path": "../mapping/dependencias/dependency-graph.json",
+      "sha256": "44cf922c0351bcd578ca8565762d7dfb205e0ac85ed9ff2afb98753e96311cd0"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "05-contracts/dependency-graph.schema.json",
+      "sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696"
+    },
+    {
+      "path": "05-contracts/evidence-handoff.schema.json",
+      "sha256": "48905c1481256022668e30378b46491bbacb761a97c0470665ae8a64caa5f39e"
+    }
+  ]
+}

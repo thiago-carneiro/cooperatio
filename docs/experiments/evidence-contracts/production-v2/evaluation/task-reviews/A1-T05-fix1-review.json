@@ -1,0 +1,91 @@
+{
+  "task": "A1-T05-fix1",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T05-fix1-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T05-fix1-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T05-fix1.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_validator.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "scaffold_copies_content_identity": {
+        "result": "pass",
+        "evidence": "scaffold.py lines 98-99: ('80-validator/content_identity.py', '08-validator/content_identity.py') and ('80-validator/domain_results.py', '08-validator/domain_results.py'). Both support modules now copied. test_validator_support_modules_are_copied_into_the_cell parametrized over both files asserts byte-identical copy. fix1-before.log shows 12 failures all ModuleNotFoundError — fix1-after.log shows 337 passed."
+      },
+      "scaffolded_cell_imports_without_pythonpath": {
+        "result": "pass",
+        "evidence": "checks.log: generated_bundle_imports_without_pythonpath=true, generated_bundle_domain_v2_helper_present=true. Scaffolded cell validator.py runs with both content_identity.py and domain_results.py present locally. No external PYTHONPATH needed."
+      },
+      "sensitivity_missing_exit_2_restored": {
+        "result": "pass",
+        "evidence": "test_a_missing_sensitivity_script_is_a_tool_failure expects exit 2 with message 'p-sensitivity needs perturbation_set.py next to validator.py'. The test copies only validator.py to an isolated tool/; content_identity is now importable (present in global source tree), and perturbation_set.py absence produces InputError → exit 2 as designed. fix1-after.log confirms this test passes in 337-passed suite."
+      },
+      "old_frozen_untouched": {
+        "result": "pass",
+        "evidence": "frozen-hashes.log: 44/44 manifest files verified, 0 missing, 0 extra, 0 changed. old-skill suite: 279 passed, 1 deselected (same exclusion). Old-frozen sensitivity test: 1 passed."
+      },
+      "python_3_9_floor": {
+        "result": "pass",
+        "evidence": "from __future__ import annotations in all modified files. No post-3.9 syntax."
+      },
+      "a1_t04_domain_v2_preserved": {
+        "result": "pass",
+        "evidence": "domain_results.py unchanged, 39/39 domain tests pass. validator.py domain-result v2 integration intact."
+      },
+      "content_identity_digest_correct": {
+        "result": "pass",
+        "evidence": "content_identity.py unchanged from original A1-T05. 8 content_identity tests pass (BOM/LF/CRLF/non-UTF-8/policy ID/deterministic/path wrapper). Independent review confirmed all digest behaviors in previous round."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "SUGGESTION",
+        "detail": "test_a_missing_sensitivity_script_is_a_tool_failure depende de content_identity estar no PYTHONPATH global (o teste copia validator.py para tool/ isolado mas content_identity.py não está em tool/). Em produção, células scaffolded têm content_identity.py copiado (fix1), então o comportamento é correto. Mas o próprio teste poderia copiar content_identity.py para tool/ para ser autocontido e não depender do source tree."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "evidence": {
+    "pytest": {
+      "before": "12 failed — all ModuleNotFoundError: No module named 'content_identity' (massive RED, correct cause). 2 domain-before failures (scaffold tests for content_identity/domain_results copy). 1 sensitivity-before failure (current arm, PYTHONPATH=UNSET).",
+      "after": "337 passed in 205.83s. All 12 prior failures resolved. 2 new scaffold tests pass (content_identity + domain_results copy verification).",
+      "focused": "53 passed (8 content_identity + 39 domain_results + 4 validator + 2 scaffold)",
+      "old_skill": "279 passed, 1 deselected",
+      "self_test": "185 passed"
+    },
+    "enforcer": {
+      "validator.py": "checked, 0 violations",
+      "test_validator.py": "checked, 0 violations",
+      "scaffold.py": "checked, 0 violations",
+      "test_scaffold.py": "checked, 0 violations"
+    },
+    "frozen_hashes": "44/44 intact, 0 changes",
+    "fix_files": "scaffold.py (+2 copy lines), test_scaffold.py (+parametrized test), validator.py (unchanged from A1-T05), test_validator.py (unchanged)"
+  }
+}

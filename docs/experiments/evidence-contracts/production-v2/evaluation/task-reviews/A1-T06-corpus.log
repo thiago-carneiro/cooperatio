@@ -1,0 +1,26 @@
+{
+  "recorded_total": 370,
+  "read_total": 370,
+  "non_utf8_total": 8,
+  "old_policy_divergences": 8,
+  "old_policy_agreements": 362,
+  "old_policy_divergence_paths": [
+    "LibEngine:Fontes/mod_Paralelismo_c.f90",
+    "ent_itp:Comum/Makefile",
+    "ent_itp:Comum/tgmake_usr_fs_set_ambiente.sh",
+    "ent_itp:Comum/tgmake_usr_gera.sh",
+    "ent_itp:Websintesi/Fontes/Makefile",
+    "itp-external:libuitp_indexer/uitp_indexer.c",
+    "sai_itp:Comum/Makefile",
+    "sai_itp:Comum/tgmake_usr_gera.sh"
+  ],
+  "canonical_validator_divergences": 0,
+  "canonical_validator_agreements": 370,
+  "unexpected_changed_snapshot_identities": [],
+  "missing_changed_snapshot_identities": [],
+  "stored_source_digest_mismatches": [],
+  "read_errors": [],
+  "validation_errors": []
+}
+
+exit_code=0

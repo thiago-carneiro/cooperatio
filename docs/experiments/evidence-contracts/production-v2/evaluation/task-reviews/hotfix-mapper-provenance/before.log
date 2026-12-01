@@ -1,0 +1,68 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______ test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon _______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/hotfix-mapper-provenance-before/test_valid_trio_is_done_and_as0')
+
+    def test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon(tmp_path: Path) -> None:
+        """A valid package contains every measured declaration and one section canon."""
+        check = check_paths(write_package(tmp_path))
+    
+>       assert check.status == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+test_check_mapper.py:142: AssertionError
+_ test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root _
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/hotfix-mapper-provenance-before/test_allowlisted_working_mode_0')
+
+    def test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root(tmp_path: Path) -> None:
+        """The two tupi working declarations do not alias project identity to HEAD."""
+        records = valid_records()
+        record = records[0]
+        record["evidence_id"] = "evidence:tupi:api-python-get_minmax_header_words"
+        record["checkout"] = "tupi"
+        record["revision"] = check_mapping.DECLARED_HEADS["tupi"]
+        record["mode"] = "working"
+        paths = write_package(tmp_path, records)
+    
+        check = check_paths(paths)
+    
+>       assert check.status == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+test_check_mapper.py:274: AssertionError
+_______ test_completion_is_local_canonical_idempotent_and_owner_bounded ________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/hotfix-mapper-provenance-before/test_completion_is_local_canon0')
+
+    def test_completion_is_local_canonical_idempotent_and_owner_bounded(tmp_path: Path) -> None:
+        """Only handoffs/<library>.completion.json is emitted, and only when changed."""
+        paths = write_package(tmp_path)
+        output = check_mapper.write_mapper_completion(check_paths(paths), tmp_path)
+        first_bytes = output.read_bytes()
+        first_mtime = output.stat().st_mtime_ns
+    
+        assert output == tmp_path / "handoffs" / "lib.completion.json"
+        assert check_mapper.write_mapper_completion(check_paths(paths), tmp_path) == output
+        assert output.read_bytes() == first_bytes
+        assert output.stat().st_mtime_ns == first_mtime
+        payload = json.loads(first_bytes)
+>       assert payload["status"] == "done" and payload["errors"] == []
+E       AssertionError: assert ('failed' == 'done'
+E         
+E         - done
+E         + failed)
+
+test_check_mapper.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED test_check_mapper.py::test_valid_trio_is_done_and_assembly_imports_the_same_guide_canon
+FAILED test_check_mapper.py::test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root
+FAILED test_check_mapper.py::test_completion_is_local_canonical_idempotent_and_owner_bounded
+3 failed in 0.57s

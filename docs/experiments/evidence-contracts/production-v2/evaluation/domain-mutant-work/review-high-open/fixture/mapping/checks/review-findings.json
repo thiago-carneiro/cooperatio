@@ -1,0 +1,37 @@
+{
+  "format_version": "2",
+  "gate": "d-review-findings",
+  "magnitude": "uncovered_open_high_blocking=1 note",
+  "limit": "uncovered_open_high_blocking lte 0 note",
+  "measurements": [
+    {
+      "name": "uncovered_open_high_blocking",
+      "value": 1,
+      "unit": "note",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "fail",
+  "inputs": [
+    {
+      "path": "../mapping/open-notes.json",
+      "sha256": "73d2ccc49dada51fd4dffd7ee0fadacd0194ba5aa921bb22a50851a2f5de2bc4"
+    },
+    {
+      "path": "state/notes-status.jsonl",
+      "sha256": "5f5289b5442f73ca6cea556ae7414ddb2789247069180c02312aed185bf9387f"
+    },
+    {
+      "path": "state/owner-decisions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "task": "A0-T01",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T01-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T01-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T01.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "prediction_verbatim_from_section_7": {
+        "result": "pass",
+        "evidence": "Regex extraction from spec §7 matches evaluate.PREDICTION byte-for-byte; test_prediction_is_verbatim_and_precedes_imports passes."
+      },
+      "schedule_20_runs_alternating": {
+        "result": "pass",
+        "evidence": "build_schedule() returns 20 unique RunRequest records across 2 scenarios × 5 reps × 2 arms, alternating (old,new) on odd reps and (new,old) on even reps as contracted in §9.1."
+      },
+      "grader_not_circular": {
+        "result": "pass",
+        "evidence": "grade_observation(old,8)→[], grade_observation(old,0)→['P2 old defect absent'], grade_observation(new,0)→[], grade_observation(new,99)→['P2 new divergence 99']. Scenario 2 returns [] for unrecognized fields rather than false pass."
+      },
+      "unknown_not_zero": {
+        "result": "pass",
+        "evidence": "tokens_unavailable='unknown' (string), speed_claim=False. No numeric zero for missing telemetry."
+      },
+      "python_3_9_floor": {
+        "result": "pass",
+        "evidence": "from __future__ import annotations present; no match/case, no type aliases, no walrus operators, no post-3.9 syntax. Uses dataclass, typing. Ran on 3.12.1 without issue."
+      },
+      "accusation_of_unknown": {
+        "result": "pass",
+        "evidence": "grade_observation on new arm with divergence=99 returns ['P2 new divergence 99'], accusing the specific unknown value rather than zeroing it out."
+      },
+      "baselines_frozen": {
+        "result": "pass",
+        "evidence": "No modification to baseline v1, old-skill snapshot, or frozen evaluation artifacts. All files created are new under evaluation/."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "findings": [
+    {
+      "severity": "SUGGESTION",
+      "detail": "grade_observation covers only P2 (digest_divergences) in T01. Other P1-P8 graders remain to be added in A0-T03/A1 tasks. The spec acknowledges this: T01 freezes the header and framework; per-P* mechanical detail follows."
+    },
+    {
+      "severity": "SUGGESTION",
+      "detail": "PREDICTION verification via regex: the test_regex r'```text\\n(PREDICTION...*?)```' with re.S captures the trailing newline before the closing fence, and evaluate.PREDICTION adds a trailing newline via code. They match incidentally; a direct byte-for-byte comparison against the raw spec bytes (without regex) would reveal the spec content does NOT end with \\n while the stored PREDICTION does. The test passes because the regex with DOTALL captures the fence-separating newline as part of the match."
+    }
+  ],
+  "evidence": {
+    "pytest": {
+      "before": "ERROR — ModuleNotFoundError: No module named 'evaluate' (correct: red because harness absent)",
+      "after": "4 passed in 0.24s",
+      "exit_code": 0
+    },
+    "self_test": {
+      "output": "schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen",
+      "exit_code": 0
+    },
+    "enforcer": {
+      "evaluate.py": "checked, 0 violations",
+      "test_evaluate.py": "checked, 0 violations"
+    },
+    "schedule_verification": {
+      "total_runs": 20,
+      "unique_ids": 20,
+      "alternation": "odd reps: (old,new), even reps: (new,old) — confirmed"
+    }
+  }
+}

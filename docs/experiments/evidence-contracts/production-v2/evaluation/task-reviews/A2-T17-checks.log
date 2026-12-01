@@ -1,0 +1,20 @@
+python=3.9.18 locale=LC_ALL=C
+before_focused=ModuleNotFoundError finalize (expected RED, exit 2)
+before_competing_write=pre-task two-argument writer accepted global overwrite (defect reproduced, exit 0); source provenance recorded
+before_regressions=final-summary self-prerequisite RED exit 1; nested mapper path RED exit 1
+after_focused=10 passed, exit 0
+cell=265 passed, exit 0
+current_core_plus_evaluation=380 passed (361 core + 19 evaluation), exit 0
+scaffold=44 passed, exit 0
+legacy_canonical=280 passed, exit 0
+self_tests=185 core + 185 cell, both exit 0
+digest_suite=7 passed, exit 0; recorded=read=370; canonical/mapping/assembly/three-consumer divergences=0; read_errors=[]
+ownership=globals integrator-only; mapper trio+completion only; dependency analyst handoffs only; competing write rejected before content change
+convergence=domain refresh -> integrator projections/manifest -> complete validator -> fingerprint; default=3; oscillation A/B/A exits 2 with last cycle/file state; stable exits 1 and 4 preserved
+freshness=stale snapshot refreshed in-cycle; unrefreshed domain result keeps dependent stale; present+proposed remains independent of current+pass
+enforcer_files=3 violations=0 (PARSE-01,FUNC-01,NAME-01,IMPORT-01,TEST-01,DIP-01)
+diff_files=6 diff_lines=2110 forward_dry_run=0 forward_materialize=0 reverse_dry_run=0
+processes=no residual A2-T17 test/probe process; only self pgrep match logged
+environment_red=initial Python-3.12-site-packages plugin auto-load failure preserved separately and not counted as behavioral RED/GREEN
+review_D=not requested and not executed; no approval claimed
+scope=A2-T17 only; A2-T18 not executed; no commit/push/tag/remote operation

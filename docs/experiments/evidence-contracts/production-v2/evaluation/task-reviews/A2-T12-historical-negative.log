@@ -1,0 +1,23 @@
+library_id=tupi
+status=pending
+errors=('missing:library-map-guides:tupi.md', 'missing:mapper-evidence-catalogs:tupi.mapper-evidence-catalog.json')
+missing=['library-map-guides', 'mapper-evidence-catalogs']
+present=[True, False, False]
+guide_exists=False; catalog_exists=False
+baseline_sha256_unchanged=True; sha256=218c633726a069f6826c1856338fc0831b79d4daf7d6ccae417193051af040b5
+library_id=uitp_indexer
+status=pending
+errors=('missing:library-map-guides:uitp_indexer.md', 'missing:mapper-evidence-catalogs:uitp_indexer.mapper-evidence-catalog.json')
+missing=['library-map-guides', 'mapper-evidence-catalogs']
+present=[True, False, False]
+guide_exists=False; catalog_exists=False
+baseline_sha256_unchanged=True; sha256=e34a5757f30a0210af4a411a5426f657641a6275c6268d980c6765699e082fd6
+library_id=xtplib_c
+status=pending
+errors=('missing:library-map-guides:xtplib_c.md', 'missing:mapper-evidence-catalogs:xtplib_c.mapper-evidence-catalog.json')
+missing=['library-map-guides', 'mapper-evidence-catalogs']
+present=[True, False, False]
+guide_exists=False; catalog_exists=False
+baseline_sha256_unchanged=True; sha256=ce5d0c27ce0f430b19bd59455db4e324e716955b1bc451ab630d727daf91f4de
+Python 3.9.18
+exit_code=0

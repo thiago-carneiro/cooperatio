@@ -1,0 +1,40 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_integrity_modules_and_layout_keys_are_distributed ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-u4w7/pytest-7926/test_integrity_modules_and_lay0')
+
+    def test_integrity_modules_and_layout_keys_are_distributed(tmp_path: Path) -> None:
+        out = tmp_path / "cell"
+        scaffold.scaffold("Demo", ["writer"], out)
+        names = {relative for _, relative in scaffold.CORPUS_COPIES}
+>       assert names >= {
+            "08-validator/content_identity.py", "08-validator/domain_results.py",
+            "08-validator/path_resolution.py", "08-validator/finalization.py",
+            "08-validator/domain_sensitivity.py",
+            "05-contracts/domain-sensitivity.schema.json",
+        }
+E       AssertionError: assert {'05-contract...ults.py', ...} >= {'05-contract...esolution.py'}
+E         
+E         Extra items in the right set:
+E         '08-validator/path_resolution.py'
+E         '08-validator/domain_sensitivity.py'
+E         '08-validator/finalization.py'
+E         '05-contracts/domain-sensitivity.schema.json'
+
+skills/cooperatio-teamwork/scripts/test_scaffold.py:129: AssertionError
+____________ test_any_existing_destination_is_refused_before_build _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-u4w7/pytest-7926/test_any_existing_destination_0')
+
+    def test_any_existing_destination_is_refused_before_build(tmp_path: Path) -> None:
+        out = tmp_path / "cell"
+        out.mkdir()
+>       with pytest.raises(scaffold.ScaffoldError, match="already exists"):
+E       Failed: DID NOT RAISE <class 'scaffold.ScaffoldError'>
+
+skills/cooperatio-teamwork/scripts/test_scaffold.py:143: Failed
+=========================== short test summary info ============================
+FAILED skills/cooperatio-teamwork/scripts/test_scaffold.py::test_integrity_modules_and_layout_keys_are_distributed
+FAILED skills/cooperatio-teamwork/scripts/test_scaffold.py::test_any_existing_destination_is_refused_before_build
+2 failed in 0.25s

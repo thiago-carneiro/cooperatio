@@ -1,0 +1,26 @@
+diff_files=11
+diff_bytes=53844
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/dependency_contracts.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_dependency_contracts.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/dependency-graph.schema.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/evidence-handoff.schema.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+checking file src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/08-validator/dependency_contracts.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_dependency_contracts.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/05-contracts/dependency-graph.schema.json
+checking file docs/arquitetura/production-cell-mapeamento-v2/05-contracts/evidence-handoff.schema.json
+checking file docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
+checking file docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+checking file docs/arquitetura/production-cell-mapeamento-v2/03-artifacts.json
+checking file docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+checking file docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+reverse_exit_code=0
+forward_exit_code=0

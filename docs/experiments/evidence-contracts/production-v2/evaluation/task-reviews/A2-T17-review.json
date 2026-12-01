@@ -1,0 +1,81 @@
+{
+  "task": "A2-T17",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/finalize.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_finalize.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "ownership_enforced_before_write": {
+        "result": "pass",
+        "evidence": "validate_write_contract() (assembly.py L136-146) verifies 3 conditions BEFORE file open: (1) artifact exists in contracted_artifacts(), (2) owner matches expected_owner, (3) path matches declared paths. OwnershipError raised on violation — file never opened. NOT just documentation in role cards."
+      },
+      "integrator_sole_owner_of_six_global_projections": {
+        "result": "pass",
+        "evidence": "GLOBAL_PROJECTION_OWNERS (L66-71): public-api-catalog, state-ownership-analysis, dependency-graph, architecture-diagrams, consolidated-map, assembly-manifest — all owner='integrator'. Plus final-summary (L79). validate_artifact_ownership (L886-898) enforces: no mapper/dependency-analyst artifacts are global projections in 03-artifacts.json."
+      },
+      "competing_write_rejected_before_content_change": {
+        "result": "pass",
+        "evidence": "checks.log: 'competing write rejected before content change'. before_competing_write confirmed old code accepted two-argument global overwrite (defect reproduced). After fix: OwnershipError blocks write before any content change. fcntl.flock(LOCK_EX) used for file-level exclusion."
+      },
+      "mapper_paths_no_nested_bypass": {
+        "result": "pass",
+        "evidence": "fixes-before.log: test_mapper_package_and_handoff_paths_remain_library_scoped FAILED — nested mapper path '../apis/lib.map.json' and nested subdirectory were not rejected. After fix: path_matches_declaration rejects paths outside contracted directories. validate_write_contract raises OwnershipError for nested/escaped paths."
+      },
+      "final_summary_not_prerequisite": {
+        "result": "pass",
+        "evidence": "fixes-before.log: test_final_summary_is_an_output_not_a_validator_prerequisite FAILED — old artifact graph had 'final-summary' as input. After fix: final-summary is integrator-owned output only, not validator prerequisite. No self-referential pending."
+      },
+      "convergence_A1_adapted_correctly": {
+        "result": "pass",
+        "evidence": "finalize.py imports A1 finalization module. Cycle: domain_refresh → integrator_projections → assembly_manifest → full_validator → fingerprint. Default=3 iterations. Oscillation A/B/A exits 2 with last cycle/file state. Stable exits 1/4 preserved with identical hashes. Stale snapshot refreshed in-cycle; unrefreshed domain result keeps dependent stale."
+      },
+      "v2_structured_results_not_regressed": {
+        "result": "pass",
+        "evidence": "checks.log: cell=265 passed includes all domain_result_emission tests. current_core_plus_evaluation=380 passed. No v2 emitter regression."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 10 passed. cell: 265 passed. current core+evaluation: 380 passed. scaffold: 44 passed. legacy canonical: 280 passed. self-tests: 185 core + 185 cell. corpus: 7 passed, 370/370, 0 divergences. enforcer: 3 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "ownership_mechanism": "validate_write_contract (L136-146) enforces owner+artifact+path BEFORE fcntl.flock/file open",
+    "global_owners": "6 projections all integrator-owned; validate_artifact_ownership cross-checks 03-artifacts.json",
+    "competing_write": "rejected before content change (confirmed in checks.log)",
+    "nested_bypass": "path_matches_declaration rejects paths outside contracted directories",
+    "convergence": "A1 finalizer adapted: domain→projections→manifest→validator→fingerprint, 3 cycles, A/B/A→exit 2, stable exits preserved",
+    "pytest": {
+      "before": "3-level RED: (1) ModuleNotFoundError finalize, (2) final-summary prerequisite, (3) nested path bypass",
+      "after": "10 focused passed, 265 cell, 380 current, 44 scaffold, 280 legacy"
+    },
+    "enforcer": "3 files, 0 violations",
+    "corpus": "7 passed, 370/370, 0 divergences"
+  }
+}

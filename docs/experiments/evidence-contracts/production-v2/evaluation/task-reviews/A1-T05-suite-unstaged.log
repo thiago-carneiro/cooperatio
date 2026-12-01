@@ -1,0 +1,93 @@
+command=canonical identity + full current validator/domain/scaffold suites; no PYTHONPATH contamination
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/cooperatio
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 335 items
+
+test_content_identity.py ........                                        [  2%]
+test_domain_results.py .......................................           [ 14%]
+test_validator.py ...................................................... [ 30%]
+...........................................................FF........... [ 51%]
+........................................................................ [ 73%]
+..................................................                       [ 88%]
+../../skills/cooperatio-teamwork/scripts/test_scaffold.py .............. [ 92%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+_____________ test_the_sensitivity_test_runs_in_a_scaffolded_cell ______________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_the_sensitivity_test_runs0')
+
+    def test_the_sensitivity_test_runs_in_a_scaffolded_cell(tmp_path: Path) -> None:
+        """K9: the corpus's sensitivity script could not read a cell (no
+        --layout, perturbations bound to the corpus), and the scaffold did not
+        copy it. A minimally filled cell now runs its own sensitivity test from
+        its data file, and p-sensitivity measures the report."""
+        cell = scaffold_cell(tmp_path)
+        fill_minimal_cell(cell)
+        sens = subprocess.run([sys.executable, "-B", str(cell / "08-validator" / "sensitivity.py"),
+                               "--folder", str(cell), "--layout", str(cell / "layout.json"),
+                               "--work", str(tmp_path / "work")],
+                              capture_output=True, text=True, check=False)
+>       assert sens.returncode == 0, sens.stdout + sens.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_the_sensitivity_test_runs0/cell/08-validator/sensitivity.py", line 550, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E                      ^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_the_sensitivity_test_runs0/cell/08-validator/sensitivity.py", line 534, in main
+E             header = provenance_header(folder, layout, perts) + case_lines(inputs, folder, layout)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_the_sensitivity_test_runs0/cell/08-validator/sensitivity.py", line 233, in provenance_header
+E             sha = validator.content_digest(VALIDATOR.resolve())
+E                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_the_sensitivity_test_runs0/cell/08-validator/validator.py", line 2843, in content_digest
+E             from content_identity import content_digest as canonical_content_digest
+E         ModuleNotFoundError: No module named 'content_identity'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/u/u4w7/.venv/bin/python', '-B', '/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_t...entity import content_digest as canonical_content_digest\nModuleNotFoundError: No module named \'content_identity\'\n').returncode
+
+test_validator.py:2290: AssertionError
+___ test_a_gate_assigned_without_a_perturbation_leaves_p_sensitivity_pending ___
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a_gate_assigned_without_a0')
+
+    def test_a_gate_assigned_without_a_perturbation_leaves_p_sensitivity_pending(
+            tmp_path: Path) -> None:
+        """Regression (the review of v0.5.0): a cell with one perturbation and
+        more gates assigned got '0 missed of 1' and a pass. The gates the
+        artifact list assigns without a perturbation are named, and the gate is
+        pending (exit 4), never a pass; the covered cell above passes."""
+        cell = scaffold_cell(tmp_path)
+        fill_minimal_cell(cell)
+        perts = cell / "08-validator" / "perturbations.json"
+        write(perts, json.dumps(json.loads(perts.read_text(encoding="utf-8"))[:1]))
+        sens = subprocess.run([sys.executable, "-B", str(cell / "08-validator" / "sensitivity.py"),
+                               "--folder", str(cell), "--layout", str(cell / "layout.json"),
+                               "--work", str(tmp_path / "work")],
+                              capture_output=True, text=True, check=False)
+>       assert sens.returncode == 0, sens.stdout + sens.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a_gate_assigned_without_a0/cell/08-validator/sensitivity.py", line 550, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E                      ^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a_gate_assigned_without_a0/cell/08-validator/sensitivity.py", line 534, in main
+E             header = provenance_header(folder, layout, perts) + case_lines(inputs, folder, layout)
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a_gate_assigned_without_a0/cell/08-validator/sensitivity.py", line 233, in provenance_header
+E             sha = validator.content_digest(VALIDATOR.resolve())
+E                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a_gate_assigned_without_a0/cell/08-validator/validator.py", line 2843, in content_digest
+E             from content_identity import content_digest as canonical_content_digest
+E         ModuleNotFoundError: No module named 'content_identity'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/u/u4w7/.venv/bin/python', '-B', '/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-after-clean/test_a...entity import content_digest as canonical_content_digest\nModuleNotFoundError: No module named \'content_identity\'\n').returncode
+
+test_validator.py:2315: AssertionError
+=========================== short test summary info ============================
+FAILED test_validator.py::test_the_sensitivity_test_runs_in_a_scaffolded_cell
+FAILED test_validator.py::test_a_gate_assigned_without_a_perturbation_leaves_p_sensitivity_pending
+================== 2 failed, 333 passed in 166.35s (0:02:46) ===================
+exit_code=1

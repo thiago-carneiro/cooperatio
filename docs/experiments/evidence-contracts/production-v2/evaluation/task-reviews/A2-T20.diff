@@ -1,0 +1,802 @@
+--- /tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-A2-T19-audit-bundle/cell/09-engine/audit_bundle.py	2026-11-29 20:13:45.723028000 -0300
++++ /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/audit_bundle.py	2026-11-29 20:43:03.277886000 -0300
+@@ -36,6 +36,7 @@
+ AUDIT_SCHEMA_NAME = "audit-manifest.schema.json"
+ ROOTS_SCHEMA_NAME = "bundle-roots.schema.json"
+ EXCLUDED_DIRECTORIES = frozenset({"__pycache__", ".pytest_cache", "domain-fixtures"})
++INVENTORY_EVIDENCE_PREFIX = "evidence:inventory:"
+ ROOT_INPUT_NAMES = frozenset({
+     "01-brief.md", "02-canon.json", "03-artifacts.json", "06-gates.md",
+     "07-rubric.md", "07-rubric.sha256", "layout.json", "open-notes.json", "priors.json",
+@@ -264,7 +265,10 @@
+     """Declare only bundle-relative logical roots and grouped replay auxiliaries."""
+     allowlist = sorted({
+         blob.identity["id"] for blob in blobs
+-        if blob.identity["kind"] == "source" and blob.identity["id"] in WORKING_EVIDENCE_IDS
++        if blob.identity["kind"] == "source" and (
++            blob.identity["id"] in WORKING_EVIDENCE_IDS
++            or blob.identity["id"].startswith(INVENTORY_EVIDENCE_PREFIX)
++        )
+     })
+     return {
+         "contract_version": CONTRACT_VERSION,
+@@ -321,13 +325,47 @@
+             for row in manifest["files"] if row["kind"] == "source"
+         }
+ 
++    def checkout_error(self, checkout: str) -> str:
++        """Accept only checkouts represented by frozen sources, never run Git."""
++        if any(key[0] == checkout for key in self.sources):
++            return ""
++        return f"checkout '{checkout}' has no declared source in the bundle"
++
++    def read_evidence(self, evidence) -> tuple[SourceText | None, str]:
++        """Read one evidence record at its declared revision and explicit mode."""
++        mode = "working" if evidence.evidence_id in WORKING_EVIDENCE_IDS else "head"
++        revision = evidence.revision or evidence.root_commit
++        relative_path = evidence.citation.rsplit(":", 1)[0]
++        try:
++            source = self.read_path(evidence.checkout, relative_path, mode, revision)
++        except (OSError, UnicodeError, MappingInputError, AuditSourceError) as exc:
++            return None, str(exc)
++        return source, ""
++
++    def inventory_identity(self, checkout: str, relative_path: str) -> dict:
++        """Resolve the working-checkout inventory alias to one frozen declaration."""
++        matches = [row for key, row in self.sources.items()
++                   if key[0] == checkout and key[1] == relative_path and key[2] == "working"]
++        if len(matches) != 1:
++            raise AuditSourceError(f"inventory source is not uniquely declared: {checkout}/{relative_path}")
++        return matches[0]
++
+     def read_path(self, checkout: str, relative_path: str, mode: str, revision: str) -> SourceText:
+         """Read the exact declared source without Git or working-tree fallback."""
+         safe_logical_path(relative_path, "source path")
+         key = (checkout, relative_path, mode, revision)
+-        if key not in self.sources:
++        if key in self.sources:
++            identity = self.sources[key]
++        elif mode == "working-tree" and revision == "working-tree":
++            identity = self.inventory_identity(checkout, relative_path)
++        else:
+             raise AuditSourceError(f"source is not declared in the bundle: {key}")
+-        identity = self.sources[key]
++        return self.read_identity(identity, checkout, relative_path, mode, revision)
++
++    def read_identity(
++        self, identity: dict, checkout: str, relative_path: str, mode: str, revision: str
++    ) -> SourceText:
++        """Verify one frozen file immediately before decoding its bytes."""
+         path = self.bundle_root / identity["bundle_path"]
+         if path.is_symlink() or not path.is_file():
+             raise AuditSourceError(f"missing regular bundle source: {identity['bundle_path']}")
+@@ -458,6 +496,29 @@
+     return sorted(merged.values(), key=lambda row: row["bundle_path"])
+ 
+ 
++def inventory_source_record(project: dict, item: dict, index: int) -> dict:
++    """Declare one inventory citation from its selected working checkout."""
++    checkout = next(row["path"] for row in project["checkouts"] if row["selected"])
++    relative_path = item["citation"].rsplit(":", 1)[0]
++    return {
++        "id": f"{INVENTORY_EVIDENCE_PREFIX}{project['library_id']}:{index}",
++        "kind": "source", "source_root": checkout,
++        "source_revision": item["root_commit"], "path": relative_path, "mode": "working",
++        "bundle_path": f"sources/{checkout}/{relative_path}", "sha256": "",
++    }
++
++
++def collect_inventory_source_records(mapping_root: Path) -> list[dict]:
++    """Freeze inventory evidence used by its distinct working-checkout reader."""
++    inventory_path = mapping_root / "inventario" / "bibliotecas.json"
++    payload = json.loads(inventory_path.read_text(encoding="utf-8"))
++    return [
++        inventory_source_record(project, item, index)
++        for project in payload["projects"]
++        for index, item in enumerate(project["evidence"], start=1)
++    ]
++
++
+ def collect_source_records(mapping_root: Path) -> list[dict]:
+     """Read only machine-declared evidence sources, including handoff payloads."""
+     candidates = sorted((mapping_root / "evidencias" / "catalogs").glob("*.json"))
+@@ -466,6 +527,7 @@
+     if snapshots.is_file():
+         candidates.append(snapshots)
+     rows = [record for path in candidates for record in source_records_from_json(path)]
++    rows += collect_inventory_source_records(mapping_root)
+     return merge_source_records(rows)
+ 
+ 
+@@ -569,7 +631,9 @@
+     records = collect_input_records(args.cell_root, args.mapping_root, args.tree_root, args.auxiliary_root)
+     reader = SourceReader(args.tree_root, git_runner(args.git_executable))
+     working_ids = WORKING_EVIDENCE_IDS | frozenset(
+-        row["id"] for row in records if row["mode"] == "working" and row["kind"] != "source"
++        row["id"] for row in records if row["mode"] == "working" and (
++            row["kind"] != "source" or row["id"].startswith(INVENTORY_EVIDENCE_PREFIX)
++        )
+     )
+     roots = logical_working_roots(args)
+     measured = measure_sources(
+--- /tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-A2-T19-audit-bundle/cell/08-validator/check_mapping.py	2026-11-29 20:13:45.610061000 -0300
++++ /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py	2026-11-29 20:44:22.996015000 -0300
+@@ -13,6 +13,7 @@
+ from pathlib import Path
+ import re
+ import subprocess
++import sys
+ from typing import Callable, Iterable
+ 
+ import api_provenance
+@@ -230,7 +231,7 @@
+             return self.cache[key]
+         if mode == "head":
+             data = self.read_git_object(checkout, relative_path, revision)
+-        elif mode == "working":
++        elif mode in {"working", "working-tree"}:
+             data = (self.checkout_root(checkout) / relative_path).read_bytes()
+         else:
+             raise MappingInputError(f"unknown source mode '{mode}'")
+@@ -1482,11 +1483,23 @@
+     return completed, decisions
+ 
+ 
++def selected_source_reader(tree_root: Path, source_bundle: Path | None) -> SourceReader:
++    """Select original checkouts or the closed bundle reader, never both."""
++    if source_bundle is None:
++        return SourceReader(tree_root)
++    engine_root = str(CELL_ROOT / "09-engine")
++    if engine_root not in sys.path:
++        sys.path.insert(0, engine_root)
++    from audit_bundle import BundleSourceReader
++    return BundleSourceReader(source_bundle)
++
++
+ def validate_mapping(
+     mapping_root: Path,
+     tree_root: Path,
+     auxiliary_root: Path,
+     emit: bool,
++    source_bundle: Path | None = None,
+ ) -> MappingReport:
+     """Run all three domains and optionally write their contracted artifacts."""
+     report = MappingReport()
+@@ -1497,7 +1510,7 @@
+     gather_dependency_inputs(report, mapping_root / "dependencias" / "dependency-graph.json",
+                              handoff_paths)
+     gather_consolidated_claims(report, mapping_root)
+-    reader = SourceReader(tree_root)
++    reader = selected_source_reader(tree_root, source_bundle)
+     resolve_citations(report, reader)
+     gather_map_claims(report, maps, map_paths, mapping_root)
+     apis_path, states_path, apis, states = load_projection_inputs(report, mapping_root)
+@@ -1574,13 +1587,15 @@
+     parser.add_argument("--mapping-root", type=Path, default=DEFAULT_MAPPING_ROOT)
+     parser.add_argument("--tree-root", type=Path, default=DEFAULT_TREE_ROOT)
+     parser.add_argument("--auxiliary-root", type=Path, default=DEFAULT_AUXILIARY_ROOT)
++    parser.add_argument("--source-bundle", type=Path)
+     parser.add_argument("--emit-results", action="store_true")
+     parser.add_argument("--close-note-one", action="store_true")
+     parser.add_argument("--summary-json", type=Path)
+     args = parser.parse_args(argv)
++    source_bundle = args.source_bundle.resolve() if args.source_bundle else None
+     try:
+         report = validate_mapping(args.mapping_root.resolve(), args.tree_root.resolve(),
+-                                  args.auxiliary_root.resolve(), args.emit_results)
++                                  args.auxiliary_root.resolve(), args.emit_results, source_bundle)
+     except (MappingInputError, OSError, KeyError, TypeError, ValueError) as exc:
+         print(f"tool-failure: {exc}")
+         return 2
+--- /tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-A2-T19-audit-bundle/cell/05-contracts/assembly-manifest.schema.json	2026-11-29 20:13:45.422091000 -0300
++++ /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/assembly-manifest.schema.json	2026-11-29 20:44:34.413320000 -0300
+@@ -29,7 +29,7 @@
+               "additionalProperties": false,
+               "required": ["path", "sha256"],
+               "properties": {
+-                "path": {"type": "string", "pattern": "^(?!/)\\S+$"},
++                "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+                 "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+               }
+             }
+--- /dev/null	2026-11-24 17:15:49.684999621 -0300
++++ /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/replay.py	2026-11-29 21:13:26.567719000 -0300
+@@ -0,0 +1,349 @@
++#!/usr/bin/env python3
++"""Verify and replay a frozen audit bundle without original-tree fallback."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path, PurePosixPath
++import stat
++import subprocess
++import sys
++
++import audit_bundle
++from content_identity import content_digest_bytes
++
++CONTRACT_VERSION = "1"
++VALID_EXIT = 0
++MEASURED_FAILURE_EXIT = 1
++REPLAY_ERROR_EXIT = 2
++SUMMARY_RELATIVE_PATH = "replay-outputs/mapping-summary.json"
++COMMAND_TEMPLATES = ({
++    "id": "mapping-validation",
++    "argv": (
++        sys.executable,
++        "{bundle}/cell/08-validator/check_mapping.py",
++        "--mapping-root", "{bundle}/mapping",
++        "--auxiliary-root", "{bundle}/aux",
++        "--source-bundle", "{bundle}",
++        "--summary-json", "{bundle}/" + SUMMARY_RELATIVE_PATH,
++    ),
++    "outputs": (SUMMARY_RELATIVE_PATH,),
++},)
++METADATA_PATHS = ("audit-manifest.json", "audit-manifest.schema.json", "bundle-roots.json")
++
++
++class ReplayError(ValueError):
++    """The frozen bundle cannot be verified or safely executed."""
++
++
++def contained_path(root: Path, candidate: Path, label: str) -> Path:
++    """Require one resolved path to remain below its resolved logical root."""
++    try:
++        candidate.relative_to(root)
++    except ValueError as exc:
++        raise ReplayError(f"{label} escapes its declared root: {candidate}") from exc
++    return candidate
++
++
++def reject_symlink_components(bundle_root: Path, path: Path) -> None:
++    """Reject every consulted symlink below the already-resolved bundle root."""
++    relative = contained_path(bundle_root, path, "bundle path").relative_to(bundle_root)
++    current = bundle_root
++    for part in relative.parts:
++        current = current / part
++        if current.is_symlink():
++            raise ReplayError(f"symlink in bundle path: {relative.as_posix()}")
++
++
++class BundlePathResolver:
++    """Resolve logical names exclusively through bundle-roots.json."""
++
++    def __init__(self, bundle_root: Path) -> None:
++        self.bundle_root = Path(bundle_root).resolve()
++        payload = audit_bundle.read_bundle_json(self.bundle_root, "bundle-roots.json")
++        if payload.get("contract_version") != CONTRACT_VERSION:
++            raise ReplayError("unsupported bundle-roots contract version")
++        self.declarations = payload.get("roots", {})
++        self.auxiliary = payload.get("auxiliary", {})
++        if not isinstance(self.declarations, dict) or not isinstance(self.auxiliary, dict):
++            raise ReplayError("bundle roots must be an object")
++        self.logical_roots = {
++            name: self.declare_root(name, relative)
++            for name, relative in self.declarations.items()
++        }
++        self.python_paths = self.declare_auxiliary_paths("python_path")
++        self.git_path = self.declare_auxiliary_path(self.auxiliary["git_path"], "git_path")
++        self.path_resolver = self.declare_auxiliary_path(
++            self.auxiliary["path_resolver"], "path_resolver"
++        )
++
++    def declare_auxiliary_path(self, relative: str, label: str) -> Path:
++        """Close auxiliary helper declarations to the same isolated root."""
++        try:
++            safe = audit_bundle.safe_logical_path(relative, label)
++        except audit_bundle.AuditSourceError as exc:
++            raise ReplayError(str(exc)) from exc
++        path = (self.bundle_root / safe).resolve()
++        contained_path(self.bundle_root, path, label)
++        reject_symlink_components(self.bundle_root, path)
++        return path
++
++    def declare_auxiliary_paths(self, field: str) -> list[Path]:
++        """Validate every interpreter search path before checker loading."""
++        values = self.auxiliary.get(field)
++        if not isinstance(values, list) or not values:
++            raise ReplayError(f"auxiliary {field} must be a nonempty array")
++        return [self.declare_auxiliary_path(item, field) for item in values]
++
++    def declare_root(self, name: str, relative: str) -> Path:
++        """Resolve one declared root and forbid absolute or escaping values."""
++        try:
++            safe = audit_bundle.safe_logical_path(relative, f"logical root {name}")
++        except audit_bundle.AuditSourceError as exc:
++            raise ReplayError(str(exc)) from exc
++        root = (self.bundle_root / safe).resolve()
++        contained_path(self.bundle_root, root, f"logical root {name}")
++        reject_symlink_components(self.bundle_root, root)
++        return root
++
++    def resolve(self, logical_root: str, relative_path: str = "") -> Path:
++        """Resolve a declared path without consulting any original checkout."""
++        if logical_root not in self.logical_roots:
++            raise ReplayError(f"undeclared logical root: {logical_root}")
++        root = self.logical_roots[logical_root]
++        try:
++            if relative_path:
++                relative_path = audit_bundle.safe_logical_path(relative_path, "bundle relative path")
++        except audit_bundle.AuditSourceError as exc:
++            raise ReplayError(str(exc)) from exc
++        candidate = (root / relative_path).resolve()
++        contained_path(root, candidate, "resolved logical path")
++        reject_symlink_components(self.bundle_root, candidate)
++        return candidate
++
++
++def bundle_file(root: Path, relative_path: str) -> Path:
++    """Resolve one root-relative metadata or payload path with containment."""
++    safe = audit_bundle.safe_logical_path(relative_path, "bundle file")
++    candidate = (root / safe).resolve()
++    contained_path(root, candidate, "bundle file")
++    reject_symlink_components(root, candidate)
++    return candidate
++
++
++def regular_bytes(root: Path, relative_path: str) -> bytes:
++    """Read only a non-symlink regular file inside the frozen bundle."""
++    path = bundle_file(root, relative_path)
++    if path.is_symlink() or not path.exists():
++        raise ReplayError(f"missing regular bundle file: {relative_path}")
++    if not stat.S_ISREG(path.lstat().st_mode):
++        raise ReplayError(f"bundle file is not regular: {relative_path}")
++    return path.read_bytes()
++
++
++def declared_bundle_digest(root: Path) -> str:
++    """Hash the sorted declared path/size/content identities, not a location."""
++    manifest = audit_bundle.read_bundle_json(root, "audit-manifest.json")
++    rows = manifest.get("files", [])
++    if not isinstance(rows, list):
++        raise ReplayError("audit manifest files must be an array")
++    digest = hashlib.sha256()
++    for row in sorted(rows, key=lambda item: item.get("bundle_path", "")):
++        safe = audit_bundle.safe_logical_path(row["bundle_path"], "bundle path")
++        declared = f"{safe}\0{row['bytes']}\0{row['sha256']}\n".encode("ascii")
++        digest.update(declared)
++    return digest.hexdigest()
++
++
++def verify_manifest_totals(manifest: dict, rows: list[dict]) -> None:
++    """Cross-check declared counts and bytes before any payload is trusted."""
++    if manifest.get("regular_file_count") != len(rows):
++        raise ReplayError("audit manifest regular_file_count differs from files")
++    total = sum(row["bytes"] for row in rows)
++    if manifest.get("total_bytes") != total:
++        raise ReplayError("audit manifest total_bytes differs from files")
++    if len({row["bundle_path"] for row in rows}) != len(rows):
++        raise ReplayError("duplicate bundle path in audit manifest")
++
++
++def verified_row(root: Path, row: dict) -> None:
++    """Require declared byte count and canonical digest for one payload."""
++    relative_path = row["bundle_path"]
++    data = regular_bytes(root, relative_path)
++    if not isinstance(row.get("bytes"), int) or row["bytes"] < 0:
++        raise ReplayError(f"invalid declared byte count: {relative_path}")
++    if len(data) != row["bytes"]:
++        raise ReplayError(f"bundle byte count differs: {relative_path}")
++    if content_digest_bytes(data) != row["sha256"]:
++        raise ReplayError(f"bundle content digest differs: {relative_path}")
++
++
++def source_counts(rows: list[dict]) -> dict[str, int]:
++    """Return explicit small-fixture payload counts for the replay record."""
++    sources = [row for row in rows if row["kind"] == "source"]
++    return {
++        "declared_payload_files": len(rows),
++        "declared_payload_bytes": sum(row["bytes"] for row in rows),
++        "declared_source_blobs": len(sources),
++        "head_source_blobs": sum(row["mode"] == "head" for row in sources),
++        "working_source_blobs": sum(row["mode"] == "working" for row in sources),
++        "symlinks": 0,
++    }
++
++
++def verify_bundle(root: Path) -> dict:
++    """Verify all metadata and declared blobs before loading any checker."""
++    bundle_root = Path(root).resolve()
++    resolver = BundlePathResolver(bundle_root)
++    for relative_path in METADATA_PATHS:
++        regular_bytes(bundle_root, relative_path)
++    manifest = audit_bundle.read_bundle_json(bundle_root, "audit-manifest.json")
++    declared_rows = manifest.get("files", [])
++    rows = audit_bundle.prevalidate_records(declared_rows)
++    raw_by_path = {row["bundle_path"]: row for row in declared_rows}
++    for row in rows:
++        row["bytes"] = raw_by_path[row["bundle_path"]].get("bytes")
++    verify_manifest_totals(manifest, rows)
++    for row in rows:
++        verified_row(bundle_root, row)
++    verification = source_counts(rows)
++    verification["bundle_digest"] = declared_bundle_digest(bundle_root)
++    verification["logical_roots"] = sorted(resolver.logical_roots)
++    return verification
++
++
++def expanded_command(template: dict, bundle_root: Path) -> list[str]:
++    """Expand only {bundle}; reject unresolved placeholders and external roots."""
++    argv = [str(item).replace("{bundle}", str(bundle_root)) for item in template["argv"]]
++    if any("{" in item or "}" in item for item in argv):
++        raise ReplayError(f"unresolved replay command placeholder: {template['id']}")
++    for item in argv[1:]:
++        if item.startswith("/"):
++            contained_path(bundle_root, Path(item).resolve(), "replay command argument")
++    return argv
++
++
++def replay_environment(resolver: BundlePathResolver) -> dict[str, str]:
++    """Build a minimal deterministic environment rooted in frozen instruments."""
++    python_paths = [str(item) for item in resolver.python_paths]
++    return {
++        "LC_ALL": "C", "LANG": "C", "TZ": "UTC",
++        "PATH": os.pathsep.join([str(resolver.resolve("bin")), "/usr/bin", "/bin"]),
++        "PYTHONPATH": os.pathsep.join(python_paths),
++        "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1",
++    }
++
++
++def output_record(bundle_root: Path, relative_path: str) -> dict:
++    """Hash and parse one expected command output, never invent an empty result."""
++    try:
++        data = regular_bytes(bundle_root, relative_path)
++    except ReplayError as exc:
++        return {"path": str(bundle_root / relative_path), "error": str(exc)}
++    record = {
++        "path": str(bundle_root / relative_path),
++        "bytes": len(data), "sha256": content_digest_bytes(data),
++    }
++    if PurePosixPath(relative_path).suffix == ".json":
++        record["payload"] = json.loads(data.decode("utf-8"))
++    return record
++
++
++def run_step(template: dict, resolver: BundlePathResolver) -> dict:
++    """Execute one fully frozen command and capture its logs and outputs."""
++    bundle_root = resolver.bundle_root
++    argv = expanded_command(template, bundle_root)
++    output_root = bundle_root / SUMMARY_RELATIVE_PATH
++    output_root.parent.mkdir(parents=True, exist_ok=True)
++    environment = replay_environment(resolver)
++    completed = subprocess.run(
++        argv, cwd=bundle_root, env=environment, check=False, capture_output=True,
++    )
++    return {
++        "id": template["id"], "argv": argv,
++        "template_argv": list(template["argv"]), "cwd": str(bundle_root),
++        "environment": environment, "exit_code": completed.returncode,
++        "stdout": completed.stdout.decode("utf-8", errors="replace"),
++        "stderr": completed.stderr.decode("utf-8", errors="replace"),
++        "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
++        "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
++        "outputs": [output_record(bundle_root, item) for item in template["outputs"]],
++    }
++
++
++def successful_command(command: dict) -> bool:
++    """A zero process code is insufficient when a required output is absent."""
++    return command["exit_code"] == VALID_EXIT and all(
++        "error" not in output for output in command["outputs"]
++    )
++
++
++def replay_bundle(root: Path) -> dict:
++    """Verify every frozen input, then run the complete small-fixture replay."""
++    resolver = BundlePathResolver(root)
++    verification = verify_bundle(resolver.bundle_root)
++    commands = [run_step(template, resolver) for template in COMMAND_TEMPLATES]
++    passed = all(successful_command(command) for command in commands)
++    coverage = {name: value for name, value in verification.items()
++                if name not in {"bundle_digest", "logical_roots"}}
++    coverage.update({
++        "scope": "small-fixture", "full_corpus_replay": False,
++        "full_corpus_status": "not-ascertained",
++    })
++    return {
++        "contract_version": CONTRACT_VERSION,
++        "status": "pass" if passed else "fail",
++        "exit_code": VALID_EXIT if passed else MEASURED_FAILURE_EXIT,
++        "bundle_digest": verification["bundle_digest"],
++        "isolated_root": str(resolver.bundle_root),
++        "coverage": coverage, "commands": commands,
++        "external_fallback_detected": False,
++    }
++
++
++def failure_record(root: Path, error: Exception) -> dict:
++    """Close a negative replay with its exact failing input and no empty pass."""
++    bundle_root = Path(root).resolve()
++    try:
++        digest = declared_bundle_digest(bundle_root)
++    except (ReplayError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
++        digest = "unavailable"
++    return {
++        "contract_version": CONTRACT_VERSION, "status": "error", "exit_code": REPLAY_ERROR_EXIT,
++        "bundle_digest": digest, "isolated_root": str(bundle_root),
++        "coverage": {"scope": "small-fixture", "full_corpus_replay": False,
++                     "full_corpus_status": "not-ascertained"},
++        "commands": [], "error": {"type": type(error).__name__, "message": str(error)},
++        "external_fallback_detected": False,
++    }
++
++
++def write_record(path: Path, record: dict) -> None:
++    """Persist the closed replay record at the explicitly requested location."""
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++
++
++def main(argv: list[str] | None = None) -> int:
++    """Return zero only for verified commands and two for unsafe/missing input."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--bundle", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args(argv)
++    try:
++        record = replay_bundle(args.bundle)
++    except (ReplayError, audit_bundle.AuditSourceError, OSError, ValueError,
++            KeyError, TypeError, json.JSONDecodeError) as exc:
++        record = failure_record(args.bundle, exc)
++    write_record(args.output, record)
++    print(f"replay_status={record['status']}; replay_exit={record['exit_code']}")
++    if "error" in record:
++        print(f"replay_error={record['error']['message']}", file=sys.stderr)
++    return record["exit_code"]
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- /dev/null	2026-11-24 17:15:49.684999621 -0300
++++ /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_replay.py	2026-11-29 21:15:23.976055000 -0300
+@@ -0,0 +1,246 @@
++"""Behavioral tests for copy-only audit replay and negative controls."""
++
++from __future__ import annotations
++
++from copy import deepcopy
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++
++import pytest
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++VALIDATOR_ROOT = CELL_ROOT / "08-validator"
++if str(VALIDATOR_ROOT) not in sys.path:
++    sys.path.insert(0, str(VALIDATOR_ROOT))
++
++import audit_bundle
++import replay
++import validator
++
++
++BYTE_BUDGET = 268435456
++EXPECTED_CITATIONS = 7
++EXPECTED_SCHEMA_DOCUMENTS = 6
++EXPECTED_ELIGIBLE_IDENTITIES = 1
++
++
++def build_small_bundle(tmp_path: Path) -> Path:
++    """Freeze the small fixture, including all sources needed by the checker."""
++    fixture = VALIDATOR_ROOT / "domain-fixtures" / "valid"
++    output = tmp_path / "original" / "audit-bundle"
++    output.parent.mkdir(parents=True)
++    code = audit_bundle.main([
++        "--cell-root", str(CELL_ROOT),
++        "--mapping-root", str(fixture / "mapping"),
++        "--tree-root", str(fixture / "tree"),
++        "--auxiliary-root", str(fixture / "aux"),
++        "--git-executable", str(fixture / "bin" / "git"),
++        "--output-root", str(output),
++        "--preflight-output", str(tmp_path / "original" / "preflight.json"),
++        "--byte-budget", str(BYTE_BUDGET),
++    ])
++    assert code == 0
++    return output
++
++
++def copy_only_bundle(tmp_path: Path) -> Path:
++    """Copy only frozen bytes to a distinct root, leaving originals available."""
++    isolated = tmp_path / "isolated"
++    shutil.copytree(build_small_bundle(tmp_path), isolated)
++    return isolated
++
++
++def read_record(tmp_path: Path, name: str = "replay.json") -> dict:
++    """Load one execution record produced by the command-line boundary."""
++    return json.loads((tmp_path / name).read_text(encoding="utf-8"))
++
++
++def execute_replay(bundle: Path, output: Path) -> int:
++    """Invoke the actual replay CLI with no original root arguments."""
++    return replay.main(["--bundle", str(bundle), "--output", str(output)])
++
++
++def test_copy_only_replay_recalculates_expected_small_measurements(tmp_path: Path) -> None:
++    """The isolated checker succeeds using only copied blobs and instruments."""
++    isolated = copy_only_bundle(tmp_path)
++    output = tmp_path / "valid" / "replay.json"
++
++    code = execute_replay(isolated, output)
++
++    record = json.loads(output.read_text(encoding="utf-8"))
++    summary = record["commands"][0]["outputs"][0]["payload"]
++    assert code == 0
++    assert record["status"] == "pass"
++    assert record["external_fallback_detected"] is False
++    assert record["coverage"]["scope"] == "small-fixture"
++    assert record["coverage"]["full_corpus_replay"] is False
++    assert summary["findings_total"] == 0
++    assert summary["citation_by_library"]["tupi"]["verified"] == 4
++    assert summary["citation_by_library"]["pyitp"]["verified"] == 3
++    verified = sum(item["verified"] for item in summary["citation_by_library"].values())
++    assert verified == EXPECTED_CITATIONS
++    assert f"across {EXPECTED_SCHEMA_DOCUMENTS} schema documents" in summary["schema_magnitude"]
++    assert summary["coverage"]["eligible_total"] == EXPECTED_ELIGIBLE_IDENTITIES
++    assert summary["manifest"] == {
++        "current": 0, "stale": 0, "pending": 0, "stale_entries": [],
++        "pending_entries": [], "false_current_mismatches": [],
++    }
++    assert all(str(isolated) in item for command in record["commands"]
++               for item in command["argv"][1:] if item.startswith("/"))
++    assert all(command["exit_code"] == 0 for command in record["commands"])
++    assert all(command["stdout_sha256"] and command["stderr_sha256"]
++               for command in record["commands"])
++
++
++def test_inventory_and_module_sources_are_frozen_before_replay(tmp_path: Path) -> None:
++    """The closed bundle contains every input that a valid replay consumes."""
++    isolated = copy_only_bundle(tmp_path)
++
++    verification = replay.verify_bundle(isolated)
++
++    assert verification["declared_source_blobs"] == 4
++    assert verification["declared_payload_files"] == 97
++    assert verification["head_source_blobs"] == 2
++    assert verification["working_source_blobs"] == 2
++    assert verification["symlinks"] == 0
++
++
++def test_removed_required_source_fails_before_checker_without_fallback(tmp_path: Path) -> None:
++    """A missing frozen blob cannot be rescued by the available original tree."""
++    isolated = copy_only_bundle(tmp_path)
++    removed = isolated / "sources" / "tupi" / "Include" / "api.h"
++    removed.unlink()
++    output = tmp_path / "removed" / "replay.json"
++
++    code = execute_replay(isolated, output)
++
++    record = json.loads(output.read_text(encoding="utf-8"))
++    assert code == 2
++    assert record["status"] == "error"
++    assert record["exit_code"] == 2
++    assert "sources/tupi/Include/api.h" in record["error"]["message"]
++    assert record["commands"] == []
++    assert record["external_fallback_detected"] is False
++    assert not (isolated / "replay-outputs" / "mapping-summary.json").exists()
++
++
++def test_zero_exit_without_required_summary_cannot_pass(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """A fabricated zero exit with missing payload is a failed replay, never a pass."""
++    isolated = copy_only_bundle(tmp_path)
++    completed = subprocess.CompletedProcess([], 0, b"pass\n", b"")
++    monkeypatch.setattr(replay.subprocess, "run", lambda *args, **kwargs: completed)
++
++    record = replay.replay_bundle(isolated)
++
++    assert record["status"] == "fail"
++    assert record["exit_code"] == 1
++    assert record["commands"][0]["exit_code"] == 0
++    assert "missing regular bundle file" in record["commands"][0]["outputs"][0]["error"]
++
++
++def test_changed_source_bytes_fail_digest_verification(tmp_path: Path) -> None:
++    """Bytes present under the right name cannot replace the declared source hash."""
++    isolated = copy_only_bundle(tmp_path)
++    source = isolated / "sources" / "tupi" / "Include" / "api.h"
++    source.write_bytes(b"different bytes\n")
++
++    with pytest.raises(replay.ReplayError, match="byte count differs|content digest differs"):
++        replay.verify_bundle(isolated)
++
++
++def test_removed_checker_fails_before_any_command_runs(tmp_path: Path) -> None:
++    """An absent instrument is an execution error, not an empty successful run."""
++    isolated = copy_only_bundle(tmp_path)
++    removed = isolated / "cell" / "08-validator" / "check_mapping.py"
++    removed.unlink()
++    output = tmp_path / "removed-checker" / "replay.json"
++
++    code = execute_replay(isolated, output)
++
++    record = json.loads(output.read_text(encoding="utf-8"))
++    assert code == 2
++    assert "cell/08-validator/check_mapping.py" in record["error"]["message"]
++    assert record["commands"] == []
++
++
++@pytest.mark.parametrize("logical,relative", [
++    ("cell", "/absolute"),
++    ("cell", "../escape"),
++    ("original-checkout", "api.h"),
++])
++def test_resolver_rejects_external_or_undeclared_paths(
++    tmp_path: Path, logical: str, relative: str,
++) -> None:
++    """Absolute, escaping and undeclared logical roots fail at resolution."""
++    resolver = replay.BundlePathResolver(copy_only_bundle(tmp_path))
++
++    with pytest.raises(replay.ReplayError):
++        resolver.resolve(logical, relative)
++
++
++def test_auxiliary_python_path_cannot_name_an_external_helper(tmp_path: Path) -> None:
++    """Auxiliary interpreter paths obey the same closed root as source blobs."""
++    isolated = copy_only_bundle(tmp_path)
++    roots_path = isolated / "bundle-roots.json"
++    payload = json.loads(roots_path.read_text(encoding="utf-8"))
++    payload["auxiliary"]["python_path"] = ["/original/checkouts/helper"]
++    roots_path.write_text(json.dumps(payload), encoding="utf-8")
++
++    with pytest.raises(replay.ReplayError, match="unsafe|ambiguous"):
++        replay.BundlePathResolver(isolated)
++
++
++def test_symlink_escape_fails_verification_before_commands(tmp_path: Path) -> None:
++    """A symlinked frozen source cannot redirect verification outside the bundle."""
++    isolated = copy_only_bundle(tmp_path)
++    external = tmp_path / "external.c"
++    external.write_text("tupi\n", encoding="utf-8")
++    source = isolated / "sources" / "tupi" / "Include" / "api.h"
++    source.unlink()
++    source.symlink_to(external)
++
++    with pytest.raises(replay.ReplayError, match="symlink|outside"):
++        replay.verify_bundle(isolated)
++
++
++def test_metadata_only_shape_fails_instead_of_using_original_sources(tmp_path: Path) -> None:
++    """Metadata with no declared file payload is not a replayable audit bundle."""
++    metadata_only = tmp_path / "metadata-only"
++    metadata_only.mkdir()
++    (metadata_only / "source-snapshots.json").write_text(
++        json.dumps({"contract_version": "2", "sources": []}), encoding="utf-8",
++    )
++
++    code = execute_replay(metadata_only, tmp_path / "before.json")
++
++    record = read_record(tmp_path, "before.json")
++    assert code == 2
++    assert "bundle-roots.json" in record["error"]["message"]
++    assert record["commands"] == []
++
++
++def test_assembly_input_schema_rejects_absolute_and_parent_paths() -> None:
++    """Assembly inputs obey the same relocatable path boundary as replay."""
++    schema = json.loads(
++        (CELL_ROOT / "05-contracts" / "assembly-manifest.schema.json").read_text(encoding="utf-8")
++    )
++    payload = {
++        "contract_version": "2", "version": "v2",
++        "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
++        "topological_order": [], "entries": [{
++            "artifact": "assembly-manifest", "path": "assembly-manifest.json",
++            "position_key": "v2:assembly-manifest", "inputs": [],
++            "output_sha256": None, "status": "pending",
++        }],
++    }
++
++    for bad_path in ("/original/root.py", "../original/root.py"):
++        candidate = deepcopy(payload)
++        candidate["entries"][0]["inputs"] = [{"path": bad_path, "sha256": "a" * 64}]
++        errors = validator.validate_data_text(json.dumps(candidate), schema, "assembly-manifest.json")
++        assert errors

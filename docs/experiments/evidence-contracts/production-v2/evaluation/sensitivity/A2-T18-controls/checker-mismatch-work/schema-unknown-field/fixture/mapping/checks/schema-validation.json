@@ -1,0 +1,97 @@
+{
+  "format_version": "2",
+  "gate": "d-schema-validation",
+  "magnitude": "invalid_documents=1 document; schema_documents=7 document; unknown_fields=1 field",
+  "limit": "invalid_documents lte 0 document; unknown_fields lte 0 field",
+  "measurements": [
+    {
+      "name": "invalid_documents",
+      "value": 1,
+      "unit": "document",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "schema_documents",
+      "value": 7,
+      "unit": "document",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "unknown_fields",
+      "value": 1,
+      "unit": "field",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "fail",
+  "inputs": [
+    {
+      "path": "../mapping/apis/public-apis.json",
+      "sha256": "828611a2d0f6dee828129c572b4f4320b8bb90b3f73174547e31caa468051077"
+    },
+    {
+      "path": "../mapping/assembly-manifest.json",
+      "sha256": "511e42ee9553d5e5e36750bf65d384ce065fcc886e6d4b28ff4c1e0707500867"
+    },
+    {
+      "path": "../mapping/bibliotecas/tupi.map.json",
+      "sha256": "4c6c75f2ad8613ebaaaa07dab329068c647d55f733e4fa7b44f782762449468d"
+    },
+    {
+      "path": "../mapping/dependencias/dependency-graph.json",
+      "sha256": "830104a1b320665ef3bac69de7cfbd41759b6b4d6d82d375e3f3f2736126ca5a"
+    },
+    {
+      "path": "../mapping/estado/state-ownership.json",
+      "sha256": "500f05b82496d2c63ed8f5d86e73440f0bfe5600760f2b7ac7d4d2e4584784fa"
+    },
+    {
+      "path": "../mapping/evidencias/evidence-report.json",
+      "sha256": "a29616d96136146a9824a7e08508ce465e0d6550ec570a419871ac43297e906b"
+    },
+    {
+      "path": "../mapping/inventario/bibliotecas.json",
+      "sha256": "d8f7ed79690572815af0a0ea1ea4c650f6d5967f5a721981944d61c8d8ed066f"
+    },
+    {
+      "path": "05-contracts/assembly-manifest.schema.json",
+      "sha256": "5245ee6e3bf463ba32bd192af4625a224819129d110564dac540ebe2582e094b"
+    },
+    {
+      "path": "05-contracts/dependency-graph.schema.json",
+      "sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "05-contracts/evidence-report.schema.json",
+      "sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347"
+    },
+    {
+      "path": "05-contracts/library-inventory.schema.json",
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "path": "05-contracts/library-map.schema.json",
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "path": "05-contracts/public-api-catalog.schema.json",
+      "sha256": "c3684d008432351310a25972f9e63202cb62b0e76d4c01ea976bd921c67b50df"
+    },
+    {
+      "path": "05-contracts/state-ownership.schema.json",
+      "sha256": "12fc92f1f5f3aaccc096396ca2efffb9797e44070b8ab56e932a63f3a233352a"
+    }
+  ]
+}

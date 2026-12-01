@@ -1,0 +1,7 @@
+ M .gitignore
+ M AGENTS.md
+ M opencode.json
+?? .tmp/
+?? chamadas_login.txt
+?? mgr_probe.cpp
+?? x

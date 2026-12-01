@@ -1,0 +1,68 @@
+{
+  "status": "DONE",
+  "deadline": {
+    "start_utc": "2026-11-30T16:45:03Z",
+    "stop_utc": "2026-11-30T16:58:03Z",
+    "hard_stop_utc": "2026-12-01T04:45:03Z",
+    "deadline_exceeded": false
+  },
+  "before": {
+    "passed": 0,
+    "failed": 3,
+    "exit": 1,
+    "log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/before.log"
+  },
+  "after": {
+    "passed": 3,
+    "failed": 0,
+    "exit": 0,
+    "log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/after.log"
+  },
+  "full_suite": {
+    "passed": 34,
+    "failed": 0,
+    "exit": 0,
+    "log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/full-suite.log"
+  },
+  "output_exported_checked_statuses": {
+    "declared_synthetic": "done",
+    "unknown_checkout": "failed",
+    "incorrect_declared_head": "failed",
+    "allowlisted_working": "done",
+    "genuine_failure_handoff": "failed",
+    "genuine_failure_handoff_idempotent": true,
+    "genuine_failure_handoff_owner_bounded": true,
+    "working_head_differs_from_project_root": true,
+    "production_declared_heads_unchanged": true,
+    "synthetic_absent_outside_test_injection": true
+  },
+  "changed_paths": [
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py"
+  ],
+  "production_code_changed": false,
+  "production_declared_heads_changed": false,
+  "changes": [
+    "Added autouse monkeypatch declaration of synthetic lib HEAD, scoped to test_check_mapper.py and restored per test.",
+    "Reconciled the allowlisted working fixture map evidence_refs with its renamed evidence id."
+  ],
+  "enforcer": {
+    "violations": 0,
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/enforcer.json"
+  },
+  "checks": {
+    "exit": 0,
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/checks.log"
+  },
+  "diff": {
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/diff.patch",
+    "before_hash_verified": true,
+    "verification": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/before-reconstruction-sha256.log"
+  },
+  "residual_process_count": 0,
+  "maps_started": 0,
+  "p8_declared_complete": false,
+  "reports": [
+    "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/sdd/task-mapper-hotfix-report.md",
+    "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/hotfix-mapper-gate-relatorio.md"
+  ]
+}

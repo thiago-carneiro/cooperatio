@@ -1,0 +1,27 @@
+python=3.9.18 plugin_autoload=disabled
+RED: helper-independent old payload plus missing new helper
+
+==================================== ERRORS ====================================
+_ ERROR collecting src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py _
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py:11: in <module>
+    import api_provenance
+E   ModuleNotFoundError: No module named 'api_provenance'
+=========================== short test summary info ============================
+ERROR src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.48s
+new_tests_exit=2 (expected RED: api_provenance absent)
+old_global_combined=1755
+old_tupi_combined=260
+old_contract_version=1
+old_has_provenance=False
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+AssertionError: RED: old combined catalog has no separated HEAD/working contract
+old_payload_structured_check_exit=1 (expected nonzero RED; baseline unchanged)
+environment_only_attempts=python without pytest; venv plugins incompatible with 3.9 (not counted as behavioral RED)

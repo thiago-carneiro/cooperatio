@@ -1,0 +1,5 @@
+schema=draft-07-valid supported-subset=true unknown-keywords=0
+synthetic_gates=2 mutants=2 caught=2 escaped=0 instrument_failure=0 baseline_failed=0
+evidence_hashes=valid specific_defects=bad-present,bad-present source=immutable
+
+exit_code=0

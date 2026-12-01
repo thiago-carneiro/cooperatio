@@ -1,0 +1,112 @@
+{
+  "contract_version": "1",
+  "status": "pass",
+  "exit_code": 0,
+  "bundle_digest": "0f85b0b42c799be1c04bf310b89508ea7ca52439e693a891cb7a1b7632bd4bdc",
+  "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+  "coverage": {
+    "declared_payload_files": 97,
+    "declared_payload_bytes": 876880,
+    "declared_source_blobs": 4,
+    "head_source_blobs": 2,
+    "working_source_blobs": 2,
+    "symlinks": 0,
+    "scope": "small-fixture",
+    "full_corpus_replay": false,
+    "full_corpus_status": "not-ascertained"
+  },
+  "commands": [
+    {
+      "id": "mapping-validation",
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/cell/08-validator/check_mapping.py",
+        "--mapping-root",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/mapping",
+        "--auxiliary-root",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/aux",
+        "--source-bundle",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+        "--summary-json",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/replay-outputs/mapping-summary.json"
+      ],
+      "template_argv": [
+        "/u/u4w7/.venv/bin/python",
+        "{bundle}/cell/08-validator/check_mapping.py",
+        "--mapping-root",
+        "{bundle}/mapping",
+        "--auxiliary-root",
+        "{bundle}/aux",
+        "--source-bundle",
+        "{bundle}",
+        "--summary-json",
+        "{bundle}/replay-outputs/mapping-summary.json"
+      ],
+      "cwd": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+      "environment": {
+        "LC_ALL": "C",
+        "LANG": "C",
+        "TZ": "UTC",
+        "PATH": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/bin:/usr/bin:/bin",
+        "PYTHONPATH": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/cell/08-validator:/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/cell/09-engine",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "exit_code": 0,
+      "stdout": "d-citation-resolution: pass\nd-schema-validation: pass\nd-coverage: pass\n100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides\n0 invalid documents/relationships across 6 schema documents; 0 unknown fields\n100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses\nfinding-groups: 0; occurrences: 0\n",
+      "stderr": "",
+      "stdout_sha256": "7a1b281da7833d39d9aaef24e5b39f167d8860424eef921c2c7b476e059aa2c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/replay-outputs/mapping-summary.json",
+          "bytes": 1348,
+          "sha256": "1a68ffe9a95e6a7853f7a74ac71b945cd4b6ed578ccd75bbedd77da37299fdee",
+          "payload": {
+            "citation_magnitude": "100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides",
+            "schema_magnitude": "0 invalid documents/relationships across 6 schema documents; 0 unknown fields",
+            "coverage_magnitude": "100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses",
+            "citation_by_library": {
+              "pyitp": {
+                "verified": 3
+              },
+              "tupi": {
+                "verified": 4
+              }
+            },
+            "coverage": {
+              "eligible_total": 1,
+              "mapped_total": 1,
+              "declared_mapped_total": 1,
+              "owner_excluded_total": 0,
+              "valid_owner_excluded_total": 0,
+              "invalid_owner_excluded_total": 0,
+              "not_library_total": 1,
+              "pending_total": 0,
+              "accounted_total": 1,
+              "unexplained_total": 0,
+              "incomplete_package_total": 0,
+              "mapped_ids": [
+                "tupi"
+              ],
+              "pending_ids": [],
+              "mapping_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle/mapping"
+            },
+            "manifest": {
+              "current": 0,
+              "stale": 0,
+              "pending": 0,
+              "stale_entries": [],
+              "pending_entries": [],
+              "false_current_mismatches": []
+            },
+            "finding_groups": [],
+            "finding_examples": [],
+            "findings_total": 0
+          }
+        }
+      ]
+    }
+  ],
+  "external_fallback_detected": false
+}

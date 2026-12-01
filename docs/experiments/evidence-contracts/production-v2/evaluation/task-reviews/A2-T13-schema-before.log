@@ -1,0 +1,4 @@
+flat_external_zero_commit_errors= []
+import_kind_error_count= 1
+old_result_contract= 1 measurements_present= False
+old_result_magnitude= 0 unsupported edges; 0 reversed edges; 0 fan-in/fan-out mismatches; 0 cycles; scope: 99/99 edges supported by 108 resolved evidence references (36 include, 37 link, 26 symbol); 27 nodes

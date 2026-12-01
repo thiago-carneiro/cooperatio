@@ -1,0 +1,25 @@
+.....F......                                                             [100%]
+=================================== FAILURES ===================================
+________ test_generated_diagrams_have_exact_graph_ids_and_fresh_images _________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-neighbors-2/engine/test_generated_diagrams_have_e0')
+
+    def test_generated_diagrams_have_exact_graph_ids_and_fresh_images(tmp_path: Path) -> None:
+        """Both source and SVG metadata match every graph identity."""
+        graph = graph_fixture()
+        write_graph(tmp_path, graph)
+    
+        changed = assembly.build_diagrams(tmp_path, graph)
+    
+        assert len(changed) == 4
+        assert check_diagrams.measure(tmp_path, graph) == []
+        result = check_diagrams.domain_result(tmp_path, graph, [])
+        assert result["format_version"] == "2"
+        assert "divergent_ids=0 id" in result["magnitude"]
+>       assert "graph_nodes=2 node; graph_edges=1 edge" in result["magnitude"]
+E       AssertionError: assert 'graph_nodes=2 node; graph_edges=1 edge' in 'divergent_edges=0 edge; divergent_ids=0 id; graph_edges=1 edge; graph_nodes=2 node; stale_images=0 image'
+
+test_assembly.py:188: AssertionError
+=========================== short test summary info ============================
+FAILED test_assembly.py::test_generated_diagrams_have_exact_graph_ids_and_fresh_images
+1 failed, 11 passed in 1.01s

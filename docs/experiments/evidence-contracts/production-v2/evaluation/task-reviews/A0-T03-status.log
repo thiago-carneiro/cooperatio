@@ -1,0 +1,37 @@
+ M handoff_20260915/handoff_2026-09-15.md
+ M handoff_20260915/pr11_append_proposto.md
+ M handoff_20260915/pr11_respostas_review.md
+ M handoff_20260915/pr28_append_proposto.md
+ M handoff_20260915/pr28_respostas_review.md
+ M itp-pr76-rework/livro/build/livro-arquitetura-e-mudancas.pdf
+ M itp-pr76-rework/livro/build/livro-pdf.md
+ M itp-pr76-rework/livro/build/livro-pdf.txt
+ M itp-pr76-rework/livro/livro-arquitetura-e-mudancas.md
+ M itp-pr76-rework/livro/livro-arquitetura-e-mudancas.pdf
+ M itp-pr76-rework/resposta-coacci.md
+ M processamentos-historico-itp-2026-09.md
+?? arquitetura/
+?? handoff_20260915/efeitos_tupi_1p7p0_e_contornos.md
+?? handoff_20260915/nota_migracao_itp_1p7p0.md
+?? handoff_20260915/plano_testes_uitp_indexer.md
+?? handoff_20260915/pr11_explicacao.md
+?? handoff_20260915/pr28_comentario.md
+?? handoff_20260915/pr28_explicacao.md
+?? handoff_20260915/pr76_explicacao.md
+?? handoff_20260915/pr76_respostas_review.md
+?? handoff_20260915/pr89_respostas_review.md
+?? handoff_20260915/tupi_pr_comentario.md
+?? issues/tupi-vazamento-segmento-data-error.md
+?? itp-pr76-rework/encerramento-pr76-substituicao.md
+?? itp-pr76-rework/ent-itp-parallel-feed-corpo.md
+?? itp-pr76-rework/livro/build/noite/
+?? itp-pr76-rework/livro/build/pandoc-run6.log
+?? itp-pr76-rework/livro/livro-arquitetura-e-mudancas-noite.pdf
+?? itp-pr76-rework/pr-a-corpo-postagem.md
+?? itp-pr76-rework/pr-itp-url.txt
+?? itp-pr76-rework/pr-segmentos-tupi-corpo.md
+?? itp-pr76-rework/pr-tupi-segmentos-url.txt
+?? planejamento-proximos-passos-itp-tupi.md
+?? plans/
+?? referencia-arquitetura-itp-tupi.md
+git_status_exit_code=0

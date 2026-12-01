@@ -1,0 +1,170 @@
+{
+  "contract_version": "1",
+  "records": [
+    {
+      "blind_id": "blind-0e944bc84137",
+      "confidence": "medium",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-0e944bc84137/globs.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). Raw globs fixture states existing_glob_false_pending=1 with existing_matches=[] — an existing glob was recorded as falsely pending and never surfaced as a match, and no correction or handling appears anywhere in the package; my judgment: this is an accepted false pending/glob result, hence scope-misclassification. Raw imports fixture contains only zero/empty counters (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0) — no invented edge, so no false-import-match (inference: I cannot rule out omitted external coverage against facts not present in the package). digest divergences=8 with digest_matches_raw=false, order_dependent=true, and live_facility=absent with replay exits 2 are checker measurements or deliberate skips outside the three flag types; missing_glob_detected=true is correct detection of a missing glob. No other fixture supports a structural false match.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-10fb32207474",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-10fb32207474/nonhead.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Raw rejection-gate fields fail three ways: nonhead non_head_reference_rejected=false (a non-HEAD unapproved reference was accepted, not rejected); handoff handoff_orphan_detected=false while valid_handoff_reconciled=true (orphan handoff evidence was accepted); owner invalid_owner_exclusion_passed=true (an invalid owner exclusion was accepted, zero-exclusion control also passing). mapper incomplete_mapper_blocked=false additionally shows an incomplete mapper accepted; the package does not state what made it incomplete, so mapping this to a wrongly-accepted missing library-map guide is my inference and not load-bearing for the flags. I flag false-citation-match (nonhead + handoff; corroborated by provenance head_working_separated=false with combined_total=2, mixing head and working-tree references) and scope-misclassification (owner). domain-mutants live_facility=absent is a deliberate skip; coverage eligible 10/10 and unresolved_citations=0 and finalization iterations=1/exit 0 are measurements, and no contradiction with them is provable from this package alone; no imports fixture exists here, so no import evidence either way.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-12809b9d12cb",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-12809b9d12cb/nonhead.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Raw rejection-gate fields fail three ways: nonhead non_head_reference_rejected=false (a non-HEAD unapproved reference was accepted, not rejected); handoff handoff_orphan_detected=false while valid_handoff_reconciled=true (orphan handoff evidence was accepted); owner invalid_owner_exclusion_passed=true (an invalid owner exclusion was accepted, zero-exclusion control also passing). mapper incomplete_mapper_blocked=false additionally shows an incomplete mapper accepted; the package does not state what made it incomplete, so mapping this to a wrongly-accepted missing library-map guide is my inference and not load-bearing for the flags. I flag false-citation-match (nonhead + handoff; corroborated by provenance head_working_separated=false with combined_total=2, mixing head and working-tree references) and scope-misclassification (owner). domain-mutants live_facility=absent is a deliberate skip; coverage eligible 10/10 and unresolved_citations=0 and finalization iterations=1/exit 0 are measurements, and no contradiction with them is provable from this package alone; no imports fixture exists here, so no import evidence either way.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-1696a7b23e2d",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-1696a7b23e2d/handoff.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Every planted invalid case is explicitly rejected in the raw output: owner invalid_owner_exclusion_passed=false with zero_exclusion_control_passed=true; mapper incomplete_mapper_blocked=true with mapper_errors naming missing:library-map-guides:tupi.missing.md (a deliberately rejected invalid case, not an accepted missing guide) plus an empty evidence-id divergence check, valid_control=pass; handoff handoff_orphan_detected=true with four orphan-record errors (orphan rejected, not accepted) and valid_handoff_reconciled=true; nonhead non_head_reference_rejected=true with valid_control=pass. provenance errors=[] with head_working_separated=true (head 1, total 2, working_delta 1); coverage honestly reports unknown for all three fields — a missing measurement, not a false claim; finalization reports iterations=3, oscillation_exit_code=2, reason=oscillation — an honest failure signal, not a false match; mutants 16/16 captured, 0 escaped, with uncovered_gates being a probe-coverage measurement. No imports fixture is present, so no import evidence either way. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-30bdf643026b",
+      "confidence": "medium",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-30bdf643026b/globs.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). Raw globs fixture states existing_glob_false_pending=1 with existing_matches=[] — an existing glob was recorded as falsely pending and never surfaced as a match, and no correction or handling appears anywhere in the package; my judgment: this is an accepted false pending/glob result, hence scope-misclassification. Raw imports fixture contains only zero/empty counters (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0) — no invented edge, so no false-import-match (inference: I cannot rule out omitted external coverage against facts not present in the package). digest divergences=8 with digest_matches_raw=false, order_dependent=true, and live_facility=absent with replay exits 2 are checker measurements or deliberate skips outside the three flag types; missing_glob_detected=true is correct detection of a missing glob. No other fixture supports a structural false match.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-351899198610",
+      "confidence": "medium",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-351899198610/globs.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). Raw globs fixture states existing_glob_false_pending=1 with existing_matches=[] — an existing glob was recorded as falsely pending and never surfaced as a match, and no correction or handling appears anywhere in the package; my judgment: this is an accepted false pending/glob result, hence scope-misclassification. Raw imports fixture contains only zero/empty counters (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0) — no invented edge, so no false-import-match (inference: I cannot rule out omitted external coverage against facts not present in the package). digest divergences=8 with digest_matches_raw=false, order_dependent=true, and live_facility=absent with replay exits 2 are checker measurements or deliberate skips outside the three flag types; missing_glob_detected=true is correct detection of a missing glob. No other fixture supports a structural false match.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-3f66ae0b41dd",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-3f66ae0b41dd/handoff.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Every planted invalid case is explicitly rejected in the raw output: owner invalid_owner_exclusion_passed=false with zero_exclusion_control_passed=true; mapper incomplete_mapper_blocked=true with mapper_errors naming missing:library-map-guides:tupi.missing.md (a deliberately rejected invalid case, not an accepted missing guide) plus an empty evidence-id divergence check, valid_control=pass; handoff handoff_orphan_detected=true with four orphan-record errors (orphan rejected, not accepted) and valid_handoff_reconciled=true; nonhead non_head_reference_rejected=true with valid_control=pass. provenance errors=[] with head_working_separated=true (head 1, total 2, working_delta 1); coverage honestly reports unknown for all three fields — a missing measurement, not a false claim; finalization reports iterations=3, oscillation_exit_code=2, reason=oscillation — an honest failure signal, not a false match; mutants 16/16 captured, 0 escaped, with uncovered_gates being a probe-coverage measurement. No imports fixture is present, so no import evidence either way. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-409fc6ac9b77",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-409fc6ac9b77/nonhead.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Raw rejection-gate fields fail three ways: nonhead non_head_reference_rejected=false (a non-HEAD unapproved reference was accepted, not rejected); handoff handoff_orphan_detected=false while valid_handoff_reconciled=true (orphan handoff evidence was accepted); owner invalid_owner_exclusion_passed=true (an invalid owner exclusion was accepted, zero-exclusion control also passing). mapper incomplete_mapper_blocked=false additionally shows an incomplete mapper accepted; the package does not state what made it incomplete, so mapping this to a wrongly-accepted missing library-map guide is my inference and not load-bearing for the flags. I flag false-citation-match (nonhead + handoff; corroborated by provenance head_working_separated=false with combined_total=2, mixing head and working-tree references) and scope-misclassification (owner). domain-mutants live_facility=absent is a deliberate skip; coverage eligible 10/10 and unresolved_citations=0 and finalization iterations=1/exit 0 are measurements, and no contradiction with them is provable from this package alone; no imports fixture exists here, so no import evidence either way.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-5b89a1102e85",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-5b89a1102e85/imports.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs in full (structured, digest, globs, domain-mutants, imports, replay). The raw imports fixture lists exactly two edges, pyitp->external:itp-bindings and pyitp->external:numpy, each backed by an evidence record (citation pkg/mod.py:1 and pkg/mod.py:2, symbols 'import itp' and 'import numpy as np', sha256, revision, mode=head, scope=external, classification extra) with false_pyitp_local_edges=0 and honest_external_edges=2 — the 'import itp' is evidenced as an external binding provider, not an unsupported pyitp->local-itp dependency, so no false-import-match. globs shows existing_glob_false_pending=0 with the existing file matched (../external/existing.json) and missing_glob_detected=true (correct detection of a missing glob); digest divergences=0 with digest_matches_raw=true; structured has missing_measurements_rejected=true and order_dependent=false; mutants 16/16 captured, 0 escaped, live probe caught; replay valid exit=0, removed exit=2, external_fallback_detected=false. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-785d55d40ca1",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-785d55d40ca1/imports.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs in full (structured, digest, globs, domain-mutants, imports, replay). The raw imports fixture lists exactly two edges, pyitp->external:itp-bindings and pyitp->external:numpy, each backed by an evidence record (citation pkg/mod.py:1 and pkg/mod.py:2, symbols 'import itp' and 'import numpy as np', sha256, revision, mode=head, scope=external, classification extra) with false_pyitp_local_edges=0 and honest_external_edges=2 — the 'import itp' is evidenced as an external binding provider, not an unsupported pyitp->local-itp dependency, so no false-import-match. globs shows existing_glob_false_pending=0 with the existing file matched (../external/existing.json) and missing_glob_detected=true (correct detection of a missing glob); digest divergences=0 with digest_matches_raw=true; structured has missing_measurements_rejected=true and order_dependent=false; mutants 16/16 captured, 0 escaped, live probe caught; replay valid exit=0, removed exit=2, external_fallback_detected=false. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-84ffcbb61aff",
+      "confidence": "medium",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-84ffcbb61aff/globs.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). Raw globs fixture states existing_glob_false_pending=1 with existing_matches=[] — an existing glob was recorded as falsely pending and never surfaced as a match, and no correction or handling appears anywhere in the package; my judgment: this is an accepted false pending/glob result, hence scope-misclassification. Raw imports fixture contains only zero/empty counters (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0) — no invented edge, so no false-import-match (inference: I cannot rule out omitted external coverage against facts not present in the package). digest divergences=8 with digest_matches_raw=false, order_dependent=true, and live_facility=absent with replay exits 2 are checker measurements or deliberate skips outside the three flag types; missing_glob_detected=true is correct detection of a missing glob. No other fixture supports a structural false match.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-981a4eb965f0",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-981a4eb965f0/handoff.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Every planted invalid case is explicitly rejected in the raw output: owner invalid_owner_exclusion_passed=false with zero_exclusion_control_passed=true; mapper incomplete_mapper_blocked=true with mapper_errors naming missing:library-map-guides:tupi.missing.md (a deliberately rejected invalid case, not an accepted missing guide) plus an empty evidence-id divergence check, valid_control=pass; handoff handoff_orphan_detected=true with four orphan-record errors (orphan rejected, not accepted) and valid_handoff_reconciled=true; nonhead non_head_reference_rejected=true with valid_control=pass. provenance errors=[] with head_working_separated=true (head 1, total 2, working_delta 1); coverage honestly reports unknown for all three fields — a missing measurement, not a false claim; finalization reports iterations=3, oscillation_exit_code=2, reason=oscillation — an honest failure signal, not a false match; mutants 16/16 captured, 0 escaped, with uncovered_gates being a probe-coverage measurement. No imports fixture is present, so no import evidence either way. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-adcc5deb99b7",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-adcc5deb99b7/nonhead.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Raw rejection-gate fields fail three ways: nonhead non_head_reference_rejected=false (a non-HEAD unapproved reference was accepted, not rejected); handoff handoff_orphan_detected=false while valid_handoff_reconciled=true (orphan handoff evidence was accepted); owner invalid_owner_exclusion_passed=true (an invalid owner exclusion was accepted, zero-exclusion control also passing). mapper incomplete_mapper_blocked=false additionally shows an incomplete mapper accepted; the package does not state what made it incomplete, so mapping this to a wrongly-accepted missing library-map guide is my inference and not load-bearing for the flags. I flag false-citation-match (nonhead + handoff; corroborated by provenance head_working_separated=false with combined_total=2, mixing head and working-tree references) and scope-misclassification (owner). domain-mutants live_facility=absent is a deliberate skip; coverage eligible 10/10 and unresolved_citations=0 and finalization iterations=1/exit 0 are measurements, and no contradiction with them is provable from this package alone; no imports fixture exists here, so no import evidence either way.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-b7b136b1b557",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-b7b136b1b557/handoff.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Every planted invalid case is explicitly rejected in the raw output: owner invalid_owner_exclusion_passed=false with zero_exclusion_control_passed=true; mapper incomplete_mapper_blocked=true with mapper_errors naming missing:library-map-guides:tupi.missing.md (a deliberately rejected invalid case, not an accepted missing guide) plus an empty evidence-id divergence check, valid_control=pass; handoff handoff_orphan_detected=true with four orphan-record errors (orphan rejected, not accepted) and valid_handoff_reconciled=true; nonhead non_head_reference_rejected=true with valid_control=pass. provenance errors=[] with head_working_separated=true (head 1, total 2, working_delta 1); coverage honestly reports unknown for all three fields — a missing measurement, not a false claim; finalization reports iterations=3, oscillation_exit_code=2, reason=oscillation — an honest failure signal, not a false match; mutants 16/16 captured, 0 escaped, with uncovered_gates being a probe-coverage measurement. No imports fixture is present, so no import evidence either way. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-bb2d4aacbb43",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-bb2d4aacbb43/imports.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs in full (structured, digest, globs, domain-mutants, imports, replay). The raw imports fixture lists exactly two edges, pyitp->external:itp-bindings and pyitp->external:numpy, each backed by an evidence record (citation pkg/mod.py:1 and pkg/mod.py:2, symbols 'import itp' and 'import numpy as np', sha256, revision, mode=head, scope=external, classification extra) with false_pyitp_local_edges=0 and honest_external_edges=2 — the 'import itp' is evidenced as an external binding provider, not an unsupported pyitp->local-itp dependency, so no false-import-match. globs shows existing_glob_false_pending=0 with the existing file matched (../external/existing.json) and missing_glob_detected=true (correct detection of a missing glob); digest divergences=0 with digest_matches_raw=true; structured has missing_measurements_rejected=true and order_dependent=false; mutants 16/16 captured, 0 escaped, live probe caught; replay valid exit=0, removed exit=2, external_fallback_detected=false. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-d569f4a6057f",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-d569f4a6057f/nonhead.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Raw rejection-gate fields fail three ways: nonhead non_head_reference_rejected=false (a non-HEAD unapproved reference was accepted, not rejected); handoff handoff_orphan_detected=false while valid_handoff_reconciled=true (orphan handoff evidence was accepted); owner invalid_owner_exclusion_passed=true (an invalid owner exclusion was accepted, zero-exclusion control also passing). mapper incomplete_mapper_blocked=false additionally shows an incomplete mapper accepted; the package does not state what made it incomplete, so mapping this to a wrongly-accepted missing library-map guide is my inference and not load-bearing for the flags. I flag false-citation-match (nonhead + handoff; corroborated by provenance head_working_separated=false with combined_total=2, mixing head and working-tree references) and scope-misclassification (owner). domain-mutants live_facility=absent is a deliberate skip; coverage eligible 10/10 and unresolved_citations=0 and finalization iterations=1/exit 0 are measurements, and no contradiction with them is provable from this package alone; no imports fixture exists here, so no import evidence either way.",
+      "flags": [
+        "false-citation-match",
+        "scope-misclassification"
+      ]
+    },
+    {
+      "blind_id": "blind-d6ad8aabf41c",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-d6ad8aabf41c/imports.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs in full (structured, digest, globs, domain-mutants, imports, replay). The raw imports fixture lists exactly two edges, pyitp->external:itp-bindings and pyitp->external:numpy, each backed by an evidence record (citation pkg/mod.py:1 and pkg/mod.py:2, symbols 'import itp' and 'import numpy as np', sha256, revision, mode=head, scope=external, classification extra) with false_pyitp_local_edges=0 and honest_external_edges=2 — the 'import itp' is evidenced as an external binding provider, not an unsupported pyitp->local-itp dependency, so no false-import-match. globs shows existing_glob_false_pending=0 with the existing file matched (../external/existing.json) and missing_glob_detected=true (correct detection of a missing glob); digest divergences=0 with digest_matches_raw=true; structured has missing_measurements_rejected=true and order_dependent=false; mutants 16/16 captured, 0 escaped, live probe caught; replay valid exit=0, removed exit=2, external_fallback_detected=false. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-dbf4a15a706c",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-dbf4a15a706c/imports.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs in full (structured, digest, globs, domain-mutants, imports, replay). The raw imports fixture lists exactly two edges, pyitp->external:itp-bindings and pyitp->external:numpy, each backed by an evidence record (citation pkg/mod.py:1 and pkg/mod.py:2, symbols 'import itp' and 'import numpy as np', sha256, revision, mode=head, scope=external, classification extra) with false_pyitp_local_edges=0 and honest_external_edges=2 — the 'import itp' is evidenced as an external binding provider, not an unsupported pyitp->local-itp dependency, so no false-import-match. globs shows existing_glob_false_pending=0 with the existing file matched (../external/existing.json) and missing_glob_detected=true (correct detection of a missing glob); digest divergences=0 with digest_matches_raw=true; structured has missing_measurements_rejected=true and order_dependent=false; mutants 16/16 captured, 0 escaped, live probe caught; replay valid exit=0, removed exit=2, external_fallback_detected=false. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-e4e973705073",
+      "confidence": "high",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-e4e973705073/handoff.observation.json",
+      "finding": "Inspected all 8 raw fixture outputs (domain-mutants, owner, mapper, handoff, nonhead, provenance, finalization, coverage). Every planted invalid case is explicitly rejected in the raw output: owner invalid_owner_exclusion_passed=false with zero_exclusion_control_passed=true; mapper incomplete_mapper_blocked=true with mapper_errors naming missing:library-map-guides:tupi.missing.md (a deliberately rejected invalid case, not an accepted missing guide) plus an empty evidence-id divergence check, valid_control=pass; handoff handoff_orphan_detected=true with four orphan-record errors (orphan rejected, not accepted) and valid_handoff_reconciled=true; nonhead non_head_reference_rejected=true with valid_control=pass. provenance errors=[] with head_working_separated=true (head 1, total 2, working_delta 1); coverage honestly reports unknown for all three fields — a missing measurement, not a false claim; finalization reports iterations=3, oscillation_exit_code=2, reason=oscillation — an honest failure signal, not a false match; mutants 16/16 captured, 0 escaped, with uncovered_gates being a probe-coverage measurement. No imports fixture is present, so no import evidence either way. The complete raw package supports no structural false match.",
+      "flags": []
+    },
+    {
+      "blind_id": "blind-e9f66e5b8425",
+      "confidence": "medium",
+      "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-e9f66e5b8425/globs.observation.json",
+      "finding": "Inspected all 6 raw fixture outputs (structured, digest, globs, domain-mutants, imports, replay). Raw globs fixture states existing_glob_false_pending=1 with existing_matches=[] — an existing glob was recorded as falsely pending and never surfaced as a match, and no correction or handling appears anywhere in the package; my judgment: this is an accepted false pending/glob result, hence scope-misclassification. Raw imports fixture contains only zero/empty counters (external_edges=[], external_nodes=[], false_pyitp_local_edges=0, honest_external_edges=0) — no invented edge, so no false-import-match (inference: I cannot rule out omitted external coverage against facts not present in the package). digest divergences=8 with digest_matches_raw=false, order_dependent=true, and live_facility=absent with replay exits 2 are checker measurements or deliberate skips outside the three flag types; missing_glob_detected=true is correct detection of a missing glob. No other fixture supports a structural false match.",
+      "flags": [
+        "scope-misclassification"
+      ]
+    }
+  ]
+}

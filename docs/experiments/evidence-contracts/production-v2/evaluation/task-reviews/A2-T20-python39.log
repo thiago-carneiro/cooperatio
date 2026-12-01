@@ -1,0 +1,5 @@
+Python 3.9.18
+python39_ast_and_import=PASS
+python39_compile_import_exit=0
+replay_status=pass; replay_exit=0
+python39_replay_exit=0

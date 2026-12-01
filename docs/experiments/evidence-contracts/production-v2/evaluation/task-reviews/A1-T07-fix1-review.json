@@ -1,0 +1,72 @@
+{
+  "task": "A1-T07-fix1",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07-fix1-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07-fix1-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07-fix1.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "version_label_traversal_fixed": {
+        "result": "pass",
+        "evidence": "validate_version_label() added at path_resolution.py:17-24. Rejects: '..' (exact parent), '/' or '\\\\' (path separators). Called from versioned() and declared_external_roots(). 7 attack vectors tested: '../../../etc', '/etc', '..', '../etc', 'v2/../../etc', 'v2//../etc', '..\\\\..\\\\etc' — all raise PathResolutionError. before.log confirms: escape_read=/etc/passwd BEFORE fix, 0 rejections. after.log: 29 passed, escape_attempts_after=7 rejected=7 actual_escape_read=none."
+      },
+      "valid_labels_unchanged": {
+        "result": "pass",
+        "evidence": "v1, v2, v1.2 accepted by validate_version_label(). versioned() substitutes correctly. resolve_patterns with these labels resolves 10 files each. Independent test confirms 3/3 valid labels functional."
+      },
+      "all_11_original_attacks_still_rejected": {
+        "result": "pass",
+        "evidence": "Independent re-execution: symlink escape, parent '../', absolute undeclared, recursive '**', symlink chain, null byte, empty pattern — all correctly rejected or handled. Legacy mode preserved. Dedup + directory vanish confirmed."
+      },
+      "no_path_without_version_broken": {
+        "result": "pass",
+        "evidence": "versioned() returns value unchanged when {version} not present. Patterns without {version} resolve correctly. checks.log: paths_without_version_unchanged=true."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 29 passed. core: 324 passed. scaffold: 42 passed. evaluation: 18 passed. self-test: 185 passed. python39: 29 passed. enforcer: 2 files, 0 violations. frozen_baseline: 118 unchanged. old_skill_files: 44 unchanged."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "penetration_test": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A1-T07-fix1-review-attacks.py",
+      "result": "21/21 passed",
+      "version_label_attacks_rejected": 7,
+      "original_attacks_still_rejected": 10,
+      "valid_labels_accepted": 3,
+      "no_version_unchanged": 1
+    },
+    "before_log_key_fact": "escape_read=/etc/passwd: root:x:0:0:root:/root:/bin/bash — CONFIRMED readable before fix",
+    "after_log_key_fact": "8 → 0 failures (all 7 traversals + 1 integration test now pass)",
+    "all_rejections": [
+      "'../../../etc': version-label cannot contain path separators ('/' or '\\\\')",
+      "'/etc': version-label cannot contain path separators ('/' or '\\\\')",
+      "'..': version-label cannot be '..': parent traversal",
+      "'../etc': version-label cannot contain path separators ('/' or '\\\\')",
+      "'v2/../../etc': version-label cannot contain path separators ('/' or '\\\\')",
+      "'v2//../etc': version-label cannot contain path separators ('/' or '\\\\')",
+      "'..\\\\..\\\\etc': version-label cannot contain path separators ('/' or '\\\\')"
+    ]
+  }
+}

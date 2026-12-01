@@ -1,0 +1,314 @@
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py
+new file mode 100644
+index 0000000..b5e7f07
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py
+@@ -0,0 +1,182 @@
++"""PREDICTION BEGIN
++PREDICTION integrity-pack-v2-2026-11-28
++LIMITATION: designed experiment; no implementation or run has occurred.
++OLD: the old core/cell exhibits the selected defects on the contracted fixtures.
++NEW: v2 rejects those defects, preserves valid-scope coverage, and introduces no
++false pyitp->local-itp edge, lost eligible target, or legacy regression beyond
++the explicitly versioned digest/format changes.
++PILOT: two scenarios, five independent repetitions per arm, alternating order.
++P1 structured measurements reject missing names, wrong scopes, numeric-limit
++failures and order-dependent textual contradictions.
++P2 the old digest probe diverges on 8/370 sources; v2 agrees on 370/370 across
++validator, mapping checker, and assembly, without requiring old hash equality.
++P3 existing external globs cause false pending in old and resolve in v2; truly
++missing paths remain pending/failing.
++P4 missing guide, non-HEAD generated reference, duplicate id, unit magnitude,
++non-UTF8 digest, and invalid owner exclusion are caught by their live d-gates.
++P5 v2 emits at least two evidenced static-import edges from pyitp to
++external:itp-bindings and external:numpy, and no pyitp->local-itp edge.
++P6 the self-contained bundle replays to exit 0 without original checkouts;
++removing a required frozen input fails without external fallback.
++P7 zero exclusions plus open production-exclusions passes d-coverage; a real
++excluded target without decided coverage fails.
++P8 full v2 converges finalization and retains 10/10 eligible coverage and all
++final declared citations resolved; counts may change only through new sources.
++REJECT improvement if v2 only adds prose/APIs, keeps seeded false negatives,
++adds false positives on valid fixtures, loses coverage, or needs original roots.
++DURATION/TOKENS: describe effort and dispersion; never claim a speedup.
++PREDICTION END"""
++
++from __future__ import annotations
++
++import json
++import sys
++from dataclasses import dataclass
++from pathlib import Path
++from typing import Callable
++
++PREDICTION = __doc__.removeprefix("PREDICTION BEGIN\n").removesuffix(
++    "\nPREDICTION END"
++) + "\n"
++EVAL_METADATA = {
++    "prediction_id": "integrity-pack-v2-2026-11-28",
++    "scenarios": (1, 2),
++    "arms": ("old", "new"),
++    "repetitions": 5,
++    "tokens_unavailable": "unknown",
++    "speed_claim": False,
++    "full_domain_regression": "once-per-patch-manifest-linked-to-every-run",
++}
++GRADER = {
++    "manual_flags": [
++        "false-import-match",
++        "false-citation-match",
++        "scope-misclassification",
++    ],
++    "run_pass": "no answer-key violations and valid controls pass",
++    "pilot_pass": "P1-P8 all supported; zero structural regressions",
++}
++REQUIRED_RUN_FIELDS = (
++    "run_id",
++    "scenario",
++    "arm",
++    "repetition",
++    "order",
++    "parent_snapshot",
++    "code_snapshot",
++    "skill_content_sha256",
++    "input_manifest_sha256",
++    "answer_key_sha256",
++    "command_manifest",
++    "environment",
++    "locale",
++    "fixtures",
++    "domain_mutants",
++    "digests",
++    "external_nodes",
++    "external_edges",
++    "coverage",
++    "finalization",
++    "replay",
++    "tokens",
++    "cost_usd",
++    "duration_ms",
++    "logs",
++    "manual_inspection",
++)
++
++
++class RunError(RuntimeError):
++    pass
++
++
++@dataclass(frozen=True)
++class RunRequest:
++    run_id: str
++    scenario: int
++    arm: str
++    repetition: int
++    order: tuple[str, str]
++
++
++def build_schedule() -> list[RunRequest]:
++    return [
++        RunRequest(
++            f"s{scenario}-r{repetition:02d}-{arm}",
++            scenario,
++            arm,
++            repetition,
++            ("old", "new") if repetition % 2 else ("new", "old"),
++        )
++        for scenario in (1, 2)
++        for repetition in range(1, 6)
++        for arm in (("old", "new") if repetition % 2 else ("new", "old"))
++    ]
++
++
++def grade_observation(scenario: int, arm: str, observed: dict) -> list[str]:
++    if scenario == 1 and "digest_divergences" in observed:
++        expected = 8 if arm == "old" else 0
++        value = observed["digest_divergences"]
++        if value == expected:
++            return []
++        if arm == "old":
++            return ["P2 old defect absent"]
++        return [f"P2 new divergence {value}"]
++    return []
++
++
++def run_one(
++    request: RunRequest,
++    runner: Callable[[RunRequest, Path], dict],
++    output_root: Path,
++) -> dict:
++    run_dir = output_root / request.run_id
++    if run_dir.exists():
++        raise RunError(f"refusing to reuse {run_dir}")
++    run_dir.mkdir(parents=True)
++    observed = runner(request, run_dir)
++    tokens = {
++        name: (
++            observed.get("tokens", {}).get(name)
++            if observed.get("tokens", {}).get(name) is not None
++            else "unknown"
++        )
++        for name in ("input", "output", "reasoning")
++    }
++    record = {
++        **observed,
++        "run_id": request.run_id,
++        "scenario": request.scenario,
++        "arm": request.arm,
++        "repetition": request.repetition,
++        "order": list(request.order),
++        "tokens": tokens,
++        "cost_usd": (
++            observed["cost_usd"]
++            if observed.get("cost_usd") is not None
++            else "unknown"
++        ),
++        "manual_inspection": observed.get("manual_inspection", "pending"),
++    }
++    (run_dir / "run.json").write_text(
++        json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
++    )
++    return record
++
++
++def validate_run_record(record: dict) -> list[str]:
++    return [field for field in REQUIRED_RUN_FIELDS if field not in record]
++
++
++def main(argv: list[str] | None = None) -> int:
++    if argv != ["--self-test"]:
++        raise SystemExit("usage: evaluate.py --self-test")
++    assert len(build_schedule()) == 20
++    assert EVAL_METADATA["prediction_id"] in PREDICTION
++    print("schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main(sys.argv[1:]))
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py
+new file mode 100644
+index 0000000..5f68e82
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py
+@@ -0,0 +1,120 @@
++from __future__ import annotations
++
++import os
++import re
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++
++import evaluate
++
++SPEC = Path("/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md")
++
++
++def test_prediction_is_verbatim_and_precedes_imports() -> None:
++    blocks = re.findall(
++        r"```text\n(PREDICTION integrity-pack-v2-2026-11-28\n.*?)```",
++        SPEC.read_text(encoding="utf-8"),
++        re.S,
++    )
++    assert evaluate.PREDICTION == blocks[0]
++    assert evaluate.PREDICTION in evaluate.__doc__
++
++
++def test_schedule_has_twenty_new_runs_and_alternates() -> None:
++    runs = evaluate.build_schedule()
++    assert len(runs) == 20
++    assert len({run.run_id for run in runs}) == 20
++    for run in runs:
++        expected = ("old", "new") if run.repetition % 2 else ("new", "old")
++        assert run.order == expected
++
++
++def test_grading_keeps_old_defect_observation_distinct_from_new_capture() -> None:
++    assert evaluate.grade_observation(1, "old", {"digest_divergences": 8}) == []
++    assert "P2 old defect absent" in evaluate.grade_observation(
++        1, "old", {"digest_divergences": 0}
++    )
++    assert evaluate.grade_observation(1, "new", {"digest_divergences": 0}) == []
++
++
++def test_cost_policy_is_descriptive_only() -> None:
++    eval_metadata = evaluate.EVAL_METADATA
++    assert eval_metadata
++    assert eval_metadata["tokens_unavailable"] == "unknown"
++    assert eval_metadata["speed_claim"] is False
++    assert evaluate.GRADER["manual_flags"] == [
++        "false-import-match",
++        "false-citation-match",
++        "scope-misclassification",
++    ]
++
++
++def test_run_one_refuses_reuse_and_preserves_unknown_tokens(tmp_path: Path) -> None:
++    request = evaluate.build_schedule()[0]
++
++    def runner(req: evaluate.RunRequest, output: Path) -> dict:
++        return {
++            "fixtures": {},
++            "tokens": {"input": None, "output": 11, "reasoning": None},
++            "duration_ms": 12,
++            "exit_code": 0,
++        }
++
++    record = evaluate.run_one(request, runner, tmp_path)
++    assert record["tokens"] == {
++        "input": "unknown",
++        "output": 11,
++        "reasoning": "unknown",
++    }
++    assert record["order"] == list(request.order)
++    assert (tmp_path / request.run_id / "run.json").is_file()
++    with pytest.raises(evaluate.RunError, match="refusing to reuse"):
++        evaluate.run_one(request, runner, tmp_path)
++
++
++def test_run_record_requires_provenance_and_hashes(tmp_path: Path) -> None:
++    record = {"run_id": "x"}
++    hits = evaluate.validate_run_record(record)
++    for required in (
++        "input_manifest_sha256",
++        "answer_key_sha256",
++        "command_manifest",
++        "locale",
++        "code_snapshot",
++        "manual_inspection",
++    ):
++        assert required in hits
++
++
++def test_run_one_fake_runners_use_separate_processes(tmp_path: Path) -> None:
++    def runner(req: evaluate.RunRequest, output: Path) -> dict:
++        environment = dict(os.environ)
++        environment["LC_ALL"] = "C"
++        completed = subprocess.run(
++            [sys.executable, "-B", "-c", "import os; print(os.getpid())"],
++            cwd=output,
++            env=environment,
++            check=True,
++            capture_output=True,
++            text=True,
++        )
++        return {
++            "fixtures": {},
++            "tokens": {},
++            "locale": environment["LC_ALL"],
++            "duration_ms": 12,
++            "exit_code": 0,
++            "process_id": int(completed.stdout),
++        }
++
++    requests = evaluate.build_schedule()[:2]
++    first = evaluate.run_one(requests[0], runner, tmp_path / "first")
++    second = evaluate.run_one(requests[1], runner, tmp_path / "second")
++    assert first["process_id"] != second["process_id"]
++    assert first["locale"] == second["locale"] == "C"
++    assert first["run_id"] != second["run_id"]
++    assert (tmp_path / "first" / requests[0].run_id / "run.json").is_file()
++    assert (tmp_path / "second" / requests[1].run_id / "run.json").is_file()

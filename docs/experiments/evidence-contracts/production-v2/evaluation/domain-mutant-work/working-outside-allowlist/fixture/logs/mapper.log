@@ -1,0 +1,8 @@
+{
+  "library_id": "tupi",
+  "status": "failed",
+  "errors": [
+    "schema:tupi.mapper-evidence-catalog.json: tupi.mapper-evidence-catalog.json: $.evidence[1].mode: 'working' is not one of the allowed values"
+  ],
+  "missing": []
+}

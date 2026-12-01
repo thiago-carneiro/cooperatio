@@ -1,0 +1,105 @@
+{
+  "task": "A1-T09",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T09-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T09-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T09.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_sensitivity.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_sensitivity.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "baseline_first_mandatory": {
+        "result": "pass",
+        "evidence": "run_mutant() executes baseline_argv first (line 284-290). baseline_expected must be exit=0, result=pass (validate_expectation with baseline=True). If baseline fails or doesn't match, observed.reason='baseline-mismatch' and checker never runs. Both smoke mutants: baseline exit=0, result=pass, defect=none — confirmed in report."
+      },
+      "mutants_with_specific_defect_failing": {
+        "result": "pass",
+        "evidence": "Each mutant declares expected={'exit_code':1, 'result':'fail', 'defect':'bad-present'}. Mutation creates 'bad' marker file. Checker reads marker and emits result=fail, defect=bad-present. expectation_matches() requires ALL THREE channels: exit, result, AND defect identity match. Both mutants caught with reason='specific-defect-observed'."
+      },
+      "gate_coverage_quantitative_per_d_gate": {
+        "result": "pass",
+        "evidence": "gate_coverage array reports per gate: declared_mutants, caught, escaped, instrument_failure, covered (bool). Both smoke gates: 1 declared, 1 caught, 0 escaped, 0 instrument_failure, covered=true."
+      },
+      "escaped_vs_crash_not_confused": {
+        "result": "pass",
+        "evidence": "classify_checker() separates: instrument-failure (error, checker crash), caught (expectation_matches all 3 channels), escaped (false-accept, pending-not-caught, wrong-defect, checker-mismatch). escaped_reason() names the exact escape mode. No generic exception mixed with expected defect."
+      },
+      "pending_missing_not_zero_green": {
+        "result": "pass",
+        "evidence": "escaped_reason() detects 'pending-not-caught' when checker returns result=pending — never counts as caught. uncovered_gates in summary names gates without any caught mutant. baseline_failed count tracks mismatches separately."
+      },
+      "schema_closed_rejects_unknown": {
+        "result": "pass",
+        "evidence": "domain-sensitivity.schema.json: additionalProperties=false at all 3 levels (root, gate_coverage items, mutant items). Draft-07 validation via jsonschema + supported subset via validator.check_against_schema. Both pass. unsupported_keywords=[] (confirmed by schema log)."
+      },
+      "smoke_only_2_synthetic_gates_a2_t18_explicit": {
+        "result": "pass",
+        "evidence": "Report declares exactly 2 gates: d-sensitivity-smoke-a, d-sensitivity-smoke-b. final_verification.log: 'smoke=2 gates/2 caught; production=6 gates/16 mandatory pending_A2-T18'. A1-T09 scope is smoke only; A2-T18 scope is production — distinction explicit in plan and logs."
+      },
+      "evidence_hashes_canonical_policy": {
+        "result": "pass",
+        "evidence": "evidence_row() uses content_digest() from content_identity. manifest_digest() uses content_digest_bytes(). tree_digest() uses content_digest() per file. All sha256 in report are 64 hex chars matching canonical policy. No raw or legacy hashes."
+      },
+      "all_suites_green_frozen_intact": {
+        "result": "pass",
+        "evidence": "focused: 20 passed. after: 361 passed. scaffold: 42 passed. evaluation: 18 passed. legacy: 279 passed 1 deselected. self-test: 185 passed. python39 import: OK. frozen: baseline 118 unchanged, old-skill 44 unchanged. enforcer: 2 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "SUGGESTION",
+        "detail": "Smoke checker is a Python one-liner embedded in argv (subprocess.run with -c). For production (A2-T18), real cell checkers will replace this. The synthetic smoke is acceptable for proving the runner works."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "evidence": {
+    "independent_review": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A1-T09-review-verify.py",
+      "result": "ALL 15 CHECKS PASSED",
+      "checks": [
+        "2 synthetic smoke gates declared",
+        "2 mutants both caught (specific-defect-observed)",
+        "Baseline valid (exit=0, pass, defect=none) for both",
+        "Expected vs observed: exit=1, fail, bad-present — all 3 channels match",
+        "source_sha256 ≠ mutated_sha256 (mutation changed fixture)",
+        "mutation exit_code=0 for both",
+        "Schema Draft-07 valid, closed, no unknown keys",
+        "report_exit_code=0",
+        "No generic exception mixed with expected defect",
+        "A2-T18 scope explicit (smoke=2 gates T09, production=6 gates T18)"
+      ]
+    },
+    "report": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-domain-sensitivity.json",
+      "summary": "caught=2, escaped=0, instrument_failure=0, baseline_failed=0, uncovered_gates=[]"
+    },
+    "pytest": {
+      "before": "1 error — ModuleNotFoundError: domain_sensitivity (correct RED) + 2 evidence failures (malformed checker output, duplicate paths — correct RED for new behavior)",
+      "after": "361 passed (full core suite)",
+      "focused": "20 passed",
+      "scaffold": "42 passed",
+      "evaluation": "18 passed",
+      "legacy": "279 passed, 1 deselected",
+      "self_test": "185 passed",
+      "python39_import": "OK"
+    },
+    "enforcer": "2 files checked, 0 violations"
+  }
+}

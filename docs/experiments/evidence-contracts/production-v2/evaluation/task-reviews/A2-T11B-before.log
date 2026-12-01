@@ -1,0 +1,320 @@
+EEEEFEEEEEEEEFFFFE....E                                                  [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_emitters_generate_complete_v2_results[d-citation-resolution] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+___ ERROR at setup of test_emitters_generate_complete_v2_results[d-coverage] ___
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_emitters_generate_complete_v2_results[d-diagram-consistency] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_emitters_generate_complete_v2_results[d-schema-validation] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-citation-resolution] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-coverage] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-diagram-consistency] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-schema-validation] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_missing_two_required_measurements_is_a_tool_failure[d-citation-resolution] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_missing_two_required_measurements_is_a_tool_failure[d-coverage] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_missing_two_required_measurements_is_a_tool_failure[d-diagram-consistency] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_missing_two_required_measurements_is_a_tool_failure[d-schema-validation] _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_diagram_failure_preserves_ids_edges_and_stale_image_counts _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+_ ERROR at setup of test_builder_text_is_derived_from_measurements_not_legacy_prose _
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           self._accessor.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-pytest-before/emission'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1323: FileNotFoundError
+=================================== FAILURES ===================================
+__________ test_inventory_emits_the_same_structured_schema_co_family ___________
+
+    def test_inventory_emits_the_same_structured_schema_co_family() -> None:
+        """The inventory-only writer shares the closed schema measurements and v2 format."""
+>       result = inventory_result()
+
+test_domain_result_emission.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inventory_result(*, failing: bool = False) -> dict:
+        """Emit the inventory-local schema result from its named measurements."""
+        report = SimpleNamespace(
+            schema_invalid_documents=1 if failing else 0,
+            schema_unknown_fields=2 if failing else 0,
+        )
+        inputs = [{"path": "inventory.json", "sha256": "1" * 64}]
+>       return check_inventory.domain_result("d-schema-validation", report, inputs)
+E       TypeError: domain_result() missing 1 required positional argument: 'inputs'
+
+test_domain_result_emission.py:120: TypeError
+_ test_mapping_failures_preserve_every_count[d-citation-resolution-expected0] __
+
+gate = 'd-citation-resolution', expected = (1, 1, 1)
+
+    @pytest.mark.parametrize("gate,expected", [
+        ("d-citation-resolution", (1, 1, 1)),
+        ("d-schema-validation", (3, 1)),
+        ("d-coverage", (1, 2, 3)),
+    ])
+    def test_mapping_failures_preserve_every_count(
+        gate: str,
+        expected: tuple[int, ...],
+    ) -> None:
+        """Negative observations fail numerically without being erased from the result."""
+        inputs = [{"path": "measured.json", "sha256": "0" * 64}]
+>       result = check_mapping.domain_result(gate, mapping_report(gate, failing=True), inputs)
+E       TypeError: domain_result() missing 1 required positional argument: 'inputs'
+
+test_domain_result_emission.py:199: TypeError
+__ test_mapping_failures_preserve_every_count[d-schema-validation-expected1] ___
+
+gate = 'd-schema-validation', expected = (3, 1)
+
+    @pytest.mark.parametrize("gate,expected", [
+        ("d-citation-resolution", (1, 1, 1)),
+        ("d-schema-validation", (3, 1)),
+        ("d-coverage", (1, 2, 3)),
+    ])
+    def test_mapping_failures_preserve_every_count(
+        gate: str,
+        expected: tuple[int, ...],
+    ) -> None:
+        """Negative observations fail numerically without being erased from the result."""
+        inputs = [{"path": "measured.json", "sha256": "0" * 64}]
+>       result = check_mapping.domain_result(gate, mapping_report(gate, failing=True), inputs)
+E       TypeError: domain_result() missing 1 required positional argument: 'inputs'
+
+test_domain_result_emission.py:199: TypeError
+_______ test_mapping_failures_preserve_every_count[d-coverage-expected2] _______
+
+gate = 'd-coverage', expected = (1, 2, 3)
+
+    @pytest.mark.parametrize("gate,expected", [
+        ("d-citation-resolution", (1, 1, 1)),
+        ("d-schema-validation", (3, 1)),
+        ("d-coverage", (1, 2, 3)),
+    ])
+    def test_mapping_failures_preserve_every_count(
+        gate: str,
+        expected: tuple[int, ...],
+    ) -> None:
+        """Negative observations fail numerically without being erased from the result."""
+        inputs = [{"path": "measured.json", "sha256": "0" * 64}]
+>       result = check_mapping.domain_result(gate, mapping_report(gate, failing=True), inputs)
+E       TypeError: domain_result() missing 1 required positional argument: 'inputs'
+
+test_domain_result_emission.py:199: TypeError
+______ test_inventory_failure_preserves_document_and_unknown_field_counts ______
+
+    def test_inventory_failure_preserves_document_and_unknown_field_counts() -> None:
+        """The inventory schema co-family does not suppress a failing observation."""
+>       result = inventory_result(failing=True)
+
+test_domain_result_emission.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inventory_result(*, failing: bool = False) -> dict:
+        """Emit the inventory-local schema result from its named measurements."""
+        report = SimpleNamespace(
+            schema_invalid_documents=1 if failing else 0,
+            schema_unknown_fields=2 if failing else 0,
+        )
+        inputs = [{"path": "inventory.json", "sha256": "1" * 64}]
+>       return check_inventory.domain_result("d-schema-validation", report, inputs)
+E       TypeError: domain_result() missing 1 required positional argument: 'inputs'
+
+test_domain_result_emission.py:120: TypeError
+=========================== short test summary info ============================
+FAILED test_domain_result_emission.py::test_inventory_emits_the_same_structured_schema_co_family
+FAILED test_domain_result_emission.py::test_mapping_failures_preserve_every_count[d-citation-resolution-expected0]
+FAILED test_domain_result_emission.py::test_mapping_failures_preserve_every_count[d-schema-validation-expected1]
+FAILED test_domain_result_emission.py::test_mapping_failures_preserve_every_count[d-coverage-expected2]
+FAILED test_domain_result_emission.py::test_inventory_failure_preserves_document_and_unknown_field_counts
+ERROR test_domain_result_emission.py::test_emitters_generate_complete_v2_results[d-citation-resolution]
+ERROR test_domain_result_emission.py::test_emitters_generate_complete_v2_results[d-coverage]
+ERROR test_domain_result_emission.py::test_emitters_generate_complete_v2_results[d-diagram-consistency]
+ERROR test_domain_result_emission.py::test_emitters_generate_complete_v2_results[d-schema-validation]
+ERROR test_domain_result_emission.py::test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-citation-resolution]
+ERROR test_domain_result_emission.py::test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-coverage]
+ERROR test_domain_result_emission.py::test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-diagram-consistency]
+ERROR test_domain_result_emission.py::test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness[d-schema-validation]
+ERROR test_domain_result_emission.py::test_missing_two_required_measurements_is_a_tool_failure[d-citation-resolution]
+ERROR test_domain_result_emission.py::test_missing_two_required_measurements_is_a_tool_failure[d-coverage]
+ERROR test_domain_result_emission.py::test_missing_two_required_measurements_is_a_tool_failure[d-diagram-consistency]
+ERROR test_domain_result_emission.py::test_missing_two_required_measurements_is_a_tool_failure[d-schema-validation]
+ERROR test_domain_result_emission.py::test_diagram_failure_preserves_ids_edges_and_stale_image_counts
+ERROR test_domain_result_emission.py::test_builder_text_is_derived_from_measurements_not_legacy_prose
+5 failed, 4 passed, 14 errors in 0.57s
+
+review_exit_code=2
+emission_exit_code=1

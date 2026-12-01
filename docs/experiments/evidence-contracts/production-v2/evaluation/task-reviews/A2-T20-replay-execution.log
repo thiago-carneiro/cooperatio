@@ -1,0 +1,11 @@
+--- positive copy-only replay (auxiliary-path closure) ---
+replay_status=pass; replay_exit=0
+positive_exit=0
+--- negative required-source removal ---
+replay_error=missing regular bundle file: sources/tupi/Include/api.h
+replay_status=error; replay_exit=2
+negative_exit=2
+--- negative checker removal ---
+replay_error=missing regular bundle file: cell/08-validator/check_mapping.py
+replay_status=error; replay_exit=2
+checker_removal_exit=2

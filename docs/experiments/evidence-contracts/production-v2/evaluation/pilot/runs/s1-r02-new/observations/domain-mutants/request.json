@@ -1,0 +1,11 @@
+{
+  "arm": "new",
+  "fixture_id": "domain-mutants",
+  "input": {
+    "full_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json",
+    "manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-mutants.json"
+  },
+  "kind": "domain-mutants",
+  "prediction": "P4",
+  "scenario": 1
+}

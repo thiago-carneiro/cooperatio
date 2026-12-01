@@ -1,0 +1,15 @@
+task=A2-T19
+review=bounded task-only diff against A2-T18 valid-cell originals plus new-file diffs
+modified_python=4
+new_schemas=2
+modified_canon_schema=1
+modified_canon_budget=1
+HEAD_read=git_show_revision_only
+working_source_mode=working_with_base_revision
+working_auxiliary_revision=unknown
+regular_file_verification=passed
+symlinks=0
+measured_before_write=passed
+canonical_digest_verification=passed
+enforcer_all_rules_violations=0
+replay_executed=false (reserved for A2-T20)

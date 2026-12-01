@@ -1,0 +1,8 @@
+{
+  "arm": "new",
+  "fixture_id": "provenance",
+  "input": {},
+  "kind": "provenance",
+  "prediction": "P8",
+  "scenario": 2
+}

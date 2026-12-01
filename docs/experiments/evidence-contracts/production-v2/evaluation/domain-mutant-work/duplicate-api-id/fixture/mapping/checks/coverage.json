@@ -1,0 +1,85 @@
+{
+  "format_version": "2",
+  "gate": "d-coverage",
+  "magnitude": "accounted_identities=1 identity; eligible_identities=1 identity; incomplete_packages=0 package; invalid_owner_exclusions=0 exclusion; unexplained_eligible=0 identity",
+  "limit": "unexplained_eligible lte 0 identity; incomplete_packages lte 0 package; invalid_owner_exclusions lte 0 exclusion",
+  "measurements": [
+    {
+      "name": "accounted_identities",
+      "value": 1,
+      "unit": "identity",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "eligible_identities",
+      "value": 1,
+      "unit": "identity",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "incomplete_packages",
+      "value": 0,
+      "unit": "package",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "invalid_owner_exclusions",
+      "value": 0,
+      "unit": "exclusion",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "unexplained_eligible",
+      "value": 0,
+      "unit": "identity",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "../mapping/bibliotecas/tupi.map.json",
+      "sha256": "41d5bff71fde2a2999bf8541fa02f0d132ae79e1fd27f7ef387b51964985ca19"
+    },
+    {
+      "path": "../mapping/handoffs/tupi.completion.json",
+      "sha256": "727d5733059c3f8d4b1530449f314fdf861fb82c8e10627991539a19918eeaa4"
+    },
+    {
+      "path": "../mapping/inventario/bibliotecas.json",
+      "sha256": "d8f7ed79690572815af0a0ea1ea4c650f6d5967f5a721981944d61c8d8ed066f"
+    },
+    {
+      "path": "02-canon.json",
+      "sha256": "5f659c20cb085231e6400b15f1ec51a65e03543f4924110fd0a02aeeeb99cead"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "05-contracts/library-inventory.schema.json",
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "path": "05-contracts/library-map.schema.json",
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "path": "state/owner-decisions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

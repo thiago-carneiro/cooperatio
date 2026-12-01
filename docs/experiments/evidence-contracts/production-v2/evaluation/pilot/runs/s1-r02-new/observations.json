@@ -1,0 +1,223 @@
+{
+  "arm": "new",
+  "contract_version": "1",
+  "fixtures": [
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "digest",
+      "flags": [],
+      "observed": {
+        "digest_divergences": 0,
+        "digest_matches_raw": true,
+        "digest_total": 370,
+        "policy_id": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+      },
+      "pass": true,
+      "prediction": "P2",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "domain-mutants",
+      "flags": [],
+      "observed": {
+        "full_report_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+        "live_probe": {
+          "baseline_failed": 0,
+          "caught": 1,
+          "declared_gates": 6,
+          "escaped": 0,
+          "executed": 1,
+          "instrument_failure": 0,
+          "uncovered_gates": [
+            "d-citation-resolution",
+            "d-dependency-evidence",
+            "d-diagram-consistency",
+            "d-review-findings",
+            "d-schema-validation"
+          ]
+        },
+        "mutants_captured": 16,
+        "mutants_escaped": 0,
+        "mutants_executed": 16
+      },
+      "pass": true,
+      "prediction": "P4",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "globs",
+      "flags": [],
+      "observed": {
+        "existing_glob_false_pending": 0,
+        "existing_matches": [
+          "../external/existing.json"
+        ],
+        "missing_glob_detected": true
+      },
+      "pass": true,
+      "prediction": "P3",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "imports",
+      "flags": [],
+      "observed": {
+        "evidence_records": [
+          {
+            "citation": "pkg/mod.py:1",
+            "classification": "extra",
+            "classification_reason": "Measured static import outside the mapper declarations.",
+            "consumer": "pyitp",
+            "consumers": [
+              "pyitp->external:itp-bindings:import"
+            ],
+            "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+            "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:1:itp",
+            "import_root": "itp",
+            "imported_module": "itp",
+            "kind": "import",
+            "line": 1,
+            "mode": "head",
+            "provider": "external:itp-bindings",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "scope": "external",
+            "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+            "source_kind": "code-source",
+            "symbol": "import itp",
+            "unused_reason": null
+          },
+          {
+            "citation": "pkg/mod.py:2",
+            "classification": "extra",
+            "classification_reason": "Measured static import outside the mapper declarations.",
+            "consumer": "pyitp",
+            "consumers": [
+              "pyitp->external:numpy:import"
+            ],
+            "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+            "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:2:numpy",
+            "import_root": "numpy",
+            "imported_module": "numpy",
+            "kind": "import",
+            "line": 2,
+            "mode": "head",
+            "provider": "external:numpy",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "scope": "external",
+            "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+            "source_kind": "code-source",
+            "symbol": "import numpy as np",
+            "unused_reason": null
+          }
+        ],
+        "external_edges": [
+          {
+            "consumer": "pyitp",
+            "edge_id": "pyitp->external:itp-bindings:import",
+            "evidence_refs": [
+              "evidence:dependency:pyitp:pkg/mod.py:1:itp"
+            ],
+            "kind": "import",
+            "provider": "external:itp-bindings",
+            "scope": "external"
+          },
+          {
+            "consumer": "pyitp",
+            "edge_id": "pyitp->external:numpy:import",
+            "evidence_refs": [
+              "evidence:dependency:pyitp:pkg/mod.py:2:numpy"
+            ],
+            "kind": "import",
+            "provider": "external:numpy",
+            "scope": "external"
+          }
+        ],
+        "external_nodes": [
+          {
+            "kind": "external_package",
+            "package_id": "external:itp-bindings",
+            "package_version": "unknown",
+            "version_evidence": "unknown"
+          },
+          {
+            "kind": "external_package",
+            "package_id": "external:numpy",
+            "package_version": "unknown",
+            "version_evidence": "unknown"
+          }
+        ],
+        "false_pyitp_local_edges": 0,
+        "honest_external_edges": 2
+      },
+      "pass": true,
+      "prediction": "P5",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "replay",
+      "flags": [],
+      "observed": {
+        "external_fallback_detected": false,
+        "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/replay/bundle",
+        "replay_removed_exit": 2,
+        "replay_valid_exit": 0
+      },
+      "pass": true,
+      "prediction": "P6",
+      "process_exit": 0
+    },
+    {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "fixture_id": "structured",
+      "flags": [],
+      "observed": {
+        "missing_measurements_rejected": true,
+        "order_dependent": false
+      },
+      "pass": true,
+      "prediction": "P1",
+      "process_exit": 0
+    }
+  ],
+  "scenario": 1
+}

@@ -1,0 +1,94 @@
+{
+  "task": "A2-T12",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T12.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapper.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "done_requires_map_guide_catalog_all_three": {
+        "result": "pass",
+        "evidence": "check_mapper_package() verifies all 3 artifact paths. Missing any→errors with 'missing:' prefix. status='pending' when all errors are 'missing:'; status='failed' otherwise. status='done' ONLY when errors=[] (line 223). Historical negatives (tupi, uitp_indexer, xtplib_c) all status='pending' with 2 missing artifacts each."
+      },
+      "reconciliation_ids_across_root_guide_catalog": {
+        "result": "pass",
+        "evidence": "reconciliation_errors() requires map_ids == guide_ids == catalog_ids (exact symmetric set equality). declaration_reconciliation_errors() compares all 11 GUIDE_DECLARATION_FIELDS between guide declarations and catalog records. identity_errors() verifies library_id, root_commit, revision, mode='head' at both catalog levels."
+      },
+      "all_9_guide_sections_required": {
+        "result": "pass",
+        "evidence": "REQUIRED_GUIDE_SECTIONS has exactly 9 sections (Identity and coverage through Evidence and limitations). guide_errors() checks '## {name}\\n' in text. Empty guide → 9 errors. Independent test confirmed."
+      },
+      "duplicate_ids_unknown_refs_rejected": {
+        "result": "pass",
+        "evidence": "duplicate_errors() finds duplicate evidence_ids in guide declarations and catalog records. reconciliation_errors() detects asymmetric evidence sets. No silent first-wins or last-wins."
+      },
+      "content_hash_checkout_mode_root_commit_verified": {
+        "result": "pass",
+        "evidence": "identity_errors() validates library_id, root_commit at catalog and record level, revision==root_commit, mode=='head'. measure_inputs() records sha256 via check_mapping.source_digest() and digest_policy='cooperatio-sha256-utf8-sig-lf-or-raw-v1'."
+      },
+      "schema_closed_version_v2_only": {
+        "result": "pass",
+        "evidence": "mapper-completion.schema.json: additionalProperties=false, status enum=['done','failed','pending'], version enum=['v2']. write_mapper_completion() validates payload against this schema BEFORE writing."
+      },
+      "write_only_after_complete_validation": {
+        "result": "pass",
+        "evidence": "main() calls check_mapper_package() first (validates all 3 artifacts, returns status), then conditionally calls write_mapper_completion(). write_mapper_completion() validates against COMPLETION_SCHEMA before writing. No output file written if validation fails."
+      },
+      "historical_negatives_pending_not_green": {
+        "result": "pass",
+        "evidence": "historical-negative.log: tupi, uitp_indexer, xtplib_c all status='pending' with missing guide+catalog. Both have maps present but no guide/catalog. baseline_sha256_unchanged=true for all 3."
+      },
+      "library_id_safe_no_path_traversal": {
+        "result": "pass",
+        "evidence": "SAFE_LIBRARY_ID = r'^[a-z0-9][a-z0-9_-]*$' — rejects '../escape', '/etc/passwd'. write_mapper_completion() validates library_id against this before writing."
+      },
+      "all_suites_green_frozen_intact": {
+        "result": "pass",
+        "evidence": "mapper tests: 32 passed (Python 3.9.18). current suite: 438 passed. cell: 167 passed. scaffold: 58 passed. legacy: 293 passed 1 deselected. self-test: 2×185 passed. baseline: 118 unchanged. old-skill: 44 unchanged (manifest_identity_equal=true). check-cache-red: correctly detects stale cache (AssertionError → security gate). check-historical-key-red: correctly detects missing 'findings' field (KeyError → structural guard)."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "historical_negative": "tupi, uitp_indexer, xtplib_c → all status='pending' (map present, guide+catalog absent)",
+    "guide_sections": "9 required, empty guide → 9 errors",
+    "done_gate": "check_mapper_package validates all 3 → status='done' only when errors=[]",
+    "write_order": "validation (check_mapper_package) → status → schema validation (write_mapper_completion) → write",
+    "safety": "SAFE_LIBRARY_ID prevents path traversal; schema closed prevents unknown fields",
+    "pytest": {
+      "before": "1 error — ModuleNotFoundError: check_mapper (correct RED)",
+      "after": "32 passed in 2.34s (Python 3.9.18)",
+      "current": "438 passed",
+      "cell": "167 passed",
+      "scaffold": "58 passed",
+      "legacy": "293 passed 1 deselected"
+    },
+    "self_tests": "core 185 + cell 185 — both passed",
+    "enforcer": "3 files, 0 violations",
+    "frozen": "baseline 118 unchanged, old-skill 44 unchanged"
+  }
+}

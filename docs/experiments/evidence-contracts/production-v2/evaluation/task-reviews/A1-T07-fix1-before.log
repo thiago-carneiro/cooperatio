@@ -1,0 +1,97 @@
+.................escape_read=/etc/passwd: root:x:0:0:root:/root:/bin/bash
+FFFFFFFF....
+=================================== FAILURES ===================================
+_________ test_version_traversal_cannot_resolve_or_read_external_file __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-fix1-before-basetemp/test_version_traversal_cannot_0')
+
+    def test_version_traversal_cannot_resolve_or_read_external_file(tmp_path: Path) -> None:
+        folder = tmp_path / "cell"
+        folder.mkdir()
+        attack = "../../../etc"
+        layout = {"version-label": attack, "external-roots": {"mapping": "/opt/{version}"}}
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:206: Failed
+____ test_version_label_rejects_traversal_and_path_separators[../../../etc] ____
+
+attack = '../../../etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+________ test_version_label_rejects_traversal_and_path_separators[/etc] ________
+
+attack = '/etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+_________ test_version_label_rejects_traversal_and_path_separators[..] _________
+
+attack = '..'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+_______ test_version_label_rejects_traversal_and_path_separators[../etc] _______
+
+attack = '../etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+____ test_version_label_rejects_traversal_and_path_separators[v2/../../etc] ____
+
+attack = 'v2/../../etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+_____ test_version_label_rejects_traversal_and_path_separators[v2//../etc] _____
+
+attack = 'v2//../etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+____ test_version_label_rejects_traversal_and_path_separators[..\\..\\etc] _____
+
+attack = '..\\..\\etc'
+
+    @pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
+    def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
+>       with pytest.raises(paths.PathResolutionError, match="version-label"):
+E       Failed: DID NOT RAISE <class 'path_resolution.PathResolutionError'>
+
+test_path_resolution.py:228: Failed
+=========================== short test summary info ============================
+FAILED test_path_resolution.py::test_version_traversal_cannot_resolve_or_read_external_file
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[../../../etc]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[/etc]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[..]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[../etc]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[v2/../../etc]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[v2//../etc]
+FAILED test_path_resolution.py::test_version_label_rejects_traversal_and_path_separators[..\\..\\etc]
+8 failed, 21 passed in 2.16s
+exit_code=1

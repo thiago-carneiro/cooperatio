@@ -1,0 +1,25 @@
+Python 3.12.1
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test_path_resolution.py ___________________
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_path_resolution.py:9: in <module>
+    import path_resolution as paths
+E   ModuleNotFoundError: No module named 'path_resolution'
+=========================== short test summary info ============================
+ERROR test_path_resolution.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+pytest_exit=2
+old_arm_files=10+10
+old_arm_resolutions=[[], []]
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+AssertionError
+old_arm_probe_exit=1
+before_log_exit=2

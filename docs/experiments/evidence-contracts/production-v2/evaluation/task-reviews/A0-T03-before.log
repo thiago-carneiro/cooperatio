@@ -1,0 +1,39 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_run_one_refuses_reuse_and_preserves_unknown_tokens ____________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/integrity-A0-T03-before/test_run_one_refuses_reuse_and0')
+
+    def test_run_one_refuses_reuse_and_preserves_unknown_tokens(tmp_path: Path) -> None:
+        request = evaluate.build_schedule()[0]
+    
+        def runner(req: evaluate.RunRequest, output: Path) -> dict:
+            return {
+                "fixtures": {},
+                "tokens": {"input": None, "output": 11, "reasoning": None},
+                "duration_ms": 12,
+                "exit_code": 0,
+            }
+    
+>       record = evaluate.run_one(request, runner, tmp_path)
+                 ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluate' has no attribute 'run_one'
+
+test_evaluate.py:63: AttributeError
+________________ test_run_record_requires_provenance_and_hashes ________________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/integrity-A0-T03-before/test_run_record_requires_prove0')
+
+    def test_run_record_requires_provenance_and_hashes(tmp_path: Path) -> None:
+        record = {"run_id": "x"}
+>       hits = evaluate.validate_run_record(record)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'evaluate' has no attribute 'validate_run_record'
+
+test_evaluate.py:77: AttributeError
+=========================== short test summary info ============================
+FAILED test_evaluate.py::test_run_one_refuses_reuse_and_preserves_unknown_tokens
+FAILED test_evaluate.py::test_run_record_requires_provenance_and_hashes - Att...
+2 failed, 4 deselected in 0.13s
+
+pytest_exit_code=1

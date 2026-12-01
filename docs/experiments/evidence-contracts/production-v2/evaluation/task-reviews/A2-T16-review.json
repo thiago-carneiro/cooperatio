@@ -1,0 +1,102 @@
+{
+  "task": "A2-T16",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/api_provenance.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "head_working_separated_not_hardcoded": {
+        "result": "pass",
+        "evidence": "api_provenance.py: SUMMARY_FIELDS = ('head', 'working_delta', 'total'). Head is computed from catalog rows (mode='head'), working_delta from rows with mode='working' and an explicit allowlist. No hardcoded 258/1753 in code — confirmed by grep. baseline_files_modified=0 (reference files untouched). Recomputation reads real source files."
+      },
+      "tupi_recomputed_258_head_2_working_delta": {
+        "result": "pass",
+        "evidence": "recompute.json: tupi={'head': 258, 'working_delta': 2, 'total': 260}. reference-validation.log confirms: tupi_recomputed matches. 2 working APIs verified: checker_allowlisted_working_ids=1, guide_explicit_working_ids=1. Frozen hashes: tupi-map, tupi-guide, evidence-report, public-api-catalog all OK (4/4 canonical hashes match)."
+      },
+      "global_recomputed_1753_head_2_working_delta": {
+        "result": "pass",
+        "evidence": "recompute.json: global={'head': 1753, 'working_delta': 2, 'total': 1755}. Matches baseline values with provenance separated. other_checkout_variations=[] — no accidental regression or dedup. target_count=10 (matches 10 eligible targets)."
+      },
+      "negative_and_divergent_rejected": {
+        "result": "pass",
+        "evidence": "checks.log: negative_controls=unlisted working, missing mode/revision, negative/divergent/unknown-altered counts all rejected. head - working_delta < 0 would violate invariant — handled as error."
+      },
+      "unknown_distinct_from_zero": {
+        "result": "pass",
+        "evidence": "api_provenance.py: UNKNOWN sentinel. total property returns 'unknown' when head or working_delta is 'unknown'. Never returns 0 for unknown. checks.log: unknown_behavior='unknown evidence produces head/working_delta/total=unknown, never zero'."
+      },
+      "old_combined_catalog_preserved": {
+        "result": "pass",
+        "evidence": "before.log: old_global_combined=1755, old_tupi_combined=260, old_contract_version=1, old_has_provenance=False. Old catalog not rewritten. RED AssertionError confirms old format has no HEAD/working separation."
+      },
+      "frozen_baseline_untouched": {
+        "result": "pass",
+        "evidence": "reference-validation.log: baseline_files_modified=0. 4/4 frozen files sha256 match. No catalog or guide modified to match expected values."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 113 passed. cell: 255 passed. current: 438 passed. scaffold: 44 passed. legacy canonical: 294 passed. enforcer: 6 files, 0 violations. processes: 0 residual."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "recompute": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-recompute.json",
+    "reference_validation": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-reference-validation.log",
+    "key_values": {
+      "tupi": "head=258, working_delta=2, total=260",
+      "global": "head=1753, working_delta=2, total=1755",
+      "working_apis": 2,
+      "frozen_hashes": "4/4 OK",
+      "baseline_modified": 0
+    },
+    "no_hardcode": "api_provenance.py contains zero literal references to 258, 1753, or 1755",
+    "unknown_behavior": "never returns zero; returns 'unknown' string",
+    "negative_controls": "unlisted working, missing mode/revision, negative/divergent counts all rejected",
+    "pytest": {
+      "before": "3-level RED: (1) ModuleNotFoundError api_provenance, (2) old combined catalog no HEAD/working, (3) AssertionError structured contract absent",
+      "after": "113 focused passed, 255 cell, 438 current, 44 scaffold, 294 legacy"
+    },
+    "enforcer": "6 files, 0 violations"
+  }
+}

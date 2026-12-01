@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "task": "A2-T15",
+  "result": "pass",
+  "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+  "counts": {
+    "mapper_records": 0,
+    "handoff_records": 3,
+    "extra_records": 3,
+    "offscope_records": 0,
+    "graph_edges": 2,
+    "graph_custom_references": 3,
+    "schema_errors": 0,
+    "reconciliation_errors": 0,
+    "historical_custom_ids": 32
+  },
+  "historical_migration": {
+    "count": 32,
+    "unique_ids": 32,
+    "root_map_duplication_required": false
+  },
+  "errors": {
+    "handoff_schema": [],
+    "catalog_schema": [],
+    "graph_schema": [],
+    "mapper_handoff": [],
+    "handoff_graph": [],
+    "dependency_graph": []
+  },
+  "original_references": [
+    {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-pyitp-evidence-handoff.json",
+      "sha256": "9b1cb4a0d2da9ec2a27c2304533a9187713cd841d9dbca3a17ab9c294cf43e68"
+    },
+    {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T15-pyitp.mapper-evidence-catalog.json",
+      "sha256": "75ae097e6867ec270cf4aba79d76a88ae567d517982997454cb6af063f0a8eff"
+    },
+    {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T13-pyitp-dependency-graph.json",
+      "sha256": "63830e52c457354e23d7a88b89db416bf62855a79fb7f8e9401dfff49d3de463"
+    }
+  ],
+  "source_digests": {
+    "pyitp.py": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0",
+    "teste_pyitp.py": "5ede9f04f311134d5a815cbeeb979d222cf1c7b12913c2f42e25d19b27ecd3a4"
+  }
+}
+
+exit_code=0

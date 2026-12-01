@@ -1,0 +1,30 @@
+{
+  "blind_record_count": 20,
+  "cost_field_emitted": 0,
+  "dossier_output_count": 140,
+  "flag_counts": {
+    "false-citation-match": 5,
+    "scope-misclassification": 10
+  },
+  "manual_inspection_sha256": "9f432bee11c496870cd36e9333d5529b986da2934f4082f560143d84275235c6",
+  "read_tool_paths": [
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-manifest.json",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-manifest.json",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-01.json",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-02.json",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-03.json",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/dossier-04.json"
+  ],
+  "required_paths_complete": true,
+  "reviewer_agent": "reviewer default",
+  "reviewer_relation": "independent_fresh_session",
+  "session_ids": [
+    "ses_dd59f27f6ffeC3PTTICHPkiAOe"
+  ],
+  "tokens": {
+    "input": 298292,
+    "output": 6922,
+    "reasoning": 20502
+  },
+  "verdict_use": "accepted-blind-redacted-complete"
+}

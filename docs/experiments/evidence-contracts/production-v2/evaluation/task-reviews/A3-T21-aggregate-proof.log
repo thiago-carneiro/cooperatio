@@ -1,0 +1,1 @@
+{"order_insensitive": true, "passes": {"1:new": 5, "1:old": 5, "2:new": 5, "2:old": 5}, "runs": 20, "source": "synthetic-fixtures-only", "verdict": "pass"}

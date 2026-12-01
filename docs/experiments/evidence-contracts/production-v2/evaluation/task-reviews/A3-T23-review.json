@@ -1,0 +1,70 @@
+{
+  "task": "A3-T23",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23.diff",
+  "enforcer": [
+    {
+      "file": "4 Python files changed — all checked, zero violations",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "calibration_authorized_narrowly": {
+        "result": "pass",
+        "evidence": "calibration-authorization.json: status='authorized', A4_allowed=false, acceptance_allowed=false, calibration_only=true. authorized_outputs=['mapeamento/v2/checks/coverage.json', 'mapeamento/v2/checks/citation-resolution.json'] — exactly the two files P8 needs. kind='p8-calibration-candidate'. Owner decision covers exactly those two paths with status='decided'. No budget, exclusion, prediction, or answer-key altered."
+      },
+      "owner_decision_legal": {
+        "result": "pass",
+        "evidence": "owner-decisions.jsonl: single record 'calibration-production-for-p8', status='decided', covers=['mapeamento/v2/checks/coverage.json', 'mapeamento/v2/checks/citation-resolution.json']. Summary explicitly states: 'does not waive the gate: the existing blocked verdict remains authoritative, A4_allowed and final acceptance remain unproven'. No extra metadata fields. Schema/genesis chain pass. Open decisions (production-exclusions, final-round-budget, reviewer-family) NOT touched."
+      },
+      "old_no_go_preserved_unchanged": {
+        "result": "pass",
+        "evidence": "pilot/verdict.json sha256 unchanged (fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76). status=blocked, A4_allowed=false. objective-a4-blocked: all 4 conditions met (pilot-not-objective-pass, pilot-structural-failure-present, pilot-divergent-cases-present, pilot-prediction-unsupported:P8)."
+      },
+      "scaffold_regeneration_clean": {
+        "result": "pass",
+        "evidence": "First run exit 0, second run exit 2 (no-overwrite). 6/6 common instruments byte-identical to final cell copies (content_identity, domain_results, path_resolution, finalization, domain_sensitivity, domain-result.schema.json). 3 protected roots unchanged (evaluation-baseline 12 files, final-v2-cell 197 files, v1-cell 56 files — tree_sha256 identical before/after). no-staging-residual=[]. version_label='v2'."
+      },
+      "no_production_map_generated": {
+        "result": "pass",
+        "evidence": "authorized_outputs remain absent — no coverage.json or citation-resolution.json produced. no-production-executed: PASS. calibration-stages: full candidate stages required before coverage-summary measurement (inventory, library-maps-guides-catalogs, dependency-analysis, integration, domain-results, finalization)."
+      },
+      "all_suites_green_frozen_intact": {
+        "result": "pass",
+        "evidence": "core: 406 passed. evaluation-focused: 60 passed (includes 10 authorization tests + 370-source digest). v2-cell: 309 passed. legacy: 279 passed 1 deselected (known exclusion). self-tests: 185 core + 185 cell. determinism: pass. enforcer: 4 files, 0 violations. process-cleanup: residual_processes=[]."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved — calibration authorized, production NOT authorized",
+  "calibration_authorized": true,
+  "production_authorized": false,
+  "key_limits": [
+    "Only creation of coverage.json and citation-resolution.json is authorized",
+    "A4_allowed remains false — the blocked pilot verdict is the authoritative gate",
+    "acceptance_allowed remains false — no acceptance claim",
+    "independent_review_complete remains false",
+    "No budget, exclusion, prediction, or answer-key was modified",
+    "Full candidate stages (inventory, mapping, dependency, integration, domain-results, finalization) must complete before coverage-summary measurement",
+    "improvement_proven is explicitly false — this is calibration, not proof"
+  ],
+  "evidence": {
+    "calibration_authorization": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-authorization.json",
+    "owner_decision": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/state/owner-decisions.jsonl",
+    "regeneration_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
+    "preserved_verdict": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+    "pytest": "core 406, evaluation 60, v2-cell 309, legacy 279 (1 deselected), self-tests 2×185",
+    "enforcer": "4 files, 0 violations",
+    "processes": "0 residual"
+  }
+}

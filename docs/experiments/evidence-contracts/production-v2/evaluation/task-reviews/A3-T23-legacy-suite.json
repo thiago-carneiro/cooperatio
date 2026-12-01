@@ -1,0 +1,37 @@
+{
+  "contract_version": "1",
+  "excluded_external_instance": "A0 scoped old-skill snapshot lacks instances/004; 1 deselected in frozen legacy only",
+  "exit_code": 0,
+  "status": "pass",
+  "suites": [
+    {
+      "name": "current-core-scaffold",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-core.log",
+      "sha256": "5a79687b09d89c2905ff6fad7d714b4fee6e318bb3154c8ff1aac193e9fe9858",
+      "status": "pass",
+      "tests_passed": 406
+    },
+    {
+      "name": "evaluation",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-evaluation-focused.log",
+      "sha256": "9ed4a65bd00435bcc8f5b86ecae7243027b86604fef08fb6ad79ee8f6187f7cd",
+      "status": "pass",
+      "tests_passed": 60
+    },
+    {
+      "name": "v2-cell",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-v2-cell.log",
+      "sha256": "c4ec3cf1df2d0bb5d2997471d48a1fc29d18bbd01d594a061f0ddec6b66de375",
+      "status": "pass",
+      "tests_passed": 309
+    },
+    {
+      "name": "frozen-legacy",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-selected.log",
+      "sha256": "6235af4779e68a70a47742b0346abd554256742a87a49193c2639f0ef16a8912",
+      "status": "pass",
+      "tests_passed": 279
+    }
+  ],
+  "tests_passed": 1054
+}

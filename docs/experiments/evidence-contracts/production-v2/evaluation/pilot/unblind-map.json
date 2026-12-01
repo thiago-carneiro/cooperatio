@@ -1,0 +1,145 @@
+{
+  "contract_version": "1",
+  "records": [
+    {
+      "blind_id": "blind-0e944bc84137",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/run.pre-blind.json",
+      "pre_blind_sha256": "b0f9b14928857bebc0f0ee589cf8dc8dabae628d188cb8a41fd9a0dc5008cc9c",
+      "run_id": "s1-r03-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/run.json"
+    },
+    {
+      "blind_id": "blind-10fb32207474",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/run.pre-blind.json",
+      "pre_blind_sha256": "246e39b317db7077ca5b8ddbd6420587b32e16965c760f0f8bcd809b3a5ac095",
+      "run_id": "s2-r02-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/run.json"
+    },
+    {
+      "blind_id": "blind-12809b9d12cb",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/run.pre-blind.json",
+      "pre_blind_sha256": "371202ed400acf0d313e165ce45cdd9ed9ae66556d8859d0d8b671384262c0c3",
+      "run_id": "s2-r01-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/run.json"
+    },
+    {
+      "blind_id": "blind-1696a7b23e2d",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/run.pre-blind.json",
+      "pre_blind_sha256": "4142cdaf406b990fb0e3a26bd6602b4e3e4dc046c6f9ecdabd12cdc042da9cbe",
+      "run_id": "s2-r01-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/run.json"
+    },
+    {
+      "blind_id": "blind-30bdf643026b",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/run.pre-blind.json",
+      "pre_blind_sha256": "21f6bad1455e6d0ed1ea34087248332d4d5e6960c10dc119a02a8c28338cd82a",
+      "run_id": "s1-r01-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/run.json"
+    },
+    {
+      "blind_id": "blind-351899198610",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/run.pre-blind.json",
+      "pre_blind_sha256": "42c25c0c877281ed28467248df9fb30610996be7f9a7bb7727ce5349d96f247d",
+      "run_id": "s1-r04-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/run.json"
+    },
+    {
+      "blind_id": "blind-3f66ae0b41dd",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/run.pre-blind.json",
+      "pre_blind_sha256": "0b4ee8efb59c860767f6cf5fa1e8345eeee3e77ca033838b8d3514d9111b2f9e",
+      "run_id": "s2-r02-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/run.json"
+    },
+    {
+      "blind_id": "blind-409fc6ac9b77",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/run.pre-blind.json",
+      "pre_blind_sha256": "63be31e8a8fe4819085c2992a86cc0ef9fb76437ca4a96ea96643197c977ac3e",
+      "run_id": "s2-r03-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/run.json"
+    },
+    {
+      "blind_id": "blind-5b89a1102e85",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/run.pre-blind.json",
+      "pre_blind_sha256": "366fbfe4894cb1199152f7565de0bedc267f63a938322e7c7d5578dd4dde9521",
+      "run_id": "s1-r03-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/run.json"
+    },
+    {
+      "blind_id": "blind-785d55d40ca1",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/run.pre-blind.json",
+      "pre_blind_sha256": "6692d84e555391e499812ef8dddc2b7f59c41b8d2c624c59bbd797b483ec53f9",
+      "run_id": "s1-r04-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/run.json"
+    },
+    {
+      "blind_id": "blind-84ffcbb61aff",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/run.pre-blind.json",
+      "pre_blind_sha256": "cbb8c5f02dd9fe60b0f49e2cd5b80e4772dee47fb6edf0ccb866e86e88f3b070",
+      "run_id": "s1-r02-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/run.json"
+    },
+    {
+      "blind_id": "blind-981a4eb965f0",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/run.pre-blind.json",
+      "pre_blind_sha256": "3549d04ec97a7226f28f29d21731847c9e520c8969c82a71ac7bbf715c93f55b",
+      "run_id": "s2-r04-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/run.json"
+    },
+    {
+      "blind_id": "blind-adcc5deb99b7",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/run.pre-blind.json",
+      "pre_blind_sha256": "662d7e2a5cd10564a3cd74dd60250b7bb91c0bdc355a3b3a962de1b4b38975a0",
+      "run_id": "s2-r04-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/run.json"
+    },
+    {
+      "blind_id": "blind-b7b136b1b557",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/run.pre-blind.json",
+      "pre_blind_sha256": "c8b1b2e67d722435dd5826cfc35b3ff6cc7911ecb4e6c6c90573433a970b58a6",
+      "run_id": "s2-r03-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/run.json"
+    },
+    {
+      "blind_id": "blind-bb2d4aacbb43",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/run.pre-blind.json",
+      "pre_blind_sha256": "aec5450b73a2f60560194d5c61634b6d881618116ea70ad8f9672bffafd5a182",
+      "run_id": "s1-r05-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/run.json"
+    },
+    {
+      "blind_id": "blind-d569f4a6057f",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/run.pre-blind.json",
+      "pre_blind_sha256": "3ae9a26405c9163525c6aa237452dcb7edfc7f2ccddc0f3e099139823a1d131e",
+      "run_id": "s2-r05-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/run.json"
+    },
+    {
+      "blind_id": "blind-d6ad8aabf41c",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/run.pre-blind.json",
+      "pre_blind_sha256": "97a8b5db08fb8fd2efa20934e7c47ed2b4d5ddd22d7c334a88df35eb9fc453ed",
+      "run_id": "s1-r02-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/run.json"
+    },
+    {
+      "blind_id": "blind-dbf4a15a706c",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/run.pre-blind.json",
+      "pre_blind_sha256": "c51148cde186dbbe660cc361b873217c129a7151231c186b014f7f2a0bcf3c23",
+      "run_id": "s1-r01-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/run.json"
+    },
+    {
+      "blind_id": "blind-e4e973705073",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/run.pre-blind.json",
+      "pre_blind_sha256": "ff579c44921f8ca32003ed2ddf00072d9b9bb7a0ef6d3d449d98c74467cc4e68",
+      "run_id": "s2-r05-new",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/run.json"
+    },
+    {
+      "blind_id": "blind-e9f66e5b8425",
+      "pre_blind_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/run.pre-blind.json",
+      "pre_blind_sha256": "ee109144603e95f87f8342948e11f92db8e791713760c2e32d696bb90e5d1463",
+      "run_id": "s1-r05-old",
+      "run_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/run.json"
+    }
+  ]
+}

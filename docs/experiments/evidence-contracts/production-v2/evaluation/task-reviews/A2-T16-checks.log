@@ -1,0 +1,19 @@
+python=3.9.18 locale=LC_ALL=C
+before_new_helper=ModuleNotFoundError api_provenance (expected RED, exit 2)
+before_old_payload=global 1755, tupi 260, contract_version=1, provenance absent (expected structured-contract RED, baseline unchanged)
+after_focused=113 passed, exit 0
+cell=255 passed, exit 0
+current=438 passed, exit 0
+scaffold=44 passed, exit 0
+legacy_canonical=294 passed, exit 0
+reference_recompute=tupi head=258 working_delta=2 total=260; global head=1753 working_delta=2 total=1755; errors=[]
+reference_inputs=4/4 canonical hashes match; baseline_files_modified=0
+reference_working_apis=2; checker_allowlisted_working_ids=1; guide_explicit_working_ids=1
+reference_other_checkout_variations=[]; current_v2_totals_required=false
+unknown_behavior=unknown evidence produces head/working_delta/total='unknown', never zero
+negative_controls=unlisted working, missing mode/revision, negative/divergent/unknown-altered counts all rejected
+enforcer_files=6 violations=0 (PARSE-01,FUNC-01,NAME-01,IMPORT-01,TEST-01,DIP-01)
+diff_files=10 diff_lines=1059 forward_dry_run=0 reverse_dry_run=0
+processes=no residual A2-T16 test/probe process; self-only pgrep match logged
+environment_red_logs=current/legacy initial invocation errors preserved separately; not counted as behavioral green/red
+beesuit_status=no command, module, test path or reference identified in supplied material or local indexes; not run and not renamed

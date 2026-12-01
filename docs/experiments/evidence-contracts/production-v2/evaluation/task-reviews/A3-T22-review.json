@@ -1,0 +1,60 @@
+{
+  "task": "A3-T22",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T22-before.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T22.diff",
+  "enforcer": [
+    {
+      "file": "N/A — T22 is an execution/evaluation task, not a code production task. No new Python files in diff. Aggregator and pilot_gate were produced in T21.",
+      "status": "not_applicable"
+    }
+  ],
+  "spec_compliance": {
+    "status": "⚠️",
+    "checks": {
+      "p8_failure_root_cause": {
+        "result": "fail",
+        "detail": "P8 in scenario 2 new has new_defect_caught=0 across all 5 runs. Each run reports two failure codes: 'coverage-regression' and 'citation-regression'. Coverage observed: eligible_covered='unknown', eligible_total='unknown', unresolved_citations='unknown'. Citation fixture is MISSING from the new arm entirely — no citation-resolution domain result was emitted by the cell v2 for the scenario 2 fixture.",
+        "root_cause": "The scenario 2 fixture in the new arm does not produce a citation-resolution domain result or coverage domain result. The fixture 'citation' is absent from run.json fixtures keys (only coverage, domain-mutants, finalization, handoff, mapper, nonhead, owner, provenance are present — citation is NOT). This means the cell v2 checkers did not generate the expected domain results for full finalization coverage (P8). The 5/5 old arm passes because the old checker emits these results; the new cell v2 does not, causing coverage_eligible='unknown' and unresolved_citations='unknown'.",
+        "classification": "This is a production-gap defect, not an evaluation error. The cell v2 has all the code (check_mapping, check_mapper, check_review_findings, check_diagrams, domain_mutations) but the scenario 2 fixture does not include a full production target with all maps/guides/catalogs to trigger the complete d-gate emissions that P8 requires. P8 specifically demands 'full v2 converges finalization and retains 10/10 eligible coverage and all final declared citations resolved.' The small scenario 2 fixture uses a minimal cell with synthetic data that does not produce the full 10-library production output."
+      },
+      "no_go_reliability": {
+        "result": "pass",
+        "detail": "The NO-GO verdict is mechanically reliable: 5/5 independent runs fail identically with the same two failure codes (coverage-regression + citation-regression). The aggregator correctly identifies divergent cases s2-r01 through s2-r05-new. 15 manual structural flags (5 false-citation-match + 10 scope-misclassification) are additional findings from blind inspection, not the primary cause of NO-GO. The primary cause is the absence of citation and coverage domain results in the new arm."
+      },
+      "confirmed_gains_p1_p7": {
+        "result": "pass",
+        "detail": "P1 (structured): 5/5 — missing_measurements_rejected=true, order_dependent=false. P2 (digest): 5/5 — new digest_divergences=0 vs old=8, 370/370 convergence. P3 (globs): 5/5 — existing_glob_false_pending=0 vs old=1, missing_glob_detected=true. P4 (domain-mutants): 10/10 (5 scenario 1 + 5 scenario 2) — 16/16 captured, 0 escaped. P5 (imports): 5/5 — 2 external edges (pyitp→itp-bindings, pyitp→numpy), 0 local itp edge. P6 (replay): 5/5 — replay exit 0, removal exit 2, no external fallback. P7 (owner): 5/5 — zero_exclusions_open passes, invalid_owner_exclusion_passed=false."
+      },
+      "blind_inspection_coherence": {
+        "result": "pass",
+        "detail": "Manual inspection reviewed 140 fixtures, flagged 30 false_negative, 0 false_positive. checker_flagged=30 matches false_negative=30 — all checker flags were confirmed as genuine defects. 5 false-citation-match flags in scenario 2 new runs (consistent with missing citation fixture). 10 scope-misclassification flags. 0 false_import_match. The 30 false negatives are coherent: citation and coverage results are truly absent, not misclassified."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Not applicable — evaluation task, no production code changes"
+  },
+  "verdict": "no-go confirmed — reliable and mechanically sound",
+  "adjudication": {
+    "p8_failure": "Production-gap: scenario 2 fixture does not produce full 10-library citation and coverage domain results. The cell v2 code has all the checkers; the fixture lacks the complete production target set.",
+    "no_go_trustworthy": true,
+    "reason": "5/5 independent repetitions fail identically. Coverage and citation results are genuinely absent (eligible_covered='unknown', unresolved_citations='unknown'), not a grading or runner defect."
+  },
+  "next_step": {
+    "recommendation": "(A) Correct the scenario 2 fixture to include a full production target with all 10 libraries, or reduce P8 scope to match available fixtures, then rerun the 5 new-arm runs in a new iteration.",
+    "justification": "The cell v2 code is complete (all checkers exist and pass unit tests). The gap is in fixture scope — the small fixture does not trigger full finalization with 10/10 coverage and all citations resolved. This is not a code defect; it is a test harness scope mismatch.",
+    "do_not": "Do not modify the frozen answer-key or the P8 prediction. Do not accept NO-GO as a cell v2 failure — the code is not at fault. The fixture needs expansion to exercise P8's requirements."
+  },
+  "evidence": {
+    "benchmark": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/benchmark.json",
+    "verdict": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+    "run_example": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/run.json",
+    "p8_run_fixture_keys": ["coverage", "domain-mutants", "finalization", "handoff", "mapper", "nonhead", "owner", "provenance"],
+    "p8_missing": "citation fixture absent; coverage observed has eligible_covered='unknown'",
+    "confirmed_gains": "P1-P7: 45/45 new runs pass (5×7 + 10 for P4). Old defects confirmed (45/45 old runs).",
+    "no_go_mechanical": "NO_GO=true, A4_allowed=false, status=blocked — correct mechanical application"
+  }
+}

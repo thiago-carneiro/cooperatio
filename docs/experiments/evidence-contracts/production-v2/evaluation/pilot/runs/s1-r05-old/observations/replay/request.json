@@ -1,0 +1,11 @@
+{
+  "arm": "old",
+  "fixture_id": "replay",
+  "input": {
+    "bundle": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+    "remove": "bin/git"
+  },
+  "kind": "replay",
+  "prediction": "P6",
+  "scenario": 1
+}

@@ -1,0 +1,299 @@
+{
+  "target": "Mapeamento profundo de arquitetura das bibliotecas ITP",
+  "note": "Fonte canônica de nomes, variantes e regras; não contém fatos arquiteturais presumidos nem números de priors.",
+  "version": "v1",
+  "sections": [
+    {
+      "name": "canonical numbers",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "ready; vazia porque o desenho não introduz fatos numéricos independentes"
+    },
+    {
+      "name": "accepted variants",
+      "owner": "integrator",
+      "version": "v1",
+      "state": "ready"
+    },
+    {
+      "name": "names and terms",
+      "owner": "integrator",
+      "version": "v1",
+      "state": "ready"
+    },
+    {
+      "name": "rules",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "ready"
+    },
+    {
+      "name": "canonical projects",
+      "owner": "inventory-cartographer",
+      "version": "v1",
+      "state": "initial snapshot for production confirmation"
+    }
+  ],
+  "canonical numbers": [],
+  "accepted variants": [
+    {
+      "variant": "partição",
+      "holds where": "somente em citação literal da fonte; a prosa nova usa partition",
+      "why": "mantém o jargão técnico em inglês sem alterar citações"
+    },
+    {
+      "variant": "segmento",
+      "holds where": "somente em citação literal da fonte; a prosa nova usa segment",
+      "why": "evita criar um segundo termo para a mesma entidade"
+    },
+    {
+      "variant": "registro",
+      "holds where": "somente em citação literal da fonte; a prosa nova usa record",
+      "why": "mantém a distinção entre record e trace explícita"
+    },
+    {
+      "variant": "traço",
+      "holds where": "somente em citação literal da fonte; a prosa nova usa trace",
+      "why": "preserva a fonte sem transportar a variante para a prosa"
+    },
+    {
+      "variant": "libitp",
+      "holds where": "nome da biblioteca produzida pelo projeto canônico itp",
+      "why": "distingue a identidade do projeto do artefato de link"
+    },
+    {
+      "variant": "XTP",
+      "holds where": "formato de índice associado ao projeto canônico xtplib_c",
+      "why": "nome técnico já consagrado, não uma nova biblioteca"
+    }
+  ],
+  "names and terms": [
+    {
+      "name": "project identity",
+      "prefer": "identidade derivada do commit-raiz, separada do caminho do checkout",
+      "gloss marker": "unidade de deduplicação do inventário"
+    },
+    {
+      "name": "checkout",
+      "prefer": "caminho real de uma instância de trabalho associada a uma project identity",
+      "gloss marker": "unidade de leitura de código e build"
+    },
+    {
+      "name": "worktree",
+      "prefer": "checkout auxiliar identificado por common directory e pela regra de sufixo _worktree",
+      "gloss marker": "nunca incrementa o denominador de bibliotecas"
+    },
+    {
+      "name": "itp",
+      "prefer": "itp; libitp somente para o artefato de biblioteca",
+      "gloss marker": "projeto low-level, sem excluir outros alvos do inventário"
+    },
+    {
+      "name": "tupi",
+      "prefer": "tupi",
+      "gloss marker": "projeto high-level, sem tratá-lo como única camada acima de itp"
+    },
+    {
+      "name": "xtplib_c",
+      "prefer": "xtplib_c; XTP para o formato de índice",
+      "gloss marker": "projeto e formato são chaves diferentes"
+    },
+    {
+      "name": "partition",
+      "prefer": "partition",
+      "gloss marker": "entidade canônica; partição apenas em citação literal"
+    },
+    {
+      "name": "segment",
+      "prefer": "segment",
+      "gloss marker": "entidade canônica; segmento apenas em citação literal"
+    },
+    {
+      "name": "record",
+      "prefer": "record",
+      "gloss marker": "unidade física de I/O; não confundir com trace"
+    },
+    {
+      "name": "trace",
+      "prefer": "trace",
+      "gloss marker": "unidade sísmica; não confundir com record"
+    },
+    {
+      "name": "public API",
+      "prefer": "public API",
+      "gloss marker": "superfície declarada e exportada, provada por header/binding/build"
+    },
+    {
+      "name": "internal module",
+      "prefer": "internal module",
+      "gloss marker": "unidade de implementação distinta da public API"
+    },
+    {
+      "name": "dependency edge",
+      "prefer": "dependency edge de consumer para provider",
+      "gloss marker": "aresta dirigida consumer → provider com evidência tipada"
+    },
+    {
+      "name": "ownership",
+      "prefer": "ownership",
+      "gloss marker": "responsabilidade por criar, reter, liberar e delimitar lifetime"
+    },
+    {
+      "name": "state",
+      "prefer": "state",
+      "gloss marker": "campos e invariantes que alteram comportamento ou lifetime"
+    },
+    {
+      "name": "segment cache",
+      "prefer": "segment cache",
+      "gloss marker": "jargão técnico em inglês; nunca traduzir de forma caseira"
+    },
+    {
+      "name": "evidence",
+      "prefer": "evidence",
+      "gloss marker": "citação path:line, símbolo ou fato de build resolvível"
+    },
+    {
+      "name": "position key",
+      "prefer": "library_id + artifact_kind + version para posição final; edge_id único para arestas",
+      "gloss marker": "chave determinística de montagem, sem nomes ambíguos"
+    },
+    {
+      "name": "executor",
+      "prefer": "família S com effort high, escrito como S/high",
+      "gloss marker": "modelos Sabia de raciocínio profundo; nunca registrar identificador de modelo"
+    }
+  ],
+  "rules": [
+    "A prosa é pt-BR e o jargão técnico permanece em inglês; identificadores de código são transcritos sem tradução.",
+    "Toda alegação estrutural usa evidence com path relativo ao root canônico do checkout, line inteira positiva e symbol quando a afirmação depende de símbolo.",
+    "Uma dependência aponta do consumer para o provider e declara kind include, link ou symbol, mais scope internal ou external.",
+    "Inventário e cobertura contam project identity; checkouts ficam registrados separadamente e worktrees são excluídos por regra.",
+    "Desconhecido não é coberto; exclusão automática por duplicata é distinta de exclusão de escopo aceita pelo owner.",
+    "A prosa de conversa registra intenção, nunca fato atual de código nem aprovação formal.",
+    "Nenhum documento durável contém caminho absoluto, hostname, nome de usuário ou data de autoria.",
+    "Cada resultado medido traz magnitude, limite, resultado e sha256 dos inputs; ausência de execução fica pendente.",
+    "Papéis usam S/high no desenho; o round record registra apenas family/effort e reviewer_relation, nunca identificador de modelo.",
+    "Revisor de outra família permanece opção aberta do owner; revisor S/high de sessão separada é separação fraca, não independência forte.",
+    "Diagramas mantêm fontes Mermaid .mmd e imagens geradas separadas da prosa, com ids que correspondem ao grafo estruturado.",
+    "Notas apontam para o artefato em que o defeito nasceu; uma regressão escapada recebe gate antes da correção definitiva."
+  ],
+  "canonical projects": [
+    {
+      "canonical_identity": "ent_geovation / sai_geovation",
+      "checkouts": ["ent_geovation", "sai_geovation"],
+      "treatment": "uma identidade compartilhada com dois perfis de checkout"
+    },
+    {"canonical_identity": "ent_itp", "checkouts": ["ent_itp"], "treatment": "candidato"},
+    {"canonical_identity": "itp", "checkouts": ["itp"], "treatment": "candidato"},
+    {"canonical_identity": "itp-cli-tools", "checkouts": ["itp-cli-tools"], "treatment": "candidato a classificar"},
+    {"canonical_identity": "itp-external", "checkouts": ["itp-external"], "treatment": "candidato com proveniência a explicitar"},
+    {"canonical_identity": "makeover", "checkouts": ["makeover"], "treatment": "candidato a classificar"},
+    {"canonical_identity": "pyitp", "checkouts": ["pyitp"], "treatment": "candidato"},
+    {"canonical_identity": "sai_itp", "checkouts": ["sai_itp"], "treatment": "candidato"},
+    {"canonical_identity": "templates", "checkouts": ["templates"], "treatment": "candidato a classificar"},
+    {"canonical_identity": "tupi", "checkouts": ["tupi"], "treatment": "candidato"},
+    {"canonical_identity": "uitp_indexer", "checkouts": ["uitp_indexer"], "treatment": "candidato"},
+    {"canonical_identity": "xtplib_c", "checkouts": ["xtplib_c"], "treatment": "candidato"}
+  ],
+  "excluded checkout rules": [
+    "Qualquer entrada com sufixo _worktree é duplicata auxiliar e não incrementa o denominador.",
+    "O contêiner worktrees/ e todos os seus descendentes são auxiliares e não incrementam o denominador.",
+    "A coincidência de project identity entre checkouts não cria uma nova biblioteca, mesmo sem sufixo _worktree."
+  ],
+  "terms to avoid": [
+    "pátio",
+    "pátio de segmentos",
+    "pipeline",
+    "quality gate",
+    "checkpoint",
+    "feedback",
+    "iteration",
+    "bible"
+  ],
+  "instantiation table rows": [
+    "Library identity",
+    "Project root commit",
+    "Checkout profile",
+    "Eligibility",
+    "Exclusion reason",
+    "Source paths",
+    "Public headers",
+    "Build artifacts",
+    "Internal modules",
+    "External dependencies",
+    "Ownership model",
+    "State model"
+  ],
+  "mandatory sections": [
+    "Identity and coverage",
+    "Layers and responsibilities",
+    "Public API",
+    "Internal modules",
+    "Dependencies",
+    "Ownership and lifetime",
+    "State and concurrency",
+    "Coupling and invariants",
+    "Evidence and limitations"
+  ],
+  "role card fields": [
+    "Decides",
+    "Does not decide",
+    "Inputs",
+    "Outputs",
+    "Exit gate",
+    "Notes it emits",
+    "Code-conversion degree"
+  ],
+  "origin labels": ["[method]", "[brief]", "[hypothesis]"],
+  "method components": [
+    "artifact graph",
+    "role card",
+    "contract",
+    "gate",
+    "note",
+    "canon",
+    "validator",
+    "independent review",
+    "instrument",
+    "stopping criterion",
+    "gate sensitivity test"
+  ],
+  "prior-statement triggers": [
+    "reference case",
+    "reference-case",
+    "prior instance",
+    "of the case",
+    "the executed instance"
+  ],
+  "efficacy triggers": [
+    "pays off",
+    "pays for itself",
+    "the method found",
+    "the method caught",
+    "the method prevented",
+    "would have caught",
+    "would have been caught",
+    "found the blocker",
+    "found the error",
+    "the method prevents",
+    "the method finds",
+    "the method catches",
+    "the gates caught",
+    "the gate caught",
+    "the validator found",
+    "the review found",
+    "err less",
+    "the only way",
+    "observed in practice",
+    "every rule below was born",
+    "none was"
+  ],
+  "documents outside the artifact list": [
+    "01-sources-of-truth.md",
+    "07-rubric.md",
+    "lessons.md",
+    "08-validator/*.md"
+  ],
+  "recorded facts": []
+}

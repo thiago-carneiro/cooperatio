@@ -1,0 +1,7 @@
+d-schema-validation: pass
+inventory-structure: pass
+d-citation-resolution: pass
+d-coverage: pass
+inventory-magnitude: 2 project identities; 1 eligible; 1 not-library; 2 checkouts; 0 worktrees
+citation-magnitude: 2 citations inspected
+coverage-pending: none

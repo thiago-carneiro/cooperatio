@@ -1,0 +1,103 @@
+{
+  "task": "A1-T07",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T07.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "❌",
+    "checks": {
+      "external_globs_10_plus_10": {
+        "result": "pass",
+        "evidence": "test_external_globs_resolve_ten_stable_posix_ids_each: 10 .map.json + 10 .md, sorted, deterministic on repeated call."
+      },
+      "absent_paths_stay_empty": {
+        "result": "pass",
+        "evidence": "test_absent_literal_and_glob_stay_empty_for_pending: absent literal + absent glob → []."
+      },
+      "proposed_existing_no_false_pending": {
+        "result": "pass",
+        "evidence": "test_existing_proposed_external_glob_has_no_pending: proposed artifact with existing glob → measurements=[], pending={}, proposed flag preserved. test_truly_absent_proposed_literal_remains_pending: truly absent path → pending."
+      },
+      "escape_rejection": {
+        "result": "pass",
+        "evidence": "test_escape_undeclared_root_and_recursive_patterns_are_rejected: '../outside.txt', '../other/secret.md', '**' all raise PathResolutionError. test_absolute_undeclared_path_is_rejected: absolute path outside declared root rejected. test_symlink_escaping_a_declared_root_is_rejected: symlink → outside → rejected."
+      },
+      "dedup_and_directory_vanish": {
+        "result": "pass",
+        "evidence": "test_absolute_contracted_literal_and_deduplication_resolve: glob+literal+absolute → dedup to 10. test_directory_and_non_file_matches_vanish: directory → [], glob only returns files."
+      },
+      "legacy_mode_preserved": {
+        "result": "pass",
+        "evidence": "test_legacy_none_preserves_parent_literal_and_rejects_parent_glob: external_roots=None → legacy_patterns() used. Parent literal resolves, parent glob returns []."
+      },
+      "version_label_injection": {
+        "result": "fail",
+        "evidence": "CRITICAL: version_label containing path traversal (e.g., '../../../etc') is not sanitized. declared_external_roots() substitutes {version} with the unsanitized label, absolute_path() normalizes the traversal, and the resulting root points to an arbitrary filesystem location (e.g., /etc). resolve_patterns() then successfully resolves files from that location (e.g., /etc/passwd). Independent penetration test confirmed: with malicious version_label='../../../etc', files from /etc were resolved and content was readable. Fix: validate version_label against '..' and absolute path separators in versioned()."
+      },
+      "null_byte_pattern": {
+        "result": "pass",
+        "evidence": "Null byte in pattern returns [] (glob no-match → pending). Not a security bypass — file system rejects null bytes. But no explicit input validation rejection."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Needs fixes",
+    "findings": [
+      {
+        "severity": "CRITICAL",
+        "location": "path_resolution.py:versioned() line 17-24",
+        "detail": "version_label is substituted into paths via str.replace() without sanitization. A label containing '../' or absolute paths (e.g., '../../../etc') allows declared_external_roots to create roots pointing to arbitrary filesystem locations. resolve_patterns() then resolves files from those locations. Confirmed reproducible: version_label='../../../etc' → root=/etc → resolves /etc/passwd. Fix: reject version_label containing '/' or '..' before substitution."
+      },
+      {
+        "severity": "SUGGESTION",
+        "detail": "Null byte in pattern silently returns [] (no-match) rather than raising PathResolutionError. Add explicit validation for control characters in pattern strings."
+      }
+    ]
+  },
+  "verdict": "changes-required",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "location": "path_resolution.py:17-24 (versioned function)",
+      "detail": "version_label not sanitized. Path traversal via '{version}' substitution allows arbitrary filesystem reads. Confirmed: version_label='../../../etc' → read /etc/passwd."
+    }
+  ],
+  "evidence": {
+    "penetration_test": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A1-T07-review-attacks.py",
+      "result": "2 bypasses found",
+      "critical": "version_label='../../../etc' resolves /etc/passwd (content confirmed readable)",
+      "null_byte": "returns [] (pending, not an escape)",
+      "passed": "symlink escape, parent escape, absolute undeclared, recursive glob, empty pattern, legacy mode — all correctly rejected"
+    },
+    "pytest": {
+      "before": "1 error — ModuleNotFoundError: path_resolution (correct RED)",
+      "after": "312 passed (validator full suite)",
+      "focused": "17 passed (path_resolution tests)",
+      "evaluation": "18 passed",
+      "scaffold": "42 passed",
+      "self_test": "185 passed"
+    },
+    "enforcer": "3 files checked, 0 violations total"
+  }
+}

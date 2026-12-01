@@ -1,0 +1,21 @@
+A1-T09-before.log=ModuleNotFoundError: No module named 'domain_sensitivity'; collection error; exit=2 (intended RED)
+A1-T09-evidence-before.log=2 failed: malformed checker output had no hash; aliased duplicate output path escaped validation; exit=1 (intended RED)
+A1-T09-focused.log=20 passed; exit=0
+A1-T09-after.log=361 passed; exit=0
+A1-T09-scaffold.log=42 passed; exit=0
+A1-T09-evaluation.log=18 passed; exit=0
+A1-T09-legacy.log=279 passed, 1 deselected; exit=0
+A1-T09-self-test.log=all 185 checks passed; exit=0
+A1-T09-python39-import.log=Python 3.9.18 import and exit constants 0/1/2; exit=0
+A1-T09-smoke.log=Python 3.9.18 CLI all caught; exit=0
+enforcer_files=2 violations=0 TEST-01=active
+schema=draft-07-valid supported-subset=true unknown-keywords=0
+smoke_synthetic_gates=2 smoke_mutants=2 caught=2 escaped=0 instrument_failure=0 baseline_failed=0
+specific_defect_required=true false_accept_blocks=true quiet_pending_not_caught=true wrong_defect_not_caught=true
+baseline_before_every_mutation=true missing_output_blocks=true failed_mutation_blocks=true uncovered_gate_blocks=true
+frozen_old_skill_files=44 unchanged=true; frozen_baseline=118 unchanged=true
+production_domain_matrix=6 gates/16 mandatory mutants; status=pending_A2-T18; executed_in_A1-T09=false
+old_documentary_mutants=32 separate_from_domain_sensitivity=true
+diff_files=6 nonempty=true scoped_to_A1-T09=true
+independent_D_review_written=false
+checks_exit_code=0

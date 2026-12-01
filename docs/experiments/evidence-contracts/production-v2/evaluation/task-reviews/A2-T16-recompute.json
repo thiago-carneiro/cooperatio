@@ -1,0 +1,17 @@
+{
+  "tupi": {
+    "head": 258,
+    "working_delta": 2,
+    "total": 260
+  },
+  "global": {
+    "head": 1753,
+    "working_delta": 2,
+    "total": 1755
+  },
+  "working_apis": 2,
+  "target_count": 10,
+  "inputs_hashed": 4,
+  "errors": [],
+  "output_sha256": "58d8e13d6b787251d4e71a1932b8051fa7712cb9a16dae4a2221cb97a5b10780"
+}

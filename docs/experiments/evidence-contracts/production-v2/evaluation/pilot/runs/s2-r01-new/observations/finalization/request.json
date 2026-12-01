@@ -1,0 +1,8 @@
+{
+  "arm": "new",
+  "fixture_id": "finalization",
+  "input": {},
+  "kind": "finalization",
+  "prediction": "P8",
+  "scenario": 2
+}

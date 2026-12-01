@@ -1,0 +1,1177 @@
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/domain-assertions.json
+@@ -23,6 +23,100 @@
+         "operator": "lte",
+         "value": 0
+       }
++    ],
++    "d-citation-resolution": [
++      {
++        "name": "unresolved_citations",
++        "scope": "declared-static-mapping",
++        "unit": "citation",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "failed_claims",
++        "scope": "declared-static-mapping",
++        "unit": "claim",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "missing_guides",
++        "scope": "declared-static-mapping",
++        "unit": "guide",
++        "operator": "lte",
++        "value": 0
++      }
++    ],
++    "d-schema-validation": [
++      {
++        "name": "invalid_documents",
++        "scope": "declared-static-mapping",
++        "unit": "document",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "unknown_fields",
++        "scope": "declared-static-mapping",
++        "unit": "field",
++        "operator": "lte",
++        "value": 0
++      }
++    ],
++    "d-coverage": [
++      {
++        "name": "unexplained_eligible",
++        "scope": "declared-static-mapping",
++        "unit": "identity",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "incomplete_packages",
++        "scope": "declared-static-mapping",
++        "unit": "package",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "invalid_owner_exclusions",
++        "scope": "declared-static-mapping",
++        "unit": "exclusion",
++        "operator": "lte",
++        "value": 0
++      }
++    ],
++    "d-diagram-consistency": [
++      {
++        "name": "divergent_ids",
++        "scope": "declared-static-mapping",
++        "unit": "id",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "divergent_edges",
++        "scope": "declared-static-mapping",
++        "unit": "edge",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "stale_images",
++        "scope": "declared-static-mapping",
++        "unit": "image",
++        "operator": "lte",
++        "value": 0
++      }
++    ],
++    "d-review-findings": [
++      {
++        "name": "uncovered_open_high_blocking",
++        "scope": "declared-static-mapping",
++        "unit": "note",
++        "operator": "lte",
++        "value": 0
++      }
+     ]
+   }
+ }
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+@@ -18,6 +18,7 @@
+ from typing import Callable, Iterable
+ 
+ import check_inventory
++import domain_results as dr
+ from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
+ 
+ CELL_ROOT = Path(__file__).resolve().parents[1]
+@@ -322,7 +323,8 @@
+         cells = markdown_cells(line)
+         if len(cells) != len(headings):
+             continue
+-        row = dict(zip(headings, cells, strict=True))
++        # Python 3.9 has no zip(strict=); lengths were checked immediately above.
++        row = dict(zip(headings, cells))
+         evidence_id = value_by_heading(row, "evidence")
+         symbol = normalized_symbol(value_by_heading(row, "symbol"))
+         record = EvidenceRecord(
+@@ -947,6 +949,24 @@
+                            f"state '{item['object_name']}' differs in fields {mismatches}")
+ 
+ 
++def coverage_populations(projects: list[dict], maps: dict[str, dict]) -> tuple:
++    """Classify identities before recording their coverage failures."""
++    eligible = [item for item in projects if item["eligibility"] == "eligible"]
++    mapped = {item["library_id"] for item in eligible if item["library_id"] in maps}
++    declared = {item["library_id"] for item in eligible if item["coverage_status"] == "mapped"}
++    owner = {item["library_id"] for item in eligible if item["coverage_status"] == "excluded-by-owner"}
++    not_library = {item["library_id"] for item in projects if item["eligibility"] == "not-library"}
++    pending = {item["library_id"] for item in eligible if item["coverage_status"] == "pending"}
++    incomplete = mapped ^ declared
++    invalid_owner = {item["library_id"] for item in eligible if item["library_id"] in owner
++                     and item.get("owner_decision") != "production-exclusions"}
++    for project in eligible:
++        library_id = project["library_id"]
++        if library_id in maps and project["root_commit"] != maps[library_id].get("root_commit"):
++            incomplete.add(library_id)
++    return eligible, mapped, declared, owner, not_library, pending, incomplete, invalid_owner
++
++
+ def measure_coverage(
+     report: MappingReport,
+     inventory: dict,
+@@ -954,16 +974,14 @@
+     mapping_root: Path,
+ ) -> None:
+     """Measure all eligible identities against real maps and accepted exclusions."""
+-    projects = inventory["projects"]
+-    eligible = [item for item in projects if item["eligibility"] == "eligible"]
+-    mapped = {item["library_id"] for item in eligible if item["library_id"] in maps}
+-    declared_mapped = {item["library_id"] for item in eligible if item["coverage_status"] == "mapped"}
+-    owner_excluded = {item["library_id"] for item in eligible if item["coverage_status"] == "excluded-by-owner"}
+-    not_library = {item["library_id"] for item in projects if item["eligibility"] == "not-library"}
+-    pending = {item["library_id"] for item in eligible if item["coverage_status"] == "pending"}
++    populations = coverage_populations(inventory["projects"], maps)
++    eligible, mapped, declared_mapped, owner_excluded, not_library, pending, incomplete, invalid_owner = populations
+     account = (mapped & declared_mapped) | owner_excluded
+     for project in eligible:
+         library_id = project["library_id"]
++        if library_id in invalid_owner:
++            report.fail("d-coverage", "library-inventory", library_id,
++                        "owner exclusion lacks production-exclusions")
+         if library_id in mapped and project["coverage_status"] != "mapped":
+             report.fail("d-coverage", "library-inventory", library_id,
+                         f"real map exists but coverage_status is '{project['coverage_status']}'")
+@@ -979,6 +997,7 @@
+         "declared_mapped_total": len(declared_mapped), "owner_excluded_total": len(owner_excluded),
+         "not_library_total": len(not_library), "pending_total": len(pending),
+         "accounted_total": len(account), "unexplained_total": len(set(item["library_id"] for item in eligible) - account),
++        "incomplete_package_total": len(incomplete), "invalid_owner_excluded_total": len(invalid_owner),
+         "mapped_ids": sorted(mapped), "pending_ids": sorted(pending),
+         "mapping_root": str(mapping_root),
+     }
+@@ -1044,19 +1063,50 @@
+             f"{data['not_library_total']} automatic not-library exclusions; {data['pending_total']} stale pending statuses")
+ 
+ 
+-def domain_result(gate: str, magnitude: str, result: str, inputs: list[dict[str, str]]) -> dict:
+-    """Build a closed domain-result object, including honest failures."""
+-    return {"contract_version": "1", "gate": gate, "magnitude": magnitude,
+-            "limit": domain_limit(gate), "result": result, "inputs": inputs}
++def mapping_measurements(gate: str, report: MappingReport) -> dict[str, int]:
++    """Report the required numeric observations of one mapping-owned gate."""
++    if gate == "d-citation-resolution":
++        return {
++            "unresolved_citations": sum(item.resolution != "verified" for item in report.evidence.values()),
++            "failed_claims": sum(claim["resolution"] == "failed" for claim in report.claims),
++            "missing_guides": sum(finding.artifact == "library-map-guides"
++                                   and "missing contracted guide" in finding.message
++                                   for finding in report.findings),
++        }
++    if gate == "d-schema-validation":
++        return {
++            "invalid_documents": report.schema_invalid_documents + report.relation_errors,
++            "unknown_fields": report.schema_unknown_fields,
++        }
++    if gate == "d-coverage":
++        return {
++            "unexplained_eligible": report.coverage["unexplained_total"],
++            "incomplete_packages": report.coverage["incomplete_package_total"],
++            "invalid_owner_exclusions": report.coverage["invalid_owner_excluded_total"],
++        }
++    raise MappingInputError(f"unknown mapping domain gate '{gate}'")
++
++
++def informational_measurements(gate: str, report: MappingReport) -> list[dict]:
++    """Retain denominators without letting informational data decide a verdict."""
++    if gate == "d-citation-resolution":
++        rows = (("citations_observed", len(report.evidence), "citation"),)
++    elif gate == "d-schema-validation":
++        rows = (("schema_documents", report.schema_documents, "document"),)
++    else:
++        rows = (("eligible_identities", report.coverage["eligible_total"], "identity"),
++                ("accounted_identities", report.coverage["accounted_total"], "identity"))
++    return [check_inventory.informational_measurement(*row) for row in rows]
+ 
+ 
+-def domain_limit(gate: str) -> str:
+-    """Use the frozen gate thresholds."""
+-    return {
+-        "d-citation-resolution": "100% resolved; 0 unreferenced structural claims",
+-        "d-schema-validation": "0 invalid documents; 0 unknown fields",
+-        "d-coverage": "100% accounted; 0 unexplained eligible target",
+-    }[gate]
++def domain_result(gate: str, report: MappingReport, inputs: list[dict[str, str]]) -> dict:
++    """Build v2 solely from measured counts, never from magnitude or result prose."""
++    observed = mapping_measurements(gate, report)
++    if gate_result(gate, report) == "fail" and not any(observed.values()):
++        observed[next(iter(observed))] = sum(finding.gate == gate for finding in report.findings)
++    measurements = check_inventory.domain_measurements(gate, observed)
++    measurements += informational_measurements(gate, report)
++    return dr.build_domain_result(gate, measurements, check_inventory.assertions_for(gate), inputs)
+ 
+ 
+ def gate_result(gate: str, report: MappingReport) -> str:
+@@ -1065,8 +1115,9 @@
+ 
+ 
+ def input_records(paths: Iterable[Path], validator) -> list[dict[str, str]]:
+-    """Hash distinct measured files in stable order."""
+-    records = [check_inventory.input_record(CELL_ROOT, path, validator) for path in sorted(set(paths))]
++    """Hash distinct measured files and the external assertions in stable order."""
++    measured = set(paths) | {check_inventory.ASSERTIONS_PATH}
++    records = [check_inventory.input_record(CELL_ROOT, path, validator) for path in sorted(measured)]
+     return sorted(records, key=lambda item: item["path"])
+ 
+ 
+@@ -1376,15 +1427,10 @@
+     """Emit exactly this role's three declared domain-result files."""
+     if not emit:
+         return
+-    magnitudes = {
+-        "d-citation-resolution": citation_magnitude(report),
+-        "d-schema-validation": schema_magnitude(report),
+-        "d-coverage": coverage_magnitude(report),
+-    }
+     common = common_inputs(report, mapping_root)
+-    for gate, magnitude in magnitudes.items():
++    for gate in ("d-citation-resolution", "d-schema-validation", "d-coverage"):
+         paths = set(report.input_files[gate]) | common.get(gate, set())
+-        result = domain_result(gate, magnitude, gate_result(gate, report), input_records(paths, validator))
++        result = domain_result(gate, report, input_records(paths, validator))
+         write_json(mapping_root / "checks" / f"{gate.removeprefix('d-')}.json", result)
+ 
+ 
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_inventory.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_inventory.py
+@@ -14,10 +14,14 @@
+ from types import ModuleType
+ from typing import Callable
+ 
++import domain_results as dr
++
+ CELL_ROOT = Path(__file__).resolve().parents[1]
+ DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
+ DEFAULT_TREE_ROOT = CELL_ROOT.parents[2]
+ SCHEMA_PATH = CELL_ROOT / "05-contracts" / "library-inventory.schema.json"
++ASSERTIONS_PATH = CELL_ROOT / "05-contracts" / "domain-assertions.json"
++MAPPING_SCOPE = "declared-static-mapping"
+ VALIDATOR_PATH = CELL_ROOT / "08-validator" / "validator.py"
+ 
+ 
+@@ -31,6 +35,8 @@
+ 
+     inventory_path: Path
+     schema_errors: tuple[str, ...]
++    schema_invalid_documents: int
++    schema_unknown_fields: int
+     structure_errors: tuple[str, ...]
+     citation_errors: tuple[str, ...]
+     coverage_errors: tuple[str, ...]
+@@ -319,6 +325,8 @@
+     return InventoryReport(
+         inventory_path=inventory_path,
+         schema_errors=schema_errors,
++        schema_invalid_documents=int(bool(schema_errors)),
++        schema_unknown_fields=sum("unknown field" in error for error in schema_errors),
+         structure_errors=tuple(discovery_errors + class_errors),
+         citation_errors=tuple(citation_errors),
+         coverage_errors=tuple(coverage_errors),
+@@ -339,16 +347,49 @@
+     return {"path": relative, "sha256": validator.content_digest(path)}
+ 
+ 
+-def domain_result(gate: str, magnitude: str, limit: str, inputs: list[dict[str, str]]) -> dict:
+-    """Build a passing domain result in the cell's closed result contract."""
+-    return {
+-        "contract_version": "1",
+-        "gate": gate,
+-        "magnitude": magnitude,
+-        "limit": limit,
+-        "result": "pass",
+-        "inputs": inputs,
++def assertions_for(gate: str) -> tuple[dr.GateAssertion, ...]:
++    """Load one gate's external comparisons from the cell-owned contract."""
++    try:
++        payload = dr.strict_json_loads(ASSERTIONS_PATH.read_text(encoding="utf-8"))
++        config = dr.load_assertion_config(payload)
++    except (OSError, dr.DomainResultError) as exc:
++        raise InventoryInputError(f"Cannot load domain assertions for {gate}: {exc}") from exc
++    if gate not in config:
++        raise InventoryInputError(f"Domain assertions declare no measurements for {gate}")
++    return config[gate]
++
++
++def domain_measurements(gate: str, observed: dict[str, int]) -> list[dict]:
++    """Pair observed counts with their externally declared scope, unit and bound."""
++    measurements = []
++    for expected in assertions_for(gate):
++        if expected.name not in observed:
++            raise InventoryInputError(f"Missing observed measurement {expected.name} for {gate}")
++        value = observed[expected.name]
++        if not dr.finite_number(value):
++            raise InventoryInputError(f"Invalid observed measurement {expected.name} for {gate}")
++        measurements.append({
++            "name": expected.name, "value": value, "unit": expected.unit, "scope": expected.scope,
++            "comparison": {"operator": expected.operator, "value": expected.value},
++        })
++    return measurements
++
++
++def informational_measurement(name: str, value: int, unit: str) -> dict:
++    """Build a denominator that never substitutes a required comparison."""
++    return {"name": name, "value": value, "unit": unit, "scope": MAPPING_SCOPE}
++
++
++def domain_result(gate: str, report: InventoryReport, inputs: list[dict[str, str]]) -> dict:
++    """Build the inventory schema result through the shared numeric v2 builder."""
++    if gate != "d-schema-validation":
++        raise InventoryInputError(f"Inventory only emits d-schema-validation, not {gate}")
++    observed = {
++        "invalid_documents": report.schema_invalid_documents,
++        "unknown_fields": report.schema_unknown_fields,
+     }
++    measurements = domain_measurements(gate, observed)
++    return dr.build_domain_result(gate, measurements, assertions_for(gate), inputs)
+ 
+ 
+ def write_inventory_domain_results(
+@@ -357,18 +398,12 @@
+     schema_path: Path,
+     checks_dir: Path,
+ ) -> None:
+-    """Emit only the self-contained schema result for this production wave."""
+-    if not report.passed:
+-        raise InventoryInputError("Refusing to emit passing results for an invalid inventory")
++    """Emit the schema result, retaining rather than masking failed counts."""
+     validator = load_cell_validator()
+     checks_dir.mkdir(parents=True, exist_ok=True)
+-    schema_inputs = [input_record(cell_root, path, validator) for path in (report.inventory_path, schema_path)]
+-    result = domain_result(
+-        "d-schema-validation",
+-        "0 invalid documents; 0 unknown fields",
+-        "0 invalid documents; 0 unknown fields",
+-        schema_inputs,
+-    )
++    paths = (report.inventory_path, schema_path, ASSERTIONS_PATH)
++    schema_inputs = [input_record(cell_root, path, validator) for path in paths]
++    result = domain_result("d-schema-validation", report, schema_inputs)
+     output = checks_dir / "schema-validation.json"
+     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+ 
+@@ -414,7 +449,7 @@
+         require_maps=args.require_maps,
+     )
+     print_report(report)
+-    if args.emit_results and report.passed:
++    if args.emit_results:
+         write_inventory_domain_results(report, CELL_ROOT, SCHEMA_PATH, mapping_root / "checks")
+         print("domain-results-emitted: schema-validation.json")
+         print("domain-results-not-emitted: citation-resolution.json (external evidence inputs)")
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_review_findings.py
+@@ -0,0 +1,152 @@
++#!/usr/bin/env python3
++"""Measure open high/blocking review notes without exact decided owner coverage."""
++
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++
++import check_inventory
++import domain_results as dr
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
++GATE = "d-review-findings"
++HIGH_SEVERITIES = frozenset(("high", "blocking"))
++NOTE_STATES = frozenset(("open", "fixed", "disputed", "out of scope"))
++DECISION_STATES = frozenset(("open", "decided"))
++
++
++class ReviewInputError(ValueError):
++    """A review ledger cannot support an honest numeric measurement."""
++
++
++def assertions_for(gate: str) -> tuple[dr.GateAssertion, ...]:
++    """Resolve the same external assertions used by the cell validator."""
++    return check_inventory.assertions_for(gate)
++
++
++def object_rows(rows: object, label: str) -> list[dict]:
++    """Require a JSON array of objects instead of treating malformed data as empty."""
++    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
++        raise ReviewInputError(f"{label} must be a list of objects")
++    return rows
++
++
++def latest_by(rows: list[dict], key: str, label: str) -> dict[str, dict]:
++    """Index append-only entries by identity; the last entry is effective."""
++    latest = {}
++    for row in rows:
++        identity = row.get(key)
++        if not isinstance(identity, str) or not identity:
++            raise ReviewInputError(f"{label} entry has no non-empty {key}")
++        latest[identity] = row
++    return latest
++
++
++def decided_covers(decisions: list[dict]) -> set[str]:
++    """Collect exact refs only from the latest state of decided owner decisions."""
++    covers = set()
++    for entry in latest_by(decisions, "name", "owner decision").values():
++        state = entry.get("status")
++        if state not in DECISION_STATES:
++            raise ReviewInputError(f"owner decision has invalid status {state!r}")
++        refs = entry.get("covers", [])
++        if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
++            raise ReviewInputError("owner decision covers must be a list of strings")
++        if state == "decided":
++            covers.update(refs)
++    return covers
++
++
++def uncovered_count(notes: list[dict], statuses: list[dict], decisions: list[dict]) -> int:
++    """Count high notes still open and lacking an exact decided notes:<n> cover."""
++    latest_status = latest_by(statuses, "ref", "note status")
++    covers = decided_covers(decisions)
++    count = 0
++    for index, note in enumerate(notes, start=1):
++        severity = note.get("severity")
++        if severity not in ("low", "medium", *HIGH_SEVERITIES):
++            raise ReviewInputError(f"notes:{index} has invalid severity {severity!r}")
++        if severity not in HIGH_SEVERITIES:
++            continue
++        ref = f"notes:{index}"
++        if ref not in latest_status:
++            raise ReviewInputError(f"{ref} has no status ledger entry")
++        state = latest_status[ref].get("status")
++        if state not in NOTE_STATES:
++            raise ReviewInputError(f"{ref} has invalid status {state!r}")
++        if state == "open" and ref not in covers:
++            count += 1
++    return count
++
++
++def review_result(notes: list[dict], statuses: list[dict], decisions: list[dict],
++                  inputs: list[dict[str, str]]) -> dict:
++    """Build a v2 result from latest note/status/decision entries and measured inputs."""
++    if not inputs:
++        raise ReviewInputError("review result requires measured input records")
++    notes = object_rows(notes, "open notes")
++    statuses = object_rows(statuses, "note statuses")
++    decisions = object_rows(decisions, "owner decisions")
++    observed = {"uncovered_open_high_blocking": uncovered_count(notes, statuses, decisions)}
++    measurements = check_inventory.domain_measurements(GATE, observed)
++    return dr.build_domain_result(GATE, measurements, assertions_for(GATE), inputs)
++
++
++def load_notes(path: Path) -> list[dict]:
++    """Read the required open-note JSON array without defaulting absence to empty."""
++    try:
++        return json.loads(path.read_text(encoding="utf-8-sig"))
++    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
++        raise ReviewInputError(f"cannot read open notes {path}: {exc}") from exc
++
++
++def load_ledger(path: Path) -> list[dict]:
++    """Read every required JSONL entry; malformed lines are tool failures."""
++    try:
++        lines = path.read_text(encoding="utf-8-sig").splitlines()
++        return [json.loads(line) for line in lines if line.strip()]
++    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
++        raise ReviewInputError(f"cannot read ledger {path}: {exc}") from exc
++
++
++def result_from_files(cell_root: Path, mapping_root: Path) -> dict:
++    """Read all ledgers before hashing the complete measured input set."""
++    notes_path = mapping_root / "open-notes.json"
++    status_path = cell_root / "state" / "notes-status.jsonl"
++    decision_path = cell_root / "state" / "owner-decisions.jsonl"
++    notes = load_notes(notes_path)
++    statuses = load_ledger(status_path)
++    decisions = load_ledger(decision_path)
++    validator = check_inventory.load_cell_validator()
++    assertions_path = cell_root / "05-contracts" / "domain-assertions.json"
++    paths = (notes_path, status_path, decision_path, assertions_path)
++    inputs = [check_inventory.input_record(cell_root, path, validator) for path in paths]
++    return review_result(notes, statuses, decisions, inputs)
++
++
++def main(argv: list[str] | None = None) -> int:
++    """Return zero/pass, one/domain failure, or two/missing or malformed input."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--cell-root", type=Path, default=CELL_ROOT)
++    parser.add_argument("--mapping-root", type=Path, default=DEFAULT_MAPPING_ROOT)
++    parser.add_argument("--emit-results", action="store_true")
++    args = parser.parse_args(argv)
++    try:
++        result = result_from_files(args.cell_root.resolve(), args.mapping_root.resolve())
++        if args.emit_results:
++            output = args.mapping_root.resolve() / "checks" / "review-findings.json"
++            output.parent.mkdir(parents=True, exist_ok=True)
++            output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    except (ReviewInputError, check_inventory.InventoryInputError, OSError, ValueError) as exc:
++        print(f"tool-failure: {exc}")
++        return 2
++    print(result["magnitude"])
++    print(f"{GATE}: {result['result']}")
++    return 0 if result["result"] == "pass" else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_inventory.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_inventory.py
+@@ -153,7 +153,11 @@
+         checks_dir=checks_dir,
+     )
+ 
+-    assert (checks_dir / "schema-validation.json").is_file()
++    result = json.loads((checks_dir / "schema-validation.json").read_text(encoding="utf-8"))
++    assert result["format_version"] == "2"
++    assert "contract_version" not in result
++    assert any(item["path"].endswith("05-contracts/domain-assertions.json")
++               for item in result["inputs"])
+     assert not (checks_dir / "citation-resolution.json").exists()
+     assert not (checks_dir / "coverage.json").exists()
+ 
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+@@ -269,6 +269,7 @@
+     report = check_mapping.MappingReport()
+     report.coverage = {"eligible_total": 0, "accounted_total": 0, "mapped_total": 0,
+                        "owner_excluded_total": 0, "unexplained_total": 0,
++                       "incomplete_package_total": 0, "invalid_owner_excluded_total": 0,
+                        "not_library_total": 0, "pending_total": 0}
+     input_path = tmp_path / "input.json"
+     input_path.write_text("{}\n")
+@@ -284,6 +285,12 @@
+ 
+     names = sorted(path.name for path in (tmp_path / "checks").glob("*.json"))
+     assert names == ["citation-resolution.json", "coverage.json", "schema-validation.json"]
++    for name in names:
++        result = json.loads((tmp_path / "checks" / name).read_text(encoding="utf-8"))
++        assert result["format_version"] == "2"
++        assert "contract_version" not in result
++        assert any(item["path"].endswith("05-contracts/domain-assertions.json")
++                   for item in result["inputs"])
+ 
+ 
+ def test_open_note_merge_preserves_existing_notes_and_is_idempotent(tmp_path: Path) -> None:
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_review_findings.py
+@@ -0,0 +1,190 @@
++"""Behavioral tests for the structured independent-review finding gate."""
++
++from __future__ import annotations
++
++import json
++from pathlib import Path
++import shutil
++
++import pytest
++
++import check_review_findings as review
++import domain_results as dr
++import validator
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++GATE = "d-review-findings"
++INPUTS = [
++    {"path": "open-notes.json", "sha256": "0" * 64},
++    {"path": "state/notes-status.jsonl", "sha256": "1" * 64},
++    {"path": "state/owner-decisions.jsonl", "sha256": "2" * 64},
++    {"path": "05-contracts/domain-assertions.json", "sha256": "3" * 64},
++]
++
++
++def note(severity: str = "high") -> dict:
++    """Create one complete note with the requested severity."""
++    return {
++        "target_artifact": "independent-review", "severity": severity,
++        "text": "repair the finding", "origin": "test", "evidence": "one failure", "round": "v2",
++    }
++
++
++def status(ref: str = "notes:1", state: str = "open") -> dict:
++    """Create one ledger state; the last row for a ref is the effective one."""
++    return {"ref": ref, "status": state, "summary": state}
++
++
++def decision(name: str = "review-acceptance", state: str = "decided", covers=None) -> dict:
++    """Create one owner decision with exact note references."""
++    return {"name": name, "status": state, "covers": list(covers or [])}
++
++
++def measurement_value(result: dict) -> int:
++    """Read the only required review measurement by name and scope."""
++    row = next(item for item in result["measurements"]
++               if (item["name"], item["scope"]) == ("uncovered_open_high_blocking",
++                                                   "declared-static-mapping"))
++    return row["value"]
++
++
++def test_empty_note_ledger_is_a_measured_pass(tmp_path: Path) -> None:
++    """Three present, empty ledgers support zero rather than a fabricated absence."""
++    result = review.review_result([], [], [], INPUTS)
++    path = tmp_path / "review.json"
++    path.write_text(json.dumps(result), encoding="utf-8")
++
++    assert validator.load_domain_result(path, path.name)["result"] == "pass"
++    assert result["format_version"] == "2"
++    assert "contract_version" not in result
++    assert measurement_value(result) == 0
++    assert result["magnitude"] == "uncovered_open_high_blocking=0 note"
++    assert result["limit"] == "uncovered_open_high_blocking lte 0 note"
++
++
++def test_uncovered_open_high_note_fails_and_preserves_count() -> None:
++    """An open high note without an exact owner cover is one measured failure."""
++    result = review.review_result([note()], [status()], [], INPUTS)
++
++    assert result["result"] == "fail"
++    assert measurement_value(result) == 1
++    row = result["measurements"][0]
++    assert row["unit"] == "note"
++    assert row["comparison"] == {"operator": "lte", "value": 0}
++
++
++def test_latest_note_state_and_latest_decision_control_the_result() -> None:
++    """Append-only later closures and reopened decisions replace their older states."""
++    notes = [note("blocking")]
++    statuses = [status(state="open"), status(state="fixed")]
++    decisions = [decision(state="open"), decision(state="decided", covers=["notes:1"])]
++
++    closed = review.review_result(notes, statuses, [], INPUTS)
++    reopened = review.review_result(notes, [status()], decisions + [decision(state="open")], INPUTS)
++    decided = review.review_result(notes, [status()], decisions, INPUTS)
++
++    assert closed["result"] == "pass"
++    assert reopened["result"] == "fail"
++    assert decided["result"] == "pass"
++
++
++def test_cover_is_exact_and_low_notes_do_not_inflate_the_gate() -> None:
++    """A prefix or unrelated note never supplies human acceptance by accident."""
++    notes = [note(), note("low"), note("medium")]
++    statuses = [status("notes:1"), status("notes:2"), status("notes:3")]
++
++    result = review.review_result(
++        notes, statuses, [decision(covers=["notes:10", "notes:2", "notes:3"])], INPUTS,
++    )
++
++    assert result["result"] == "fail"
++    assert measurement_value(result) == 1
++
++
++def test_open_and_fixed_states_do_not_change_numeric_evaluation_when_prose_changes() -> None:
++    """The review verdict cannot be changed through its generated human text."""
++    result = review.review_result([note()], [status()], [], INPUTS)
++    result["measurements"].reverse()
++    result["magnitude"] = "uncovered_open_high_blocking=0 note"
++    result["limit"] = "anything the old prose parser would prefer"
++    assertions = review.assertions_for(GATE)
++
++    assert dr.structured_result_hits(result, assertions) == []
++    result["measurements"] = []
++    with pytest.raises(dr.DomainResultError, match="missing required measurement"):
++        dr.structured_result_hits(result, assertions)
++
++
++def test_high_note_without_state_is_an_input_error_not_zero() -> None:
++    """A missing required state cannot be treated as a closed note or a zero count."""
++    with pytest.raises(review.ReviewInputError, match="notes:1.*status"):
++        review.review_result([note()], [], [], INPUTS)
++
++
++def write_ledger_fixture(root: Path, notes=None, statuses=None, decisions=None) -> tuple[Path, Path]:
++    """Create one complete cell/mapping ledger package for CLI tests."""
++    cell = root / "cell"
++    mapping = root / "mapping"
++    (cell / "state").mkdir(parents=True)
++    (cell / "05-contracts").mkdir()
++    mapping.mkdir()
++    shutil.copyfile(CELL_ROOT / "05-contracts" / "domain-assertions.json",
++                    cell / "05-contracts" / "domain-assertions.json")
++    (mapping / "open-notes.json").write_text(json.dumps(notes if notes is not None else []),
++                                             encoding="utf-8")
++    for name, rows in (("notes-status.jsonl", statuses or []),
++                       ("owner-decisions.jsonl", decisions or [])):
++        text = "".join(json.dumps(row) + "\n" for row in rows)
++        (cell / "state" / name).write_text(text, encoding="utf-8")
++    return cell, mapping
++
++
++def test_cli_emits_fresh_v2_result_with_all_required_measured_inputs(tmp_path: Path) -> None:
++    """The checker output remains schema-valid and includes its external assertion file."""
++    cell, mapping = write_ledger_fixture(tmp_path)
++
++    exit_code = review.main([
++        "--cell-root", str(cell), "--mapping-root", str(mapping), "--emit-results",
++    ])
++    output = mapping / "checks" / "review-findings.json"
++    result = json.loads(output.read_text(encoding="utf-8"))
++
++    assert exit_code == 0
++    assert result["format_version"] == "2"
++    assert {row["path"] for row in result["inputs"]} == {
++        "../mapping/open-notes.json", "state/notes-status.jsonl",
++        "state/owner-decisions.jsonl", "05-contracts/domain-assertions.json",
++    }
++    for item in result["inputs"]:
++        assert (cell / item["path"]).is_file()
++
++
++@pytest.mark.parametrize("missing", ["notes", "statuses", "decisions"])
++def test_cli_missing_required_ledger_is_exit_two(tmp_path: Path, missing: str) -> None:
++    """No missing source file becomes an empty ledger and therefore a fake pass."""
++    cell, mapping = write_ledger_fixture(tmp_path, [note()], [status()], [])
++    targets = {
++        "notes": mapping / "open-notes.json",
++        "statuses": cell / "state" / "notes-status.jsonl",
++        "decisions": cell / "state" / "owner-decisions.jsonl",
++    }
++    targets[missing].unlink()
++
++    exit_code = review.main(["--cell-root", str(cell), "--mapping-root", str(mapping)])
++
++    assert exit_code == 2
++    assert not (mapping / "checks" / "review-findings.json").exists()
++
++
++def test_cli_failing_result_still_emits_measurements_and_exits_one(tmp_path: Path) -> None:
++    """A domain failure is not confused with a checker tool failure."""
++    cell, mapping = write_ledger_fixture(tmp_path, [note()], [status()], [])
++
++    exit_code = review.main([
++        "--cell-root", str(cell), "--mapping-root", str(mapping), "--emit-results",
++    ])
++    result = json.loads((mapping / "checks" / "review-findings.json").read_text(encoding="utf-8"))
++
++    assert exit_code == 1
++    assert result["result"] == "fail"
++    assert measurement_value(result) == 1
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_domain_result_emission.py
+@@ -0,0 +1,260 @@
++"""Emission tests for the mapping, inventory and diagram domain-result v2 family."""
++
++from __future__ import annotations
++
++from copy import deepcopy
++import json
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++
++import pytest
++
++ENGINE_ROOT = Path(__file__).resolve().parents[1] / "09-engine"
++if str(ENGINE_ROOT) not in sys.path:
++    sys.path.insert(0, str(ENGINE_ROOT))
++
++import check_diagrams
++import check_inventory
++import check_mapping
++import domain_results as dr
++import validator
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++ASSERTIONS_PATH = CELL_ROOT / "05-contracts" / "domain-assertions.json"
++SCOPE = "declared-static-mapping"
++REQUIRED = {
++    "d-citation-resolution": {
++        "unresolved_citations": "citation", "failed_claims": "claim", "missing_guides": "guide",
++    },
++    "d-schema-validation": {"invalid_documents": "document", "unknown_fields": "field"},
++    "d-coverage": {
++        "unexplained_eligible": "identity", "incomplete_packages": "package",
++        "invalid_owner_exclusions": "exclusion",
++    },
++    "d-diagram-consistency": {
++        "divergent_ids": "id", "divergent_edges": "edge", "stale_images": "image",
++    },
++}
++
++
++def assertions_for(gate: str) -> tuple[dr.GateAssertion, ...]:
++    """Load the real cell-owned assertions without duplicating their bounds."""
++    payload = json.loads(ASSERTIONS_PATH.read_text(encoding="utf-8"))
++    return dr.load_assertion_config(payload)[gate]
++
++
++def measurement_rows(result: dict) -> dict[tuple[str, str], dict]:
++    """Index emitted measurements by their semantic identity."""
++    return {(row["name"], row["scope"]): row for row in result["measurements"]}
++
++
++def mapping_report(gate: str, *, failing: bool = False) -> check_mapping.MappingReport:
++    """Create one measured report per mapping-owned domain."""
++    report = check_mapping.MappingReport()
++    if gate == "d-citation-resolution" and failing:
++        record = check_mapping.EvidenceRecord(
++            "evidence:itp:broken", "itp", "itp", "a" * 40,
++            "Fontes/missing.c:1", None, "code-source", resolution="failed",
++        )
++        report.evidence[record.evidence_id] = record
++        report.claims = [{"claim_id": "claim:itp:one", "resolution": "failed"}]
++        report.fail(gate, "library-map-guides", "itp", "missing contracted guide")
++    elif gate == "d-schema-validation":
++        report.schema_documents = 2
++        report.schema_invalid_documents = 2 if failing else 0
++        report.relation_errors = 1 if failing else 0
++        report.schema_unknown_fields = 1 if failing else 0
++    elif gate == "d-coverage":
++        report.coverage = coverage_payload(failing=failing)
++    return report
++
++
++def coverage_payload(*, failing: bool = False) -> dict:
++    """Return the complete coverage measurement set, including zero denominators."""
++    factor = 1 if failing else 0
++    return {
++        "eligible_total": 4, "accounted_total": 3 if failing else 4,
++        "unexplained_total": factor, "incomplete_package_total": 2 * factor,
++        "invalid_owner_excluded_total": 3 * factor,
++        "mapped_total": 3, "owner_excluded_total": 1,
++        "not_library_total": 0, "pending_total": 0,
++    }
++
++
++def diagram_inputs(tmp_path: Path) -> tuple[Path, dict]:
++    """Create the graph and four measured artifacts required by diagram emission."""
++    graph = {"nodes": [{"node_id": "one"}, {"node_id": "two"}], "edges": [{
++        "edge_id": "one->two:include:1", "consumer": "one", "provider": "two",
++    }]}
++    graph_path = tmp_path / "dependencias" / "dependency-graph.json"
++    graph_path.parent.mkdir(parents=True)
++    graph_path.write_text(json.dumps(graph), encoding="utf-8")
++    for name in check_diagrams.DIAGRAM_NAMES:
++        for extension in ("mmd", "svg"):
++            path = tmp_path / "diagramas" / f"{name}.{extension}"
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_text(f"{name}.{extension}\n", encoding="utf-8")
++    return tmp_path, graph
++
++
++def emission_cases(tmp_path: Path) -> dict[str, dict]:
++    """Generate passing results through every pre-existing emitter public interface."""
++    inputs = [{"path": "measured.json", "sha256": "0" * 64}]
++    results = {
++        gate: check_mapping.domain_result(gate, mapping_report(gate), inputs)
++        for gate in ("d-citation-resolution", "d-schema-validation", "d-coverage")
++    }
++    mapping_root, graph = diagram_inputs(tmp_path)
++    results["d-diagram-consistency"] = check_diagrams.domain_result(mapping_root, graph, [])
++    return results
++
++
++def inventory_result(*, failing: bool = False) -> dict:
++    """Emit the inventory-local schema result from its named measurements."""
++    report = SimpleNamespace(
++        schema_invalid_documents=1 if failing else 0,
++        schema_unknown_fields=2 if failing else 0,
++    )
++    inputs = [{"path": "inventory.json", "sha256": "1" * 64}]
++    return check_inventory.domain_result("d-schema-validation", report, inputs)
++
++
++@pytest.mark.parametrize("gate", sorted(REQUIRED))
++def test_emitters_generate_complete_v2_results(gate: str, tmp_path: Path) -> None:
++    """Fresh records have named measurements, generated text and no legacy discriminator."""
++    result = emission_cases(tmp_path)[gate]
++    path = tmp_path / f"{gate}.json"
++    path.write_text(json.dumps(result), encoding="utf-8")
++
++    loaded = validator.load_domain_result(path, path.name)
++    rows = measurement_rows(loaded)
++
++    assert loaded["format_version"] == "2"
++    assert "contract_version" not in loaded
++    assert loaded["magnitude"] and loaded["limit"]
++    assert loaded["result"] == "pass"
++    for name, unit in REQUIRED[gate].items():
++        row = rows[(name, SCOPE)]
++        assert row["value"] == 0
++        assert row["unit"] == unit
++        assert row["comparison"] == {"operator": "lte", "value": 0}
++    assert dr.structured_result_hits(loaded, assertions_for(gate)) == []
++
++
++def test_inventory_emits_the_same_structured_schema_co_family() -> None:
++    """The inventory-only writer shares the closed schema measurements and v2 format."""
++    result = inventory_result()
++    rows = measurement_rows(result)
++
++    assert result["format_version"] == "2"
++    assert rows[("invalid_documents", SCOPE)]["value"] == 0
++    assert rows[("unknown_fields", SCOPE)]["value"] == 0
++    assert dr.structured_result_hits(result, assertions_for(result["gate"])) == []
++
++
++@pytest.mark.parametrize("gate", sorted(REQUIRED))
++def test_text_edits_and_measurement_reversal_do_not_change_verdict_or_freshness(
++    gate: str,
++    tmp_path: Path,
++) -> None:
++    """Only measured bytes and numeric comparisons affect a fresh result."""
++    result = emission_cases(tmp_path)[gate]
++    measured = tmp_path / "measured.json"
++    measured.write_text("{}\n", encoding="utf-8")
++    result["inputs"] = [{"path": measured.name, "sha256": validator.content_digest(measured)}]
++    result["measurements"].reverse()
++    result["magnitude"] = "999999 citations failed and prose now contradicts the pass"
++    result["limit"] = "<= 0 but likewise unrelated prose"
++
++    assert dr.structured_result_hits(result, assertions_for(gate)) == []
++    assert validator.stale_input_hits(tmp_path, result) == []
++    assert result["result"] == "pass"
++
++
++@pytest.mark.parametrize("gate", sorted(REQUIRED))
++def test_missing_two_required_measurements_is_a_tool_failure(
++    gate: str,
++    tmp_path: Path,
++) -> None:
++    """Malformed v2 never falls back to a permitted legacy textual result."""
++    result = emission_cases(tmp_path)[gate]
++    missing = set(list(REQUIRED[gate])[:2])
++    result["measurements"] = [row for row in result["measurements"] if row["name"] not in missing]
++
++    with pytest.raises(dr.DomainResultError, match="missing required measurement"):
++        dr.structured_result_hits(result, assertions_for(gate))
++
++
++@pytest.mark.parametrize("gate,expected", [
++    ("d-citation-resolution", (1, 1, 1)),
++    ("d-schema-validation", (3, 1)),
++    ("d-coverage", (1, 2, 3)),
++])
++def test_mapping_failures_preserve_every_count(
++    gate: str,
++    expected: tuple[int, ...],
++) -> None:
++    """Negative observations fail numerically without being erased from the result."""
++    inputs = [{"path": "measured.json", "sha256": "0" * 64}]
++    result = check_mapping.domain_result(gate, mapping_report(gate, failing=True), inputs)
++
++    values = [measurement_rows(result)[(name, SCOPE)]["value"] for name in REQUIRED[gate]]
++    assert result["result"] == "fail"
++    assert tuple(values) == expected
++    assert dr.structured_result_hits(result, assertions_for(gate)) == []
++
++
++def test_inventory_failure_preserves_document_and_unknown_field_counts() -> None:
++    """The inventory schema co-family does not suppress a failing observation."""
++    result = inventory_result(failing=True)
++    rows = measurement_rows(result)
++
++    assert result["result"] == "fail"
++    assert rows[("invalid_documents", SCOPE)]["value"] == 1
++    assert rows[("unknown_fields", SCOPE)]["value"] == 2
++
++
++def test_diagram_failure_preserves_ids_edges_and_stale_image_counts(tmp_path: Path) -> None:
++    """Each diagram error family remains visible in a failed v2 emission."""
++    mapping_root, graph = diagram_inputs(tmp_path)
++    errors = ["camadas: nodes diverge", "dependencias: edges diverge", "camadas: SVG is stale"]
++
++    result = check_diagrams.domain_result(mapping_root, graph, errors)
++    rows = measurement_rows(result)
++
++    assert result["result"] == "fail"
++    assert [rows[(name, SCOPE)]["value"] for name in REQUIRED[result["gate"]]] == [1, 1, 1]
++
++
++@pytest.mark.parametrize("gate", sorted([*REQUIRED, "d-review-findings"]))
++def test_legacy_v1_result_remains_accepted_without_structured_claims(gate: str) -> None:
++    """Historical results stay on the original textual path, never relabeled as v2."""
++    result = {
++        "contract_version": "1", "gate": gate, "magnitude": "0 measured",
++        "limit": "<= 0 measured", "result": "pass",
++        "inputs": [{"path": "legacy.json", "sha256": "0" * 64}],
++    }
++
++    assert dr.domain_result_mode(result) == "legacy-textual"
++    assert validator.contradiction_hits(result) == []
++    assert "format_version" not in result
++    assert "measurements" not in result
++
++
++def test_builder_text_is_derived_from_measurements_not_legacy_prose(tmp_path: Path) -> None:
++    """Magnitude order follows semantic keys rather than legacy sentence order."""
++    result = check_mapping.domain_result(
++        "d-citation-resolution", mapping_report("d-citation-resolution", failing=True),
++        [{"path": "measured.json", "sha256": "0" * 64}],
++    )
++    regeneration = deepcopy(result)
++    regeneration["measurements"].reverse()
++
++    rebuilt = dr.build_domain_result(
++        result["gate"], regeneration["measurements"], assertions_for(result["gate"]), result["inputs"],
++    )
++
++    assert rebuilt["magnitude"] == result["magnitude"]
++    assert rebuilt["limit"] == result["limit"]
++    assert "unresolved_citations=1 citation" in result["magnitude"]
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+@@ -105,7 +105,8 @@
+     path.parent.mkdir(parents=True, exist_ok=True)
+     if path.is_file() and normalized_text(path.read_bytes()) == content:
+         return False
+-    path.write_text(content, encoding="utf-8", newline="\n")
++    with path.open("w", encoding="utf-8", newline="\n") as stream:
++        stream.write(content)
+     return True
+ 
+ 
+@@ -476,7 +477,8 @@
+     block = f'<metadata id="assembly-consistency">{compact_json(metadata)}</metadata>\n'
+     if "</svg>" not in text:
+         raise AssemblyError(f"invalid SVG output: {path}")
+-    path.write_text(text.replace("</svg>", block + "</svg>"), encoding="utf-8", newline="\n")
++    with path.open("w", encoding="utf-8", newline="\n") as stream:
++        stream.write(text.replace("</svg>", block + "</svg>"))
+ 
+ 
+ def build_one_diagram(mapping_root: Path, graph: dict, name: str, layered: bool) -> list[str]:
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/check_diagrams.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/check_diagrams.py
+@@ -9,12 +9,19 @@
+ import os
+ from pathlib import Path
+ import re
++import sys
+ import xml.etree.ElementTree as ET
+ 
+ CELL_ROOT = Path(__file__).resolve().parents[1]
++VALIDATOR_ROOT = CELL_ROOT / "08-validator"
++if str(VALIDATOR_ROOT) not in sys.path:
++    sys.path.insert(0, str(VALIDATOR_ROOT))
++
++import check_inventory
++import domain_results as dr
++
+ DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
+ GATE = "d-diagram-consistency"
+-LIMIT = "0 divergent ids or edges; 0 stale images"
+ DIAGRAM_NAMES = ("camadas", "dependencias")
+ 
+ 
+@@ -139,6 +146,7 @@
+     paths = [mapping_root / "dependencias" / "dependency-graph.json"]
+     for name in DIAGRAM_NAMES:
+         paths.extend(mapping_root / "diagramas" / f"{name}.{extension}" for extension in ("mmd", "svg"))
++    paths.append(check_inventory.ASSERTIONS_PATH)
+     return [{"path": relative_to_cell(path), "sha256": file_sha256(path)} for path in paths]
+ 
+ 
+@@ -158,22 +166,17 @@
+ 
+ 
+ def domain_result(mapping_root: Path, graph: dict, errors: list[str]) -> dict:
+-    """Build the domain result without masking measured divergences."""
+-    nodes = len(graph["nodes"])
+-    edges = len(graph["edges"])
++    """Build v2 without masking measured divergences or reading result prose."""
+     ids, divergent_edges, stale = failure_counts(errors)
+-    magnitude = (f"{ids} divergent IDs; {divergent_edges} divergent edges; {stale} stale images; "
+-                 f"scope: {nodes} nodes/{edges} edges across 4 artifacts")
+-    if errors:
+-        magnitude += "; " + " | ".join(errors[:4])
+-    return {
+-        "contract_version": "1",
+-        "gate": GATE,
+-        "magnitude": magnitude,
+-        "limit": LIMIT,
+-        "result": "fail" if errors else "pass",
+-        "inputs": measured_inputs(mapping_root),
+-    }
++    observed = {"divergent_ids": ids, "divergent_edges": divergent_edges, "stale_images": stale}
++    measurements = check_inventory.domain_measurements(GATE, observed)
++    measurements += [
++        check_inventory.informational_measurement("graph_nodes", len(graph["nodes"]), "node"),
++        check_inventory.informational_measurement("graph_edges", len(graph["edges"]), "edge"),
++    ]
++    return dr.build_domain_result(
++        GATE, measurements, check_inventory.assertions_for(GATE), measured_inputs(mapping_root),
++    )
+ 
+ 
+ def write_pass_result(mapping_root: Path, graph: dict) -> list[str]:
+@@ -187,7 +190,8 @@
+     if path.is_file() and normalized_text(path.read_bytes()) == content:
+         return []
+     path.parent.mkdir(parents=True, exist_ok=True)
+-    path.write_text(content, encoding="utf-8", newline="\n")
++    with path.open("w", encoding="utf-8", newline="\n") as stream:
++        stream.write(content)
+     return [str(path)]
+ 
+ 
+@@ -205,8 +209,8 @@
+         if args.emit_results:
+             path = mapping_root / "checks" / "diagram-consistency.json"
+             path.parent.mkdir(parents=True, exist_ok=True)
+-            path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+-                            encoding="utf-8", newline="\n")
++            with path.open("w", encoding="utf-8", newline="\n") as stream:
++                stream.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+     except (DiagramInputError, OSError, KeyError, TypeError, ValueError) as exc:
+         print(f"tool-failure: {exc}")
+         return 2
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+@@ -183,8 +183,11 @@
+     assert len(changed) == 4
+     assert check_diagrams.measure(tmp_path, graph) == []
+     result = check_diagrams.domain_result(tmp_path, graph, [])
+-    assert result["magnitude"].startswith("0 divergent IDs; 0 divergent edges; 0 stale images;")
+-    assert "scope: 2 nodes/1 edges" in result["magnitude"]
++    assert result["format_version"] == "2"
++    assert "divergent_ids=0 id" in result["magnitude"]
++    assert "graph_edges=1 edge; graph_nodes=2 node" in result["magnitude"]
++    assert any(item["path"].endswith("05-contracts/domain-assertions.json")
++               for item in result["inputs"])
+     nodes, edges = check_diagrams.parse_mermaid(tmp_path / "diagramas" / "dependencias.mmd")
+     assert nodes == ["consumer", "provider"]
+     assert edges[0]["edge_id"] == "consumer->provider:include:1"
+@@ -204,7 +207,7 @@
+     assert any("nodes diverge" in error for error in errors)
+     result = check_diagrams.domain_result(tmp_path, graph, errors)
+     assert result["result"] == "fail"
+-    assert result["magnitude"].startswith("1 divergent IDs;")
++    assert result["magnitude"].startswith("divergent_edges=0 edge; divergent_ids=1 id")
+ 
+ 
+ def test_stale_graph_rebuilds_only_image_and_second_run_is_noop(tmp_path: Path) -> None:

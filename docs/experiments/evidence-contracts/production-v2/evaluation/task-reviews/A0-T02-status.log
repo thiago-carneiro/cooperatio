@@ -1,0 +1,16 @@
+# Cooperatio
+## feature/evidence-contracts
+?? docs/plans/
+?? docs/specs/
+
+# Evidence checkout /tgdesenv/src/proj0/u4w7/src/itp/docs
+## main
+?? arquitetura/mapeamento/v2/evaluation/baseline/
+?? arquitetura/mapeamento/v2/evaluation/capture_baseline.py
+?? arquitetura/mapeamento/v2/evaluation/task-reviews/
+?? arquitetura/mapeamento/v2/evaluation/test_capture_baseline.py
+
+# Frozen trees
+cb02e1977fc8a9a190913e7337d82b1c99baf954b81e430d4dd5e37e0c769487  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/snapshot-sha256.txt
+42522071f945b10b484c70c2c959694ab5ea4675bc860140104c68616ceab106  /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/metrics.json
+0db3ddd8ff004ba994d7bc44e3dd2d7f0e92efcfbea481eaf9d8974c9a6ee983  /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json

@@ -1,0 +1,6 @@
+processes matching A2-T16 tests/probes:
+3601496 /bin/bash -c {   echo 'processes matching A2-T16 tests/probes:'   pgrep -af 'A2-T16|pytest.*production-cell-mapeamento-v2|find /tgdesenv/src/proj0/u4w7/home2/tmp' || true   echo 'proc_registry_tail:'   tail -3 /tgdesenv/src/proj0/u4w7/home2/tmp/proc_registry.log 2>/dev/null || true } > /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-processes.log cat /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T16-processes.log
+proc_registry_tail:
+2026-11-29T18:32:11Z pid=3388206 cmd=census run_census.sh (rg x5 over /tgadmin/build 619 symlinks + hound x5) purpose=onda-13-consumer-census expected=<15min max owner=ses_f057698deffeIQLcrdCUtWxmiv
+2026-11-29T18:38:17Z pid=3388206 census DONE (verified finished, no cleanup needed)
+session ses_f057698deffeIQLcrdCUtWxmiv wave difracfo-release-close-20261127 CONCLUDED 2026-11-29T18:38:32Z: all drivers/axes/perfstat terminal; slurm jobs 35461-35466,35499,35500 terminal/cancelled; no orphans; worktree clean

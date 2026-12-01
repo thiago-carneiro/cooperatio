@@ -1,0 +1,38 @@
+A3-T23 red gates before implementation
+
+[scaffold configurable version label]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_version_label_is_configurable_without_weakening_path_safety _______
+
+tmp_path = PosixPath('/tmp/pytest-of-u4w7/pytest-7986/test_version_label_is_configur0')
+
+    def test_version_label_is_configurable_without_weakening_path_safety(tmp_path: Path) -> None:
+        out = tmp_path / "cell-v2"
+>       scaffold.scaffold("Demo", ["writer"], out, version_label="v2")
+E       TypeError: scaffold() got an unexpected keyword argument 'version_label'
+
+skills/cooperatio-teamwork/scripts/test_scaffold.py:482: TypeError
+=========================== short test summary info ============================
+FAILED skills/cooperatio-teamwork/scripts/test_scaffold.py::test_version_label_is_configurable_without_weakening_path_safety
+1 failed in 0.19s
+exit_code=1
+
+[objective production/calibration authorization]
+
+==================================== ERRORS ====================================
+_ ERROR collecting itp/docs/arquitetura/mapeamento/v2/evaluation/test_production_authorization.py _
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_production_authorization.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../itp/docs/arquitetura/mapeamento/v2/evaluation/test_production_authorization.py:9: in <module>
+    import production_authorization as authorization
+E   ModuleNotFoundError: No module named 'production_authorization'
+=========================== short test summary info ============================
+ERROR ../itp/docs/arquitetura/mapeamento/v2/evaluation/test_production_authorization.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.39s
+exit_code=2

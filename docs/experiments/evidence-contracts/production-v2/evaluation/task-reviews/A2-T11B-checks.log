@@ -1,0 +1,16 @@
+frozen: v1_files=118 unchanged=True old_skill_files=44 unchanged=True
+frozen_changes: v1=[] old_skill=[]
+emitters:
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_inventory.py
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_review_findings.py
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/check_diagrams.py
+assertion_gates=['d-citation-resolution', 'd-coverage', 'd-dependency-evidence', 'd-diagram-consistency', 'd-review-findings', 'd-schema-validation']
+domain_assertions_schema_violations=[]
+/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/evidencias/source-snapshots.json: OK
+/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/verify-r2/corpus-hashes.json: OK
+/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/check_mapping.py: OK
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json: OK
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T10-v1-fresh-manifest.json: OK
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T10-old-skill-fresh-manifest.json: OK
+frozen_cmp=0

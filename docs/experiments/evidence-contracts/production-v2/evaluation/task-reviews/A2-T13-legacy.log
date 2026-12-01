@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.18, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio
+collected 294 items / 1 deselected / 293 selected
+
+test_validator.py ...................................................... [ 18%]
+........................................................................ [ 43%]
+........................................................................ [ 67%]
+.........................................                                [ 81%]
+../../skills/cooperatio-teamwork/scripts/test_scaffold.py .............. [ 86%]
+..........................                                               [ 95%]
+../../skills/cooperatio-teamwork/scripts/test_install.py ..............  [100%]
+
+================ 293 passed, 1 deselected in 139.38s (0:02:19) =================
+
+exit_code=0

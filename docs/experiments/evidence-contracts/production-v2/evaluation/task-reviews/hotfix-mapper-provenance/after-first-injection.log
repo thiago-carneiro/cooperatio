@@ -1,0 +1,28 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root _
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/hotfix-mapper-provenance-after/test_allowlisted_working_mode_0')
+
+    def test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root(tmp_path: Path) -> None:
+        """The two tupi working declarations do not alias project identity to HEAD."""
+        records = valid_records()
+        record = records[0]
+        record["evidence_id"] = "evidence:tupi:api-python-get_minmax_header_words"
+        record["checkout"] = "tupi"
+        record["revision"] = check_mapping.DECLARED_HEADS["tupi"]
+        record["mode"] = "working"
+        paths = write_package(tmp_path, records)
+    
+        check = check_paths(paths)
+    
+>       assert check.status == "done"
+E       AssertionError: assert 'failed' == 'done'
+E         
+E         - done
+E         + failed
+
+test_check_mapper.py:280: AssertionError
+=========================== short test summary info ============================
+FAILED test_check_mapper.py::test_allowlisted_working_mode_keeps_head_revision_separate_from_project_root
+1 failed, 2 passed in 0.57s

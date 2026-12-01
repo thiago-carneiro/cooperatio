@@ -1,0 +1,255 @@
+{
+  "documentary_perturbations": {
+    "count": 32,
+    "counted_as_live_domain_mutants": false
+  },
+  "gates": [
+    {
+      "caught": 2,
+      "checker_mismatch": 0,
+      "declared_mutants": 2,
+      "escaped": 0,
+      "gate": "d-citation-resolution",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "generated-reference-outside-head",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "nonutf8-digest-divergence",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "generated-reference-outside-head": "generated-reference-outside-head",
+        "nonutf8-digest-divergence": "nonutf8-digest-divergence"
+      },
+      "wrong_defect": 0
+    },
+    {
+      "caught": 4,
+      "checker_mismatch": 0,
+      "declared_mutants": 4,
+      "escaped": 0,
+      "gate": "d-coverage",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "guide-missing",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "unitary-magnitude",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "owner-exclusion-open",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "owner-exclusion-no-cover",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "guide-missing": "guide-missing",
+        "owner-exclusion-no-cover": "owner-exclusion-no-cover",
+        "owner-exclusion-open": "owner-exclusion-open",
+        "unitary-magnitude": "two-missing-required-measurements"
+      },
+      "wrong_defect": 0
+    },
+    {
+      "caught": 5,
+      "checker_mismatch": 0,
+      "declared_mutants": 5,
+      "escaped": 0,
+      "gate": "d-dependency-evidence",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "unsupported-edge",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "reversed-edge",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "pyitp-local-false-edge",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "handoff-orphan",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "handoff-graph-invented",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "handoff-graph-invented": "handoff-graph-invented",
+        "handoff-orphan": "handoff-orphan",
+        "pyitp-local-false-edge": "pyitp-local-false-edge",
+        "reversed-edge": "reversed-edge",
+        "unsupported-edge": "unsupported-edge"
+      },
+      "wrong_defect": 0
+    },
+    {
+      "caught": 1,
+      "checker_mismatch": 0,
+      "declared_mutants": 1,
+      "escaped": 0,
+      "gate": "d-diagram-consistency",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "diagram-node-missing",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "diagram-node-missing": "diagram-node-missing"
+      },
+      "wrong_defect": 0
+    },
+    {
+      "caught": 1,
+      "checker_mismatch": 0,
+      "declared_mutants": 1,
+      "escaped": 0,
+      "gate": "d-review-findings",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "review-high-open",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "review-high-open": "review-high-open"
+      },
+      "wrong_defect": 0
+    },
+    {
+      "caught": 3,
+      "checker_mismatch": 0,
+      "declared_mutants": 3,
+      "escaped": 0,
+      "gate": "d-schema-validation",
+      "instrument_failure": 0,
+      "source_baselines": [
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "duplicate-api-id",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "schema-unknown-field",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        },
+        {
+          "baseline_defect": "none",
+          "baseline_log_sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af",
+          "baseline_result": "pass",
+          "id": "working-outside-allowlist",
+          "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+        }
+      ],
+      "specific_defects": {
+        "duplicate-api-id": "duplicate-api-id",
+        "schema-unknown-field": "schema-unknown-field",
+        "working-outside-allowlist": "working-outside-allowlist"
+      },
+      "wrong_defect": 0
+    }
+  ],
+  "manifest_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+  "negative_controls": {
+    "checker-mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "reason": "checker-mismatch",
+      "result": "escaped"
+    },
+    "escaped": {
+      "accepted": false,
+      "exit_code": 1,
+      "reason": "false-accept",
+      "result": "escaped"
+    },
+    "instrument-failure": {
+      "accepted": false,
+      "exit_code": 2,
+      "reason": "mutation-failed",
+      "result": "instrument-failure"
+    },
+    "wrong-defect": {
+      "accepted": false,
+      "exit_code": 1,
+      "reason": "wrong-defect",
+      "result": "escaped"
+    }
+  },
+  "pending": [],
+  "source_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json",
+  "source_report_sha256": "b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79",
+  "task": "A2-T18",
+  "total": {
+    "baseline_failed": 0,
+    "caught": 16,
+    "declared_gates": 6,
+    "escaped": 0,
+    "executed": 16,
+    "instrument_failure": 0,
+    "uncovered_gates": []
+  },
+  "verification_pass": true
+}

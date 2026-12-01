@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 1 item
+
+test_digest_corpus_probe.py F                                            [100%]
+
+=================================== FAILURES ===================================
+______________ test_three_real_consumers_converge_on_all_sources _______________
+
+    def test_three_real_consumers_converge_on_all_sources() -> None:
+        """The real mapping, validator and engine share identity on the whole corpus."""
+        import digest_corpus_probe as probe
+    
+        consumers = load_real_v2_consumers()
+        canonical, mapping, _validator_adapter, engine = consumers
+        sources = json.loads(SNAPSHOTS_PATH.read_text(encoding="utf-8"))["sources"]
+        records = probe.read_records(sources, TREE_ROOT, EXTERNAL_ROOT)
+        old_digest = probe.load_old_policy(OLD_MAPPING_PATH)
+        measurements = measure_real_consumers(records, old_digest, consumers, probe.DEFAULT_WORK_ROOT)
+        old_paths = [source_label(row) for row in measurements if row["old"] != row["canonical"]]
+        new_paths = [
+            source_label(row) for row in measurements
+            if len({row["canonical"], row["mapping"], row["validator"], row["assembly"]}) > 1
+        ]
+        historical_changes = [row for row in measurements if row["canonical"] != row["sha256"]]
+        shared_imports = (
+            getattr(mapping, "content_digest_bytes", None) is canonical.content_digest_bytes
+            and getattr(engine, "content_digest", None) is canonical.content_digest
+        )
+        previous = json.loads(A1_RESULT_PATH.read_text(encoding="utf-8"))["sources"]
+        previous_by_identity = {
+            tuple(row[key] for key in ("checkout", "revision", "mode", "path")): row
+            for row in previous
+        }
+        old_identity_mismatches = [
+            source_label(row) for row in measurements
+            if row["sha256"] != previous_by_identity[
+                tuple(row[key] for key in ("checkout", "revision", "mode", "path"))
+            ]["sha256"]
+        ]
+        print(f"three_way_divergences={len(new_paths)}/{len(measurements)}")
+        print(f"mapping_shared_imports={shared_imports}")
+        assert len(records) == len(measurements) == 370
+        assert sum(row["non_utf8"] for row in measurements) == 8
+        assert old_paths == EXPECTED_OLD_PATHS
+        assert len(historical_changes) == 8
+        assert old_identity_mismatches == []
+>       assert (new_paths, shared_imports) == ([], True)
+E       AssertionError: assert (['LibEngine:..., ...], False) == ([], True)
+E         
+E         At index 0 diff: ['LibEngine:Fontes/mod_Paralelismo_c.f90', 'ent_itp:Comum/Makefile', 'ent_itp:Comum/tgmake_usr_fs_set_ambiente.sh', 'ent_itp:Comum/tgmake_usr_gera.sh', 'ent_itp:Websintesi/Fontes/Makefile', 'itp-external:libuitp_indexer/uitp_indexer.c', 'sai_itp:Comum/Makefile', 'sai_itp:Comum/tgmake_usr_gera.sh'] != []
+E         Use -v to get more diff
+
+test_digest_corpus_probe.py:210: AssertionError
+----------------------------- Captured stdout call -----------------------------
+three_way_divergences=8/370
+mapping_shared_imports=False
+=========================== short test summary info ============================
+FAILED test_digest_corpus_probe.py::test_three_real_consumers_converge_on_all_sources
+============================== 1 failed in 15.95s ==============================
+
+exit_code=1

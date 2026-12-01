@@ -1,0 +1,16 @@
+A1-T05-fix1-before.log=verified
+A1-T05-fix1-before-sensitivity.log=verified
+A1-T05-fix1-domain-before.log=verified
+A1-T05-focused.log=verified
+A1-T05-fix1-focused.log=verified
+A1-T05-fix1-after.log=verified
+A1-T05-fix1-old-skill.log=verified
+A1-T05-fix1-self-test.log=verified
+A1-T05-fix1-frozen-hashes.log=verified
+old_frozen_contract_baseline=pass
+generated_bundle_imports_without_pythonpath=true
+generated_bundle_domain_v2_helper_present=true
+enforcer_four_changed_python_zero=true
+fix_diff_four_files_complete=true
+no_independent_review_produced=true
+checks_exit_code=0

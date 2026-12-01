@@ -1,0 +1,18 @@
+
+==================================== ERRORS ====================================
+_________________ ERROR collecting test_domain_sensitivity.py __________________
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_sensitivity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_domain_sensitivity.py:16: in <module>
+    import domain_sensitivity as ds
+E   ModuleNotFoundError: No module named 'domain_sensitivity'
+=========================== short test summary info ============================
+ERROR test_domain_sensitivity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.44s
+
+exit_code=2

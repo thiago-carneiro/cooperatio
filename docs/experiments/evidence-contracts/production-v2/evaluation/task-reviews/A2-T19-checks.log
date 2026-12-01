@@ -1,0 +1,8 @@
+schema_validation=pass; closed_fields=['bundle_path', 'bytes', 'id', 'kind', 'mode', 'path', 'sha256', 'source_revision', 'source_root']
+payload_regular_files=94; payload_bytes=857489; budget=268435456
+bundle_regular_files=97; bundle_bytes=929563; symlinks=0
+head_sources=2; head_bytes=93; head_mirror_errors=0
+working_auxiliary=92; working_bytes=857396; working_evidence=0
+baseline_v1_checked=118; old_skill_recorded_checked=44; old_skill_original_errors=[]
+old_skill_generated_cache_additions=9; non_cache_additions=[]; initial_check=separate-cache-probe-log
+checks=PASS

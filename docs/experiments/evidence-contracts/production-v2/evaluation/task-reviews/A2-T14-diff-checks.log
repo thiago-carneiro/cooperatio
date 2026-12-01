@@ -1,0 +1,9 @@
+baseline=/tgdesenv/src/proj0/u4w7/home2/tmp/a2-t14-baseline-correct.m9UR88
+diff_files=4
+diff_bytes=23343
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/owner_coverage.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py
+reverse_exit_code=0
+forward_exit_code=0

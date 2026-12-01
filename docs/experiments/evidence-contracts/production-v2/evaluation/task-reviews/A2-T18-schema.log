@@ -1,0 +1,5 @@
+draft07_errors= []
+subset_errors= []
+unsupported_keywords= []
+manifest_digest_matches= True
+canonical_copy_matches= True

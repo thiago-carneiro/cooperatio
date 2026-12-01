@@ -1,0 +1,73 @@
+old_policy_divergences=8/370
+non_utf8_total=8
+.FFFFF
+=================================== FAILURES ===================================
+_____ test_real_corpus_has_8_old_divergences_and_370_canonical_agreements ______
+
+    def test_real_corpus_has_8_old_divergences_and_370_canonical_agreements() -> None:
+>       summary = json.loads(RESULT_PATH.read_text(encoding="utf-8"))
+
+test_digest_corpus_probe.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1266: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1252: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json')
+name = '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json'
+flags = 524288, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/pathlib.py:1120: FileNotFoundError
+______ test_corpus_summary_separates_old_defect_from_validator_agreement _______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t06-before-basetemp-20261129/test_corpus_summary_separates_0')
+
+    def test_corpus_summary_separates_old_defect_from_validator_agreement(tmp_path: Path) -> None:
+>       import digest_corpus_probe as probe
+E       ModuleNotFoundError: No module named 'digest_corpus_probe'
+
+test_digest_corpus_probe.py:133: ModuleNotFoundError
+_______ test_corpus_summary_preserves_read_errors_without_counting_them ________
+
+    def test_corpus_summary_preserves_read_errors_without_counting_them() -> None:
+>       import digest_corpus_probe as probe
+E       ModuleNotFoundError: No module named 'digest_corpus_probe'
+
+test_digest_corpus_probe.py:154: ModuleNotFoundError
+___________ test_head_snapshot_uses_git_show_and_never_working_bytes ___________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t06-before-basetemp-20261129/test_head_snapshot_uses_git_sh0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14e27bbf99a0>
+
+    def test_head_snapshot_uses_git_show_and_never_working_bytes(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+>       import digest_corpus_probe as probe
+E       ModuleNotFoundError: No module named 'digest_corpus_probe'
+
+test_digest_corpus_probe.py:173: ModuleNotFoundError
+_________ test_working_snapshot_reads_only_the_recorded_relative_path __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t06-before-basetemp-20261129/test_working_snapshot_reads_on0')
+
+    def test_working_snapshot_reads_only_the_recorded_relative_path(tmp_path: Path) -> None:
+>       import digest_corpus_probe as probe
+E       ModuleNotFoundError: No module named 'digest_corpus_probe'
+
+test_digest_corpus_probe.py:202: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED test_digest_corpus_probe.py::test_real_corpus_has_8_old_divergences_and_370_canonical_agreements
+FAILED test_digest_corpus_probe.py::test_corpus_summary_separates_old_defect_from_validator_agreement
+FAILED test_digest_corpus_probe.py::test_corpus_summary_preserves_read_errors_without_counting_them
+FAILED test_digest_corpus_probe.py::test_head_snapshot_uses_git_show_and_never_working_bytes
+FAILED test_digest_corpus_probe.py::test_working_snapshot_reads_only_the_recorded_relative_path
+5 failed, 1 passed in 13.89s
+
+exit_code=1

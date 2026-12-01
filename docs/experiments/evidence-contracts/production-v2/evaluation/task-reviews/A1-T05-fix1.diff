@@ -1,0 +1,80 @@
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/80-validator/validator.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+index 0e916e5..9fe68b2 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/80-validator/validator.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+@@ -55,9 +55,6 @@ from dataclasses import field as dataclass_field
+ from decimal import Decimal, InvalidOperation
+ from pathlib import Path
+ 
+-from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
+-from content_identity import content_digest as canonical_content_digest
+-
+ # No bytecode cache in the material (v0.4.2). This module imports the
+ # perturbation set at run time (perturbation_set.py, a local module written
+ # next to it; since v0.6.0 it no longer imports the sensitivity script), and
+@@ -2843,6 +2840,7 @@ DOMAIN_RESULT_SCHEMA: dict = {
+ 
+ def content_digest(path: Path) -> str:
+     """The sha256 of a file under the material's canonical hash policy."""
++    from content_identity import content_digest as canonical_content_digest
+     try:
+         return canonical_content_digest(path)
+     except OSError as exc:
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/80-validator/test_validator.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_validator.py
+index ceccb38..b3701d4 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/80-validator/test_validator.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_validator.py
+@@ -1993,7 +1993,7 @@ def test_determinism_run_writes_no_bytecode_cache(tmp_path: Path) -> None:
+     forces that import, now runs --determinism and leaves no cache."""
+     tool = tmp_path / "tool"
+     tool.mkdir()
+-    for name in ("validator.py", "sensitivity.py", "perturbation_set.py"):
++    for name in ("validator.py", "sensitivity.py", "perturbation_set.py", "content_identity.py"):
+         (tool / name).write_bytes(VALIDATOR.with_name(name).read_bytes())
+     fixture = build_fixture(tmp_path / "cell")
+     sha = hashlib.sha256((tool / "validator.py").read_bytes()).hexdigest()
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/scripts/scaffold.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py
+index 33bc1cd..9c69039 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/scripts/scaffold.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py
+@@ -25,8 +25,8 @@ report at ``08-validator/sensitivity.md`` and perturbation set at
+ ``p-frozen-rubric`` and ``p-sensitivity`` gates read through the
+ ``artifacts.rubric``, ``artifacts.sensitivity`` and ``artifacts.perturbations``
+ layout keys), a minimal perturbation set of three generic defects, and, when
+-the corpus is reachable relative to this script, copies of ``validator.py``
+-and ``sensitivity.py`` under ``08-validator/`` and of the note, note state
++the corpus is reachable relative to this script, copies of ``validator.py``,
++its support modules and ``sensitivity.py`` under ``08-validator/`` and of the note, note state
+ and round contracts under ``05-contracts/``. The skill needs the corpus for those
+ copies: copied alone, it creates the cell without them, says so, and the cell
+ has no validator until one is copied in.
+@@ -95,6 +95,8 @@ VALIDATOR_SRC = CORPUS_APPLICATION / "80-validator" / "validator.py"
+ # to the corpus application and to the cell.
+ CORPUS_COPIES = (
+     ("80-validator/validator.py", "08-validator/validator.py"),
++    ("80-validator/content_identity.py", "08-validator/content_identity.py"),
++    ("80-validator/domain_results.py", "08-validator/domain_results.py"),
+     ("80-validator/sensitivity.py", "08-validator/sensitivity.py"),
+     ("80-validator/perturbation_set.py", "08-validator/perturbation_set.py"),
+     ("05-contracts/notes.schema.json", "05-contracts/notes.schema.json"),
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/scripts/test_scaffold.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py
+index 5f71f4a..35951ba 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-preimage/scripts/test_scaffold.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py
+@@ -254,6 +254,16 @@ def test_validator_is_copied_into_the_cell(tmp_path: Path) -> None:
+         encoding="utf-8")
+ 
+ 
++@pytest.mark.parametrize("module_name", ["content_identity.py", "domain_results.py"])
++def test_validator_support_modules_are_copied_into_the_cell(
++        tmp_path: Path, module_name: str) -> None:
++    out = tmp_path / "teamwork"
++    scaffold.scaffold("Demo", ["writer"], out)
++    copied = out / "08-validator" / module_name
++    source = scaffold.CORPUS_APPLICATION / "80-validator" / module_name
++    assert copied.read_bytes() == source.read_bytes()
++
++
+ def test_sensitivity_script_and_contracts_are_copied_into_the_cell(tmp_path: Path) -> None:
+     """CR3 and IM21 (v0.5.0): the cell gets the sensitivity script, a
+     perturbation set as data, and the note and round contracts."""

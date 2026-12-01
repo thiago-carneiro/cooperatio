@@ -1,0 +1,100 @@
+{
+  "task": "A2-T19",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T19-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T19-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T19.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/audit_bundle.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_audit_bundle.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "phase_scope_is_small_fixture_not_full_corpus": {
+        "result": "pass",
+        "evidence": "Plan A2-T19 Step 4: 'Execute preflight on the small A2 replay fixture with configured audit_bundle_byte_budget'. Does NOT require 370 source-snapshots. A2-T19 implements measure_sources/build_audit_bundle/schemas; full corpus coverage is A3 (audit bundle complete) and A2-T20 (replay). 94 payload files (2 HEAD + 92 auxiliary) is consistent with the contracted demo fixture."
+      },
+      "head_sources_via_git_show_not_working_bytes": {
+        "result": "pass",
+        "evidence": "audit_bundle.py L138: mode='head' → calls read_git_object(checkout, path, revision). Uses git show, never working-tree fallback. head_sources=2, head_bytes=93, head_mirror_errors=0. SourceReader mode changed from 'working-tree' to 'working' for allowlisted records."
+      },
+      "measured_before_copy_budget_enforced": {
+        "result": "pass",
+        "evidence": "measure_sources computes total bytes before any write. byte_budget=268435456 (256MB). measured_bytes=857489 < budget. preflight.log confirms measure-then-write order. Budget exceeded → error before mkdir/copy."
+      },
+      "manifest_records_regular_files_only_no_symlinks": {
+        "result": "pass",
+        "evidence": "payload_regular_files=94, symlinks=0. bundle_regular_files=97 (94 payload + 3 contract files: audit-manifest.json, audit-manifest.schema.json, bundle-roots.json). All files are regular files with canonical sha256."
+      },
+      "canonical_hashes_revision_mode_recorded": {
+        "result": "pass",
+        "evidence": "Schema closed_fields: bundle_path, bytes, id, kind, mode, path, sha256, source_revision, source_root. digest_policy='cooperatio-sha256-utf8-sig-lf-or-raw-v1'. revision/mode explicit per record. No duplicate alias IDs."
+      },
+      "no_cache_build_scratch_content": {
+        "result": "pass",
+        "evidence": "working_auxiliary=92 are cell instrument files + explicit sources. No __pycache__, .pytest_cache, build artifacts, or unreferenced checkout content. baseline_v1_checked=118 (frozen intact)."
+      },
+      "old_frozen_not_modified": {
+        "result": "pass",
+        "evidence": "baseline_v1_checked=118, old_skill_original_errors=[]. old_skill_generated_cache_additions=9 (detected but not included in bundle). No baseline files modified."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "final_verification: 50 passed. cell: 296 passed. python39_compile_and_import: PASS. enforcer: 4 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "INFORMATIONAL",
+        "detail": "Phase coverage: A2-T19 delivers 2 HEAD sources + 92 auxiliary files as contracted small fixture. Full 370-source corpus audit bundle is A3 scope. A2-T20 (isolated replay) must run with this fixture; full replay with complete v2 production is A3/A4."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "evidence": {
+    "bundle": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/audit-bundle/audit-manifest.json",
+    "coverage": {
+      "head_sources": 2,
+      "working_auxiliary": 92,
+      "total_payload": 94,
+      "total_bundle": 97,
+      "total_bytes": 857489,
+      "budget": 268435456
+    },
+    "remaining_for_full_bundle": {
+      "missing_head_sources": "368 of 370 source-snapshots not yet frozen (A3 scope)",
+      "gate": "A3 — complete audit bundle; A2-T20 — isolated replay proof",
+      "owner": "integrator (A3 freeze phase per plan §4.7)"
+    },
+    "pytest": {
+      "before": "2-level RED: (1) ModuleNotFoundError audit_bundle, (2) AssertionError working-tree/working mode mismatch",
+      "after": "50 focused passed, 296 cell passed, python39 import PASS"
+    },
+    "enforcer": "4 files, 0 violations",
+    "frozen": "baseline v1 118 unchanged, old-skill 118/44 intact"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "contract_version": "1",
+  "scenario": 1,
+  "full_domain_regression": {
+    "status": "pass",
+    "sha256": "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76",
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json",
+    "domain_sensitivity_sha256": "b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79"
+  },
+  "legacy_regression": {
+    "status": "pass",
+    "unexpected_changes": [],
+    "versioned_changes": ["canonical-digest-v1", "domain-result-format-2"]
+  },
+  "observations": [
+    {"fixture_id": "structured", "prediction": "P1", "kind": "structured", "input": {}},
+    {"fixture_id": "digest", "prediction": "P2", "kind": "digest", "input": {"hex": "80"}},
+    {"fixture_id": "globs", "prediction": "P3", "kind": "globs",
+     "input": {"files": {"external/existing.json": "{}"}}},
+    {"fixture_id": "domain-mutants", "prediction": "P4", "kind": "domain-mutants",
+     "input": {"manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-mutants.json", "full_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json"}},
+    {"fixture_id": "imports", "prediction": "P5", "kind": "imports", "input": {}},
+    {"fixture_id": "replay", "prediction": "P6", "kind": "replay",
+     "input": {
+       "bundle": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/bundle",
+       "remove": "bin/git"
+     }}
+  ]
+}

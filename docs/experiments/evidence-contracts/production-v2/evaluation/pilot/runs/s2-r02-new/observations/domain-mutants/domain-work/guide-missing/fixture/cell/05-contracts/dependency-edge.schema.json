@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dependency-edge.schema.json",
+  "contract_version": "1",
+  "title": "Directed dependency edge",
+  "description": "Uma aresta consumer → provider com exatamente uma evidência primária tipada; evidências adicionais aparecem no relatório global.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["edge_id", "consumer", "provider", "kind", "scope", "evidence_refs"],
+  "properties": {
+    "edge_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:>-]*$"},
+    "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+    "provider": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+    "kind": {"type": "string", "enum": ["include", "link", "symbol"]},
+    "scope": {"type": "string", "enum": ["internal", "external"]},
+    "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+  }
+}

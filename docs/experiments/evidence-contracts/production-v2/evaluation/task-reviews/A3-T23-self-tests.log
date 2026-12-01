@@ -1,0 +1,7 @@
+[frozen prediction self-test]
+schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen
+exit_code=0
+
+[cell validator self-test]
+self-test: all 185 checks passed
+exit_code=0

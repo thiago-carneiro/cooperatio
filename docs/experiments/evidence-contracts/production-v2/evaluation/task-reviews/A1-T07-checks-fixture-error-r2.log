@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1_t07_checks.py", line 31, in <module>
+    maps = paths.resolve_patterns(folder, [map_glob], roots, 'v2')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py", line 127, in resolve_patterns
+    for relative in secure_pattern(base, pattern, external_roots, version_label):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py", line 113, in secure_pattern
+    raise PathResolutionError(f"path is outside declared roots: {identity}")
+path_resolution.PathResolutionError: path is outside declared roots: /tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-independent-fixture/outside.txt
+checks_exit_code=1

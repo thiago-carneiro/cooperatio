@@ -1,0 +1,33 @@
+{
+  "allowlisted_working": {
+    "errors": [],
+    "head_differs_from_project_root": true,
+    "status": "done"
+  },
+  "declared_synthetic": {
+    "errors": [],
+    "status": "done"
+  },
+  "genuine_failure_handoff": {
+    "errors": [
+      "record evidence:lib:item-1: revision differs from declared checkout HEAD"
+    ],
+    "idempotent": true,
+    "owner_bounded": true,
+    "status": "failed"
+  },
+  "incorrect_declared_head": {
+    "errors": [
+      "record evidence:lib:item-1: revision differs from declared checkout HEAD"
+    ],
+    "status": "failed"
+  },
+  "production_declared_heads_unchanged": true,
+  "synthetic_absent_outside_test_injection": true,
+  "unknown_checkout": {
+    "errors": [
+      "record evidence:lib:item-1: revision differs from declared checkout HEAD"
+    ],
+    "status": "failed"
+  }
+}

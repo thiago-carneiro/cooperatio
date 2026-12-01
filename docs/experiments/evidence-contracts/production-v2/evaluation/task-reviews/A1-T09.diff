@@ -1,0 +1,1227 @@
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_sensitivity.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_sensitivity.py
+new file mode 100644
+index 0000000..ff5eb17
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_sensitivity.py
+@@ -0,0 +1,378 @@
++"""Execute domain mutants only after their valid, immediately prior baseline."""
++
++from __future__ import annotations
++
++import argparse
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++from content_identity import content_digest, content_digest_bytes
++from domain_results import DomainResultError, strict_json_loads
++
++EXIT_CAUGHT = 0
++EXIT_ESCAPED = 1
++EXIT_INSTRUMENT_FAILURE = 2
++EXPECTED_FIELDS = frozenset(("exit_code", "result", "defect"))
++MANIFEST_FIELDS = frozenset(("contract_version", "declared_gates", "mutants"))
++MUTANT_FIELDS = frozenset((
++    "id", "gate", "fixture", "alteration", "baseline_argv", "mutation_argv",
++    "checker_argv", "baseline_expected", "expected", "outputs",
++))
++MUTANT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
++GATE_ID = re.compile(r"d-[a-z0-9][a-z0-9-]*")
++
++
++class SensitivityError(ValueError):
++    """Raised for an invalid manifest or unsafe runner destination."""
++
++
++def exact_fields(row: object, fields: frozenset, label: str) -> dict:
++    """Require one closed object before any command can execute."""
++    if not isinstance(row, dict) or set(row) != fields:
++        raise SensitivityError(f"{label} has incomplete or unknown fields")
++    return row
++
++
++def validate_expectation(value: object, label: str, baseline: bool = False) -> None:
++    """Require a concrete exit, domain result and specific defect identity."""
++    row = exact_fields(value, EXPECTED_FIELDS, label)
++    exit_code = row["exit_code"]
++    if isinstance(exit_code, bool) or not isinstance(exit_code, int):
++        raise SensitivityError(f"{label} exit_code must be an integer")
++    if not all(isinstance(row[field], str) and row[field] for field in ("result", "defect")):
++        raise SensitivityError(f"{label} requires nonempty result and defect")
++    if baseline and (exit_code != 0 or row["result"] != "pass"):
++        raise SensitivityError("baseline expectation must be exit 0 with result pass")
++
++
++def validate_argv(value: object, label: str) -> None:
++    """Accept only a nonempty explicit argument vector."""
++    if (not isinstance(value, list) or not value
++            or not all(isinstance(part, str) and part for part in value)):
++        raise SensitivityError(f"{label} must be a nonempty string array")
++
++
++def validate_outputs(value: object, label: str) -> None:
++    """Require unique, relative checker outputs that cannot escape the copy."""
++    if not isinstance(value, list) or not value:
++        raise SensitivityError(f"{label} must declare at least one checker output")
++    seen = set()
++    for name in value:
++        path = Path(name) if isinstance(name, str) else Path()
++        if not isinstance(name, str) or not name or path.is_absolute() or ".." in path.parts:
++            raise SensitivityError(f"{label} contains an unsafe output path")
++        normalized = path.as_posix()
++        if normalized in seen:
++            raise SensitivityError(f"duplicate output path: {name}")
++        seen.add(normalized)
++
++
++def validate_mutant(value: object, declared_gates: set[str]) -> dict:
++    """Validate one mutant independently of every other manifest entry."""
++    row = exact_fields(value, MUTANT_FIELDS, "domain mutant")
++    if not isinstance(row["id"], str) or not MUTANT_ID.fullmatch(row["id"]) or row["id"] in (".", ".."):
++        raise SensitivityError(f"invalid mutant id: {row['id']!r}")
++    if row["gate"] not in declared_gates:
++        raise SensitivityError(f"mutant gate is not declared: {row['gate']!r}")
++    if not isinstance(row["fixture"], str) or not Path(row["fixture"]).is_absolute():
++        raise SensitivityError("mutant fixture must be an absolute path")
++    if not isinstance(row["alteration"], str) or not row["alteration"]:
++        raise SensitivityError("mutant alteration must be nonempty")
++    for field in ("baseline_argv", "mutation_argv", "checker_argv"):
++        validate_argv(row[field], field)
++    validate_expectation(row["baseline_expected"], "baseline_expected", baseline=True)
++    validate_expectation(row["expected"], "expected")
++    validate_outputs(row["outputs"], "outputs")
++    return row
++
++
++def validate_manifest(manifest: dict, work_root: Path) -> list[dict]:
++    """Reject duplicate identities and every reused destination before execution."""
++    exact_fields(manifest, MANIFEST_FIELDS, "domain sensitivity manifest")
++    if manifest["contract_version"] != "1":
++        raise SensitivityError("unsupported domain sensitivity contract")
++    gates = manifest["declared_gates"]
++    if (not isinstance(gates, list) or not gates
++            or not all(isinstance(gate, str) and GATE_ID.fullmatch(gate) for gate in gates)):
++        raise SensitivityError("declared_gates must be a nonempty domain-gate array")
++    if len(set(gates)) != len(gates) or not isinstance(manifest["mutants"], list):
++        raise SensitivityError("duplicate declared gate or invalid mutants array")
++    rows = [validate_mutant(row, set(gates)) for row in manifest["mutants"]]
++    ids = [row["id"] for row in rows]
++    if len(set(ids)) != len(ids):
++        raise SensitivityError("duplicate mutant id")
++    for mutant_id in ids:
++        if (work_root / mutant_id).exists():
++            raise SensitivityError(f"refusing to reuse {work_root / mutant_id}")
++    return rows
++
++
++def manifest_digest(manifest: dict) -> str:
++    """Identify manifest content independently of JSON whitespace."""
++    encoded = json.dumps(manifest, sort_keys=True, separators=(",", ":"),
++                         ensure_ascii=False).encode("utf-8")
++    return content_digest_bytes(encoded)
++
++
++def resolved_argv(template: list[str], work: Path) -> list[str]:
++    """Substitute each argv element independently; never construct a shell line."""
++    return [part.replace("{work}", str(work)) for part in template]
++
++
++def evidence_row(path: Path) -> dict:
++    """Record one real path and its canonical content identity."""
++    return {"path": str(path.resolve()), "sha256": content_digest(path)}
++
++
++def execute_command(argv: list[str], work: Path, runner, log_path: Path) -> dict:
++    """Run one explicit command in C locale and preserve its combined log."""
++    try:
++        process = runner(argv, cwd=str(work), env={**os.environ, "LC_ALL": "C"},
++                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
++        output = process.stdout or b""
++        exit_code = process.returncode
++    except OSError as exc:
++        output = f"{type(exc).__name__}: {exc}\n".encode("utf-8")
++        exit_code = None
++    log_path.parent.mkdir(parents=True, exist_ok=True)
++    log_path.write_bytes(output)
++    return {"argv": argv, "exit_code": exit_code, "log": evidence_row(log_path)}
++
++
++def checker_measurement(work: Path, output_name: str) -> dict:
++    """Read the checker's specific result/defect pair, never infer it from exit alone."""
++    path = work / output_name
++    if not path.is_file() or path.is_symlink():
++        raise SensitivityError("checker-output-missing")
++    try:
++        row = strict_json_loads(path.read_text(encoding="utf-8"))
++    except (DomainResultError, OSError, UnicodeDecodeError) as exc:
++        raise SensitivityError("checker-output-invalid") from exc
++    if (not isinstance(row, dict) or set(row) != {"result", "defect"}
++            or not all(isinstance(row[field], str) and row[field] for field in ("result", "defect"))):
++        raise SensitivityError("checker-output-invalid")
++    return row
++
++
++def collect_outputs(work: Path, names: list[str], destination: Path,
++                    preserve_and_remove: bool) -> tuple[list[dict], str | None]:
++    """Hash every available output, even when a sibling output is absent."""
++    rows = []
++    error = None
++    destination.mkdir(parents=True, exist_ok=True)
++    for index, name in enumerate(names):
++        path = work / name
++        if not path.is_file() or path.is_symlink():
++            error = error or "checker-output-missing"
++            continue
++        evidence_path = path
++        if preserve_and_remove:
++            evidence_path = destination / f"{index:02d}-{path.name}"
++            shutil.copyfile(path, evidence_path)
++        rows.append(evidence_row(evidence_path))
++        if preserve_and_remove:
++            path.unlink()
++    return rows, error
++
++
++def measure_command(argv: list[str], work: Path, outputs: list[str], runner,
++                    evidence_dir: Path, preserve: bool) -> tuple[dict, dict | None, list, str | None]:
++    """Execute one checker phase and capture its result and all required evidence."""
++    execution = execute_command(argv, work, runner, evidence_dir / "command.log")
++    try:
++        measured = checker_measurement(work, outputs[0])
++        error = None
++    except SensitivityError as exc:
++        measured, error = None, str(exc)
++    rows, collection_error = collect_outputs(work, outputs, evidence_dir / "outputs", preserve)
++    return execution, measured, rows, error or collection_error
++
++
++def expectation_matches(expected: dict, execution: dict, measured: dict | None) -> bool:
++    """Require all three channels: exit, domain result and exact defect identity."""
++    return bool(measured and execution["exit_code"] == expected["exit_code"]
++                and measured["result"] == expected["result"]
++                and measured["defect"] == expected["defect"])
++
++
++def baseline_record(expected: dict, execution: dict, measured: dict | None,
++                    outputs: list[dict]) -> dict:
++    """Serialize both the declared valid control and what was actually observed."""
++    return {"argv": execution["argv"], "expected_exit_code": expected["exit_code"],
++            "expected_result": expected["result"], "expected_defect": expected["defect"],
++            "exit_code": execution["exit_code"],
++            "result": measured["result"] if measured else None,
++            "defect": measured["defect"] if measured else None,
++            "log": execution["log"], "outputs": outputs}
++
++
++def blank_observed(argv: list[str]) -> dict:
++    """Create an honest unexecuted observation rather than fabricated zero values."""
++    return {"result": "instrument-failure", "reason": "not-executed", "exit_code": None,
++            "checker_result": None, "defect": None, "argv": argv, "log": None, "outputs": []}
++
++
++def tree_digest(root: Path) -> str:
++    """Hash relative fixture identities using the canonical per-file policy."""
++    rows = []
++    for path in sorted(root.rglob("*")):
++        if path.is_symlink():
++            raise SensitivityError(f"fixture symlink is not immutable regular content: {path}")
++        if path.is_file():
++            rows.append({"path": path.relative_to(root).as_posix(), "sha256": content_digest(path)})
++    encoded = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode("utf-8")
++    return content_digest_bytes(encoded)
++
++
++def escaped_reason(expected: dict, execution: dict, measured: dict) -> str:
++    """Name the sensitivity failure without calling a crash or pending a catch."""
++    if execution["exit_code"] == 0 and measured["result"] == "pass":
++        return "false-accept"
++    if measured["result"] == "pending":
++        return "pending-not-caught"
++    if measured["defect"] != expected["defect"]:
++        return "wrong-defect"
++    return "checker-mismatch"
++
++
++def classify_checker(expected: dict, execution: dict, measured: dict | None,
++                     error: str | None) -> tuple[str, str, str]:
++    """Classify exact evidence as caught, escaped or instrument failure."""
++    if error:
++        return "instrument-failure", error, "instrument-failure"
++    if execution["exit_code"] == 2 and expected["exit_code"] != 2:
++        return "instrument-failure", "checker-crashed", "instrument-failure"
++    if expectation_matches(expected, execution, measured):
++        return "caught", "specific-defect-observed", "executed"
++    reason = escaped_reason(expected, execution, measured)
++    return "escaped", reason, "executed"
++
++
++def initial_record(mutant: dict, work: Path) -> dict:
++    """Create the complete nullable record before the first command runs."""
++    checker_argv = resolved_argv(mutant["checker_argv"], work / "fixture")
++    expected = mutant["expected"]
++    return {"id": mutant["id"], "gate": mutant["gate"], "source_fixture": mutant["fixture"],
++            "source_sha256": tree_digest(Path(mutant["fixture"])), "alteration": mutant["alteration"],
++            "checker_argv": checker_argv, "expected_exit_code": expected["exit_code"],
++            "expected_result": expected["result"], "expected_defect": expected["defect"],
++            "observed": blank_observed(checker_argv), "baseline": None,
++            "mutation": {"argv": [], "exit_code": None, "log": None}, "mutated_sha256": None}
++
++
++def observe_checker(record: dict, mutant: dict, execution: dict, measured: dict | None,
++                    outputs: list[dict], error: str | None) -> None:
++    """Attach checker evidence and its exact classification to a mutant record."""
++    result, reason, _ = classify_checker(mutant["expected"], execution, measured, error)
++    record["observed"] = {"result": result, "reason": reason, "exit_code": execution["exit_code"],
++                          "checker_result": measured["result"] if measured else None,
++                          "defect": measured["defect"] if measured else None,
++                          "argv": execution["argv"], "log": execution["log"], "outputs": outputs}
++
++
++def run_mutant(mutant: dict, work: Path, runner) -> dict:
++    """Run baseline, then mutation, then the complete checker for one mutant."""
++    fixture = work / "fixture"
++    evidence = work / "evidence"
++    record = initial_record(mutant, work)
++    shutil.copytree(mutant["fixture"], fixture)
++    baseline_argv = resolved_argv(mutant["baseline_argv"], fixture)
++    execution, measured, outputs, error = measure_command(
++        baseline_argv, fixture, mutant["outputs"], runner, evidence / "baseline", True)
++    record["baseline"] = baseline_record(mutant["baseline_expected"], execution, measured, outputs)
++    if error or not expectation_matches(mutant["baseline_expected"], execution, measured):
++        record["observed"]["reason"] = "baseline-mismatch"
++        return record
++    mutation_argv = resolved_argv(mutant["mutation_argv"], fixture)
++    mutation = execute_command(mutation_argv, fixture, runner, evidence / "mutation" / "command.log")
++    record["mutation"] = mutation
++    record["mutated_sha256"] = tree_digest(fixture)
++    if mutation["exit_code"] != 0:
++        record["observed"]["reason"] = "mutation-failed"
++        return record
++    execution, measured, outputs, error = measure_command(
++        record["checker_argv"], fixture, mutant["outputs"], runner, evidence / "checker", False)
++    observe_checker(record, mutant, execution, measured, outputs, error)
++    return record
++
++
++def gate_coverage(gates: list[str], records: list[dict]) -> list[dict]:
++    """Report declared versus executed mutant totals independently for every gate."""
++    coverage = []
++    for gate in sorted(gates):
++        rows = [row for row in records if row["gate"] == gate]
++        caught = sum(row["observed"]["result"] == "caught" for row in rows)
++        coverage.append({
++            "gate": gate, "declared_mutants": len(rows), "caught": caught,
++            "escaped": sum(row["observed"]["result"] == "escaped" for row in rows),
++            "instrument_failure": sum(row["observed"]["result"] == "instrument-failure" for row in rows),
++            "covered": caught > 0,
++        })
++    return coverage
++
++
++def build_summary(gates: list[str], records: list[dict], coverage: list[dict]) -> dict:
++    """Count only measured outcomes and name every gate without a caught mutant."""
++    observed = [row["observed"]["result"] for row in records]
++    return {"declared_gates": len(gates),
++            "executed": sum(result in ("caught", "escaped") for result in observed),
++            "caught": observed.count("caught"), "escaped": observed.count("escaped"),
++            "instrument_failure": observed.count("instrument-failure"),
++            "baseline_failed": sum(row["observed"]["reason"] == "baseline-mismatch" for row in records),
++            "uncovered_gates": [row["gate"] for row in coverage if not row["covered"]]}
++
++
++def run_domain_sensitivity(manifest: dict, work_root: Path, runner=subprocess.run) -> dict:
++    """Run immutable-copy mutants and return their closed sensitivity report."""
++    rows = validate_manifest(manifest, work_root)
++    work_root.mkdir(parents=True, exist_ok=True)
++    records = [run_mutant(row, work_root / row["id"], runner) for row in rows]
++    gates = sorted(manifest["declared_gates"])
++    coverage = gate_coverage(gates, records)
++    return {"contract_version": "1", "manifest_sha256": manifest_digest(manifest),
++            "declared_gates": gates, "gate_coverage": coverage, "mutants": records,
++            "summary": build_summary(gates, records, coverage)}
++
++
++def report_exit_code(report: dict) -> int:
++    """Map instrument failures, escapes/uncovered gates and full capture to 2/1/0."""
++    summary = report["summary"]
++    if summary["instrument_failure"]:
++        return EXIT_INSTRUMENT_FAILURE
++    if summary["escaped"] or summary["uncovered_gates"]:
++        return EXIT_ESCAPED
++    return EXIT_CAUGHT if summary["executed"] == summary["caught"] else EXIT_ESCAPED
++
++
++def write_report(report: dict, output: Path) -> None:
++    """Persist the complete JSON record deterministically."""
++    output.parent.mkdir(parents=True, exist_ok=True)
++    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++
++def main(argv: list[str] | None = None) -> int:
++    """CLI entry point with explicit 0/1/2 sensitivity semantics."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--manifest", required=True, type=Path)
++    parser.add_argument("--work", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args(argv)
++    try:
++        manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
++        if not isinstance(manifest, dict):
++            raise SensitivityError("manifest must be a JSON object")
++        report = run_domain_sensitivity(manifest, args.work)
++        write_report(report, args.output)
++    except (SensitivityError, DomainResultError, OSError, UnicodeDecodeError) as exc:
++        print(f"domain sensitivity: {exc}", file=sys.stderr)
++        return EXIT_INSTRUMENT_FAILURE
++    return report_exit_code(report)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_sensitivity.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_sensitivity.py
+new file mode 100644
+index 0000000..87061ba
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_sensitivity.py
+@@ -0,0 +1,315 @@
++"""Behavior and closed-contract tests for live domain sensitivity."""
++
++from __future__ import annotations
++
++import copy
++import json
++import subprocess
++import sys
++from pathlib import Path
++from textwrap import dedent
++
++import jsonschema
++import pytest
++
++import content_identity
++import domain_sensitivity as ds
++import validator
++
++SCHEMA_PATH = Path(__file__).parents[1] / "05-contracts" / "domain-sensitivity.schema.json"
++CHECKER_SOURCE = """\
++import json
++import sys
++from pathlib import Path
++
++work = Path(sys.argv[1])
++mode = sys.argv[2]
++bad = (work / "bad").exists()
++output = work / "result.json"
++if mode == "invalid-output":
++    output.write_text("not-json")
++    raise SystemExit(1)
++if mode == "missing-output":
++    raise SystemExit(1)
++if mode == "false-accept":
++    bad = False
++if bad and mode == "quiet":
++    output.write_text(json.dumps({"result": "pending", "defect": "not-measured"}))
++    raise SystemExit(4)
++defect = "bad-present" if bad else "none"
++if bad and mode == "wrong-defect":
++    defect = "other-defect"
++result = "fail" if bad else "pass"
++output.write_text(json.dumps({"result": result, "defect": defect}))
++raise SystemExit(1 if bad else 0)
++"""
++MUTATION_SOURCE = """\
++import sys
++from pathlib import Path
++
++work = Path(sys.argv[1])
++if sys.argv[2] == "fail":
++    raise SystemExit(9)
++(work / "bad").write_text("defect\\n")
++"""
++
++
++def write_instruments(root: Path) -> tuple[Path, Path]:
++    """Create the tiny live checker and mutation used by every fixture."""
++    checker = root / "tiny_checker.py"
++    mutation = root / "apply_mutation.py"
++    checker.write_text(dedent(CHECKER_SOURCE), encoding="utf-8")
++    mutation.write_text(dedent(MUTATION_SOURCE), encoding="utf-8")
++    return checker, mutation
++
++
++def make_manifest(root: Path, gate: str = "d-example", checker_mode: str = "normal",
++                  mutation_mode: str = "normal", declared_gates: list[str] | None = None,
++                  start_bad: bool = False) -> dict:
++    """Build one immutable-fixture manifest with explicit expected evidence."""
++    fixture = root / "source-fixture"
++    fixture.mkdir()
++    if start_bad:
++        (fixture / "bad").write_text("defect\n", encoding="utf-8")
++    checker, mutation = write_instruments(root)
++    checker_argv = [sys.executable, str(checker), "{work}", checker_mode]
++    return {
++        "contract_version": "1",
++        "declared_gates": declared_gates or [gate],
++        "mutants": [{
++            "id": "inject-bad",
++            "gate": gate,
++            "fixture": str(fixture),
++            "alteration": "create the bad marker",
++            "baseline_argv": checker_argv,
++            "mutation_argv": [sys.executable, str(mutation), "{work}", mutation_mode],
++            "checker_argv": checker_argv,
++            "baseline_expected": {"exit_code": 0, "result": "pass", "defect": "none"},
++            "expected": {"exit_code": 1, "result": "fail", "defect": "bad-present"},
++            "outputs": ["result.json"],
++        }],
++    }
++
++
++def run_one(manifest: dict, work: Path, runner=subprocess.run) -> dict:
++    """Run the public interface with a fresh work directory."""
++    return ds.run_domain_sensitivity(manifest, work, runner=runner)
++
++
++def validation_hits(report: dict) -> tuple[list, list]:
++    """Validate through both Draft-07 and the validator's supported subset."""
++    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
++    draft_hits = list(jsonschema.Draft7Validator(schema).iter_errors(report))
++    subset_hits = validator.check_against_schema(report, schema, "$domain-sensitivity")
++    assert validator.unsupported_keywords(schema) == []
++    return draft_hits, subset_hits
++
++
++def test_one_mutant_is_caught_only_after_a_valid_baseline(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    calls = []
++
++    def tracking_runner(argv, **kwargs):
++        calls.append(Path(argv[1]).stem)
++        return subprocess.run(argv, **kwargs)
++
++    report = run_one(manifest, tmp_path / "work", tracking_runner)
++    mutant = report["mutants"][0]
++    assert calls == ["tiny_checker", "apply_mutation", "tiny_checker"]
++    assert report["summary"]["baseline_failed"] == 0
++    assert mutant["observed"]["result"] == "caught"
++    assert mutant["observed"]["reason"] == "specific-defect-observed"
++    assert mutant["baseline"]["exit_code"] == 0
++    assert mutant["source_sha256"] != mutant["mutated_sha256"]
++    assert mutant["observed"]["defect"] == "bad-present"
++    assert not (tmp_path / "source-fixture" / "bad").exists()
++
++
++def test_false_accept_is_an_escaped_mutant_and_blocks_success(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, checker_mode="false-accept")
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert report["summary"]["escaped"] == 1
++    assert observed["result"] == "escaped"
++    assert observed["reason"] == "false-accept"
++    assert ds.report_exit_code(report) == 1
++
++
++def test_quiet_pending_is_not_caught_or_not_measured_success(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, checker_mode="quiet")
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert observed["checker_result"] == "pending"
++    assert observed["result"] == "escaped"
++    assert observed["reason"] == "pending-not-caught"
++    assert report["summary"]["escaped"] == 1
++
++
++def test_failure_with_the_wrong_specific_defect_does_not_count(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, checker_mode="wrong-defect")
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert observed["exit_code"] == 1
++    assert observed["checker_result"] == "fail"
++    assert observed["defect"] == "other-defect"
++    assert observed["result"] == "escaped"
++    assert observed["reason"] == "wrong-defect"
++
++
++def test_uncovered_gate_is_named_even_when_another_gate_is_caught(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, declared_gates=["d-example", "d-other"])
++    report = run_one(manifest, tmp_path / "work")
++    assert report["summary"]["uncovered_gates"] == ["d-other"]
++    assert report["summary"]["declared_gates"] == 2
++    assert report["gate_coverage"][0]["caught"] == 1
++    assert report["gate_coverage"][1]["declared_mutants"] == 0
++    assert ds.report_exit_code(report) == 1
++
++
++def test_invalid_baseline_is_an_instrument_failure_before_mutation(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, start_bad=True)
++    calls = []
++
++    def tracking_runner(argv, **kwargs):
++        calls.append(Path(argv[1]).stem)
++        return subprocess.run(argv, **kwargs)
++
++    report = run_one(manifest, tmp_path / "work", tracking_runner)
++    assert calls == ["tiny_checker"]
++    assert report["summary"]["instrument_failure"] == 1
++    assert report["summary"]["baseline_failed"] == 1
++    assert report["summary"]["executed"] == 0
++    assert report["mutants"][0]["observed"]["reason"] == "baseline-mismatch"
++    assert ds.report_exit_code(report) == 2
++
++
++def test_failed_mutation_is_not_a_caught_defect(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path, mutation_mode="fail")
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert report["summary"]["instrument_failure"] == 1
++    assert report["summary"]["executed"] == 0
++    assert observed["result"] == "instrument-failure"
++    assert observed["reason"] == "mutation-failed"
++    assert observed["exit_code"] is None
++
++
++def test_missing_checker_output_is_an_instrument_failure(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    broken_checker = list(manifest["mutants"][0]["checker_argv"])
++    broken_checker[-1] = "missing-output"
++    manifest["mutants"][0]["checker_argv"] = broken_checker
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert observed["result"] == "instrument-failure"
++    assert observed["reason"] == "checker-output-missing"
++    assert observed["checker_result"] is None
++    assert ds.report_exit_code(report) == 2
++
++
++def test_duplicate_mutant_ids_fail_before_any_execution(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    manifest["mutants"].append(copy.deepcopy(manifest["mutants"][0]))
++    calls = []
++
++    def forbidden_runner(argv, **kwargs):
++        calls.append(argv)
++        raise AssertionError("runner must not execute")
++
++    with pytest.raises(ds.SensitivityError, match="duplicate mutant id"):
++        run_one(manifest, tmp_path / "work", forbidden_runner)
++    assert calls == []
++    assert not (tmp_path / "work").exists()
++
++
++def test_malformed_checker_output_is_hashed_despite_instrument_failure(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    broken_checker = list(manifest["mutants"][0]["checker_argv"])
++    broken_checker[-1] = "invalid-output"
++    manifest["mutants"][0]["checker_argv"] = broken_checker
++    report = run_one(manifest, tmp_path / "work")
++    observed = report["mutants"][0]["observed"]
++    assert observed["reason"] == "checker-output-invalid"
++    assert len(observed["outputs"]) == 1
++    output = tmp_path / "work" / "inject-bad" / "fixture" / "result.json"
++    assert observed["outputs"][0]["sha256"] == content_identity.content_digest(output)
++
++
++def test_duplicate_output_paths_fail_before_any_execution(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    manifest["mutants"][0]["outputs"] = ["result.json", "./result.json"]
++    with pytest.raises(ds.SensitivityError, match="duplicate output path"):
++        run_one(manifest, tmp_path / "work")
++    assert not (tmp_path / "work").exists()
++
++
++def test_existing_mutant_work_path_is_refused_before_execution(tmp_path: Path) -> None:
++    manifest = make_manifest(tmp_path)
++    (tmp_path / "work" / "inject-bad").mkdir(parents=True)
++    with pytest.raises(ds.SensitivityError, match="refusing to reuse"):
++        run_one(manifest, tmp_path / "work")
++    assert not (tmp_path / "work" / "inject-bad" / "fixture").exists()
++
++
++def test_every_log_and_checker_output_has_its_canonical_hash(tmp_path: Path) -> None:
++    report = run_one(make_manifest(tmp_path), tmp_path / "work")
++    mutant = report["mutants"][0]
++    evidence = [mutant["baseline"]["log"], *mutant["baseline"]["outputs"],
++                mutant["mutation"]["log"], mutant["observed"]["log"],
++                *mutant["observed"]["outputs"]]
++    assert len(evidence) == 5
++    for row in evidence:
++        path = Path(row["path"])
++        assert path.is_file()
++        assert row["sha256"] == content_identity.content_digest(path)
++
++
++def test_schema_accepts_a_complete_closed_report(tmp_path: Path) -> None:
++    report = run_one(make_manifest(tmp_path), tmp_path / "work")
++    draft_hits, subset_hits = validation_hits(report)
++    assert draft_hits == []
++    assert subset_hits == []
++
++
++def test_schema_rejects_an_unknown_report_field(tmp_path: Path) -> None:
++    report = run_one(make_manifest(tmp_path), tmp_path / "work")
++    report["accepted"] = True
++    draft_hits, subset_hits = validation_hits(report)
++    assert draft_hits
++    assert subset_hits
++
++
++def test_schema_rejects_a_missing_expected_defect(tmp_path: Path) -> None:
++    report = run_one(make_manifest(tmp_path), tmp_path / "work")
++    del report["mutants"][0]["expected_defect"]
++    draft_hits, subset_hits = validation_hits(report)
++    assert draft_hits
++    assert subset_hits
++
++
++def test_schema_rejects_caught_status_without_a_mutation_hash(tmp_path: Path) -> None:
++    report = run_one(make_manifest(tmp_path), tmp_path / "work")
++    report["mutants"][0]["mutated_sha256"] = None
++    draft_hits, subset_hits = validation_hits(report)
++    assert draft_hits
++    assert subset_hits
++
++
++@pytest.mark.parametrize("checker_mode,mutation_mode,start_bad,expected_exit", [
++    ("normal", "normal", False, 0),
++    ("false-accept", "normal", False, 1),
++    ("normal", "normal", True, 2),
++])
++def test_cli_maps_caught_escape_and_instrument_failure_to_exit_codes(
++        tmp_path: Path, checker_mode: str, mutation_mode: str,
++        start_bad: bool, expected_exit: int) -> None:
++    manifest = make_manifest(tmp_path, checker_mode=checker_mode,
++                             mutation_mode=mutation_mode, start_bad=start_bad)
++    manifest_path = tmp_path / "manifest.json"
++    output_path = tmp_path / "report.json"
++    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
++    code = ds.main(["--manifest", str(manifest_path), "--work", str(tmp_path / "cli-work"),
++                    "--output", str(output_path)])
++    assert code == expected_exit
++    assert output_path.is_file()
++    assert json.loads(output_path.read_text(encoding="utf-8"))["contract_version"] == "1"
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-sensitivity.schema.json b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-sensitivity.schema.json
+new file mode 100644
+index 0000000..a883f42
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-sensitivity.schema.json
+@@ -0,0 +1,209 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "$id": "domain-sensitivity.schema.json",
++  "contract_version": "1",
++  "title": "Baseline-first live domain sensitivity report",
++  "description": "Closed evidence for each domain mutant, including the immediately preceding valid baseline, exact expected/observed defect, command logs, output hashes and per-gate coverage. Escapes, uncovered gates and instrument failures never count as caught.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["contract_version", "manifest_sha256", "declared_gates", "gate_coverage", "mutants", "summary"],
++  "properties": {
++    "contract_version": {"type": "string", "enum": ["1"]},
++    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
++    "declared_gates": {
++      "type": "array",
++      "items": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"}
++    },
++    "gate_coverage": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["gate", "declared_mutants", "caught", "escaped", "instrument_failure", "covered"],
++        "properties": {
++          "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
++          "declared_mutants": {"type": "integer", "minimum": 0},
++          "caught": {"type": "integer", "minimum": 0},
++          "escaped": {"type": "integer", "minimum": 0},
++          "instrument_failure": {"type": "integer", "minimum": 0},
++          "covered": {"type": "boolean"}
++        }
++      }
++    },
++    "mutants": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "id", "gate", "source_fixture", "source_sha256", "alteration",
++          "checker_argv", "expected_exit_code", "expected_result", "expected_defect",
++          "observed", "baseline", "mutation", "mutated_sha256"
++        ],
++        "properties": {
++          "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
++          "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
++          "source_fixture": {"type": "string", "pattern": "^/"},
++          "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
++          "alteration": {"type": "string", "pattern": ".+"},
++          "checker_argv": {"type": "array", "items": {"type": "string"}},
++          "expected_exit_code": {"type": "integer"},
++          "expected_result": {"type": "string", "pattern": ".+"},
++          "expected_defect": {"type": "string", "pattern": ".+"},
++          "mutated_sha256": {
++            "type": ["string", "null"],
++            "pattern": "^[0-9a-f]{64}$"
++          },
++          "baseline": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "argv", "expected_exit_code", "expected_result", "expected_defect",
++              "exit_code", "result", "defect", "log", "outputs"
++            ],
++            "properties": {
++              "argv": {"type": "array", "items": {"type": "string"}},
++              "expected_exit_code": {"type": "integer", "enum": [0]},
++              "expected_result": {"type": "string", "enum": ["pass"]},
++              "expected_defect": {"type": "string", "pattern": ".+"},
++              "exit_code": {"type": ["integer", "null"]},
++              "result": {"type": ["string", "null"]},
++              "defect": {"type": ["string", "null"]},
++              "log": {
++                "type": "object",
++                "additionalProperties": false,
++                "required": ["path", "sha256"],
++                "properties": {
++                  "path": {"type": "string", "pattern": "^/"},
++                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
++                }
++              },
++              "outputs": {
++                "type": "array",
++                "items": {
++                  "type": "object",
++                  "additionalProperties": false,
++                  "required": ["path", "sha256"],
++                  "properties": {
++                    "path": {"type": "string", "pattern": "^/"},
++                    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
++                  }
++                }
++              }
++            }
++          },
++          "mutation": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": ["argv", "exit_code", "log"],
++            "properties": {
++              "argv": {"type": "array", "items": {"type": "string"}},
++              "exit_code": {"type": ["integer", "null"]},
++              "log": {
++                "type": ["object", "null"],
++                "additionalProperties": false,
++                "required": ["path", "sha256"],
++                "properties": {
++                  "path": {"type": "string", "pattern": "^/"},
++                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
++                }
++              }
++            }
++          },
++          "observed": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "result", "reason", "exit_code", "checker_result", "defect",
++              "argv", "log", "outputs"
++            ],
++            "properties": {
++              "result": {"type": "string", "enum": ["caught", "escaped", "instrument-failure"]},
++              "reason": {"type": "string", "pattern": ".+"},
++              "exit_code": {"type": ["integer", "null"]},
++              "checker_result": {"type": ["string", "null"]},
++              "defect": {"type": ["string", "null"]},
++              "argv": {"type": "array", "items": {"type": "string"}},
++              "log": {
++                "type": ["object", "null"],
++                "additionalProperties": false,
++                "required": ["path", "sha256"],
++                "properties": {
++                  "path": {"type": "string", "pattern": "^/"},
++                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
++                }
++              },
++              "outputs": {
++                "type": "array",
++                "items": {
++                  "type": "object",
++                  "additionalProperties": false,
++                  "required": ["path", "sha256"],
++                  "properties": {
++                    "path": {"type": "string", "pattern": "^/"},
++                    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
++                  }
++                }
++              }
++            }
++          }
++        },
++        "oneOf": [
++          {
++            "type": "object",
++            "required": ["mutated_sha256", "baseline", "observed"],
++            "properties": {
++              "mutated_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
++              "baseline": {
++                "type": "object",
++                "required": ["exit_code"],
++                "properties": {"exit_code": {"type": "integer", "enum": [0]}}
++              },
++              "observed": {
++                "type": "object",
++                "required": ["result", "log"],
++                "properties": {
++                  "result": {"type": "string", "enum": ["caught"]},
++                  "log": {"type": "object"}
++                }
++              }
++            }
++          },
++          {
++            "type": "object",
++            "required": ["observed"],
++            "properties": {
++              "observed": {
++                "type": "object",
++                "required": ["result"],
++                "properties": {
++                  "result": {"type": "string", "enum": ["escaped", "instrument-failure"]}
++                }
++              }
++            }
++          }
++        ]
++      }
++    },
++    "summary": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": [
++        "declared_gates", "executed", "caught", "escaped", "instrument_failure",
++        "baseline_failed", "uncovered_gates"
++      ],
++      "properties": {
++        "declared_gates": {"type": "integer", "minimum": 1},
++        "executed": {"type": "integer", "minimum": 0},
++        "caught": {"type": "integer", "minimum": 0},
++        "escaped": {"type": "integer", "minimum": 0},
++        "instrument_failure": {"type": "integer", "minimum": 0},
++        "baseline_failed": {"type": "integer", "minimum": 0},
++        "uncovered_gates": {
++          "type": "array",
++          "items": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"}
++        }
++      }
++    }
++  }
++}
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-manifest.json b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-manifest.json
+new file mode 100644
+index 0000000..10ae1c2
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-manifest.json
+@@ -0,0 +1,89 @@
++{
++  "contract_version": "1",
++  "declared_gates": [
++    "d-sensitivity-smoke-a",
++    "d-sensitivity-smoke-b"
++  ],
++  "mutants": [
++    {
++      "id": "smoke-a-bad-present",
++      "gate": "d-sensitivity-smoke-a",
++      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
++      "alteration": "create the bad marker in the copied fixture",
++      "baseline_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "{work}"
++      ],
++      "mutation_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
++        "{work}"
++      ],
++      "checker_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "{work}"
++      ],
++      "baseline_expected": {
++        "exit_code": 0,
++        "result": "pass",
++        "defect": "none"
++      },
++      "expected": {
++        "exit_code": 1,
++        "result": "fail",
++        "defect": "bad-present"
++      },
++      "outputs": [
++        "result.json"
++      ]
++    },
++    {
++      "id": "smoke-b-bad-present",
++      "gate": "d-sensitivity-smoke-b",
++      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
++      "alteration": "create the bad marker in the copied fixture",
++      "baseline_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "{work}"
++      ],
++      "mutation_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
++        "{work}"
++      ],
++      "checker_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "{work}"
++      ],
++      "baseline_expected": {
++        "exit_code": 0,
++        "result": "pass",
++        "defect": "none"
++      },
++      "expected": {
++        "exit_code": 1,
++        "result": "fail",
++        "defect": "bad-present"
++      },
++      "outputs": [
++        "result.json"
++      ]
++    }
++  ]
++}
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source/control.txt b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source/control.txt
+new file mode 100644
+index 0000000..68825b2
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source/control.txt
+@@ -0,0 +1 @@
++valid immutable control
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-domain-sensitivity.json b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-domain-sensitivity.json
+new file mode 100644
+index 0000000..c22624d
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-domain-sensitivity.json
+@@ -0,0 +1,199 @@
++{
++  "contract_version": "1",
++  "declared_gates": [
++    "d-sensitivity-smoke-a",
++    "d-sensitivity-smoke-b"
++  ],
++  "gate_coverage": [
++    {
++      "caught": 1,
++      "covered": true,
++      "declared_mutants": 1,
++      "escaped": 0,
++      "gate": "d-sensitivity-smoke-a",
++      "instrument_failure": 0
++    },
++    {
++      "caught": 1,
++      "covered": true,
++      "declared_mutants": 1,
++      "escaped": 0,
++      "gate": "d-sensitivity-smoke-b",
++      "instrument_failure": 0
++    }
++  ],
++  "manifest_sha256": "0c88542b41e175c2d71c285f27688f9ed110ce918963cf3655b9ededdb6e3cea",
++  "mutants": [
++    {
++      "alteration": "create the bad marker in the copied fixture",
++      "baseline": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
++        ],
++        "defect": "none",
++        "exit_code": 0,
++        "expected_defect": "none",
++        "expected_exit_code": 0,
++        "expected_result": "pass",
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/baseline/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        },
++        "outputs": [
++          {
++            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/baseline/outputs/00-result.json",
++            "sha256": "898e84c8ce90bbab6f6cdc57b9241179b6a0ce53471ddfe2037a7b002236e6e2"
++          }
++        ],
++        "result": "pass"
++      },
++      "checker_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
++      ],
++      "expected_defect": "bad-present",
++      "expected_exit_code": 1,
++      "expected_result": "fail",
++      "gate": "d-sensitivity-smoke-a",
++      "id": "smoke-a-bad-present",
++      "mutated_sha256": "fd96f7576691b6e817c9f8cf9d81f62c78a572d0d3111f88a74677594c34d29f",
++      "mutation": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
++        ],
++        "exit_code": 0,
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/mutation/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        }
++      },
++      "observed": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
++        ],
++        "checker_result": "fail",
++        "defect": "bad-present",
++        "exit_code": 1,
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/checker/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        },
++        "outputs": [
++          {
++            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture/result.json",
++            "sha256": "de9e6aa5b6425c8ac05efd4ddf55fc9b10c02901f2d7ab2bd1ac0b5575066262"
++          }
++        ],
++        "reason": "specific-defect-observed",
++        "result": "caught"
++      },
++      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
++      "source_sha256": "a83cdf47b6cca51a1f59f689d1dbdc80a93230102e75760c702564d2af1e66a0"
++    },
++    {
++      "alteration": "create the bad marker in the copied fixture",
++      "baseline": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
++        ],
++        "defect": "none",
++        "exit_code": 0,
++        "expected_defect": "none",
++        "expected_exit_code": 0,
++        "expected_result": "pass",
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/baseline/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        },
++        "outputs": [
++          {
++            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/baseline/outputs/00-result.json",
++            "sha256": "898e84c8ce90bbab6f6cdc57b9241179b6a0ce53471ddfe2037a7b002236e6e2"
++          }
++        ],
++        "result": "pass"
++      },
++      "checker_argv": [
++        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++        "-B",
++        "-c",
++        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
++      ],
++      "expected_defect": "bad-present",
++      "expected_exit_code": 1,
++      "expected_result": "fail",
++      "gate": "d-sensitivity-smoke-b",
++      "id": "smoke-b-bad-present",
++      "mutated_sha256": "fd96f7576691b6e817c9f8cf9d81f62c78a572d0d3111f88a74677594c34d29f",
++      "mutation": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
++        ],
++        "exit_code": 0,
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/mutation/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        }
++      },
++      "observed": {
++        "argv": [
++          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
++          "-B",
++          "-c",
++          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
++          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
++        ],
++        "checker_result": "fail",
++        "defect": "bad-present",
++        "exit_code": 1,
++        "log": {
++          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/checker/command.log",
++          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        },
++        "outputs": [
++          {
++            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture/result.json",
++            "sha256": "de9e6aa5b6425c8ac05efd4ddf55fc9b10c02901f2d7ab2bd1ac0b5575066262"
++          }
++        ],
++        "reason": "specific-defect-observed",
++        "result": "caught"
++      },
++      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
++      "source_sha256": "a83cdf47b6cca51a1f59f689d1dbdc80a93230102e75760c702564d2af1e66a0"
++    }
++  ],
++  "summary": {
++    "baseline_failed": 0,
++    "caught": 2,
++    "declared_gates": 2,
++    "escaped": 0,
++    "executed": 2,
++    "instrument_failure": 0,
++    "uncovered_gates": []
++  }
++}

@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph layer_1["layer 1"]
+    pyitp["pyitp (pyitp)"]
+  end
+  subgraph layer_2["layer 2"]
+    external:itp-bindings["external:itp-bindings (itp-bindings)"]
+    external:numpy["external:numpy (numpy)"]
+  end
+  pyitp -->|pyitp->external:itp-bindings:import| external:itp-bindings
+  pyitp -->|pyitp->external:numpy:import| external:numpy

@@ -1,0 +1,15 @@
+old_policy_divergences=8/370
+old_policy_divergence_paths=LibEngine:Fontes/mod_Paralelismo_c.f90,ent_itp:Comum/Makefile,ent_itp:Comum/tgmake_usr_fs_set_ambiente.sh,ent_itp:Comum/tgmake_usr_gera.sh,ent_itp:Websintesi/Fontes/Makefile,itp-external:libuitp_indexer/uitp_indexer.c,sai_itp:Comum/Makefile,sai_itp:Comum/tgmake_usr_gera.sh
+canonical_validator_agreements=370/370
+non_utf8_total=8
+stored_source_digest_mismatches=0
+unexpected_changed_snapshot_identities=0
+head_git_show_sources=360; recorded_working_sources=10
+structured_result_copy_identical=true
+frozen_baseline=118; cell=78; map=40; unchanged=true
+old_skill_files=44; unchanged=true
+enforcer_total_violations=0
+suites=6 passed; evaluation=18 passed; core=256 passed; venv=6 passed
+checks_exit_code=0
+
+exit_code=0

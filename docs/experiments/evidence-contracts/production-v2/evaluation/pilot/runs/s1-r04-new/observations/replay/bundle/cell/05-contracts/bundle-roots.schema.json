@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "bundle-roots.schema.json",
+  "contract_version": "1",
+  "title": "Audit bundle logical roots",
+  "description": "Closed relative paths for self-contained replay; original checkout and auxiliary absolute roots are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "roots", "auxiliary"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "roots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "mapping", "tree", "sources", "auxiliary", "bin"],
+      "properties": {
+        "cell": {"$ref": "#/definitions/relativeRoot"},
+        "mapping": {"$ref": "#/definitions/relativeRoot"},
+        "tree": {"$ref": "#/definitions/relativeRoot"},
+        "sources": {"$ref": "#/definitions/relativeRoot"},
+        "auxiliary": {"$ref": "#/definitions/relativeRoot"},
+        "bin": {"$ref": "#/definitions/relativeRoot"}
+      }
+    },
+    "auxiliary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python_path", "git_path", "path_resolver", "working_allowlist"],
+      "properties": {
+        "python_path": {"type": "array", "items": {"$ref": "#/definitions/relativeRoot"}},
+        "git_path": {"$ref": "#/definitions/relativeRoot"},
+        "path_resolver": {"$ref": "#/definitions/relativeRoot"},
+        "working_allowlist": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^evidence:[a-z0-9][a-z0-9_.:-]*[a-z0-9_.-]$"},
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "definitions": {
+    "relativeRoot": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"
+    }
+  }
+}

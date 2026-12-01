@@ -1,0 +1,59 @@
+baseline_head=48ed322becd8edc8cb2f3e4a99c6b764c56a55bd
+Python 3.9.18
+pytest 8.4.1
+basetemp_root=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T14-red-py39.YItZmq
+zero-exclusions-open-control: old_result=pass accounted=1 expected_fixed_result=pass
+real-exclusion-open-decision: old_result=pass accounted=1 expected_fixed_result=fail
+real-exclusion-decided-without-covers: old_result=pass accounted=1 expected_fixed_result=fail
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test_owner_coverage.py ____________________
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_owner_coverage.py:11: in <module>
+    import owner_coverage as coverage
+E   ModuleNotFoundError: No module named 'owner_coverage'
+=========================== short test summary info ============================
+ERROR test_owner_coverage.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s
+new_tests_red_exit=2
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_real_map_does_not_account_coverage_while_inventory_status_is_stale ____
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T14-red-py39.YItZmq/red-existing/test_real_map_does_not_account0')
+
+    def test_real_map_does_not_account_coverage_while_inventory_status_is_stale(tmp_path: Path) -> None:
+        """Coverage requires a valid mapped status, not merely a map-looking file."""
+        report = check_mapping.MappingReport()
+        maps = {"itp": {"root_commit": ROOT_COMMIT}}
+    
+>       check_mapping.measure_coverage(report, inventory_fixture(), maps, tmp_path, {"itp"}, {})
+E       TypeError: measure_coverage() takes 4 positional arguments but 6 were given
+
+test_check_mapping.py:218: TypeError
+________________ test_mapped_inventory_covers_real_eligible_map ________________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T14-red-py39.YItZmq/red-existing/test_mapped_inventory_covers_r0')
+
+    def test_mapped_inventory_covers_real_eligible_map(tmp_path: Path) -> None:
+        """A real map with matching identity/status is fully accounted."""
+        report = check_mapping.MappingReport()
+        inventory = inventory_fixture()
+        inventory["projects"][0]["coverage_status"] = "mapped"
+    
+>       check_mapping.measure_coverage(
+            report, inventory, {"itp": {"root_commit": ROOT_COMMIT}}, tmp_path, {"itp"}, {},
+        )
+E       TypeError: measure_coverage() takes 4 positional arguments but 6 were given
+
+test_check_mapping.py:232: TypeError
+=========================== short test summary info ============================
+FAILED test_check_mapping.py::test_real_map_does_not_account_coverage_while_inventory_status_is_stale
+FAILED test_check_mapping.py::test_mapped_inventory_covers_real_eligible_map
+2 failed in 0.14s
+updated_existing_tests_red_exit=1

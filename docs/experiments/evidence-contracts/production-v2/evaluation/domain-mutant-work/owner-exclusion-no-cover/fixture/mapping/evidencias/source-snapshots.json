@@ -1,0 +1,37 @@
+{
+  "contract_version": "2",
+  "sources": [
+    {
+      "checkout": "pyitp",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "3e0790df24c5400a22c94fd8affc2be2527db785cf07e7d8c844974e54bda09e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "pyitp.py",
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "1b97311fa380f932057a7e59ce525f1c63d5f73f7387b0a2392376f24a3a537c",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Include/api.h",
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    }
+  ]
+}

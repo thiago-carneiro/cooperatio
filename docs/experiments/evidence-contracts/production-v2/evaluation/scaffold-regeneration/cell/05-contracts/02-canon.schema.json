@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "02-canon.schema.json",
+  "contract_version": "1",
+  "title": "Canon contract",
+  "description": "The canon of a target. The sections the validator consumes are lists of strings; the target's own sections (numbers, variants, names, rules) are free.",
+  "type": "object",
+  "required": [
+    "version",
+    "terms to avoid",
+    "instantiation table rows",
+    "mandatory sections",
+    "role card fields",
+    "origin labels",
+    "method components",
+    "prior-statement triggers",
+    "recorded facts",
+    "efficacy triggers",
+    "documents outside the artifact list"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "The canon schema version this cell's canon declares; the validator refuses a different one."
+    },
+    "terms to avoid": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "instantiation table rows": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mandatory sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "role card fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "origin labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "method components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prior-statement triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recorded facts": {
+      "type": "array",
+      "description": "The numbers this cell states about registered priors, each with the sections of the prior's method document where it lives.",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "context",
+          "section"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "the number as written, e.g. '18'"
+          },
+          "context": {
+            "type": "string",
+            "description": "what it counts, with the mark, e.g. 'doors on the prototype [prior:000-example]'"
+          },
+          "section": {
+            "type": "string",
+            "description": "section label(s) of the prior's method document, e.g. '1.1'"
+          }
+        }
+      }
+    },
+    "efficacy triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "documents outside the artifact list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

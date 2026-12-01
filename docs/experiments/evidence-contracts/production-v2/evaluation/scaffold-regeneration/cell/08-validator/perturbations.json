@@ -1,0 +1,23 @@
+[
+  {
+    "name": "avoid-word inserted",
+    "document": "00-brief.md",
+    "old": "## Non-negotiables",
+    "new": "## Non-negotiables of the pipeline",
+    "gate": "p-terms"
+  },
+  {
+    "name": "absolute path inserted",
+    "document": "00-brief.md",
+    "old": "## Owner decisions",
+    "new": "## Owner decisions (see /etc/brief.txt)",
+    "gate": "p-anonymity"
+  },
+  {
+    "name": "card field deleted",
+    "document": "04-roles/evidence-verifier.md",
+    "old": "**Decides:**",
+    "new": "**Also:**",
+    "gate": "p-card"
+  }
+]

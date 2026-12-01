@@ -1,0 +1,13 @@
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/capture_baseline.py exit=1 bytes_before=493 bytes_after=15510
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_capture_baseline.py exit=1 bytes_before=15510 bytes_after=18316
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json exit=1 bytes_before=18316 bytes_after=27150
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-manifest.json exit=1 bytes_before=27150 bytes_after=30224
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/preflight.json exit=1 bytes_before=30224 bytes_after=3696342
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-controls.json exit=1 bytes_before=3696342 bytes_after=3701502
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/80-validator/validator.py exit=1 bytes_before=3701502 bytes_after=3961204
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/80-validator/test_validator.py exit=1 bytes_before=3961204 bytes_after=4159681
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/skills/cooperatio-teamwork/scripts/scaffold.py exit=1 bytes_before=4159681 bytes_after=4180335
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/skills/cooperatio-teamwork/scripts/test_scaffold.py exit=1 bytes_before=4180335 bytes_after=4201375
+file=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/05-contracts/domain-result.schema.json exit=1 bytes_before=4201375 bytes_after=4203680
+NO_INDEX_FILES=11 all_exit=1 all_nonempty=true
+evidence_checkout=/tgdesenv/src/proj0/u4w7/src/itp/docs

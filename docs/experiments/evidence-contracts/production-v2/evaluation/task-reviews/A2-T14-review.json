@@ -1,0 +1,105 @@
+{
+  "task": "A2-T14",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T14-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T14-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T14.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/owner_coverage.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "zero_exclusions_open_decision_passes": {
+        "result": "pass",
+        "evidence": "after.log line 1: zero-exclusions-open → result='pass', invalid_owner_exclusions=0, accounted_identities=1. No exclusion targets, production-exclusions decision open → valid pass."
+      },
+      "real_excluded_open_decision_fails": {
+        "result": "pass",
+        "evidence": "after.log line 2: real-exclusion-open → result='fail', invalid_owner_exclusions=1, accounted_identities=0, unexplained_eligible=1. Target excluded by owner with decision open → explicit fail, not pending or pass. before.log confirms old behavior was pass (wrong)."
+      },
+      "real_excluded_decided_without_covers_fails": {
+        "result": "pass",
+        "evidence": "after.log line 3: real-exclusion-decided-no-covers → result='fail', invalid_owner_exclusions=1, accounted_identities=0. Decision 'decided' but no 'covers' field containing library_id → explicit fail."
+      },
+      "correct_exact_cover_passes": {
+        "result": "pass",
+        "evidence": "after.log line 4: real-exclusion-exact-cover → result='pass', invalid_owner_exclusions=0, valid_owner_excluded_total=1, accounted_identities=1. Decision decided with exact library_id in covers → valid exclusion."
+      },
+      "map_without_completion_fails_incomplete": {
+        "result": "pass",
+        "evidence": "after.log line 5: map-without-completion → result='fail', incomplete_packages=1, accounted_identities=0. Map present but no mapper completion (handoff) → incomplete, fails coverage."
+      },
+      "map_with_completion_and_correct_root_passes": {
+        "result": "pass",
+        "evidence": "after.log line 6: map-with-completion → result='pass', incomplete_packages=0, accounted_identities=1. Map + completion with matching root_commit → accounted."
+      },
+      "map_with_wrong_root_fails": {
+        "result": "pass",
+        "evidence": "after.log line 7: map-wrong-root → result='fail', incomplete_packages=1. Completion present but root_commit diverges from map → incomplete, not accounted."
+      },
+      "pending_not_fake_zero": {
+        "result": "pass",
+        "evidence": "after.log line 8: pending-not-fake-zero → result='fail', accounted_identities=0, unexplainable_eligible=1, pending_ids=['lib']. Pending target not counted as accounted (not 0-for-zero)."
+      },
+      "old_behavior_was_wrong_before_fix": {
+        "result": "pass",
+        "evidence": "before.log lines 5-7: zero-exclusions-open old_result=pass (correct — keeps passing), real-exclusion-open-decision old_result=pass (WRONG — old code passed invalid exclusions), real-exclusion-decided-without-covers old_result=pass (WRONG — old code passed decided-without-covers). RED confirms the fix is needed."
+      },
+      "format_version_2_structured": {
+        "result": "pass",
+        "evidence": "All 8 after.log results show format_version='2' with measurements dict containing accounted_identities, eligible_identities, incomplete_packages, invalid_owner_exclusions, unexplained_eligible — all finite integers with lte 0 comparisons."
+      },
+      "all_suites_green_frozen_intact": {
+        "result": "pass",
+        "evidence": "focused: 44 passed. current: 438 passed. cell: 207 passed. legacy: 293 passed 1 deselected. scaffold: green. corpus: 370/370, 0 divergences. frozen: baseline 118, old-skill 44. enforcer: 4 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "old_behavior": "real-exclusion-open and real-exclusion-decided-without-covers both incorrectly passed in old code",
+    "new_behavior_8_scenarios": [
+      "zero-exclusions-open → pass",
+      "real-exclusion-open → fail (invalid_owner_exclusions=1)",
+      "real-exclusion-decided-no-covers → fail (invalid_owner_exclusions=1)",
+      "real-exclusion-exact-cover → pass (valid_owner_excluded=1)",
+      "map-without-completion → fail (incomplete_packages=1)",
+      "map-with-completion → pass (accounted=1)",
+      "map-wrong-root → fail (incomplete_packages=1)",
+      "pending → fail (unexplained=1, accounted=0, pending not zero)"
+    ],
+    "pytest": {
+      "before": "3-level RED: (1) old behavior pass-on-invalid, (2) ModuleNotFoundError owner_coverage, (3) TypeError measure_coverage API change",
+      "after": "44 focused passed, 8 behavior assertions confirmed"
+    },
+    "suites": "current 438, cell 207, legacy 293, scaffold green",
+    "enforcer": "4 files, 0 violations",
+    "frozen": "baseline 118 unchanged, old-skill 44 unchanged"
+  }
+}

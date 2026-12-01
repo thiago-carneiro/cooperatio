@@ -1,0 +1,29 @@
+{
+  "A3_T23_or_A4_started": false,
+  "artifact_manifest_hashes_verified": 2449,
+  "frozen_drift": 0,
+  "manual_flags": {
+    "false-citation-match": 5,
+    "scope-misclassification": 10
+  },
+  "observation_processes": 140,
+  "old_skill_verified": "44/44",
+  "outcome_verified": "NO-GO",
+  "programmatic_totals": {
+    "checker_flagged": 30,
+    "false_negative": 30,
+    "false_positive": 0,
+    "fixtures": 140
+  },
+  "residual_processes": 0,
+  "run_artifact_hashes_verified": 2130,
+  "run_failures": 5,
+  "run_passes": 15,
+  "runs_valid": 20,
+  "verdict_failure_codes": {
+    "citation-regression": 5,
+    "coverage-regression": 5,
+    "manual-structural-flag": 15
+  },
+  "verification_status": "pass"
+}

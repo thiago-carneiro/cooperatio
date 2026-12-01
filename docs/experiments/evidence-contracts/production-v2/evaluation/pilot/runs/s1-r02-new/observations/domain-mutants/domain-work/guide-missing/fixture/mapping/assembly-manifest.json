@@ -1,0 +1,7 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+  "topological_order": [],
+  "entries": []
+}

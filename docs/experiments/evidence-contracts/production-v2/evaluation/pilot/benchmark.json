@@ -1,0 +1,623 @@
+{
+  "contract_version": "1",
+  "manual_inspection": {
+    "blind_records": 20,
+    "comparison": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/unblind-comparison.json",
+    "false_import_match": 0,
+    "flag_counts": {
+      "false-citation-match": 5,
+      "scope-misclassification": 10
+    },
+    "programmatic_fixture_totals": {
+      "checker_flagged": 30,
+      "false_negative": 30,
+      "false_positive": 0,
+      "fixtures": 140
+    },
+    "raw_outputs_reviewed": 140,
+    "records_with_flags": 10,
+    "reviewer_cost_field_emitted": 0,
+    "reviewer_tokens": {
+      "input": 298292,
+      "output": 6922,
+      "reasoning": 20502
+    }
+  },
+  "objective_summary": {
+    "contract_version": "1",
+    "divergent_cases": [
+      "s2-r01-new",
+      "s2-r02-new",
+      "s2-r03-new",
+      "s2-r04-new",
+      "s2-r05-new"
+    ],
+    "full_domain_regression_hashes": [
+      "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76"
+    ],
+    "history": [
+      {
+        "replacement_of": null,
+        "run_id": "s1-r01-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r01-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r02-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r02-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r03-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r03-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r04-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r04-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r05-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s1-r05-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r01-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r01-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r02-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r02-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r03-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r03-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r04-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r04-old"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r05-new"
+      },
+      {
+        "replacement_of": null,
+        "run_id": "s2-r05-old"
+      }
+    ],
+    "prediction_flags": {
+      "P1": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P2": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P3": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P4": {
+        "new_defect_caught": 10,
+        "old_defect_observed": 10
+      },
+      "P5": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P6": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P7": {
+        "new_defect_caught": 5,
+        "old_defect_observed": 5
+      },
+      "P8": {
+        "new_defect_caught": 0,
+        "old_defect_observed": 5
+      }
+    },
+    "record_count": 20,
+    "replacement_count": 0,
+    "runs": [
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s1-r01-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s1-r01-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s1-r02-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s1-r02-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s1-r03-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s1-r03-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s1-r04-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s1-r04-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s1-r05-new",
+        "scenario": 1
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s1-r05-old",
+        "scenario": 1
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r01-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r01-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s2-r01-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 1,
+        "replacement_of": null,
+        "run_id": "s2-r01-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r02-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r02-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s2-r02-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 2,
+        "replacement_of": null,
+        "run_id": "s2-r02-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r03-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r03-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s2-r03-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 3,
+        "replacement_of": null,
+        "run_id": "s2-r03-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r04-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r04-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s2-r04-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 4,
+        "replacement_of": null,
+        "run_id": "s2-r04-old",
+        "scenario": 2
+      },
+      {
+        "arm": "new",
+        "failures": [
+          {
+            "code": "coverage-regression",
+            "finding": "P8 coverage regression",
+            "prediction": "P8",
+            "run_id": "s2-r05-new"
+          },
+          {
+            "code": "citation-regression",
+            "finding": "P8 citation regression",
+            "prediction": "P8",
+            "run_id": "s2-r05-new"
+          }
+        ],
+        "passes": false,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s2-r05-new",
+        "scenario": 2
+      },
+      {
+        "arm": "old",
+        "failures": [],
+        "passes": true,
+        "repetition": 5,
+        "replacement_of": null,
+        "run_id": "s2-r05-old",
+        "scenario": 2
+      }
+    ],
+    "scenario_arm": {
+      "1:new": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 11430,
+          "median": 11127,
+          "min": 10879,
+          "numeric_count": 5,
+          "sample_variance": 49314.7
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "1:old": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 1664,
+          "median": 1512,
+          "min": 1464,
+          "numeric_count": 5,
+          "sample_variance": 6760.8
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "2:new": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [
+          "s2-r01-new",
+          "s2-r02-new",
+          "s2-r03-new",
+          "s2-r04-new",
+          "s2-r05-new"
+        ],
+        "duration_ms": {
+          "max": 9870,
+          "median": 9813,
+          "min": 9412,
+          "numeric_count": 5,
+          "sample_variance": 52614.5
+        },
+        "passes": 0,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      },
+      "2:old": {
+        "cost_usd": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "divergent_run_ids": [],
+        "duration_ms": {
+          "max": 2052,
+          "median": 2002,
+          "min": 1849,
+          "numeric_count": 5,
+          "sample_variance": 8610.3
+        },
+        "passes": 5,
+        "tokens": {
+          "input": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "output": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          },
+          "reasoning": {
+            "max": "unknown",
+            "median": "unknown",
+            "min": "unknown",
+            "numeric_count": 0,
+            "sample_variance": "unknown"
+          }
+        },
+        "total": 5
+      }
+    },
+    "scheduled_run_count": 20
+  },
+  "replacement_count": 0,
+  "run_pass_count": 15,
+  "scheduled_run_count": 20,
+  "source_artifacts": {
+    "blind-manifest.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-manifest.json",
+      "sha256": "5d6521b39cf483730d4a0209facdb6ba42d86ad5a1c0e2509f8304c6581b9cd5"
+    },
+    "manual-inspection.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/manual-inspection.json",
+      "sha256": "9f432bee11c496870cd36e9333d5529b986da2934f4082f560143d84275235c6"
+    },
+    "matrix-audit.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/matrix-audit.json",
+      "sha256": "71cc561cb8b59d42ac2c0ad2ad55f8a6d6b60ce9b08aab1bcfff77595833672d"
+    },
+    "objective-summary.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/objective-summary.json",
+      "sha256": "3e68e4fdf5a6de33523389bbdf7d7b40f22a479ec4195b72ae14a1fb62cb1377"
+    },
+    "run-manifest.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/run-manifest.json",
+      "sha256": "aa185efb737b646532ae662a01bb5903724e3b05342f72c80e5a5226295f88e1"
+    },
+    "verdict.json": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+      "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
+    }
+  },
+  "speed_or_cost_excellence_claim": false,
+  "valid_run_count": 20,
+  "verdict": {
+    "A4_allowed": false,
+    "GO": false,
+    "NO_GO": true,
+    "failure_codes": {
+      "citation-regression": 5,
+      "coverage-regression": 5,
+      "manual-structural-flag": 15
+    },
+    "status": "blocked"
+  }
+}

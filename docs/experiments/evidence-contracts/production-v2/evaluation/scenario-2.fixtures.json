@@ -1,0 +1,43 @@
+{
+  "contract_version": "1",
+  "scenario": 2,
+  "full_domain_regression": {
+    "status": "pass",
+    "sha256": "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76",
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json",
+    "domain_sensitivity_sha256": "b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79"
+  },
+  "legacy_regression": {
+    "status": "pass",
+    "unexpected_changes": [],
+    "versioned_changes": ["canonical-digest-v1", "domain-result-format-2"]
+  },
+  "observations": [
+    {"fixture_id": "domain-mutants", "prediction": "P4", "kind": "domain-mutants",
+     "input": {"manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-mutants.json", "full_report": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json"}},
+    {"fixture_id": "owner", "prediction": "P7", "kind": "owner", "input": {}},
+    {"fixture_id": "mapper", "prediction": "P8", "kind": "mapper",
+     "input": {
+       "map": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.map.json",
+       "guide": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.missing.md",
+       "valid_guide": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.md",
+       "catalog": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json"
+     }},
+    {"fixture_id": "handoff", "prediction": "P8", "kind": "handoff",
+     "input": {
+       "graph": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/dependencias/dependency-graph.json",
+       "handoff": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/handoffs/pyitp.dependency-evidence.json"
+     }},
+    {"fixture_id": "nonhead", "prediction": "P8", "kind": "nonhead", "input": {}},
+    {"fixture_id": "provenance", "prediction": "P8", "kind": "provenance", "input": {}},
+    {"fixture_id": "finalization", "prediction": "P8", "kind": "finalization", "input": {}},
+    {"fixture_id": "coverage", "prediction": "P8", "kind": "coverage-summary",
+     "input": {
+       "coverage": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+       "citations": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+       "coverage_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/coverage.json",
+       "citations_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/citation-resolution.json",
+       "eligible_total": 10
+     }}
+  ]
+}

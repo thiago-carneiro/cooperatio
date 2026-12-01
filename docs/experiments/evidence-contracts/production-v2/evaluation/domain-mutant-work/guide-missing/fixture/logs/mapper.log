@@ -1,0 +1,11 @@
+{
+  "library_id": "tupi",
+  "status": "failed",
+  "errors": [
+    "missing:library-map-guides:tupi.md",
+    "evidence ids diverge: map-only ids=[]; guide-only ids=[]; catalog-only ids=[]"
+  ],
+  "missing": [
+    "library-map-guides"
+  ]
+}

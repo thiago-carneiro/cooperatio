@@ -1,0 +1,6 @@
+flowchart LR
+  external:itp-bindings["external:itp-bindings (itp-bindings)"]
+  external:numpy["external:numpy (numpy)"]
+  pyitp["pyitp (pyitp)"]
+  pyitp -->|pyitp->external:itp-bindings:import| external:itp-bindings
+  pyitp -->|pyitp->external:numpy:import| external:numpy

@@ -1,0 +1,12 @@
+hash_records_cmp_exit=0
+feature/evidence-contracts
+6353e5d3d27862dd8a1f297e849f5d7b836fcb94
+/tgdesenv/src/proj0/u4w7/src/itp/docs
+48ed322becd8edc8cb2f3e4a99c6b764c56a55bd
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/preflight.json
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-controls.json
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T02-before.log
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T02-after.log
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A0-T02.diff
+artifact_nonempty=/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/sdd/task-A0-T02-report.md
+old_suite_process_ps_exit=1 (1 means process finished)

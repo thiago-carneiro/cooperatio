@@ -1,0 +1,8 @@
+external_globs=10+10 stable POSIX files
+absent_literal=0 absent_glob=0 proposed_existing_pending=0 proposed_flag_preserved=true
+outside_parent=reject recursive=reject symlink_escape=reject
+suites=focused 17; core39 312; scaffold39 42; evaluation39 18; self-test 185
+enforcer_files=3 violations=0
+frozen_baseline=118 unchanged=true; old_skill_files=44 unchanged=true
+A1-T08_started=false
+checks_exit_code=0

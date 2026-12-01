@@ -1,0 +1,234 @@
+{
+  "divergent_cases": [
+    "s2-r01-new",
+    "s2-r02-new",
+    "s2-r03-new",
+    "s2-r04-new",
+    "s2-r05-new"
+  ],
+  "full_domain_regression_hashes": [
+    "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76"
+  ],
+  "prediction_flags": {
+    "P1": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P2": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P3": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P4": {
+      "new_defect_caught": 10,
+      "old_defect_observed": 10
+    },
+    "P5": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P6": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P7": {
+      "new_defect_caught": 5,
+      "old_defect_observed": 5
+    },
+    "P8": {
+      "new_defect_caught": 0,
+      "old_defect_observed": 5
+    }
+  },
+  "record_count": 20,
+  "replacement_count": 0,
+  "scenario_arm": {
+    "1:new": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 11430,
+        "median": 11127,
+        "min": 10879,
+        "numeric_count": 5,
+        "sample_variance": 49314.7
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "1:old": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 1664,
+        "median": 1512,
+        "min": 1464,
+        "numeric_count": 5,
+        "sample_variance": 6760.8
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "2:new": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [
+        "s2-r01-new",
+        "s2-r02-new",
+        "s2-r03-new",
+        "s2-r04-new",
+        "s2-r05-new"
+      ],
+      "duration_ms": {
+        "max": 9870,
+        "median": 9813,
+        "min": 9412,
+        "numeric_count": 5,
+        "sample_variance": 52614.5
+      },
+      "passes": 0,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    },
+    "2:old": {
+      "cost_usd": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown",
+        "numeric_count": 0,
+        "sample_variance": "unknown"
+      },
+      "divergent_run_ids": [],
+      "duration_ms": {
+        "max": 2052,
+        "median": 2002,
+        "min": 1849,
+        "numeric_count": 5,
+        "sample_variance": 8610.3
+      },
+      "passes": 5,
+      "tokens": {
+        "input": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "output": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        },
+        "reasoning": {
+          "max": "unknown",
+          "median": "unknown",
+          "min": "unknown",
+          "numeric_count": 0,
+          "sample_variance": "unknown"
+        }
+      },
+      "total": 5
+    }
+  }
+}
+{"arm": "new", "failures": [{"code": "coverage-regression", "finding": "P8 coverage regression", "prediction": "P8", "run_id": "s2-r01-new"}, {"code": "citation-regression", "finding": "P8 citation regression", "prediction": "P8", "run_id": "s2-r01-new"}], "passes": false, "repetition": 1, "replacement_of": null, "run_id": "s2-r01-new", "scenario": 2}
+{"arm": "new", "failures": [{"code": "coverage-regression", "finding": "P8 coverage regression", "prediction": "P8", "run_id": "s2-r02-new"}, {"code": "citation-regression", "finding": "P8 citation regression", "prediction": "P8", "run_id": "s2-r02-new"}], "passes": false, "repetition": 2, "replacement_of": null, "run_id": "s2-r02-new", "scenario": 2}
+{"arm": "new", "failures": [{"code": "coverage-regression", "finding": "P8 coverage regression", "prediction": "P8", "run_id": "s2-r03-new"}, {"code": "citation-regression", "finding": "P8 citation regression", "prediction": "P8", "run_id": "s2-r03-new"}], "passes": false, "repetition": 3, "replacement_of": null, "run_id": "s2-r03-new", "scenario": 2}
+{"arm": "new", "failures": [{"code": "coverage-regression", "finding": "P8 coverage regression", "prediction": "P8", "run_id": "s2-r04-new"}, {"code": "citation-regression", "finding": "P8 citation regression", "prediction": "P8", "run_id": "s2-r04-new"}], "passes": false, "repetition": 4, "replacement_of": null, "run_id": "s2-r04-new", "scenario": 2}
+{"arm": "new", "failures": [{"code": "coverage-regression", "finding": "P8 coverage regression", "prediction": "P8", "run_id": "s2-r05-new"}, {"code": "citation-regression", "finding": "P8 citation regression", "prediction": "P8", "run_id": "s2-r05-new"}], "passes": false, "repetition": 5, "replacement_of": null, "run_id": "s2-r05-new", "scenario": 2}
+
+--- final pilot_gate ---
+{"A4_allowed": false, "status": "blocked"}
+final_gate_exit_code=2
+expected_gate_exit_code=2

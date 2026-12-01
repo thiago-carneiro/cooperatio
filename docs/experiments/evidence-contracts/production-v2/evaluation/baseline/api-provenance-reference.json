@@ -1,0 +1,152 @@
+{
+  "label": "baseline-frozen-reference",
+  "contract_version": "2",
+  "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+  "inputs": [
+    {
+      "role": "evidence-report",
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/evidencias/evidence-report.json",
+      "sha256": "28b3574e18bafe16019a40244c15834cbbcf61d8985ed96b24814bac654ee96f",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "role": "public-api-catalog",
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/apis/public-apis.json",
+      "sha256": "5d3cc4f62a368e3d8dc3456a1ee6a60d33fabf0984b01d0b57822ee9265bee14",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "role": "tupi-guide",
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/tupi.md",
+      "sha256": "49a7291221b68f124f713a185ad0c3938d77ecd3e12cbd3efd307d008bf7a5c9",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "role": "tupi-map",
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/tupi.map.json",
+      "sha256": "218c633726a069f6826c1856338fc0831b79d4daf7d6ccae417193051af040b5",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    }
+  ],
+  "working_allowlist": {
+    "checker_evidence_ids": [
+      "evidence:tupi:working-itpheader-minmax"
+    ],
+    "baseline_guide_evidence_ids": [
+      "evidence:tupi:api-python-get_minmax_header_words"
+    ]
+  },
+  "working_records": [
+    {
+      "api_key": "tupi:python-working-get_minmax_header_words",
+      "evidence_id": "evidence:tupi:api-python-get_minmax_header_words",
+      "checkout": "tupi",
+      "path": "Fontes/python/tupi.i",
+      "citation": "Fontes/python/tupi.i:117",
+      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "mode": "working",
+      "authorization": "baseline-guide-explicit-working-delta"
+    },
+    {
+      "api_key": "tupi:python-working-itpreader-header-minmax",
+      "evidence_id": "evidence:tupi:working-itpheader-minmax",
+      "checkout": "tupi",
+      "path": "Fontes/python/itp/itp.py",
+      "citation": "Fontes/python/itp/itp.py:52",
+      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "mode": "working",
+      "authorization": "checker-allowlist"
+    }
+  ],
+  "targets": {
+    "ent_geovation_sai_geovation": {
+      "provenance": {
+        "head": 2,
+        "working_delta": 0,
+        "total": 2
+      }
+    },
+    "ent_itp": {
+      "provenance": {
+        "head": 35,
+        "working_delta": 0,
+        "total": 35
+      }
+    },
+    "itp": {
+      "provenance": {
+        "head": 419,
+        "working_delta": 0,
+        "total": 419
+      }
+    },
+    "itp-external": {
+      "provenance": {
+        "head": 505,
+        "working_delta": 0,
+        "total": 505
+      }
+    },
+    "pyitp": {
+      "provenance": {
+        "head": 70,
+        "working_delta": 0,
+        "total": 70
+      }
+    },
+    "sai_itp": {
+      "provenance": {
+        "head": 11,
+        "working_delta": 0,
+        "total": 11
+      }
+    },
+    "templates": {
+      "provenance": {
+        "head": 211,
+        "working_delta": 0,
+        "total": 211
+      }
+    },
+    "tupi": {
+      "provenance": {
+        "head": 258,
+        "working_delta": 2,
+        "total": 260
+      },
+      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "working_api_keys": [
+        "tupi:python-working-get_minmax_header_words",
+        "tupi:python-working-itpreader-header-minmax"
+      ]
+    },
+    "uitp_indexer": {
+      "provenance": {
+        "head": 79,
+        "working_delta": 0,
+        "total": 79
+      }
+    },
+    "xtplib_c": {
+      "provenance": {
+        "head": 163,
+        "working_delta": 0,
+        "total": 163
+      }
+    }
+  },
+  "global": {
+    "provenance": {
+      "head": 1753,
+      "working_delta": 2,
+      "total": 1755
+    },
+    "input_combined_total": 1755
+  },
+  "current_v2_totals_required": false,
+  "other_checkout_variations": [],
+  "reconciliation": "total=head+working_delta; HEAD never includes working evidence"
+}

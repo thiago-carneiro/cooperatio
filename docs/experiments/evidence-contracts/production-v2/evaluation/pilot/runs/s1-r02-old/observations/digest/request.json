@@ -1,0 +1,10 @@
+{
+  "arm": "old",
+  "fixture_id": "digest",
+  "input": {
+    "hex": "80"
+  },
+  "kind": "digest",
+  "prediction": "P2",
+  "scenario": 1
+}

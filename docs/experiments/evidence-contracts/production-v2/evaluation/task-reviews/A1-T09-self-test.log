@@ -1,0 +1,3 @@
+self-test: all 185 checks passed
+
+exit_code=0

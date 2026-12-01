@@ -1,0 +1,168 @@
+{
+  "CR2": {
+    "contradictions": {
+      "failure_first_correct_facts": [],
+      "hidden_nonzero_second_metric": [],
+      "scope_first_correct_facts": [
+        "the result says pass, but its magnitude scope: 99/99 edges; 0 unsupported edges; 0 reversed edges against the limit 0 unsupported edges; 0 reversed edges says fail"
+      ]
+    },
+    "magnitude_schema": {
+      "type": "string"
+    },
+    "schema_properties": [
+      "contract_version",
+      "gate",
+      "inputs",
+      "limit",
+      "magnitude",
+      "result"
+    ]
+  },
+  "IM1": {
+    "excluded_decided_without_covers": {
+      "accounted_total": 1,
+      "coverage_status": "excluded-by-owner",
+      "findings": [],
+      "gate_result": "pass",
+      "has_real_map": false,
+      "inventory_owner_decision": "production-exclusions",
+      "unexplained_total": 0
+    },
+    "excluded_open_decision": {
+      "accounted_total": 1,
+      "coverage_status": "excluded-by-owner",
+      "findings": [],
+      "gate_result": "pass",
+      "has_real_map": false,
+      "inventory_owner_decision": "production-exclusions",
+      "unexplained_total": 0
+    },
+    "function_accepts_owner_ledger_parameter": false,
+    "zero_exclusions_open": {
+      "accounted_total": 1,
+      "coverage_status": "mapped",
+      "findings": [],
+      "gate_result": "pass",
+      "has_real_map": true,
+      "inventory_owner_decision": null,
+      "unexplained_total": 0
+    }
+  },
+  "IM2": {
+    "by_gate": {
+      "p-anonymity": [
+        "absolute-path inserted"
+      ],
+      "p-canon-link": [
+        "brief-canon-link broken",
+        "inventory-canon broken",
+        "mapper-canon broken",
+        "dependency-canon broken",
+        "verifier-canon broken",
+        "integrator-canon broken",
+        "reviewer-canon broken"
+      ],
+      "p-card": [
+        "inventory-decides deleted",
+        "mapper-decides deleted",
+        "dependency-decides deleted",
+        "verifier-decides deleted",
+        "integrator-decides deleted",
+        "reviewer-decides deleted"
+      ],
+      "p-contract-shape": [
+        "schema-version broken"
+      ],
+      "p-declared": [
+        "artifact-ownership duplicated"
+      ],
+      "p-efficacy-mark": [
+        "unbacked-efficacy inserted"
+      ],
+      "p-form": [
+        "html-comment inserted",
+        "inventory-html inserted",
+        "mapper-html inserted",
+        "dependency-html inserted",
+        "verifier-html inserted",
+        "integrator-html inserted",
+        "reviewer-html inserted",
+        "engine-html inserted"
+      ],
+      "p-frozen-rubric": [
+        "rubric-changed after-freeze"
+      ],
+      "p-limit": [
+        "unjustified-limit inserted"
+      ],
+      "p-notes": [
+        "untracked-note-state inserted"
+      ],
+      "p-references": [
+        "missing-command-path inserted",
+        "gate-map-divergence inserted"
+      ],
+      "p-terms": [
+        "forbidden-word inserted",
+        "engine-forbidden-word inserted"
+      ]
+    },
+    "domain_gate_entries": [],
+    "domain_perturbation_rejected_by_default": "perturbations name gates the validator does not implement: d-coverage; the sensitivity test perturbs documents, and a domain gate's sensitivity is measured by the cell's own code",
+    "gate_counts": {
+      "p-anonymity": 1,
+      "p-canon-link": 7,
+      "p-card": 6,
+      "p-contract-shape": 1,
+      "p-declared": 1,
+      "p-efficacy-mark": 1,
+      "p-form": 8,
+      "p-frozen-rubric": 1,
+      "p-limit": 1,
+      "p-notes": 1,
+      "p-references": 2,
+      "p-terms": 2
+    },
+    "total": 32
+  },
+  "IM4": {
+    "existing_external_glob": {
+      "measurements": [
+        {
+          "document": "../map/bibliotecas/*.map.json",
+          "gate": "p-declared",
+          "limit": "exists",
+          "magnitude": "proposed, not yet produced",
+          "passed": null
+        }
+      ],
+      "pattern": "../map/bibliotecas/*.map.json",
+      "proposed": true,
+      "resolved": []
+    },
+    "existing_literal_proposed": {
+      "measurements": [],
+      "pattern": "../map/apis/public-apis.json",
+      "proposed": true,
+      "resolved": [
+        "../map/apis/public-apis.json"
+      ]
+    },
+    "external_map_files_on_disk": 10,
+    "missing_literal_proposed": {
+      "measurements": [
+        {
+          "document": "../map/owner/acceptance.json",
+          "gate": "p-declared",
+          "limit": "exists",
+          "magnitude": "proposed, not yet produced",
+          "passed": null
+        }
+      ],
+      "pattern": "../map/owner/acceptance.json",
+      "proposed": true,
+      "resolved": []
+    }
+  }
+}

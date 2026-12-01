@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_execute_matrix_uses_frozen_protocol_and_unique_outputs __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/integrity-A3-T21-execute-before/test_execute_matrix_uses_froze0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x146e7a6d5310>
+
+    def test_execute_matrix_uses_frozen_protocol_and_unique_outputs(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        requests = evaluate.build_schedule()[:2]
+        monkeypatch.setattr(evaluate, "build_schedule", lambda: requests)
+        calls = []
+    
+        def executor(scenario, arm, output, **kwargs):
+            calls.append((scenario, arm, output, kwargs))
+            return {"duration_ms": 1, "tokens": {}, "fixtures": {}}
+    
+>       records = evaluate.execute_matrix(EVALUATION_ROOT / "answer-key.json", tmp_path,
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+                                          executor=executor)
+E       AttributeError: module 'evaluate' has no attribute 'execute_matrix'
+
+test_evaluate.py:104: AttributeError
+=========================== short test summary info ============================
+FAILED test_evaluate.py::test_execute_matrix_uses_frozen_protocol_and_unique_outputs
+1 failed in 0.09s

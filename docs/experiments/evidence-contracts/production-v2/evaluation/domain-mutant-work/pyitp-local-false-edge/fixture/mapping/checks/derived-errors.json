@@ -1,0 +1,12 @@
+{
+  "dependency": [
+    "unsupported: record evidence:dependency:pyitp:pyitp.py:1:itp: direction/kind differs from edge pyitp->external:itp-bindings:import: ['provider']",
+    "reversed: pyitp->external:itp-bindings:import disagrees with evidence evidence:dependency:pyitp:pyitp.py:1:itp"
+  ],
+  "diagram": [
+    "camadas: Mermaid edges diverge from graph",
+    "camadas: SVG is stale or has divergent graph metadata",
+    "dependencias: Mermaid edges diverge from graph",
+    "dependencias: SVG is stale or has divergent graph metadata"
+  ]
+}

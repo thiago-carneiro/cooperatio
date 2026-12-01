@@ -1,0 +1,15 @@
+escape_attempts_before=7 rejected=0 actual_escape_read=/etc/passwd
+escape_attempts_after=7 rejected=7 actual_escape_read=none
+rejected='../../../etc': version-label cannot contain path separators ('/' or '\')
+rejected='/etc': version-label cannot contain path separators ('/' or '\')
+rejected='..': version-label cannot be '..': parent traversal
+rejected='../etc': version-label cannot contain path separators ('/' or '\')
+rejected='v2/../../etc': version-label cannot contain path separators ('/' or '\')
+rejected='v2//../etc': version-label cannot contain path separators ('/' or '\')
+rejected='..\\..\\etc': version-label cannot contain path separators ('/' or '\')
+normal_labels=v1,v2,v1.2 accepted; paths_without_version_unchanged=true
+suites=focused 29; core 324; scaffold 42; evaluation 18; self-test 185; python39 29
+enforcer_files=2 violations=0
+frozen_baseline=118 unchanged=true; old_skill_files=44 unchanged=true
+A1-T08_started=false
+checks_exit_code=0

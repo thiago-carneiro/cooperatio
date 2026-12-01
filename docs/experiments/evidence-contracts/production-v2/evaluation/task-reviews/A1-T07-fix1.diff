@@ -1,0 +1,81 @@
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-fix1-preimage/path_resolution.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py
+index d076ace..12282ab 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-fix1-preimage/path_resolution.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py
+@@ -14,12 +14,21 @@ class PathResolutionError(Exception):
+     """A declared path or root violates the external containment contract."""
+ 
+ 
++def validate_version_label(version_label: str | None) -> None:
++    """Reject labels that can become an absolute path or a parent component."""
++    if not isinstance(version_label, str) or not version_label:
++        raise PathResolutionError(f"{VERSION_FIELD} requires a nonempty version-label")
++    if version_label == "..":
++        raise PathResolutionError("version-label cannot be '..': parent traversal")
++    if "/" in version_label or "\\" in version_label:
++        raise PathResolutionError("version-label cannot contain path separators ('/' or '\\')")
++
++
+ def versioned(value: str, version_label: str | None) -> str:
+-    """Substitute the layout version field, requiring a nonempty label."""
++    """Substitute a safe layout version field; other paths stay unchanged."""
+     if VERSION_FIELD not in value:
+         return value
+-    if not isinstance(version_label, str) or not version_label:
+-        raise PathResolutionError(f"{value!r} uses {VERSION_FIELD} but no version-label was supplied")
++    validate_version_label(version_label)
+     return value.replace(VERSION_FIELD, version_label)
+ 
+ 
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-fix1-preimage/test_path_resolution.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py
+index 12651ec..86049bd 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-fix1-preimage/test_path_resolution.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py
+@@ -196,3 +196,47 @@ def test_truly_absent_proposed_literal_remains_pending(tmp_path: Path) -> None:
+     checker.check_declared_artifacts()
+     assert [(row.document, row.passed) for row in checker.measurements] == [(absent, None)]
+     assert checker.unaccepted_pending(frozenset()) == {"p-declared": 1}
++
++
++def test_version_traversal_cannot_resolve_or_read_external_file(tmp_path: Path) -> None:
++    folder = tmp_path / "cell"
++    folder.mkdir()
++    attack = "../../../etc"
++    layout = {"version-label": attack, "external-roots": {"mapping": "/opt/{version}"}}
++    with pytest.raises(paths.PathResolutionError, match="version-label"):
++        roots = paths.declared_external_roots(folder, layout)
++        resolved = paths.resolve_patterns(
++            folder, ["/opt/{version}/passwd"], roots, attack)
++        for relative in resolved:
++            content = (folder / relative).read_text(encoding="utf-8")
++            print(f"escape_read={(folder / relative).resolve()}: {content.splitlines()[0]}")
++
++
++TRAVERSAL_LABELS = (
++    "../../../etc",
++    "/etc",
++    "..",
++    "../etc",
++    "v2/../../etc",
++    "v2//../etc",
++    r"..\..\etc",
++)
++
++
++@pytest.mark.parametrize("attack", TRAVERSAL_LABELS)
++def test_version_label_rejects_traversal_and_path_separators(attack: str) -> None:
++    with pytest.raises(paths.PathResolutionError, match="version-label"):
++        paths.versioned("mapeamento/{version}", attack)
++
++
++@pytest.mark.parametrize("label", ["v1", "v2", "v1.2"])
++def test_normal_version_labels_remain_valid(label: str) -> None:
++    assert paths.versioned("mapeamento/{version}", label) == f"mapeamento/{label}"
++
++
++def test_path_without_version_field_ignores_the_label(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    literal = "../mapeamento/v2/bibliotecas/library-03.map.json"
++    roots = declared_roots(folder)
++    assert paths.versioned(literal, "../../../etc") == literal
++    assert paths.resolve_patterns(folder, [literal], roots, "../../../etc") == [literal]

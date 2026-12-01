@@ -1,0 +1,13 @@
+{
+  "arm": "old",
+  "fixture_id": "mapper",
+  "input": {
+    "catalog": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+    "guide": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.missing.md",
+    "map": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.map.json",
+    "valid_guide": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.md"
+  },
+  "kind": "mapper",
+  "prediction": "P8",
+  "scenario": 2
+}

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 280 items / 1 deselected / 279 selected
+
+02-reflexive-application/80-validator/test_validator.py ................ [  5%]
+........................................................................ [ 31%]
+........................................................................ [ 57%]
+........................................................................ [ 83%]
+.......                                                                  [ 85%]
+skills/cooperatio-teamwork/scripts/test_scaffold.py .................... [ 92%]
+....................                                                     [100%]
+
+================ 279 passed, 1 deselected in 161.88s (0:02:41) =================
+exit_code=0

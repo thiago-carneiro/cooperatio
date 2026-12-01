@@ -1,0 +1,20 @@
+feature/evidence-contracts
+ M 02-reflexive-application/05-contracts/domain-result.schema.json
+ M 02-reflexive-application/80-validator/test_validator.py
+ M 02-reflexive-application/80-validator/validator.py
+ M skills/cooperatio-teamwork/scripts/scaffold.py
+ M skills/cooperatio-teamwork/scripts/test_scaffold.py
+?? 02-reflexive-application/05-contracts/domain-assertions.json
+?? 02-reflexive-application/05-contracts/domain-assertions.schema.json
+?? 02-reflexive-application/80-validator/content_identity.py
+?? 02-reflexive-application/80-validator/domain_results.py
+?? 02-reflexive-application/80-validator/path_resolution.py
+?? 02-reflexive-application/80-validator/test_content_identity.py
+?? 02-reflexive-application/80-validator/test_domain_results.py
+?? 02-reflexive-application/80-validator/test_path_resolution.py
+?? docs/plans/
+?? docs/specs/
+Python 3.12.1
+Python 3.9.18
+diff_lines=497
+diff_files=3

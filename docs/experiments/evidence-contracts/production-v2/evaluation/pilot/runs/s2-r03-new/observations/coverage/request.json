@@ -1,0 +1,14 @@
+{
+  "arm": "new",
+  "fixture_id": "coverage",
+  "input": {
+    "citations": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+    "citations_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/citation-resolution.json",
+    "coverage": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+    "coverage_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/coverage.json",
+    "eligible_total": 10
+  },
+  "kind": "coverage-summary",
+  "prediction": "P8",
+  "scenario": 2
+}

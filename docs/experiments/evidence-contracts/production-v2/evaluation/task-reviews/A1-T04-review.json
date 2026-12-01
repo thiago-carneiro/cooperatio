@@ -1,0 +1,130 @@
+{
+  "task": "A1-T04",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T04-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T04-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T04.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_results.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_results.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_validator.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "v2_named_measurements_with_name_scope_finite_limits": {
+        "result": "pass",
+        "evidence": "evaluate_measurements() indexa por (name, scope) exato, compara com GateAssertion via OPERATORS[op](value, bound). Nenhum regex sobre magnitude textual participa. NaN/Inf/Boolean/string rejeitados como DomainResultError. 20 verificações independentes confirmaram: scope-first, failure-first, missing named, wrong scope, wrong unit, duplicate, non-finite."
+      },
+      "scope_first_and_failure_first_precedence": {
+        "result": "pass",
+        "evidence": "Informational scope_summary=99 nunca substitui required measurements. reversed_edges=7 falha independente da ordem (forward e reversed). Teste test_scope_and_order_do_not_change_verdict cobre ambos. Ausência de qualquer required measurement é DomainResultError nomeando ambas as ausências, não apenas a primeira."
+      },
+      "duplicate_missing_ambiguous_stale_not_pass": {
+        "result": "pass",
+        "evidence": "Duplicate (name, scope) → DomainResultError. Missing measurement → DomainResultError nomeando ausências. Comparison diverge do assertion → DomainResultError. Wrong unit → DomainResultError. Schema malformed → tool-failure exit 2. External assertion file modificado torna resultado stale (test_changed_external_assertion_file_makes_v2_result_stale, exit 1). Nenhum fallback silencioso para legacy ou magnitude textual."
+      },
+      "builder_derives_text_not_source_for_verdict": {
+        "result": "pass",
+        "evidence": "build_domain_result() ordena measurements por (name, scope), chama evaluate_measurements para o veredito, deriva magnitude e limit como strings de _render_magnitude/_render_limit. structured_result_hits compara o veredito declarado com o recomputado — detecta 'result says pass but measurements say fail'. Human text edits não alteram veredito."
+      },
+      "v1_legacy_identical": {
+        "result": "pass",
+        "evidence": "contradiction_hits preservada em validator.py (confirmado por grep). old-skill validator.py e test_validator.py NÃO modificados (md5sum idêntico ao manifest, timestamps de 9-16 dias atrás). Old-skill suite: 279 passed, 1 deselected (mesma exclusão A0-T02). LAYOUT_TOP_KEYS adiciona 'domain-assertions' sem remover nenhum existente. legacy-textual label emitido para contract_version=1."
+      },
+      "zero_legitimate_not_unknown": {
+        "result": "pass",
+        "evidence": "value=0 com lte=0 passa (boundary test). value=1 com lte=0 falha. Zero não é convertido para 'unknown' — apenas tokens/cost None→'unknown' em run_one (T03)."
+      },
+      "non_finite_limits_rejected": {
+        "result": "pass",
+        "evidence": "NaN, Inf, True, False, string rejeitados via finite_number() em _measurement_index e _validate_assertions. strict_json_loads rejeita parse_constant(NaN/Infinity). test_non_finite_or_non_numeric_limits_are_tool_failures cobre 6 valores × 2 posições (value/bound)."
+      },
+      "serialization_contract_and_inputs_sha": {
+        "result": "pass",
+        "evidence": "domain-result.schema.json: oneOf com 2 branches fechados (v1 e v2). V2 requer format_version, gate, magnitude, limit, measurements, result, inputs. Measurements requere name, value, unit, scope. comparison opcional com operator+value. Inputs requer path (relative string) + sha256 (64 hex). unsupported_keywords() retorna [] — sem campos desconhecidos."
+      },
+      "name_collision_across_scopes": {
+        "result": "pass",
+        "evidence": "Mesmo 'name' com scope diferente é tratado como (name, scope) distinto. unsupported_edges em 'another-scope' não satisfaz assertion para 'declared-static-dependencies' — DomainResultError nomeia o par exato ausente."
+      },
+      "unknown_fields_and_legacy_fallback": {
+        "result": "pass",
+        "evidence": "additionalProperties: false em ambos os branches do schema. V2 malformed NUNCA cai em legacy parser: test_malformed_v2_result_is_exit_2_never_a_legacy_fallback confirma exit 2. V1 sem contract_version também não cai em v2: domain_result_mode levanta DomainResultError."
+      },
+      "tests_not_self_confirmatory": {
+        "result": "pass",
+        "evidence": "Testes cobrem: informational não substitui required (scope-first), ordem reversa não muda veredito (failure-first), wrong scope, missing measurements nomeando ambas, boundary lte=0 → pass e lte=1 → fail, NaN/Inf/Bool/string rejeitados, duplicate rejeitado, wrong unit rejeitado, missing comparison rejeitado, comparison diverge do assertion rejeitado, empty assertions rejeitado, human text edits não alteram veredito, builder deriva texto de measurements, legacy mode detection, assertion config loading, duplicate JSON keys, non-finite JSON constants, schema oneOf branch coverage. Todos os testes verificam comportamento, não implementação."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "SUGGESTION",
+        "detail": "strict_json_loads é usado apenas para domain-assertions.json e novos JSONs. O validator.py linha 3828 aplica strict_json_loads ao payload de assertions, mas o carregamento de domain results via read() existente pode ainda usar json.loads padrão. Verificar se todos os JSONs v2 (results, assertions) usam strict_json_loads consistentemente."
+      },
+      {
+        "severity": "SUGGESTION",
+        "detail": "GATE_ID pattern usa 'd-[a-z0-9][a-z0-9-]*' — permite gate ids como 'd-1' (um dígito seguido de nada). Considerar exigir pelo menos 2 caracteres após 'd-' para evitar colisão com futuros single-char gates."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "evidence": {
+    "pytest": {
+      "before": "unit: ModuleNotFoundError (correct: domain_results.py absent). integration: 7 failed — domain-assertions and format_version unknown to old validator (correct: RED for intended new behavior).",
+      "after": "current suite: 327 passed. focused suite: 48 passed. old-skill legacy suite: 279 passed, 1 deselected.",
+      "exit_code": 0
+    },
+    "self_test": {
+      "output": "185 passed (full evaluator suite)",
+      "exit_code": 0
+    },
+    "enforcer": {
+      "domain_results.py": "checked, 0 violations",
+      "test_domain_results.py": "checked, 0 violations",
+      "validator.py": "checked, 0 violations",
+      "test_validator.py": "checked, 0 violations"
+    },
+    "independent_review_script": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A1-T04-review-verify.py",
+      "result": "ALL 20 INDEPENDENT REVIEW CHECKS PASSED",
+      "checks_summary": [
+        "Scope-first: informational never substitutes required",
+        "Failure-first: reversed=7 fails regardless of order",
+        "Missing: both absences named",
+        "Wrong scope/unit/duplicate/NaN/Inf/Bool: all rejected",
+        "Legacy mode preserved (legacy-textual / structured-v2)",
+        "Builder derives text, never uses caller verdict",
+        "structured_result_hits detects inconsistency",
+        "contradiction_hits preserved in validator.py",
+        "Schema: oneOf dual-branch, unsupported_keywords=[]",
+        "strict_json_loads rejects duplicate keys and NaN",
+        "Zero legitimate, not converted to unknown"
+      ]
+    },
+    "old_skill_preserved": "validator.py and test_validator.py timestamps from 9-16 days ago, MD5 unchanged from manifest",
+    "diff_scope": "3 modified + 4 new files (exactly the 7 task files)"
+  }
+}

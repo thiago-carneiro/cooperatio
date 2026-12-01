@@ -1,0 +1,25 @@
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py
+@@ -22,6 +22,12 @@
+ ARTIFACTS = ("library-maps", "library-map-guides", "mapper-evidence-catalogs")
+ 
+ 
++@pytest.fixture(autouse=True)
++def declare_synthetic_checkout(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Declare the synthetic checkout HEAD only within this test module."""
++    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "lib", ROOT_COMMIT)
++
++
+ def evidence_record(evidence_id: str, number: int) -> dict:
+     """Create one fully measured local evidence declaration."""
+     return {
+@@ -268,6 +274,9 @@
+     record["revision"] = check_mapping.DECLARED_HEADS["tupi"]
+     record["mode"] = "working"
+     paths = write_package(tmp_path, records)
++    map_payload = valid_map()
++    map_payload["evidence_refs"] = [record["evidence_id"]]
++    paths[0].write_text(json.dumps(map_payload), encoding="utf-8")
+ 
+     check = check_paths(paths)
+ 

@@ -1,0 +1,22 @@
+before_new_helper=ModuleNotFoundError evidence_handoff (expected RED, exit 2)
+before_mapper_source_kind=8 failed 25 passed (expected RED)
+before_dependency_v2=2 failed 14 passed (expected RED)
+before_json_boundary=4 failed 24 deselected (expected RED)
+before_digest_mutation=1 failed (expected RED)
+focused_reconciliation=25 passed
+focused_mapper=33 passed
+focused_dependency_and_reconciliation=41 passed
+focused_all=103 passed
+cell=224 passed
+current=419 passed
+scaffold=44 passed
+legacy_old_skill=292 passed 1 failed 1 deselected (missing copied instance resource)
+legacy_canonical=293 passed 1 deselected
+real_pyitp=pass handoff_records=3 extra_records=3 graph_edges=2 graph_custom_references=3 schema_errors=0 reconciliation_errors=0
+historical_custom_ids=32 unique=32 root_map_duplication_required=false
+corpus=370/370 canonical_validator_divergences=0 mapping_policy_divergences=0 assembly_policy_divergences=0 three_consumer_divergences=0
+corpus_old_policy_agreements=370 old_policy_divergences=8 stored_source_digest_mismatches=0 read_errors=0
+enforcer_files=9 violations=0
+diff_files=14 diff_lines=5784
+
+exit_code=0

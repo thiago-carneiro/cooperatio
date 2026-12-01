@@ -1,0 +1,5 @@
+source=exact pre-task function snapshot read before edits; cell not tracked at workspace HEAD
+historical_write_if_changed_authorization=absent
+historical_competing_global_write=accepted
+single_pass_stabilization_adapter=absent
+exit_code=0

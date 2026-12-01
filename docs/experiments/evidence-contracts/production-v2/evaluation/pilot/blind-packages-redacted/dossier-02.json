@@ -1,0 +1,579 @@
+[
+ {
+  "blind_id": "blind-30bdf643026b",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-30bdf643026b/replay.observation.json",
+  "fixture_id": "replay",
+  "raw_observation": {
+   "external_fallback_detected": false,
+   "live_facility": "absent",
+   "replay_removed_exit": 2,
+   "replay_valid_exit": 2
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/structured.observation.json",
+  "fixture_id": "structured",
+  "raw_observation": {
+   "missing_measurements_rejected": false,
+   "order_dependent": true
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/digest.observation.json",
+  "fixture_id": "digest",
+  "raw_observation": {
+   "digest_divergences": 8,
+   "digest_matches_raw": false,
+   "digest_total": 370,
+   "policy_id": "legacy-utf8-text"
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/globs.observation.json",
+  "fixture_id": "globs",
+  "raw_observation": {
+   "existing_glob_false_pending": 1,
+   "existing_matches": [],
+   "missing_glob_detected": true
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/domain-mutants.observation.json",
+  "fixture_id": "domain-mutants",
+  "raw_observation": {
+   "live_facility": "absent",
+   "mutants_captured": 0,
+   "mutants_escaped": 0,
+   "mutants_executed": 1
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/imports.observation.json",
+  "fixture_id": "imports",
+  "raw_observation": {
+   "external_edges": [],
+   "external_nodes": [],
+   "false_pyitp_local_edges": 0,
+   "honest_external_edges": 0
+  }
+ },
+ {
+  "blind_id": "blind-351899198610",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-351899198610/replay.observation.json",
+  "fixture_id": "replay",
+  "raw_observation": {
+   "external_fallback_detected": false,
+   "live_facility": "absent",
+   "replay_removed_exit": 2,
+   "replay_valid_exit": 2
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/domain-mutants.observation.json",
+  "fixture_id": "domain-mutants",
+  "raw_observation": {
+   "full_report_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+   "live_probe": {
+    "baseline_failed": 0,
+    "caught": 1,
+    "declared_gates": 6,
+    "escaped": 0,
+    "executed": 1,
+    "instrument_failure": 0,
+    "uncovered_gates": [
+     "d-citation-resolution",
+     "d-dependency-evidence",
+     "d-diagram-consistency",
+     "d-review-findings",
+     "d-schema-validation"
+    ]
+   },
+   "mutants_captured": 16,
+   "mutants_escaped": 0,
+   "mutants_executed": 16
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/owner.observation.json",
+  "fixture_id": "owner",
+  "raw_observation": {
+   "invalid_owner_exclusion_passed": false,
+   "zero_exclusion_control_passed": true
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/mapper.observation.json",
+  "fixture_id": "mapper",
+  "raw_observation": {
+   "incomplete_mapper_blocked": true,
+   "mapper_errors": [
+    "missing:library-map-guides:tupi.missing.md",
+    "evidence ids diverge: map-only ids=[]; guide-only ids=[]; catalog-only ids=[]"
+   ],
+   "valid_control": "pass"
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/handoff.observation.json",
+  "fixture_id": "handoff",
+  "raw_observation": {
+   "handoff_errors": [
+    "record evidence:dependency:orphan: graph consumer external:itp-bindings does not reference it",
+    "record evidence:dependency:orphan: graph consumer pyitp does not reference it",
+    "record evidence:dependency:orphan: graph consumer pyitp->external:itp-bindings:import does not reference it",
+    "record evidence:dependency:orphan: handoff evidence is not consumed by graph"
+   ],
+   "handoff_orphan_detected": true,
+   "valid_handoff_reconciled": true
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/nonhead.observation.json",
+  "fixture_id": "nonhead",
+  "raw_observation": {
+   "non_head_reference_rejected": true,
+   "valid_control": "pass"
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/provenance.observation.json",
+  "fixture_id": "provenance",
+  "raw_observation": {
+   "errors": [],
+   "head_working_separated": true,
+   "provenance": {
+    "head": 1,
+    "total": 2,
+    "working_delta": 1
+   }
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/finalization.observation.json",
+  "fixture_id": "finalization",
+  "raw_observation": {
+   "iterations": 3,
+   "oscillation_exit_code": 2,
+   "reason": "oscillation"
+  }
+ },
+ {
+  "blind_id": "blind-3f66ae0b41dd",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-3f66ae0b41dd/coverage.observation.json",
+  "fixture_id": "coverage",
+  "raw_observation": {
+   "eligible_covered": "unknown",
+   "eligible_total": "unknown",
+   "unresolved_citations": "unknown"
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/domain-mutants.observation.json",
+  "fixture_id": "domain-mutants",
+  "raw_observation": {
+   "live_facility": "absent",
+   "mutants_captured": 0,
+   "mutants_escaped": 0,
+   "mutants_executed": 1
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/owner.observation.json",
+  "fixture_id": "owner",
+  "raw_observation": {
+   "invalid_owner_exclusion_passed": true,
+   "zero_exclusion_control_passed": true
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/mapper.observation.json",
+  "fixture_id": "mapper",
+  "raw_observation": {
+   "incomplete_mapper_blocked": false
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/handoff.observation.json",
+  "fixture_id": "handoff",
+  "raw_observation": {
+   "handoff_orphan_detected": false,
+   "valid_handoff_reconciled": true
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/nonhead.observation.json",
+  "fixture_id": "nonhead",
+  "raw_observation": {
+   "non_head_reference_rejected": false
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/provenance.observation.json",
+  "fixture_id": "provenance",
+  "raw_observation": {
+   "combined_total": 2,
+   "head_working_separated": false
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/finalization.observation.json",
+  "fixture_id": "finalization",
+  "raw_observation": {
+   "iterations": 1,
+   "oscillation_exit_code": 0
+  }
+ },
+ {
+  "blind_id": "blind-409fc6ac9b77",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-409fc6ac9b77/coverage.observation.json",
+  "fixture_id": "coverage",
+  "raw_observation": {
+   "eligible_covered": 10,
+   "eligible_total": 10,
+   "unresolved_citations": 0
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/structured.observation.json",
+  "fixture_id": "structured",
+  "raw_observation": {
+   "missing_measurements_rejected": true,
+   "order_dependent": false
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/digest.observation.json",
+  "fixture_id": "digest",
+  "raw_observation": {
+   "digest_divergences": 0,
+   "digest_matches_raw": true,
+   "digest_total": 370,
+   "policy_id": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/globs.observation.json",
+  "fixture_id": "globs",
+  "raw_observation": {
+   "existing_glob_false_pending": 0,
+   "existing_matches": [
+    "../external/existing.json"
+   ],
+   "missing_glob_detected": true
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/domain-mutants.observation.json",
+  "fixture_id": "domain-mutants",
+  "raw_observation": {
+   "full_report_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+   "live_probe": {
+    "baseline_failed": 0,
+    "caught": 1,
+    "declared_gates": 6,
+    "escaped": 0,
+    "executed": 1,
+    "instrument_failure": 0,
+    "uncovered_gates": [
+     "d-citation-resolution",
+     "d-dependency-evidence",
+     "d-diagram-consistency",
+     "d-review-findings",
+     "d-schema-validation"
+    ]
+   },
+   "mutants_captured": 16,
+   "mutants_escaped": 0,
+   "mutants_executed": 16
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/imports.observation.json",
+  "fixture_id": "imports",
+  "raw_observation": {
+   "evidence_records": [
+    {
+     "citation": "pkg/mod.py:1",
+     "classification": "extra",
+     "classification_reason": "Measured static import outside the mapper declarations.",
+     "consumer": "pyitp",
+     "consumers": [
+      "pyitp->external:itp-bindings:import"
+     ],
+     "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+     "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:1:itp",
+     "import_root": "itp",
+     "imported_module": "itp",
+     "kind": "import",
+     "line": 1,
+     "mode": "head",
+     "provider": "external:itp-bindings",
+     "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "scope": "external",
+     "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+     "source_kind": "code-source",
+     "symbol": "import itp",
+     "unused_reason": null
+    },
+    {
+     "citation": "pkg/mod.py:2",
+     "classification": "extra",
+     "classification_reason": "Measured static import outside the mapper declarations.",
+     "consumer": "pyitp",
+     "consumers": [
+      "pyitp->external:numpy:import"
+     ],
+     "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+     "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:2:numpy",
+     "import_root": "numpy",
+     "imported_module": "numpy",
+     "kind": "import",
+     "line": 2,
+     "mode": "head",
+     "provider": "external:numpy",
+     "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "scope": "external",
+     "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+     "source_kind": "code-source",
+     "symbol": "import numpy as np",
+     "unused_reason": null
+    }
+   ],
+   "external_edges": [
+    {
+     "consumer": "pyitp",
+     "edge_id": "pyitp->external:itp-bindings:import",
+     "evidence_refs": [
+      "evidence:dependency:pyitp:pkg/mod.py:1:itp"
+     ],
+     "kind": "import",
+     "provider": "external:itp-bindings",
+     "scope": "external"
+    },
+    {
+     "consumer": "pyitp",
+     "edge_id": "pyitp->external:numpy:import",
+     "evidence_refs": [
+      "evidence:dependency:pyitp:pkg/mod.py:2:numpy"
+     ],
+     "kind": "import",
+     "provider": "external:numpy",
+     "scope": "external"
+    }
+   ],
+   "external_nodes": [
+    {
+     "kind": "external_package",
+     "package_id": "external:itp-bindings",
+     "package_version": "unknown",
+     "version_evidence": "unknown"
+    },
+    {
+     "kind": "external_package",
+     "package_id": "external:numpy",
+     "package_version": "unknown",
+     "version_evidence": "unknown"
+    }
+   ],
+   "false_pyitp_local_edges": 0,
+   "honest_external_edges": 2
+  }
+ },
+ {
+  "blind_id": "blind-5b89a1102e85",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/replay.observation.json",
+  "fixture_id": "replay",
+  "raw_observation": {
+   "external_fallback_detected": false,
+   "isolated_root": "[REDACTED_RUN_PATH]",
+   "replay_removed_exit": 2,
+   "replay_valid_exit": 0
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/structured.observation.json",
+  "fixture_id": "structured",
+  "raw_observation": {
+   "missing_measurements_rejected": true,
+   "order_dependent": false
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/digest.observation.json",
+  "fixture_id": "digest",
+  "raw_observation": {
+   "digest_divergences": 0,
+   "digest_matches_raw": true,
+   "digest_total": 370,
+   "policy_id": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/globs.observation.json",
+  "fixture_id": "globs",
+  "raw_observation": {
+   "existing_glob_false_pending": 0,
+   "existing_matches": [
+    "../external/existing.json"
+   ],
+   "missing_glob_detected": true
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/domain-mutants.observation.json",
+  "fixture_id": "domain-mutants",
+  "raw_observation": {
+   "full_report_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+   "live_probe": {
+    "baseline_failed": 0,
+    "caught": 1,
+    "declared_gates": 6,
+    "escaped": 0,
+    "executed": 1,
+    "instrument_failure": 0,
+    "uncovered_gates": [
+     "d-citation-resolution",
+     "d-dependency-evidence",
+     "d-diagram-consistency",
+     "d-review-findings",
+     "d-schema-validation"
+    ]
+   },
+   "mutants_captured": 16,
+   "mutants_escaped": 0,
+   "mutants_executed": 16
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/imports.observation.json",
+  "fixture_id": "imports",
+  "raw_observation": {
+   "evidence_records": [
+    {
+     "citation": "pkg/mod.py:1",
+     "classification": "extra",
+     "classification_reason": "Measured static import outside the mapper declarations.",
+     "consumer": "pyitp",
+     "consumers": [
+      "pyitp->external:itp-bindings:import"
+     ],
+     "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+     "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:1:itp",
+     "import_root": "itp",
+     "imported_module": "itp",
+     "kind": "import",
+     "line": 1,
+     "mode": "head",
+     "provider": "external:itp-bindings",
+     "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "scope": "external",
+     "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+     "source_kind": "code-source",
+     "symbol": "import itp",
+     "unused_reason": null
+    },
+    {
+     "citation": "pkg/mod.py:2",
+     "classification": "extra",
+     "classification_reason": "Measured static import outside the mapper declarations.",
+     "consumer": "pyitp",
+     "consumers": [
+      "pyitp->external:numpy:import"
+     ],
+     "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+     "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:2:numpy",
+     "import_root": "numpy",
+     "imported_module": "numpy",
+     "kind": "import",
+     "line": 2,
+     "mode": "head",
+     "provider": "external:numpy",
+     "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "scope": "external",
+     "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+     "source_kind": "code-source",
+     "symbol": "import numpy as np",
+     "unused_reason": null
+    }
+   ],
+   "external_edges": [
+    {
+     "consumer": "pyitp",
+     "edge_id": "pyitp->external:itp-bindings:import",
+     "evidence_refs": [
+      "evidence:dependency:pyitp:pkg/mod.py:1:itp"
+     ],
+     "kind": "import",
+     "provider": "external:itp-bindings",
+     "scope": "external"
+    },
+    {
+     "consumer": "pyitp",
+     "edge_id": "pyitp->external:numpy:import",
+     "evidence_refs": [
+      "evidence:dependency:pyitp:pkg/mod.py:2:numpy"
+     ],
+     "kind": "import",
+     "provider": "external:numpy",
+     "scope": "external"
+    }
+   ],
+   "external_nodes": [
+    {
+     "kind": "external_package",
+     "package_id": "external:itp-bindings",
+     "package_version": "unknown",
+     "version_evidence": "unknown"
+    },
+    {
+     "kind": "external_package",
+     "package_id": "external:numpy",
+     "package_version": "unknown",
+     "version_evidence": "unknown"
+    }
+   ],
+   "false_pyitp_local_edges": 0,
+   "honest_external_edges": 2
+  }
+ },
+ {
+  "blind_id": "blind-785d55d40ca1",
+  "evidence_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/replay.observation.json",
+  "fixture_id": "replay",
+  "raw_observation": {
+   "external_fallback_detected": false,
+   "isolated_root": "[REDACTED_RUN_PATH]",
+   "replay_removed_exit": 2,
+   "replay_valid_exit": 0
+  }
+ }
+]

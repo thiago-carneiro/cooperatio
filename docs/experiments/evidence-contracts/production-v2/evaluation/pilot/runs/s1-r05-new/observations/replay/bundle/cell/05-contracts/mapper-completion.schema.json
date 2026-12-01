@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mapper-completion.schema.json",
+  "contract_version": "1",
+  "title": "Early mapper completion for one library",
+  "description": "Local handoff measured from the map, complete guide and local evidence catalog; it is not global verification or acceptance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "library_id", "status", "errors", "measured"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "enum": ["v2"]},
+    "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "status": {"type": "string", "enum": ["done", "failed", "pending"]},
+    "errors": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest_policy", "inputs", "outputs", "missing", "evidence_counts"],
+      "properties": {
+        "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]},
+        "inputs": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/input"}
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["artifact", "path", "present"],
+            "properties": {
+              "artifact": {"type": "string", "enum": ["library-maps", "library-map-guides", "mapper-evidence-catalogs"]},
+              "path": {"type": "string", "pattern": "^(?!/)\\S+$"},
+              "present": {"type": "boolean"}
+            }
+          }
+        },
+        "missing": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "enum": ["library-maps", "library-map-guides", "mapper-evidence-catalogs"]}
+        },
+        "evidence_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["map", "guide", "catalog"],
+          "properties": {
+            "map": {"type": "integer", "minimum": 0},
+            "guide": {"type": "integer", "minimum": 0},
+            "catalog": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "path", "sha256"],
+      "properties": {
+        "artifact": {"type": "string", "enum": ["library-maps", "library-map-guides", "mapper-evidence-catalogs"]},
+        "path": {"type": "string", "pattern": "^(?!/)\\S+$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

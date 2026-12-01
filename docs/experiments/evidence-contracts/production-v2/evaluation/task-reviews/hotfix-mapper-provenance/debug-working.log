@@ -1,0 +1,5 @@
+status: failed
+errors:
+- evidence ids diverge: map-only ids=['evidence:lib:item-1']; guide-only ids=[]; catalog-only ids=[]
+working_allowlisted: True
+errors_by_record: []

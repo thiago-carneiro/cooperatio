@@ -1,0 +1,115 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-schema-validation"
+  ],
+  "gate_coverage": [
+    {
+      "caught": 0,
+      "covered": false,
+      "declared_mutants": 1,
+      "escaped": 0,
+      "gate": "d-schema-validation",
+      "instrument_failure": 1
+    }
+  ],
+  "manifest_sha256": "b9c71559bf3876c6680c1e5837bf63c0333e16c32b2d1790a8c2efee1d3c7d04",
+  "mutants": [
+    {
+      "alteration": "Apply exactly the duplicate-api-id mutation to a copied valid fixture",
+      "baseline": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "check",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/fixture",
+          "--case",
+          "duplicate-api-id"
+        ],
+        "defect": "none",
+        "exit_code": 0,
+        "expected_defect": "none",
+        "expected_exit_code": 0,
+        "expected_result": "pass",
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/evidence/baseline/command.log",
+          "sha256": "efd20ad2f04f6f3846ef275c72f29bb2cfcef32bfbec8a7c5df3c476c45f79af"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/evidence/baseline/outputs/00-domain-measurement.json",
+            "sha256": "00324f495750315724b644e2d4be49d48c197ef4f1cf7e9287e8b522222cf50d"
+          }
+        ],
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/fixture",
+        "--case",
+        "duplicate-api-id"
+      ],
+      "expected_defect": "duplicate-api-id",
+      "expected_exit_code": 1,
+      "expected_result": "fail",
+      "gate": "d-schema-validation",
+      "id": "duplicate-api-id",
+      "mutated_sha256": "87b83e97992c310c0b22a6985db45bcb8e6c16d2c0b394462e5d2b1f2045c316",
+      "mutation": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "mutate",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/fixture",
+          "--kind",
+          "unknown-mutation-kind"
+        ],
+        "exit_code": 2,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/evidence/mutation/command.log",
+          "sha256": "5f26147ba8a6e7ad1c2b3aa4c2c27fc98db6eaaf6fab61fe477631c5a55ed7c6"
+        }
+      },
+      "observed": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+          "check",
+          "--work",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-controls/instrument-failure-work/duplicate-api-id/fixture",
+          "--case",
+          "duplicate-api-id"
+        ],
+        "checker_result": null,
+        "defect": null,
+        "exit_code": null,
+        "log": null,
+        "outputs": [],
+        "reason": "mutation-failed",
+        "result": "instrument-failure"
+      },
+      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid",
+      "source_sha256": "0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e"
+    }
+  ],
+  "summary": {
+    "baseline_failed": 0,
+    "caught": 0,
+    "declared_gates": 1,
+    "escaped": 0,
+    "executed": 0,
+    "instrument_failure": 1,
+    "uncovered_gates": [
+      "d-schema-validation"
+    ]
+  }
+}

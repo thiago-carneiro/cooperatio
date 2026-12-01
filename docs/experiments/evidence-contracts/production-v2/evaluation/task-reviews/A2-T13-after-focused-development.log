@@ -1,0 +1,90 @@
+........................................................................ [ 67%]
+............................FF.....                                      [100%]
+=================================== FAILURES ===================================
+________ test_generated_diagrams_have_exact_graph_ids_and_fresh_images _________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a2-t13-after-focused/test_generated_diagrams_have_e0')
+
+    def test_generated_diagrams_have_exact_graph_ids_and_fresh_images(tmp_path: Path) -> None:
+        """Both source and SVG metadata match every graph identity."""
+        graph = graph_fixture()
+        write_graph(tmp_path, graph)
+    
+>       changed = assembly.build_diagrams(tmp_path, graph)
+
+../09-engine/test_assembly.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../09-engine/assembly.py:512: in build_diagrams
+    changed.extend(build_one_diagram(mapping_root, graph, name, layered))
+../09-engine/assembly.py:495: in build_one_diagram
+    source = "\n".join(mermaid_lines(graph, layered)) + "\n"
+../09-engine/assembly.py:417: in mermaid_lines
+    lines.extend(layered_mermaid_nodes(graph))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+graph = {'analysis_scope': {'artifacts': ['dependency-graph.json'], 'consumer_census': 'not-run', 'dynamic_complete': False, '...{'consumer': 'consumer', 'edge_id': 'consumer->provider:include:1', 'evidence_refs': [], 'kind': 'include', ...}], ...}
+
+    def layered_mermaid_nodes(graph: dict) -> list[str]:
+        """Group real graph nodes by the graph's declared layer lists."""
+        known = graph_nodes_by_id(graph)
+        lines: list[str] = []
+        assigned: set[str] = set()
+        for index, layer in enumerate(graph["layers"], start=1):
+            lines.append(f'  subgraph layer_{index}["layer {index}"]')
+            for node in sorted(layer):
+                if node not in known or node in assigned:
+                    raise AssemblyError(f"invalid or duplicate layer node: {node}")
+                lines.append(f'    {node}["{mermaid_label(graph_display_label(known[node]))}"]')
+                assigned.add(node)
+            lines.append("  end")
+        if assigned != known:
+>           raise AssemblyError(f"nodes absent from graph layers: {sorted(set(known) - assigned)}")
+E           assembly.AssemblyError: nodes absent from graph layers: []
+
+../09-engine/assembly.py:440: AssemblyError
+____________ test_diagram_checker_rejects_node_removed_from_mermaid ____________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a2-t13-after-focused/test_diagram_checker_rejects_n0')
+
+    def test_diagram_checker_rejects_node_removed_from_mermaid(tmp_path: Path) -> None:
+        """A visually plausible but graph-divergent source is a measured failure."""
+        graph = graph_fixture()
+        write_graph(tmp_path, graph)
+>       assembly.build_diagrams(tmp_path, graph)
+
+../09-engine/test_assembly.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../09-engine/assembly.py:512: in build_diagrams
+    changed.extend(build_one_diagram(mapping_root, graph, name, layered))
+../09-engine/assembly.py:495: in build_one_diagram
+    source = "\n".join(mermaid_lines(graph, layered)) + "\n"
+../09-engine/assembly.py:417: in mermaid_lines
+    lines.extend(layered_mermaid_nodes(graph))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+graph = {'analysis_scope': {'artifacts': ['dependency-graph.json'], 'consumer_census': 'not-run', 'dynamic_complete': False, '...{'consumer': 'consumer', 'edge_id': 'consumer->provider:include:1', 'evidence_refs': [], 'kind': 'include', ...}], ...}
+
+    def layered_mermaid_nodes(graph: dict) -> list[str]:
+        """Group real graph nodes by the graph's declared layer lists."""
+        known = graph_nodes_by_id(graph)
+        lines: list[str] = []
+        assigned: set[str] = set()
+        for index, layer in enumerate(graph["layers"], start=1):
+            lines.append(f'  subgraph layer_{index}["layer {index}"]')
+            for node in sorted(layer):
+                if node not in known or node in assigned:
+                    raise AssemblyError(f"invalid or duplicate layer node: {node}")
+                lines.append(f'    {node}["{mermaid_label(graph_display_label(known[node]))}"]')
+                assigned.add(node)
+            lines.append("  end")
+        if assigned != known:
+>           raise AssemblyError(f"nodes absent from graph layers: {sorted(set(known) - assigned)}")
+E           assembly.AssemblyError: nodes absent from graph layers: []
+
+../09-engine/assembly.py:440: AssemblyError
+=========================== short test summary info ============================
+FAILED ../09-engine/test_assembly.py::test_generated_diagrams_have_exact_graph_ids_and_fresh_images
+FAILED ../09-engine/test_assembly.py::test_diagram_checker_rejects_node_removed_from_mermaid
+2 failed, 105 passed in 7.39s
+
+exit_code=1

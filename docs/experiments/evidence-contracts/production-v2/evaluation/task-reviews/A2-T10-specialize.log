@@ -1,0 +1,8 @@
+cell_files=61
+corpus_copies_restored=16
+version_label=v2
+mapping_root=../mapeamento/{version}
+domain_results=6
+specialized_sensitivity_restored=true
+specialized_perturbations_restored=true
+owner_decisions=empty-v2-ledger

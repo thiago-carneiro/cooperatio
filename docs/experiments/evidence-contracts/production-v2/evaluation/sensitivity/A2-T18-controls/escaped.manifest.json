@@ -1,0 +1,52 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-coverage"
+  ],
+  "mutants": [
+    {
+      "alteration": "Apply exactly the guide-missing mutation to a copied valid fixture",
+      "baseline_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "{work}",
+        "--case",
+        "guide-missing"
+      ],
+      "baseline_expected": {
+        "defect": "none",
+        "exit_code": 0,
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "{work}",
+        "--case",
+        "guide-missing"
+      ],
+      "expected": {
+        "defect": "guide-missing",
+        "exit_code": 1,
+        "result": "fail"
+      },
+      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid",
+      "gate": "d-coverage",
+      "id": "guide-missing",
+      "mutation_argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-c",
+        "pass"
+      ],
+      "outputs": [
+        "domain-measurement.json"
+      ]
+    }
+  ]
+}

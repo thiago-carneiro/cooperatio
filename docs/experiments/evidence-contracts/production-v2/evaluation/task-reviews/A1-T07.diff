@@ -1,0 +1,497 @@
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-preimage/validator.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+index 9fe68b2..392225e 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t07-preimage/validator.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+@@ -278,7 +278,7 @@ DEFAULT_LAYOUT: dict = {
+ # the gates file; a cell names the data file of its perturbations (v0.5.0),
+ # the corpus keeps its set in sensitivity.py.
+ LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "domain-assertions",
+-                   "version-label")
++                   "external-roots", "version-label")
+ LAYOUT_ARTIFACT_KEYS = (*DEFAULT_LAYOUT["artifacts"], "rubric", "perturbations")
+ # The number formats a registered prior declares (v0.4.0): a token
+ # of a prior method document has one value reading, in its own format. The
+@@ -1013,6 +1013,12 @@ def merge_domain_assertions_layout(merged: dict, override: dict) -> None:
+     merged["domain-assertions"] = assertions
+ 
+ 
++def merge_external_roots_layout(merged: dict, override: dict) -> None:
++    """Carry explicit roots; CheckerCore validates them against the cell once."""
++    if "external-roots" in override:
++        merged["external-roots"] = override["external-roots"]
++
++
+ def merge_layout(base: dict, override: dict) -> dict:
+     """Overlay a layout file onto the default layout, validating its shape."""
+     if not isinstance(override, dict) or override.get("version") != base["version"]:
+@@ -1046,6 +1052,7 @@ def merge_layout(base: dict, override: dict) -> dict:
+                              "(the result files the cell's domain gates write)")
+         merged["domain-results"] = list(results)
+     merge_domain_assertions_layout(merged, override)
++    merge_external_roots_layout(merged, override)
+     if "version-label" in override:
+         if not isinstance(override["version-label"], str) or not override["version-label"]:
+             raise InputError("layout: 'version-label' has to be a non-empty string (e.g. 'v2')")
+@@ -2326,6 +2333,17 @@ def rubric_hash(gates_text: str, gates_file: str = GATES_FILE) -> str:
+     return sha256_text(body)
+ 
+ 
++def layout_external_roots(folder: Path, layout: dict) -> dict[str, Path] | None:
++    """Load explicit roots only when the layout opts into secure resolution."""
++    if "external-roots" not in layout:
++        return None
++    import path_resolution as resolution
++    try:
++        return resolution.declared_external_roots(folder, layout)
++    except resolution.PathResolutionError as exc:
++        raise InputError(str(exc)) from exc
++
++
+ def provenance_inputs(folder: Path, layout: dict) -> dict[str, str]:
+     """The sha256 of the inputs that define what the gates measure
+     (v0.5.0): the gate section of the gates file (its '## Gates' section,
+@@ -2335,16 +2353,22 @@ def provenance_inputs(folder: Path, layout: dict) -> dict[str, str]:
+     gates_text = read(folder / layout["artifacts"]["gates-and-rubric"])
+     gates_section = heading_section(gates_text, GATES_HEADING)
+     _, artifacts = load_control_documents(folder, layout)
++    pairs = gate_map_pairs(folder, artifacts, layout_external_roots(folder, layout),
++                           layout.get("version-label"))
+     return {"gates": sha256_text(gates_text if gates_section is None else gates_section),
+             "canon": sha256_text(read(folder / layout["artifacts"]["canon"])),
+-            "map": map_digest(gate_map_pairs(folder, artifacts))}
++            "map": map_digest(pairs)}
+ 
+ 
+-def resolve_patterns(folder: Path, patterns: list[str]) -> list[str]:
+-    """The files a list of declared paths names, relative to the folder. A
+-    pattern with '../' is a literal path out of the folder (no wildcard
+-    expansion), so a document above the folder can be measured without
+-    sweeping outside it; any other pattern is a glob."""
++def resolve_patterns(folder: Path, patterns: list[str], external_roots: dict[str, Path] | None = None,
++                     version_label: str | None = None) -> list[str]:
++    """Legacy parent literals, or declared-root secure literal/glob resolution."""
++    if external_roots is not None:
++        import path_resolution as resolution
++        try:
++            return resolution.resolve_patterns(folder, patterns, external_roots, version_label)
++        except resolution.PathResolutionError as exc:
++            raise InputError(str(exc)) from exc
+     out = []
+     for pattern in patterns:
+         if pattern.startswith("../"):
+@@ -2356,11 +2380,14 @@ def resolve_patterns(folder: Path, patterns: list[str]) -> list[str]:
+     return out
+ 
+ 
+-def gate_map_pairs(folder: Path, artifacts: dict[str, Artifact]) -> list[tuple[str, str]]:
++def gate_map_pairs(folder: Path, artifacts: dict[str, Artifact],
++                   external_roots: dict[str, Path] | None = None,
++                   version_label: str | None = None) -> list[tuple[str, str]]:
+     """The resolved map: every (gate, document path) the artifact list
+     assigns, sorted and without repetition."""
+     pairs = {(gate, path) for gate, arts in declared_gate_map(artifacts).items()
+-             for art in arts for path in resolve_patterns(folder, artifacts[art].files)}
++             for art in arts for path in resolve_patterns(
++                 folder, artifacts[art].files, external_roots, version_label)}
+     return sorted(pairs)
+ 
+ 
+@@ -3527,7 +3554,7 @@ class RecordGates:
+                 continue
+             # v0.6.0: every literal path has to exist (a glob, at least one
+             # file); deleting one of two literal files used to pass.
+-            missing = [p for p in artifact.files if not resolve_patterns(self.folder, [p])]
++            missing = [p for p in artifact.files if not self.resolve([p])]
+             if not missing:
+                 continue
+             joined = ", ".join(missing)
+@@ -3565,7 +3592,7 @@ class RecordGates:
+     def undeclared_documents(self, owners: dict[str, list[str]]) -> list[str]:
+         """The Markdown documents of the folder (hidden folders excepted) no
+         artifact declares and the canon does not list as outside the table."""
+-        exempt = set(resolve_patterns(self.folder, self.canon.exempt_documents))
++        exempt = set(self.resolve(self.canon.exempt_documents))
+         found = (p.relative_to(self.folder).as_posix() for p in self.folder.rglob("*.md"))
+         return sorted(doc for doc in found if doc not in owners and doc not in exempt
+                       and not any(part.startswith(".") for part in doc.split("/")))
+@@ -3790,7 +3817,7 @@ class DomainGates:
+         failure."""
+         declared = sorted(g for g in self.gate_rows if DOMAIN_GATE.fullmatch(g))
+         seen: set[str] = set()
+-        for rel in resolve_patterns(self.folder, self.layout.get("domain-results", [])):
++        for rel in self.resolve(self.layout.get("domain-results", [])):
+             result = load_domain_result(self.folder / rel, rel)
+             gate = result["gate"]
+             if gate not in declared:
+@@ -3841,7 +3868,7 @@ class DomainGates:
+             [] if result["inputs"] else ["the result names no input it measured"])
+         measured = {posixpath.normpath(item["path"]) for item in result["inputs"]}
+         files = sorted({path for art in self.gate_map.get(gate, []) if art in self.artifacts
+-                        for path in resolve_patterns(self.folder, self.artifacts[art].files)})
++                        for path in self.resolve(self.artifacts[art].files)})
+         if structured:
+             files.append(assertion_file)
+         hits += [f"the result does not measure `{path}`, a file of the artifacts of its gate row"
+@@ -3885,6 +3912,7 @@ class CheckerCore:
+         self.rubric_hash_file = rubric_hash_file
+         self.notes_file = notes_file
+         self.layout = layout if layout is not None else dict(DEFAULT_LAYOUT)
++        self.external_roots = layout_external_roots(folder, self.layout)
+         self.configure_control_paths()
+         self.parser = layout_parser(self.layout)
+         check_parser_extension(self.parser, self.layout)
+@@ -4003,8 +4031,13 @@ class CheckerCore:
+         m = pattern.search(cell_at(row, i_cell, f"{self.gates_file}: the row of {gate}"))
+         return int(m.group(1)) if m else None
+ 
++    def resolve(self, patterns: list[str]) -> list[str]:
++        """Resolve this cell's declared paths with its one computed root policy."""
++        return resolve_patterns(self.folder, patterns, self.external_roots,
++                                self.layout.get("version-label"))
++
+     def files_of(self, artifact: str) -> list[str]:
+-        return resolve_patterns(self.folder, self.artifacts[artifact].files)
++        return self.resolve(self.artifacts[artifact].files)
+ 
+     def record(self, doc: str, gate: str, magnitude: str, limit: str, hits: list[str],
+                severity: str = "high", target: str | None = None,
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py
+new file mode 100644
+index 0000000..d076ace
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/path_resolution.py
+@@ -0,0 +1,130 @@
++"""Resolve only declared cell paths and explicitly authorized external roots."""
++
++from __future__ import annotations
++
++import glob
++import os
++from collections.abc import Mapping
++from pathlib import Path
++
++VERSION_FIELD = "{version}"
++
++
++class PathResolutionError(Exception):
++    """A declared path or root violates the external containment contract."""
++
++
++def versioned(value: str, version_label: str | None) -> str:
++    """Substitute the layout version field, requiring a nonempty label."""
++    if VERSION_FIELD not in value:
++        return value
++    if not isinstance(version_label, str) or not version_label:
++        raise PathResolutionError(f"{value!r} uses {VERSION_FIELD} but no version-label was supplied")
++    return value.replace(VERSION_FIELD, version_label)
++
++
++def absolute_path(folder: Path, candidate: Path) -> Path:
++    """Normalize a path lexically against the cell, without resolving links."""
++    path = candidate if candidate.is_absolute() else folder / candidate
++    return Path(os.path.abspath(str(path)))
++
++
++def contained(candidate: Path, root: Path) -> bool:
++    """Whether candidate is root itself or is lexically below root."""
++    try:
++        candidate.relative_to(root)
++        return True
++    except ValueError:
++        return False
++
++
++def declared_external_roots(folder: Path, layout: dict) -> dict[str, Path] | None:
++    """Parse only the layout's explicit roots; absence selects legacy mode."""
++    if "external-roots" not in layout:
++        return None
++    declarations = layout["external-roots"]
++    if not isinstance(declarations, dict):
++        raise PathResolutionError("layout 'external-roots' has to be an object of named paths")
++    label = layout.get("version-label")
++    roots: dict[str, Path] = {}
++    base = absolute_path(Path.cwd(), folder)
++    for logical_id in sorted(declarations):
++        declared = declarations[logical_id]
++        if not logical_id or not isinstance(declared, str) or not declared:
++            raise PathResolutionError("each external root needs a nonempty id and path string")
++        roots[logical_id] = absolute_path(base, Path(versioned(declared, label)))
++    return roots
++
++
++def authorized_root(candidate: Path, folder: Path, roots: Mapping[str, Path]) -> Path:
++    """Select the deepest explicitly declared root containing candidate."""
++    normalized = absolute_path(folder, candidate)
++    ordered = sorted(roots.values(), key=lambda path: len(path.parts), reverse=True)
++    for root in ordered:
++        normalized_root = absolute_path(folder, root)
++        if contained(normalized, normalized_root):
++            return normalized_root
++    raise PathResolutionError(f"path is outside declared roots: {normalized}")
++
++
++def resolve_files(candidate: Path, *, magic: bool) -> list[Path]:
++    """Expand exactly one non-recursive pattern and keep only file matches."""
++    rows = glob.glob(str(candidate), recursive=False) if magic else [str(candidate)]
++    return [Path(row) for row in sorted(rows) if Path(row).is_file()]
++
++
++def legacy_patterns(folder: Path, patterns: list[str]) -> list[str]:
++    """Preserve the old parent-literal behavior when no roots were declared."""
++    out = []
++    for pattern in patterns:
++        if pattern.startswith("../"):
++            literal = folder / pattern
++            if literal.is_file():
++                out.append(Path(os.path.relpath(literal, folder)).as_posix())
++            continue
++        out.extend(sorted(path.relative_to(folder).as_posix() for path in folder.glob(pattern)))
++    return out
++
++
++def pattern_root(candidate: Path, folder: Path, roots: Mapping[str, Path],
++               absolute_declared: bool) -> Path:
++    """Allow cell-relative paths; absolute paths need a declared external root."""
++    if not absolute_declared and contained(candidate, folder):
++        return folder
++    return authorized_root(candidate, folder, roots)
++
++
++def secure_pattern(folder: Path, pattern: str, roots: Mapping[str, Path],
++                   version_label: str | None) -> list[str]:
++    """Resolve one declared pattern, checking every file's resolved identity."""
++    if not pattern:
++        raise PathResolutionError("a declared path cannot be empty")
++    if "**" in pattern:
++        raise PathResolutionError(f"recursive patterns are not allowed: {pattern}")
++    expanded = versioned(pattern, version_label)
++    declared = Path(expanded)
++    candidate = absolute_path(folder, declared)
++    root = pattern_root(candidate, folder, roots, declared.is_absolute())
++    resolved_root = absolute_path(folder, root).resolve()
++    matches: dict[Path, str] = {}
++    for match in resolve_files(candidate, magic=glob.has_magic(expanded)):
++        identity = match.resolve()
++        if not contained(identity, resolved_root):
++            raise PathResolutionError(f"path is outside declared roots: {identity}")
++        relative = Path(os.path.relpath(str(match), str(folder))).as_posix()
++        matches.setdefault(identity, relative)
++    return sorted(matches.values())
++
++
++def resolve_patterns(folder: Path, patterns: list[str], external_roots=None,
++                     version_label: str | None = None) -> list[str]:
++    """Resolve declared paths in legacy mode or under explicit external roots."""
++    if external_roots is None:
++        return legacy_patterns(folder, patterns)
++    base = absolute_path(Path.cwd(), folder)
++    resolved: dict[Path, str] = {}
++    for pattern in patterns:
++        for relative in secure_pattern(base, pattern, external_roots, version_label):
++            identity = (base / relative).resolve()
++            resolved.setdefault(identity, relative)
++    return [resolved[identity] for identity in sorted(resolved, key=lambda path: resolved[path])]
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py
+new file mode 100644
+index 0000000..12651ec
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_path_resolution.py
+@@ -0,0 +1,198 @@
++"""Behavior tests for declared external path and glob resolution."""
++
++from __future__ import annotations
++
++from pathlib import Path
++
++import pytest
++
++import path_resolution as paths
++import validator
++
++MAP_GLOB = "../mapeamento/{version}/bibliotecas/*.map.json"
++GUIDE_GLOB = "../mapeamento/{version}/guias/*.md"
++EXTERNAL_LAYOUT = {
++    "version-label": "v2",
++    "external-roots": {"mapping": "../mapeamento/{version}"},
++}
++
++
++def external_cell(root: Path) -> Path:
++    """Create a cell beside ten external maps and ten external guides."""
++    folder = root / "production-cell-mapeamento-v2"
++    libraries = root / "mapeamento" / "v2" / "bibliotecas"
++    guides = root / "mapeamento" / "v2" / "guias"
++    libraries.mkdir(parents=True)
++    guides.mkdir(parents=True)
++    folder.mkdir()
++    for index in range(10):
++        (libraries / f"library-{index:02d}.map.json").write_text("{}\n", encoding="utf-8")
++        (guides / f"library-{index:02d}.md").write_text("# Guide\n", encoding="utf-8")
++    return folder
++
++
++def declared_roots(folder: Path) -> dict[str, Path]:
++    roots = paths.declared_external_roots(folder, EXTERNAL_LAYOUT)
++    assert roots is not None
++    return roots
++
++
++def test_external_globs_resolve_ten_stable_posix_ids_each(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    roots = declared_roots(folder)
++    maps = paths.resolve_patterns(folder, [MAP_GLOB], roots, "v2")
++    guides = paths.resolve_patterns(folder, [GUIDE_GLOB], roots, "v2")
++    assert len(maps) == len(guides) == 10
++    assert [Path(row).name for row in maps] == [f"library-{i:02d}.map.json" for i in range(10)]
++    assert [Path(row).name for row in guides] == [f"library-{i:02d}.md" for i in range(10)]
++    assert maps == paths.resolve_patterns(folder, [MAP_GLOB], roots, "v2")
++    assert all(row.startswith("../mapeamento/v2/") for row in maps + guides)
++    assert all("\\" not in row for row in maps + guides)
++
++
++def test_existing_external_literal_resolves(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    literal = "../mapeamento/v2/bibliotecas/library-03.map.json"
++    assert paths.resolve_patterns(folder, [literal], declared_roots(folder)) == [literal]
++
++
++def test_absent_literal_and_glob_stay_empty_for_pending(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    roots = declared_roots(folder)
++    absent = "../mapeamento/v2/bibliotecas/absent.map.json"
++    absent_glob = "../mapeamento/v2/bibliotecas/absent-*.map.json"
++    assert paths.resolve_patterns(folder, [absent, absent_glob], roots) == []
++
++
++def test_version_field_is_substituted_and_requires_a_label(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    roots = declared_roots(folder)
++    assert len(paths.resolve_patterns(folder, [MAP_GLOB], roots, "v2")) == 10
++    with pytest.raises(paths.PathResolutionError, match="version-label"):
++        paths.resolve_patterns(folder, [MAP_GLOB], roots)
++    with pytest.raises(paths.PathResolutionError, match="version-label"):
++        paths.declared_external_roots(folder, {"external-roots": EXTERNAL_LAYOUT["external-roots"]})
++
++
++@pytest.mark.parametrize("pattern", [
++    "../outside.txt",
++    "../other/secret.md",
++    "../mapeamento/v2/**/*.map.json",
++])
++def test_escape_undeclared_root_and_recursive_patterns_are_rejected(
++        tmp_path: Path, pattern: str) -> None:
++    folder = external_cell(tmp_path)
++    (tmp_path / "outside.txt").write_text("secret\n", encoding="utf-8")
++    with pytest.raises(paths.PathResolutionError):
++        paths.resolve_patterns(folder, [pattern], declared_roots(folder))
++
++
++def test_absolute_undeclared_path_is_rejected(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    outside = tmp_path / "outside.txt"
++    outside.write_text("secret\n", encoding="utf-8")
++    with pytest.raises(paths.PathResolutionError, match="outside declared roots"):
++        paths.resolve_patterns(folder, [str(outside)], declared_roots(folder))
++
++
++def test_symlink_escaping_a_declared_root_is_rejected(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    outside = tmp_path / "outside.txt"
++    outside.write_text("secret\n", encoding="utf-8")
++    link = tmp_path / "mapeamento" / "v2" / "bibliotecas" / "escape.map.json"
++    link.symlink_to(outside)
++    literal = "../mapeamento/v2/bibliotecas/escape.map.json"
++    with pytest.raises(paths.PathResolutionError, match="outside declared roots"):
++        paths.resolve_patterns(folder, [literal], declared_roots(folder))
++
++
++def test_absolute_contracted_literal_and_deduplication_resolve(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    roots = declared_roots(folder)
++    absolute = tmp_path / "mapeamento" / "v2" / "bibliotecas" / "library-03.map.json"
++    rows = paths.resolve_patterns(
++        folder, [str(absolute), MAP_GLOB, "../mapeamento/v2/bibliotecas/library-03.map.json"],
++        roots, "v2")
++    assert len(rows) == 10
++    assert rows == sorted(set(rows))
++    assert "../mapeamento/v2/bibliotecas/library-03.map.json" in rows
++
++
++def test_directory_and_non_file_matches_vanish(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    root_file = tmp_path / "mapeamento" / "v2" / "root.txt"
++    root_file.write_text("file\n", encoding="utf-8")
++    roots = declared_roots(folder)
++    directory = "../mapeamento/v2/bibliotecas"
++    assert paths.resolve_patterns(folder, [directory], roots) == []
++    assert paths.resolve_patterns(folder, ["../mapeamento/v2/*"], roots) == [
++        "../mapeamento/v2/root.txt"]
++
++
++def test_secure_mode_still_resolves_declared_cell_paths(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    local = folder / "local"
++    local.mkdir()
++    (local / "artifact.md").write_text("# Artifact\n", encoding="utf-8")
++    assert paths.resolve_patterns(
++        folder, ["local/*.md", "local/artifact.md"], declared_roots(folder)) == [
++            "local/artifact.md"]
++
++
++def test_legacy_none_preserves_parent_literal_and_rejects_parent_glob(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    outside = tmp_path / "prior-method.md"
++    outside.write_text("# Prior\n", encoding="utf-8")
++    assert paths.resolve_patterns(folder, ["../prior-method.md"]) == ["../prior-method.md"]
++    assert validator.resolve_patterns(folder, ["../prior-method.md"]) == ["../prior-method.md"]
++    assert paths.resolve_patterns(folder, [MAP_GLOB], version_label="v2") == []
++    assert validator.resolve_patterns(folder, [MAP_GLOB]) == []
++
++
++def test_layout_merge_keeps_the_explicit_external_roots() -> None:
++    override = {"version": 1, **EXTERNAL_LAYOUT}
++    merged = validator.merge_layout(validator.DEFAULT_LAYOUT, override)
++    assert merged["external-roots"] == EXTERNAL_LAYOUT["external-roots"]
++    assert "external-roots" in validator.LAYOUT_TOP_KEYS
++
++
++def test_gate_map_pairs_receives_secure_roots_and_version(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    artifact = validator.Artifact("maps", [MAP_GLOB], "writer", [], gates=["d-coverage"])
++    pairs = validator.gate_map_pairs(
++        folder, {"maps": artifact}, declared_roots(folder), "v2")
++    assert len(pairs) == 10
++    assert {gate for gate, _ in pairs} == {"d-coverage"}
++
++
++def declaration_checker(
++        folder: Path, artifacts: dict[str, validator.Artifact]) -> validator.Checker:
++    checker = validator.Checker.__new__(validator.Checker)
++    checker.folder = folder
++    checker.artifacts = artifacts
++    checker.external_roots = declared_roots(folder)
++    checker.layout = {"version-label": "v2"}
++    checker.measurements = []
++    checker.notes = []
++    return checker
++
++
++def test_existing_proposed_external_glob_has_no_pending(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    artifact = validator.Artifact("maps", [MAP_GLOB], "writer", [], proposed=True)
++    checker = declaration_checker(folder, {"maps": artifact})
++    checker.check_declared_artifacts()
++    assert checker.measurements == []
++    assert checker.pending_by_gate() == {}
++    assert checker.unaccepted_pending(frozenset()) == {}
++    assert checker.artifacts["maps"].proposed is True
++
++
++def test_truly_absent_proposed_literal_remains_pending(tmp_path: Path) -> None:
++    folder = external_cell(tmp_path)
++    absent = "../mapeamento/v2/bibliotecas/absent.map.json"
++    artifact = validator.Artifact("missing", [absent], "writer", [], proposed=True)
++    checker = declaration_checker(folder, {"missing": artifact})
++    checker.check_declared_artifacts()
++    assert [(row.document, row.passed) for row in checker.measurements] == [(absent, None)]
++    assert checker.unaccepted_pending(frozenset()) == {"p-declared": 1}

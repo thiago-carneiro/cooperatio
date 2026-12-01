@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "evidence.schema.json",
+  "contract_version": "1",
+  "title": "Structural evidence citation",
+  "description": "Uma evidência resolvível relativa ao checkout canônico. citation usa path:line; symbol é obrigatório quando a alegação depende de um símbolo e null quando a evidência é estrutural ou de build.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["citation", "symbol", "source_kind", "root_commit"],
+  "properties": {
+    "citation": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)[^\\s:]+:[1-9][0-9]*$"
+    },
+    "symbol": {"type": ["string", "null"]},
+    "source_kind": {
+      "type": "string",
+      "enum": ["code-header", "code-source", "build", "binding"]
+    },
+    "root_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  }
+}

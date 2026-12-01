@@ -1,0 +1,199 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-sensitivity-smoke-a",
+    "d-sensitivity-smoke-b"
+  ],
+  "gate_coverage": [
+    {
+      "caught": 1,
+      "covered": true,
+      "declared_mutants": 1,
+      "escaped": 0,
+      "gate": "d-sensitivity-smoke-a",
+      "instrument_failure": 0
+    },
+    {
+      "caught": 1,
+      "covered": true,
+      "declared_mutants": 1,
+      "escaped": 0,
+      "gate": "d-sensitivity-smoke-b",
+      "instrument_failure": 0
+    }
+  ],
+  "manifest_sha256": "0c88542b41e175c2d71c285f27688f9ed110ce918963cf3655b9ededdb6e3cea",
+  "mutants": [
+    {
+      "alteration": "create the bad marker in the copied fixture",
+      "baseline": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
+        ],
+        "defect": "none",
+        "exit_code": 0,
+        "expected_defect": "none",
+        "expected_exit_code": 0,
+        "expected_result": "pass",
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/baseline/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/baseline/outputs/00-result.json",
+            "sha256": "898e84c8ce90bbab6f6cdc57b9241179b6a0ce53471ddfe2037a7b002236e6e2"
+          }
+        ],
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
+      ],
+      "expected_defect": "bad-present",
+      "expected_exit_code": 1,
+      "expected_result": "fail",
+      "gate": "d-sensitivity-smoke-a",
+      "id": "smoke-a-bad-present",
+      "mutated_sha256": "fd96f7576691b6e817c9f8cf9d81f62c78a572d0d3111f88a74677594c34d29f",
+      "mutation": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/mutation/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observed": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture"
+        ],
+        "checker_result": "fail",
+        "defect": "bad-present",
+        "exit_code": 1,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/evidence/checker/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-a-bad-present/fixture/result.json",
+            "sha256": "de9e6aa5b6425c8ac05efd4ddf55fc9b10c02901f2d7ab2bd1ac0b5575066262"
+          }
+        ],
+        "reason": "specific-defect-observed",
+        "result": "caught"
+      },
+      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
+      "source_sha256": "a83cdf47b6cca51a1f59f689d1dbdc80a93230102e75760c702564d2af1e66a0"
+    },
+    {
+      "alteration": "create the bad marker in the copied fixture",
+      "baseline": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
+        ],
+        "defect": "none",
+        "exit_code": 0,
+        "expected_defect": "none",
+        "expected_exit_code": 0,
+        "expected_result": "pass",
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/baseline/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/baseline/outputs/00-result.json",
+            "sha256": "898e84c8ce90bbab6f6cdc57b9241179b6a0ce53471ddfe2037a7b002236e6e2"
+          }
+        ],
+        "result": "pass"
+      },
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
+      ],
+      "expected_defect": "bad-present",
+      "expected_exit_code": 1,
+      "expected_result": "fail",
+      "gate": "d-sensitivity-smoke-b",
+      "id": "smoke-b-bad-present",
+      "mutated_sha256": "fd96f7576691b6e817c9f8cf9d81f62c78a572d0d3111f88a74677594c34d29f",
+      "mutation": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/mutation/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observed": {
+        "argv": [
+          "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+          "-B",
+          "-c",
+          "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+          "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture"
+        ],
+        "checker_result": "fail",
+        "defect": "bad-present",
+        "exit_code": 1,
+        "log": {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/evidence/checker/command.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs": [
+          {
+            "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-work/smoke-b-bad-present/fixture/result.json",
+            "sha256": "de9e6aa5b6425c8ac05efd4ddf55fc9b10c02901f2d7ab2bd1ac0b5575066262"
+          }
+        ],
+        "reason": "specific-defect-observed",
+        "result": "caught"
+      },
+      "source_fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
+      "source_sha256": "a83cdf47b6cca51a1f59f689d1dbdc80a93230102e75760c702564d2af1e66a0"
+    }
+  ],
+  "summary": {
+    "baseline_failed": 0,
+    "caught": 2,
+    "declared_gates": 2,
+    "escaped": 0,
+    "executed": 2,
+    "instrument_failure": 0,
+    "uncovered_gates": []
+  }
+}

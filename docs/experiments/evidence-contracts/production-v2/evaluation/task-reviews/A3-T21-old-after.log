@@ -1,0 +1,24 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+................................................F....................... [ 77%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+___________ test_the_validator_of_the_cell_004_runs_only_as_a_record ___________
+
+    def test_the_validator_of_the_cell_004_runs_only_as_a_record() -> None:
+        """Probe C004 and CR7: the cell distributed under 0.2.2 ran with the
+        semantics later versions corrected (exit 0 with pending gates). Its copy
+        refuses to run without --historical, and its errata sit beside the guide."""
+        script = CELL_004 / "08-validator" / "validator.py"
+        proc = subprocess.run([sys.executable, "-B", str(script), "--folder", str(CELL_004),
+                               "--layout", str(CELL_004 / "layout.json")],
+                              capture_output=True, text=True, check=False)
+        assert proc.returncode == 2
+>       assert "--historical" in proc.stderr
+E       assert '--historical' in "/u/u4w7/.venv/bin/python: can't open file '/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/instances/004-adoption-guide/08-validator/validator.py': [Errno 2] No such file or directory\n"
+E        +  where "/u/u4w7/.venv/bin/python: can't open file '/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/instances/004-adoption-guide/08-validator/validator.py': [Errno 2] No such file or directory\n" = CompletedProcess(args=['/u/u4w7/.venv/bin/python', '-B', '/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-s...a/old-skill/cooperatio/instances/004-adoption-guide/08-validator/validator.py': [Errno 2] No such file or directory\n").stderr
+
+02-reflexive-application/80-validator/test_validator.py:3101: AssertionError
+=========================== short test summary info ============================
+FAILED 02-reflexive-application/80-validator/test_validator.py::test_the_validator_of_the_cell_004_runs_only_as_a_record
+1 failed, 279 passed in 160.70s (0:02:40)

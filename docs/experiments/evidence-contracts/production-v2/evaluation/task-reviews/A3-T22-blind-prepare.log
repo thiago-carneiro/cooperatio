@@ -1,0 +1,13 @@
+blind_prepare_initial_exit=1 (local audit set comparison used list order; failed before any blind/run write)
+blind_prepare_retry=executed
+blind_prepare_retry_exit=0
+blind_attempt_2_protocol_status=compromised-before-verdict-use
+compromise=5 replay raw-output copies contain original /runs/s1-r0N-new isolated_root value
+compromise_scope=path disclosure only; no checker values changed; all 20 run records remain intact
+required_action=preserve attempt 2 as invalid blinding evidence; create path-redacted copies with original/redacted hashes and use a fresh reviewer for any verdict-supporting inspection
+blind_attempt_2_read_coverage=136/140 raw outputs; missing four imports observations
+blind_attempt_2_verdict_use=rejected (path-label compromise and incomplete tooling coverage)
+blind_final_material=path-redacted copies of the same 140 raw outputs, plus complete-dossier.jsonl for full independent examination
+blind_final_manifest=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-manifest.json
+blind_unredacted_manifest_preserved=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-manifest.attempt2-unredacted.json
+neutral_label_path_leaks=0 (all redacted package json/jsonl including four dossiers)

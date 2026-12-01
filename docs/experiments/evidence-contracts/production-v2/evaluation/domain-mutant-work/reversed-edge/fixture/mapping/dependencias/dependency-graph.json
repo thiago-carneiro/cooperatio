@@ -1,0 +1,94 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "analysis_scope": {
+    "roots": [
+      "pyitp"
+    ],
+    "artifacts": [
+      "pyitp.py"
+    ],
+    "import_classes": [
+      "import"
+    ],
+    "dynamic_complete": false,
+    "consumer_census": "not-run"
+  },
+  "nodes": [
+    {
+      "node_id": "pyitp",
+      "identity": {
+        "kind": "project",
+        "project_id": "pyitp",
+        "library_id": "pyitp",
+        "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6"
+      },
+      "fan_in": 1,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp",
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ]
+    },
+    {
+      "node_id": "external:itp-bindings",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "itp-bindings",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp"
+      ]
+    },
+    {
+      "node_id": "external:numpy",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "numpy",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 0,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "pyitp->external:itp-bindings:import",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:1:itp"
+      ]
+    },
+    {
+      "edge_id": "pyitp->external:numpy:import",
+      "consumer": "external:numpy",
+      "provider": "pyitp",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp.py:2:numpy"
+      ]
+    }
+  ],
+  "layers": [
+    [
+      "pyitp"
+    ],
+    [
+      "external:itp-bindings",
+      "external:numpy"
+    ]
+  ],
+  "cycles": []
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "acceptance-record.schema.json",
+  "contract_version": "1",
+  "title": "Owner acceptance record",
+  "description": "Aceite humano final de uma versão, incluindo pendências expressamente cobertas; não pode ser preenchido por um papel produtor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "decision", "accepted_pending_notes", "accepted_pending_gates", "decision_ledger"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "decision": {"type": "string", "enum": ["accepted", "accepted with conditions", "rejected"]},
+    "accepted_pending_notes": {"type": "array", "items": {"type": "string", "pattern": "^notes:[1-9][0-9]*$"}},
+    "accepted_pending_gates": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}},
+    "decision_ledger": {"type": "string", "pattern": "^state/owner-decisions\\.jsonl$" }
+  }
+}

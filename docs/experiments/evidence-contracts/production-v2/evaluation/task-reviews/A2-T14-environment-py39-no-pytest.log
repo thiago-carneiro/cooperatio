@@ -1,0 +1,10 @@
+baseline_head=48ed322becd8edc8cb2f3e4a99c6b764c56a55bd
+Python 3.9.18
+basetemp_root=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T14-before-py39.R7enw7
+zero-exclusions-open-control: old_result=pass accounted=1 expected_fixed_result=pass
+real-exclusion-open-decision: old_result=pass accounted=1 expected_fixed_result=fail
+real-exclusion-decided-without-covers: old_result=pass accounted=1 expected_fixed_result=fail
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9: No module named pytest
+new_tests_red_exit=1
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9: No module named pytest
+updated_existing_tests_red_exit=1

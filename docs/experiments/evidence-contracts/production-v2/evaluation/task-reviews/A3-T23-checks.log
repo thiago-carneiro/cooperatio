@@ -1,0 +1,6 @@
+owner-schema: PASS — one scoped decision, no extra metadata fields
+owner-genesis-chain: PASS — first ledger record is the sole genesis; later records must chain from its bytes
+owner-name-status: PASS — calibration-production-for-p8
+owner-covers: PASS — ["mapeamento/v2/checks/coverage.json", "mapeamento/v2/checks/citation-resolution.json"]
+owner-open-decisions-not-restated: PASS — neither open decision closed nor modified
+unchanged:evaluate.py: FAIL — 53663ea1c93748d48564f4ff3331c9301d881f54e3ddae3e3598085aa94ce566 == A3-T22 preserved hash

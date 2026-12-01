@@ -1,0 +1,89 @@
+{
+  "contract_version": "1",
+  "declared_gates": [
+    "d-sensitivity-smoke-a",
+    "d-sensitivity-smoke-b"
+  ],
+  "mutants": [
+    {
+      "id": "smoke-a-bad-present",
+      "gate": "d-sensitivity-smoke-a",
+      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
+      "alteration": "create the bad marker in the copied fixture",
+      "baseline_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "{work}"
+      ],
+      "mutation_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
+        "{work}"
+      ],
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "{work}"
+      ],
+      "baseline_expected": {
+        "exit_code": 0,
+        "result": "pass",
+        "defect": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "result": "fail",
+        "defect": "bad-present"
+      },
+      "outputs": [
+        "result.json"
+      ]
+    },
+    {
+      "id": "smoke-b-bad-present",
+      "gate": "d-sensitivity-smoke-b",
+      "fixture": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A1-T09-smoke-source",
+      "alteration": "create the bad marker in the copied fixture",
+      "baseline_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "{work}"
+      ],
+      "mutation_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import sys; from pathlib import Path; (Path(sys.argv[1])/'bad').write_text('defect\\n')",
+        "{work}"
+      ],
+      "checker_argv": [
+        "/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; w=Path(sys.argv[1]); bad=(w/'bad').exists(); (w/'result.json').write_text(json.dumps({'result':'fail' if bad else 'pass','defect':'bad-present' if bad else 'none'})); raise SystemExit(1 if bad else 0)",
+        "{work}"
+      ],
+      "baseline_expected": {
+        "exit_code": 0,
+        "result": "pass",
+        "defect": "none"
+      },
+      "expected": {
+        "exit_code": 1,
+        "result": "fail",
+        "defect": "bad-present"
+      },
+      "outputs": [
+        "result.json"
+      ]
+    }
+  ]
+}

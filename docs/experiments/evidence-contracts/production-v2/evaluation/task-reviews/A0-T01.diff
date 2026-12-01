@@ -1,0 +1,245 @@
+$ git -C /tgdesenv/src/proj0/u4w7 status --short
+ M .gitignore
+ M AGENTS.md
+ M opencode.json
+?? .tmp/
+?? chamadas_login.txt
+?? mgr_probe.cpp
+?? x
+
+$ git diff --no-index /dev/null /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py
+new file mode 100644
+index 0000000..0bb2b85
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py
+@@ -0,0 +1,104 @@
++"""PREDICTION BEGIN
++PREDICTION integrity-pack-v2-2026-11-28
++LIMITATION: designed experiment; no implementation or run has occurred.
++OLD: the old core/cell exhibits the selected defects on the contracted fixtures.
++NEW: v2 rejects those defects, preserves valid-scope coverage, and introduces no
++false pyitp->local-itp edge, lost eligible target, or legacy regression beyond
++the explicitly versioned digest/format changes.
++PILOT: two scenarios, five independent repetitions per arm, alternating order.
++P1 structured measurements reject missing names, wrong scopes, numeric-limit
++failures and order-dependent textual contradictions.
++P2 the old digest probe diverges on 8/370 sources; v2 agrees on 370/370 across
++validator, mapping checker, and assembly, without requiring old hash equality.
++P3 existing external globs cause false pending in old and resolve in v2; truly
++missing paths remain pending/failing.
++P4 missing guide, non-HEAD generated reference, duplicate id, unit magnitude,
++non-UTF8 digest, and invalid owner exclusion are caught by their live d-gates.
++P5 v2 emits at least two evidenced static-import edges from pyitp to
++external:itp-bindings and external:numpy, and no pyitp->local-itp edge.
++P6 the self-contained bundle replays to exit 0 without original checkouts;
++removing a required frozen input fails without external fallback.
++P7 zero exclusions plus open production-exclusions passes d-coverage; a real
++excluded target without decided coverage fails.
++P8 full v2 converges finalization and retains 10/10 eligible coverage and all
++final declared citations resolved; counts may change only through new sources.
++REJECT improvement if v2 only adds prose/APIs, keeps seeded false negatives,
++adds false positives on valid fixtures, loses coverage, or needs original roots.
++DURATION/TOKENS: describe effort and dispersion; never claim a speedup.
++PREDICTION END"""
++
++from __future__ import annotations
++
++import sys
++from dataclasses import dataclass
++
++PREDICTION = __doc__.removeprefix("PREDICTION BEGIN\n").removesuffix(
++    "\nPREDICTION END"
++) + "\n"
++EVAL_METADATA = {
++    "prediction_id": "integrity-pack-v2-2026-11-28",
++    "scenarios": (1, 2),
++    "arms": ("old", "new"),
++    "repetitions": 5,
++    "tokens_unavailable": "unknown",
++    "speed_claim": False,
++    "full_domain_regression": "once-per-patch-manifest-linked-to-every-run",
++}
++GRADER = {
++    "manual_flags": [
++        "false-import-match",
++        "false-citation-match",
++        "scope-misclassification",
++    ],
++    "run_pass": "no answer-key violations and valid controls pass",
++    "pilot_pass": "P1-P8 all supported; zero structural regressions",
++}
++
++
++@dataclass(frozen=True)
++class RunRequest:
++    run_id: str
++    scenario: int
++    arm: str
++    repetition: int
++    order: tuple[str, str]
++
++
++def build_schedule() -> list[RunRequest]:
++    return [
++        RunRequest(
++            f"s{scenario}-r{repetition:02d}-{arm}",
++            scenario,
++            arm,
++            repetition,
++            ("old", "new") if repetition % 2 else ("new", "old"),
++        )
++        for scenario in (1, 2)
++        for repetition in range(1, 6)
++        for arm in (("old", "new") if repetition % 2 else ("new", "old"))
++    ]
++
++
++def grade_observation(scenario: int, arm: str, observed: dict) -> list[str]:
++    if scenario == 1 and "digest_divergences" in observed:
++        expected = 8 if arm == "old" else 0
++        value = observed["digest_divergences"]
++        if value == expected:
++            return []
++        if arm == "old":
++            return ["P2 old defect absent"]
++        return [f"P2 new divergence {value}"]
++    return []
++
++
++def main(argv: list[str] | None = None) -> int:
++    if argv != ["--self-test"]:
++        raise SystemExit("usage: evaluate.py --self-test")
++    assert len(build_schedule()) == 20
++    assert EVAL_METADATA["prediction_id"] in PREDICTION
++    print("schedule=20; prediction=integrity-pack-v2-2026-11-28; grader=frozen")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main(sys.argv[1:]))
+
+$ git diff --no-index /dev/null /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py
+new file mode 100644
+index 0000000..69fb50c
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py
+@@ -0,0 +1,47 @@
++from __future__ import annotations
++
++import re
++from pathlib import Path
++
++import evaluate
++
++SPEC = Path("/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md")
++
++
++def test_prediction_is_verbatim_and_precedes_imports() -> None:
++    blocks = re.findall(
++        r"```text\n(PREDICTION integrity-pack-v2-2026-11-28\n.*?)```",
++        SPEC.read_text(encoding="utf-8"),
++        re.S,
++    )
++    assert evaluate.PREDICTION == blocks[0]
++    assert evaluate.PREDICTION in evaluate.__doc__
++
++
++def test_schedule_has_twenty_new_runs_and_alternates() -> None:
++    runs = evaluate.build_schedule()
++    assert len(runs) == 20
++    assert len({run.run_id for run in runs}) == 20
++    for run in runs:
++        expected = ("old", "new") if run.repetition % 2 else ("new", "old")
++        assert run.order == expected
++
++
++def test_grading_keeps_old_defect_observation_distinct_from_new_capture() -> None:
++    assert evaluate.grade_observation(1, "old", {"digest_divergences": 8}) == []
++    assert "P2 old defect absent" in evaluate.grade_observation(
++        1, "old", {"digest_divergences": 0}
++    )
++    assert evaluate.grade_observation(1, "new", {"digest_divergences": 0}) == []
++
++
++def test_cost_policy_is_descriptive_only() -> None:
++    eval_metadata = evaluate.EVAL_METADATA
++    assert eval_metadata
++    assert eval_metadata["tokens_unavailable"] == "unknown"
++    assert eval_metadata["speed_claim"] is False
++    assert evaluate.GRADER["manual_flags"] == [
++        "false-import-match",
++        "false-citation-match",
++        "scope-misclassification",
++    ]
+
+$ git diff --no-index /dev/null /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json
+diff --git a/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json
+new file mode 100644
+index 0000000..caf458d
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json
+@@ -0,0 +1,62 @@
++{
++  "prediction_id": "integrity-pack-v2-2026-11-28",
++  "valid_control": "must-pass",
++  "expectations": {
++    "P1": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P2": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P3": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P4": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P5": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P6": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P7": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    },
++    "P8": {
++      "old": "defect-present",
++      "new": [
++        "defect-caught",
++        "valid-control-preserved"
++      ]
++    }
++  }
++}

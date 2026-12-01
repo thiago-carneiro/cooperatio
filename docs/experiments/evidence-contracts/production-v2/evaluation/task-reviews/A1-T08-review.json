@@ -1,0 +1,94 @@
+{
+  "task": "A1-T08",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T08-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T08-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T08.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/finalization.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_finalization.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "cycle_order_domains_manifest_validator_fingerprint": {
+        "result": "pass",
+        "evidence": "run_cycle() at finalization.py:49-60: rebuild_domains() → refresh_manifest() → run_validator() → fingerprint(exit). test_refresh_then_revalidation_converges_after_two_cycles asserts events order is exactly ['domains','manifest','validator','fingerprint'] * 2."
+      },
+      "only_repeats_when_inputs_change": {
+        "result": "pass",
+        "evidence": "run_finalization() only continues loop when domain_wrote=True or manifest_wrote=True or fingerprint changed. Both conditions must be false: current == previous AND quiet (no writes). Tested: writes stop + same fp → converged. Writes continue + same fp → continues (evaluated next iteration)."
+      },
+      "default_limit_3_exit_2_on_exceed": {
+        "result": "pass",
+        "evidence": "DEFAULT_MAX_ITERATIONS=3, TOOL_FAILURE_EXIT=2. test_changing_inputs_stop_after_exactly_three_cycles_with_exit_two: A→B→C over 3 cycles → reason='iteration-limit', exit=2. Checks log: iteration_limit_cycles=3 exit=2."
+      },
+      "aba_oscillation_flag_not_fake_convergence": {
+        "result": "pass",
+        "evidence": "run_finalization() tracks seen fingerprints. When current ≠ previous and identity in seen → oscillation. test_fingerprint_aba_is_oscillation_not_a_selected_best_cycle: A→B→A over 5 max_iter → reason='oscillation', exit=2, cycles=3. Not selecting 'best' cycle. Checks log: convergence_cycles=2 (non-oscillating case passes)."
+      },
+      "max_iterations_1_works": {
+        "result": "pass",
+        "evidence": "test_one_round_limit_is_honored_and_recorded: max_iterations=1 → 1 cycle, reason='iteration-limit', exit=2. max_iterations=1 recorded in result."
+      },
+      "exit_1_4_stable_with_identical_hashes": {
+        "result": "pass",
+        "evidence": "test_stable_exit_and_previous_audit_state_survive_identical_hashes: parametrized exit_code=1 and exit_code=4. Both converge with same fingerprints → exit preserved. dimensions unchanged (freshness='stale', promotion='proposed')."
+      },
+      "stale_proposed_pending_states_survive": {
+        "result": "pass",
+        "evidence": "test_stable_exit... asserts dimensions['freshness']=={'artifact':'stale'} and dimensions['promotion']=={'artifact':'proposed'} after convergence. No artificial cleanup of stale state."
+      },
+      "invalid_limits_fail_before_callbacks": {
+        "result": "pass",
+        "evidence": "test_invalid_limit_fails_before_any_callback: parametrized over [0, -1, 1.5, '3', True, None]. All raise FinalizationError with harness.events==[]. No producer callback executed."
+      },
+      "schema_closed_with_4_dimensions": {
+        "result": "pass",
+        "evidence": "finalization.schema.json validates via Draft-07 (jsonschema) AND supported subset (validator.check_against_schema). unsupported_keywords=[]. 4 dimensions required (existence, freshness, promotion, measurement). test_schema_rejects_nonconvergence_mislabeled_as_converged, test_schema_rejects_unknown_field, test_schema_rejects_missing_cycles — all fail validation."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 17 passed. core: 341 passed. scaffold: 42 passed. evaluation: 18 passed. legacy: 279 passed 1 deselected. self-test: 185 passed. python39 smoke: cycles=2 exit=4. enforcer: 2 files, 0 violations. frozen: baseline 118 unchanged, old-skill 44 unchanged."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "checks_log": {
+      "convergence_cycles": 2,
+      "preserved_exit": 4,
+      "identical_hashes": true,
+      "audit_state_unchanged": true,
+      "iteration_limit_cycles": 3,
+      "iteration_limit_exit": 2,
+      "schema_draft_07_valid": true
+    },
+    "pytest": {
+      "before": "1 error — ModuleNotFoundError: No module named 'finalization' (correct RED)",
+      "after": "341 passed (full core suite)",
+      "focused": "17 passed",
+      "scaffold": "42 passed",
+      "evaluation": "18 passed",
+      "legacy": "279 passed, 1 deselected",
+      "self_test": "185 passed",
+      "python39_smoke": "cycles=2 exit=4"
+    },
+    "enforcer": "2 files checked, 0 violations total",
+    "frozen": "baseline 118 unchanged, old-skill 44 unchanged"
+  }
+}

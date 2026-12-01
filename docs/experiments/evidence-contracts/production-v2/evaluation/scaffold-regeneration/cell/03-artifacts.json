@@ -1,0 +1,17 @@
+[
+  {
+    "name": "<artifact>",
+    "owner": "<role or owner>",
+    "paths": [
+      "<relative path>"
+    ],
+    "depends_on": [],
+    "schema": null,
+    "command": null,
+    "gates": [
+      "<gate ids>"
+    ],
+    "resource": "code | agent | human | machine",
+    "proposed": false
+  }
+]

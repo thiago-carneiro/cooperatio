@@ -1,0 +1,85 @@
+{
+  "task": "A2-T20",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T20-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T20-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T20.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/replay.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_replay.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/audit_bundle.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "isolated_replay_no_original_fallback": {
+        "result": "pass",
+        "evidence": "Independent execution confirmed: positive replay exit=0, checker runs inside isolated bundle copy. BundleSourceReader resolves only from bundle-internal paths. No implicit git checkout, no host filesystem fallback. path_closure.logical_roots=true, absolute_parent_undeclared_and_symlinks_rejected=true."
+      },
+      "negative_removal_fails_exit_2": {
+        "result": "pass",
+        "evidence": "Independent execution confirmed: removed source file (sources/tupi/Include/api.h) → 'missing regular bundle file' error, exit=2, ReplayError. Same for removed checker (cell/08-validator/check_mapping.py) → exit=2. No silent pass, no fallback to original."
+      },
+      "positive_replay_produces_valid_checker_output": {
+        "result": "pass",
+        "evidence": "Positive replay: 7/7 citations resolved, 0 failed claims, 0 missing guides. 6 schema documents, 0 invalid, 0 unknown fields. 1/1 eligible identities accounted. findings_total=0. bundle_digest verified (0f85b0b4...). Python 3.9 replay exit=0."
+      },
+      "full_corpus_status_explicitly_not_ascertained": {
+        "result": "pass",
+        "evidence": "regression.json: 'scope: small-fixture-only; full 370-source replay not ascertained'. No false claim of full corpus coverage. v1 metadata has 370 source entries but this is documentary, not replay claim."
+      },
+      "no_original_mutation_during_replay": {
+        "result": "pass",
+        "evidence": "replay operates on byte-copied bundle. No original checkout modified. baseline_regression: regeneration_performed=false, old_skill_verified_files=44, old_skill_errors=[]."
+      },
+      "paths_relative_no_host_leakage": {
+        "result": "pass",
+        "evidence": "Checker output paths use bundle-relative routes (mapping/, aux/, sources/). 6 logical roots registered (auxiliary, bin, cell, mapping, sources, tree). No absolute host paths in generated records."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "focused: 63 passed. cell: 309 passed. a0_a1: 311 passed. python39: replay exit=0. enforcer: 4 files, 0 violations."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "independent_replay": {
+      "positive": "exit=0, status=pass, checker output valid (7/7 citations, 0 findings)",
+      "negative_source_removal": "exit=2, error='missing regular bundle file: sources/tupi/Include/api.h'",
+      "negative_checker_removal": "exit=2, error='missing regular bundle file: cell/08-validator/check_mapping.py'",
+      "verify_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T20-review-valid.json"
+    },
+    "regression": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T20-regression.json",
+    "coverage_scope": "small-fixture-only; 370-source corpus not yet frozen (A3 scope)",
+    "pytest": {
+      "before": "2-level RED: (1) ModuleNotFoundError replay, (2) replay.py file not found",
+      "after": "309 cell passed, 63 focused passed, 311 a0_a1 passed"
+    },
+    "python39": "replay exit=0, AST and import PASS",
+    "enforcer": "4 files, 0 violations"
+  }
+}

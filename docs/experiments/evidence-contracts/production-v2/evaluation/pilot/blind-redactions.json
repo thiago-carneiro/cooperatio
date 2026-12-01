@@ -1,0 +1,55 @@
+{
+  "contract_version": "1",
+  "records": [
+    {
+      "blind_id": "blind-5b89a1102e85",
+      "fixture_id": "replay",
+      "original_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-5b89a1102e85/replay.observation.json",
+      "original_sha256": "082df3a28add4e2010048233531e85bccda449208fb68f15b9e1bd856b21eb16",
+      "redacted_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-5b89a1102e85/replay.observation.json",
+      "redacted_sha256": "245de660621d9c76062aaa831ea11d68c37a4e538a89163b26963d15a0bd5b7e",
+      "replacement": "original isolated_root run path -> [REDACTED_RUN_PATH]",
+      "replacement_count": 1
+    },
+    {
+      "blind_id": "blind-785d55d40ca1",
+      "fixture_id": "replay",
+      "original_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-785d55d40ca1/replay.observation.json",
+      "original_sha256": "98670902c829de61380dca288a6ec84a2e30e34a748342c25b310189e925fe80",
+      "redacted_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-785d55d40ca1/replay.observation.json",
+      "redacted_sha256": "245de660621d9c76062aaa831ea11d68c37a4e538a89163b26963d15a0bd5b7e",
+      "replacement": "original isolated_root run path -> [REDACTED_RUN_PATH]",
+      "replacement_count": 1
+    },
+    {
+      "blind_id": "blind-bb2d4aacbb43",
+      "fixture_id": "replay",
+      "original_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-bb2d4aacbb43/replay.observation.json",
+      "original_sha256": "f3ad55b09bdb5865969b4846a8690ee2e2fba1299024e4c60348f649b686a0da",
+      "redacted_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-bb2d4aacbb43/replay.observation.json",
+      "redacted_sha256": "245de660621d9c76062aaa831ea11d68c37a4e538a89163b26963d15a0bd5b7e",
+      "replacement": "original isolated_root run path -> [REDACTED_RUN_PATH]",
+      "replacement_count": 1
+    },
+    {
+      "blind_id": "blind-d6ad8aabf41c",
+      "fixture_id": "replay",
+      "original_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-d6ad8aabf41c/replay.observation.json",
+      "original_sha256": "aef1e14f042659ca4521ee603f85807136c7eea9da52823cc2000f16f3128176",
+      "redacted_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-d6ad8aabf41c/replay.observation.json",
+      "redacted_sha256": "245de660621d9c76062aaa831ea11d68c37a4e538a89163b26963d15a0bd5b7e",
+      "replacement": "original isolated_root run path -> [REDACTED_RUN_PATH]",
+      "replacement_count": 1
+    },
+    {
+      "blind_id": "blind-dbf4a15a706c",
+      "fixture_id": "replay",
+      "original_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages/blind-dbf4a15a706c/replay.observation.json",
+      "original_sha256": "520660c5832db0baf87ee8970c9d485a668116abb2899509fdcba399630e6ffe",
+      "redacted_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/blind-packages-redacted/blind-dbf4a15a706c/replay.observation.json",
+      "redacted_sha256": "245de660621d9c76062aaa831ea11d68c37a4e538a89163b26963d15a0bd5b7e",
+      "replacement": "original isolated_root run path -> [REDACTED_RUN_PATH]",
+      "replacement_count": 1
+    }
+  ]
+}

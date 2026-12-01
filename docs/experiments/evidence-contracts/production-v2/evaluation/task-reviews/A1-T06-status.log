@@ -1,0 +1,36 @@
+feature/evidence-contracts
+ M 02-reflexive-application/05-contracts/domain-result.schema.json
+ M 02-reflexive-application/80-validator/test_validator.py
+ M 02-reflexive-application/80-validator/validator.py
+ M skills/cooperatio-teamwork/scripts/scaffold.py
+ M skills/cooperatio-teamwork/scripts/test_scaffold.py
+?? 02-reflexive-application/05-contracts/domain-assertions.json
+?? 02-reflexive-application/05-contracts/domain-assertions.schema.json
+?? 02-reflexive-application/80-validator/content_identity.py
+?? 02-reflexive-application/80-validator/domain_results.py
+?? 02-reflexive-application/80-validator/test_content_identity.py
+?? 02-reflexive-application/80-validator/test_domain_results.py
+?? docs/plans/
+?? docs/specs/
+
+itp evaluation files:
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-after.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-before.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-checks-environment-red.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-checks.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-core.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-corpus.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06.diff
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-digest-corpus-a1.json
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-enforcer.json
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-evaluation.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-self-test.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-status.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-venv.log
+/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py
+
+python interpreters:
+Python 3.12.1
+Python 3.9.18

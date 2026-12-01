@@ -1,0 +1,57 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "records": [
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:28:numpy",
+      "consumer": "pyitp",
+      "provider": "external:numpy",
+      "checkout": "pyitp",
+      "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "pyitp.py:28",
+      "line": 28,
+      "symbol": "import numpy as np",
+      "imported_module": "numpy",
+      "import_root": "numpy",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp.py:30:itp",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "checkout": "pyitp",
+      "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "pyitp.py:30",
+      "line": 30,
+      "symbol": "import itp as _itp  # modulo de extensao C via nanobind",
+      "imported_module": "itp",
+      "import_root": "itp",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:teste_pyitp.py:14:numpy",
+      "consumer": "pyitp",
+      "provider": "external:numpy",
+      "checkout": "pyitp",
+      "base_revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "citation": "teste_pyitp.py:14",
+      "line": 14,
+      "symbol": "import numpy as np",
+      "imported_module": "numpy",
+      "import_root": "numpy",
+      "kind": "import",
+      "scope": "external",
+      "sha256": "5ede9f04f311134d5a815cbeeb979d222cf1c7b12913c2f42e25d19b27ecd3a4",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    }
+  ]
+}

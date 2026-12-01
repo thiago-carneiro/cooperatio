@@ -1,0 +1,1 @@
+project(pyitp LANGUAGES C)

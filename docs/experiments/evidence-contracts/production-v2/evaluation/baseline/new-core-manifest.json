@@ -1,0 +1,42 @@
+{
+  "file_total": 5,
+  "files": [
+    {
+      "bytes": 254288,
+      "path": "02-reflexive-application/80-validator/validator.py",
+      "sha256": "30ec719ed250cd70922f6e99284add165f715e1d106f73410c1ab0f4b46cb32f",
+      "snapshot": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/80-validator/validator.py",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py"
+    },
+    {
+      "bytes": 194332,
+      "path": "02-reflexive-application/80-validator/test_validator.py",
+      "sha256": "ec554ff2db8ced3093ec35149e32aa9707515320584949646cc420f1212c7366",
+      "snapshot": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/80-validator/test_validator.py",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_validator.py"
+    },
+    {
+      "bytes": 19608,
+      "path": "skills/cooperatio-teamwork/scripts/scaffold.py",
+      "sha256": "e8b1db7d05531bb394de87896713bf585389e6147c142b1eb4025b75303a6ac8",
+      "snapshot": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/skills/cooperatio-teamwork/scripts/scaffold.py",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py"
+    },
+    {
+      "bytes": 20039,
+      "path": "skills/cooperatio-teamwork/scripts/test_scaffold.py",
+      "sha256": "77ec27e01f2142032eb4e8af335309727d24aa797892f25ca99c2601ae1bfde8",
+      "snapshot": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/skills/cooperatio-teamwork/scripts/test_scaffold.py",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py"
+    },
+    {
+      "bytes": 1648,
+      "path": "02-reflexive-application/05-contracts/domain-result.schema.json",
+      "sha256": "a0a6866a9a5e60c9a80b7ed735ef6e80c3b4bcae62a1444b3cbcf732e3aae42f",
+      "snapshot": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange/02-reflexive-application/05-contracts/domain-result.schema.json",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-result.schema.json"
+    }
+  ],
+  "root": "/tgdesenv/src/proj0/u4w7/src/cooperatio",
+  "snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/new-core-prechange"
+}

@@ -1,0 +1,83 @@
+{
+  "a3_t21_approval": {
+    "effort": "high",
+    "processes": "0 residual",
+    "reviewer_family": "D",
+    "suite": "50 passed (new), 279 passed (old), cell+v2+core all green",
+    "verdict": "approved"
+  },
+  "branch_consent": {
+    "cooperatio": {
+      "branch": "feature/evidence-contracts",
+      "head": "6353e5d3d27862dd8a1f297e849f5d7b836fcb94",
+      "root": "/tgdesenv/src/proj0/u4w7/src/cooperatio"
+    },
+    "itp": {
+      "branch": "feature/evidence-contracts",
+      "head": "31727d106b36345ff19caf517954e5c287938d8c",
+      "root": "/tgdesenv/src/proj0/u4w7"
+    },
+    "scope": "existing branches only; execution artifacts only; no branch, commit, push, tag or remote action",
+    "source": "A3-T22 dispatch and prior approved A0-A3 task chain"
+  },
+  "entry_gate_pass": true,
+  "frozen_hashes": {
+    "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/plans/2026-11-29-evidence-contracts.md": "ded6fb27f70e63e97470cfa10bc7ac6a419b28a338cbc5f799f482ac42482690",
+    "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md": "a5b5cbfcfbf7a7924c0baabea5a3d2c5d26591e6b632ea5502e9d7d9cc9f7e14",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py": "53663ea1c93748d48564f4ff3331c9301d881f54e3ddae3e3598085aa94ce566",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot_gate.py": "19deac7114f7c9d2dffa9764a790e08f48b2b8193f5bd0d18278423026d0224c",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py": "f87b581d51c8426bbfaf2edaab2876bea649ff96224885a7e6cea4a41d7cd632",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scenario-1.fixtures.json": "5ceb423318b3c7a5f9921667e01947f15590cd90558bcc73bcf14038530cff0f",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scenario-2.fixtures.json": "82780dcfbff4c120722ce9d67d8d118e785caf88223dddcf13f94d83ec299363",
+    "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21-review.json": "e76a2e3f90dd165c57f3adb295e642017d104edcc30b33125f391a1c85ce36f4"
+  },
+  "old_skill": {
+    "declared_file_total": 44,
+    "frozen": true,
+    "manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json",
+    "manifest_sha256": "0db3ddd8ff004ba994d7bc44e3dd2d7f0e92efcfbea481eaf9d8974c9a6ee983",
+    "verified_file_total": 44
+  },
+  "pilot_runs_preexisting": false,
+  "residual_pilot_processes": [],
+  "scenario_literal_scope": {
+    "1": {
+      "fixtures": [
+        "structured",
+        "digest",
+        "globs",
+        "domain-mutants",
+        "imports",
+        "replay"
+      ],
+      "predictions": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ]
+    },
+    "2": {
+      "fixtures": [
+        "domain-mutants",
+        "owner",
+        "mapper",
+        "handoff",
+        "nonhead",
+        "provenance",
+        "finalization",
+        "coverage"
+      ],
+      "predictions": [
+        "P4",
+        "P7",
+        "P8"
+      ]
+    },
+    "schedule": "2 scenarios x 2 arms x 5 repetitions; odd old,new; even new,old"
+  },
+  "task": "A3-T22"
+}

@@ -1,0 +1,22 @@
+baseline=118 cell=78 map=40 unchanged=true
+old_skill_files=44 unchanged=true
+layout_v2=true domain_results=6 explicit=true wildcard=false
+artifacts=29 schemas_present=true safe_roots=true mapping_root=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2
+seed_documents_identical=true roles=6
+helpers=5 schemas=5 byte_identical_to_A1=true isolated_imports=true
+production_defaults_v2=true old_mapping_default=false old_cell_canon_link=false
+map_v2_generated_outputs=false evaluation_preserved=true
+cell_files=62 transient_caches=0
+structural_checks_exit_code=0
+no_overwrite_exit=2 unchanged=true lingering_staging=false
+current_suite=361 passed exit=0
+scaffold_suite=44 passed exit=0
+v2_suite=98 passed exit=0
+legacy_suite=279 passed 1 deselected exit=0
+self_tests=2 checks_each=185 exit=0
+enforcer_files=3 violations=0 TEST-01=active
+independent_D_review_written=false
+diff_nonempty=true core_files=3 v2_tree_included=true
+diff_check_clean=true
+cell_files=62
+report_present=true

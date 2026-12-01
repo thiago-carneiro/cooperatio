@@ -1,0 +1,4 @@
+self-test: all 185 checks passed
+self-test: all 185 checks passed
+core_self=0 cell_self=0
+Python 3.9.18

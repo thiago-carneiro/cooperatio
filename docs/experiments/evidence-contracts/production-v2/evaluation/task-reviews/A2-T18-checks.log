@@ -1,0 +1,22 @@
+python=3.9.18 LC_ALL=C runner; current/legacy suites additionally ran under Python 3.12.1 with plugin autoload disabled
+before=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-before.log ModuleNotFoundError domain_mutations exit 2 (expected behavioral RED)
+first_matrix=13/16 caught; reproduced required-informational-removal, missing-guide instrument crash and pyitp wrong-defect; each isolated then RED/GREEN fixed
+focused=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-focused-r3.log 12 passed exit 0
+canonical=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/domain-sensitivity.json executed=16 caught=16 escaped=0 instrument_failure=0 baseline_failed=0 uncovered_gates=[] runner_exit=0
+gates=d-citation-resolution:2/2 d-coverage:4/4 d-dependency-evidence:5/5 d-diagram-consistency:1/1 d-review-findings:1/1 d-schema-validation:3/3
+negative_controls=escaped/false-accept exit 1; wrong-defect exit 1; checker-mismatch exit 1; instrument-failure exit 2; all rejected, none accepted
+independent=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/sensitivity/A2-T18-independent.json verification_pass=true; source/order/log/output hashes recomputed; source_report_sha256=b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79
+schema=draft07_errors=[] subset_errors=[] unsupported_keywords=[] manifest_digest_matches=true canonical_copy_matches=true
+cell=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-cell-r2.log 277 passed exit 0
+current=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-current-r2.log 380 passed exit 0
+scaffold=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-scaffold.log 44 passed exit 0
+legacy=240 passed core + 40 passed frozen scaffold = 280 total, both exit 0, no deselects
+corpus=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-corpus.log 7 passed exit 0
+enforcer=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18-enforcer.json 3 files checked, 0 violations
+fixture_source=cleaned only generated __pycache__/.pytest_cache after collection probes; recomputed source_sha256 0eb3a021b6d071c5232c8a0d575ad60fca2841bf44ca684f0ad6369d9d80771e matches every canonical row
+environmental_red=initial rpds/pytest and recursive fixture collection errors preserved separately; corrected test targets are real test_*.py files, no deselects, not counted as green-by-crash
+documentary_perturbations=32 remain a separate measurement and were not counted as live domain mutants
+diff=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T18.diff 1876 generated diff/inventory lines; primary sources/contracts plus per-file fixture hashes
+processes=residual_processes=[] at final check; all background runs notified complete
+scope=A2-T18 only; 6/6 executable gates and 16/16 mandatory live mutants captured; pending=[]
+scope_guard=A2-T19 not executed; D review not written; no commit/push/tag/remote operation

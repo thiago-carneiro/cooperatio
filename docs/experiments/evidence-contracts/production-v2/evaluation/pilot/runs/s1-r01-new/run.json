@@ -1,0 +1,697 @@
+{
+  "answer_key_sha256": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+  "arm": "new",
+  "code_snapshot": {
+    "dirty_delta": [
+      "?? 00-brief.md",
+      "?? 01-sources-of-truth.md",
+      "?? 02-canon.json",
+      "?? 03-artifacts.json",
+      "?? 04-roles/dependency-analyst.md",
+      "?? 04-roles/evidence-verifier.md",
+      "?? 04-roles/independent-reviewer.md",
+      "?? 04-roles/integrator.md",
+      "?? 04-roles/inventory-cartographer.md",
+      "?? 04-roles/library-mapper.md",
+      "?? 05-contracts/02-canon.schema.json",
+      "?? 05-contracts/acceptance-record.schema.json",
+      "?? 05-contracts/assembly-manifest.schema.json",
+      "?? 05-contracts/audit-manifest.schema.json",
+      "?? 05-contracts/bundle-roots.schema.json",
+      "?? 05-contracts/contract-examples.json",
+      "?? 05-contracts/dependency-edge.schema.json",
+      "?? 05-contracts/dependency-graph.schema.json",
+      "?? 05-contracts/domain-assertions.json",
+      "?? 05-contracts/domain-assertions.schema.json",
+      "?? 05-contracts/domain-result.schema.json",
+      "?? 05-contracts/domain-sensitivity.schema.json",
+      "?? 05-contracts/evidence-handoff.schema.json",
+      "?? 05-contracts/evidence-report.schema.json",
+      "?? 05-contracts/evidence.schema.json",
+      "?? 05-contracts/finalization.schema.json",
+      "?? 05-contracts/library-inventory.schema.json",
+      "?? 05-contracts/library-map.schema.json",
+      "?? 05-contracts/mapper-completion.schema.json",
+      "?? 05-contracts/mapper-evidence-catalog.schema.json",
+      "?? 05-contracts/notes-status.schema.json",
+      "?? 05-contracts/notes.schema.json",
+      "?? 05-contracts/owner-decisions.schema.json",
+      "?? 05-contracts/public-api-catalog.schema.json",
+      "?? 05-contracts/registry.schema.json",
+      "?? 05-contracts/round-record.schema.json",
+      "?? 05-contracts/state-ownership.schema.json",
+      "?? 06-gates.md",
+      "?? 07-rubric.md",
+      "?? 07-rubric.sha256",
+      "?? 08-validator/__pycache__/check_inventory.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_inventory.cpython-39.pyc",
+      "?? 08-validator/__pycache__/check_mapper.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_mapper.cpython-39.pyc",
+      "?? 08-validator/__pycache__/check_mapping.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_mapping.cpython-39.pyc",
+      "?? 08-validator/__pycache__/check_review_findings.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_review_findings.cpython-39.pyc",
+      "?? 08-validator/__pycache__/content_identity.cpython-312.pyc",
+      "?? 08-validator/__pycache__/content_identity.cpython-39.pyc",
+      "?? 08-validator/__pycache__/dependency_contracts.cpython-312.pyc",
+      "?? 08-validator/__pycache__/domain_mutations.cpython-312.pyc",
+      "?? 08-validator/__pycache__/domain_results.cpython-312.pyc",
+      "?? 08-validator/__pycache__/domain_results.cpython-39.pyc",
+      "?? 08-validator/__pycache__/evidence_handoff.cpython-312.pyc",
+      "?? 08-validator/__pycache__/owner_coverage.cpython-312.pyc",
+      "?? 08-validator/__pycache__/owner_coverage.cpython-39.pyc",
+      "?? 08-validator/__pycache__/test_check_inventory.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_inventory.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_mapper.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_mapper.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_mapping.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_mapping.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_review_findings.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_review_findings.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_dependency_contracts.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_domain_mutations.cpython-312.pyc",
+      "?? 08-validator/__pycache__/test_domain_result_emission.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_evidence_handoff.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_owner_coverage.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_owner_coverage.cpython-39-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/validator.cpython-312.pyc",
+      "?? 08-validator/__pycache__/validator.cpython-39.pyc",
+      "?? 08-validator/api_provenance.py",
+      "?? 08-validator/check_inventory.py",
+      "?? 08-validator/check_mapper.py",
+      "?? 08-validator/check_mapping.py",
+      "?? 08-validator/check_review_findings.py",
+      "?? 08-validator/content_identity.py",
+      "?? 08-validator/dependency_contracts.py",
+      "?? 08-validator/domain-fixtures/valid/aux/mapper-tupi-evidence.json",
+      "?? 08-validator/domain-fixtures/valid/bin/git",
+      "?? 08-validator/domain-fixtures/valid/cell/00-brief.md",
+      "?? 08-validator/domain-fixtures/valid/cell/01-sources-of-truth.md",
+      "?? 08-validator/domain-fixtures/valid/cell/02-canon.json",
+      "?? 08-validator/domain-fixtures/valid/cell/03-artifacts.json",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/dependency-analyst.md",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/evidence-verifier.md",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/independent-reviewer.md",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/integrator.md",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/inventory-cartographer.md",
+      "?? 08-validator/domain-fixtures/valid/cell/04-roles/library-mapper.md",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/02-canon.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/acceptance-record.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/assembly-manifest.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/contract-examples.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/dependency-edge.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/dependency-graph.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/domain-assertions.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/domain-assertions.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/domain-result.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/domain-sensitivity.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/evidence-handoff.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/evidence-report.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/evidence.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/finalization.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/library-inventory.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/library-map.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/mapper-completion.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/mapper-evidence-catalog.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/notes-status.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/notes.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/owner-decisions.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/public-api-catalog.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/registry.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/round-record.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/05-contracts/state-ownership.schema.json",
+      "?? 08-validator/domain-fixtures/valid/cell/06-gates.md",
+      "?? 08-validator/domain-fixtures/valid/cell/07-rubric.md",
+      "?? 08-validator/domain-fixtures/valid/cell/07-rubric.sha256",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/api_provenance.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/check_inventory.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/check_mapper.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/check_mapping.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/check_review_findings.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/content_identity.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/dependency_contracts.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/domain_results.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/domain_sensitivity.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/evidence_handoff.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/finalization.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/owner_coverage.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/path_resolution.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/perturbation_set.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/perturbations.json",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/sensitivity.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_api_provenance.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_check_inventory.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapper.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapping.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_check_review_findings.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_contracts.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_dependency_contracts.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_domain_result_emission.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_evidence_handoff.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_owner_coverage.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/test_sensitivity_notes.py",
+      "?? 08-validator/domain-fixtures/valid/cell/08-validator/validator.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/README.md",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/assembly.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/check_diagrams.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/finalize.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/test_assembly.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/test_check_diagrams.py",
+      "?? 08-validator/domain-fixtures/valid/cell/09-engine/test_finalize.py",
+      "?? 08-validator/domain-fixtures/valid/cell/layout.json",
+      "?? 08-validator/domain-fixtures/valid/cell/lessons.md",
+      "?? 08-validator/domain-fixtures/valid/cell/open-notes.json",
+      "?? 08-validator/domain-fixtures/valid/cell/priors.json",
+      "?? 08-validator/domain-fixtures/valid/cell/state/notes-status.jsonl",
+      "?? 08-validator/domain-fixtures/valid/cell/state/owner-decisions.jsonl",
+      "?? 08-validator/domain-fixtures/valid/cell/state/round-record.jsonl",
+      "?? 08-validator/domain-fixtures/valid/mapping/apis/public-apis.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/assembly-manifest.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.map.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.md",
+      "?? 08-validator/domain-fixtures/valid/mapping/consolidado/acoplamento.md",
+      "?? 08-validator/domain-fixtures/valid/mapping/consolidado/index.md",
+      "?? 08-validator/domain-fixtures/valid/mapping/dependencias/dependency-graph.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/diagramas/camadas.mmd",
+      "?? 08-validator/domain-fixtures/valid/mapping/diagramas/camadas.svg",
+      "?? 08-validator/domain-fixtures/valid/mapping/diagramas/dependencias.mmd",
+      "?? 08-validator/domain-fixtures/valid/mapping/diagramas/dependencias.svg",
+      "?? 08-validator/domain-fixtures/valid/mapping/estado/state-ownership.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/handoffs/pyitp.dependency-evidence.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/handoffs/tupi.completion.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/inventario/README.md",
+      "?? 08-validator/domain-fixtures/valid/mapping/inventario/bibliotecas.json",
+      "?? 08-validator/domain-fixtures/valid/mapping/open-notes.json",
+      "?? 08-validator/domain-fixtures/valid/tree/pyitp/.fixture-identity.json",
+      "?? 08-validator/domain-fixtures/valid/tree/pyitp/.head-manifest.json",
+      "?? 08-validator/domain-fixtures/valid/tree/pyitp/CMakeLists.txt",
+      "?? 08-validator/domain-fixtures/valid/tree/pyitp/pyitp.py",
+      "?? 08-validator/domain-fixtures/valid/tree/tupi/.fixture-identity.json",
+      "?? 08-validator/domain-fixtures/valid/tree/tupi/.head-manifest.json",
+      "?? 08-validator/domain-fixtures/valid/tree/tupi/CMakeLists.txt",
+      "?? 08-validator/domain-fixtures/valid/tree/tupi/Include/api.h",
+      "?? 08-validator/domain-mutants.json",
+      "?? 08-validator/domain_mutations.py",
+      "?? 08-validator/domain_results.py",
+      "?? 08-validator/domain_sensitivity.py",
+      "?? 08-validator/evidence_handoff.py",
+      "?? 08-validator/finalization.py",
+      "?? 08-validator/owner_coverage.py",
+      "?? 08-validator/path_resolution.py",
+      "?? 08-validator/perturbation_set.py",
+      "?? 08-validator/perturbations.json",
+      "?? 08-validator/sensitivity.py",
+      "?? 08-validator/test_api_provenance.py",
+      "?? 08-validator/test_check_inventory.py",
+      "?? 08-validator/test_check_mapper.py",
+      "?? 08-validator/test_check_mapping.py",
+      "?? 08-validator/test_check_review_findings.py",
+      "?? 08-validator/test_contracts.py",
+      "?? 08-validator/test_dependency_contracts.py",
+      "?? 08-validator/test_domain_mutations.py",
+      "?? 08-validator/test_domain_result_emission.py",
+      "?? 08-validator/test_evidence_handoff.py",
+      "?? 08-validator/test_owner_coverage.py",
+      "?? 08-validator/test_sensitivity_notes.py",
+      "?? 08-validator/validator.py",
+      "?? 09-engine/README.md",
+      "?? 09-engine/__pycache__/assembly.cpython-312.pyc",
+      "?? 09-engine/__pycache__/assembly.cpython-39.pyc",
+      "?? 09-engine/__pycache__/check_diagrams.cpython-312.pyc",
+      "?? 09-engine/__pycache__/check_diagrams.cpython-39.pyc",
+      "?? 09-engine/__pycache__/test_assembly.cpython-39-pytest-8.4.1.pyc",
+      "?? 09-engine/__pycache__/test_check_diagrams.cpython-39-pytest-8.4.1.pyc",
+      "?? 09-engine/assembly.py",
+      "?? 09-engine/audit_bundle.py",
+      "?? 09-engine/check_diagrams.py",
+      "?? 09-engine/finalize.py",
+      "?? 09-engine/replay.py",
+      "?? 09-engine/test_assembly.py",
+      "?? 09-engine/test_audit_bundle.py",
+      "?? 09-engine/test_check_diagrams.py",
+      "?? 09-engine/test_finalize.py",
+      "?? 09-engine/test_replay.py",
+      "?? layout.json",
+      "?? lessons.md",
+      "?? open-notes.json",
+      "?? priors.json",
+      "?? state/notes-status.jsonl",
+      "?? state/owner-decisions.jsonl",
+      "?? state/round-record.jsonl"
+    ],
+    "head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+    "old_skill_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json",
+    "root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2"
+  },
+  "command_manifest": [
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/structured/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 270,
+      "exit_code": 0,
+      "fixture_id": "structured",
+      "log": "observations/structured/observation.log",
+      "log_sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704",
+      "process_id": 589679,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/digest/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 269,
+      "exit_code": 0,
+      "fixture_id": "digest",
+      "log": "observations/digest/observation.log",
+      "log_sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523",
+      "process_id": 589684,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/globs/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 269,
+      "exit_code": 0,
+      "fixture_id": "globs",
+      "log": "observations/globs/observation.log",
+      "log_sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642",
+      "process_id": 589687,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/domain-mutants/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 7881,
+      "exit_code": 0,
+      "fixture_id": "domain-mutants",
+      "log": "observations/domain-mutants/observation.log",
+      "log_sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884",
+      "process_id": 589689,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/imports/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 269,
+      "exit_code": 0,
+      "fixture_id": "imports",
+      "log": "observations/imports/observation.log",
+      "log_sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea",
+      "process_id": 589807,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/replay/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 2472,
+      "exit_code": 0,
+      "fixture_id": "replay",
+      "log": "observations/replay/observation.log",
+      "log_sha256": "520660c5832db0baf87ee8970c9d485a668116abb2899509fdcba399630e6ffe",
+      "process_id": 589809,
+      "timed_out": false
+    }
+  ],
+  "contract_version": "1",
+  "cost_usd": "unknown",
+  "coverage": {
+    "owner": {}
+  },
+  "digests": {
+    "digest_divergences": 0,
+    "digest_matches_raw": true,
+    "digest_total": 370,
+    "policy_id": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+  },
+  "domain_mutants": {
+    "captured": 16,
+    "escaped": 0,
+    "executed": 16
+  },
+  "duration_ms": 11430,
+  "environment": {
+    "executable": "/u/u4w7/.venv/bin/python",
+    "module_roots": [
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine"
+    ],
+    "python": "3.12.1"
+  },
+  "exit_code": 0,
+  "external_edges": [
+    {
+      "consumer": "pyitp",
+      "edge_id": "pyitp->external:itp-bindings:import",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pkg/mod.py:1:itp"
+      ],
+      "kind": "import",
+      "provider": "external:itp-bindings",
+      "scope": "external"
+    },
+    {
+      "consumer": "pyitp",
+      "edge_id": "pyitp->external:numpy:import",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pkg/mod.py:2:numpy"
+      ],
+      "kind": "import",
+      "provider": "external:numpy",
+      "scope": "external"
+    }
+  ],
+  "external_nodes": [
+    {
+      "kind": "external_package",
+      "package_id": "external:itp-bindings",
+      "package_version": "unknown",
+      "version_evidence": "unknown"
+    },
+    {
+      "kind": "external_package",
+      "package_id": "external:numpy",
+      "package_version": "unknown",
+      "version_evidence": "unknown"
+    }
+  ],
+  "finalization": {
+    "iterations": "unknown",
+    "oscillation_exit_code": "unknown",
+    "reason": "unknown",
+    "validator_exit": "unknown"
+  },
+  "fixtures": {
+    "digest": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "digest_divergences": 0,
+        "digest_matches_raw": true,
+        "digest_total": 370,
+        "policy_id": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+      },
+      "pass": true,
+      "prediction": "P2",
+      "process_exit": 0
+    },
+    "domain-mutants": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "full_report_sha256": "e3dcd96e43c7bf11d2dff30fedae818dc852b6a8922baad053231e16d7e1e9e4",
+        "live_probe": {
+          "baseline_failed": 0,
+          "caught": 1,
+          "declared_gates": 6,
+          "escaped": 0,
+          "executed": 1,
+          "instrument_failure": 0,
+          "uncovered_gates": [
+            "d-citation-resolution",
+            "d-dependency-evidence",
+            "d-diagram-consistency",
+            "d-review-findings",
+            "d-schema-validation"
+          ]
+        },
+        "mutants_captured": 16,
+        "mutants_escaped": 0,
+        "mutants_executed": 16
+      },
+      "pass": true,
+      "prediction": "P4",
+      "process_exit": 0
+    },
+    "globs": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "existing_glob_false_pending": 0,
+        "existing_matches": [
+          "../external/existing.json"
+        ],
+        "missing_glob_detected": true
+      },
+      "pass": true,
+      "prediction": "P3",
+      "process_exit": 0
+    },
+    "imports": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "evidence_records": [
+          {
+            "citation": "pkg/mod.py:1",
+            "classification": "extra",
+            "classification_reason": "Measured static import outside the mapper declarations.",
+            "consumer": "pyitp",
+            "consumers": [
+              "pyitp->external:itp-bindings:import"
+            ],
+            "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+            "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:1:itp",
+            "import_root": "itp",
+            "imported_module": "itp",
+            "kind": "import",
+            "line": 1,
+            "mode": "head",
+            "provider": "external:itp-bindings",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "scope": "external",
+            "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+            "source_kind": "code-source",
+            "symbol": "import itp",
+            "unused_reason": null
+          },
+          {
+            "citation": "pkg/mod.py:2",
+            "classification": "extra",
+            "classification_reason": "Measured static import outside the mapper declarations.",
+            "consumer": "pyitp",
+            "consumers": [
+              "pyitp->external:numpy:import"
+            ],
+            "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+            "evidence_id": "evidence:dependency:pyitp:pkg/mod.py:2:numpy",
+            "import_root": "numpy",
+            "imported_module": "numpy",
+            "kind": "import",
+            "line": 2,
+            "mode": "head",
+            "provider": "external:numpy",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "scope": "external",
+            "sha256": "45e456217171816d2dfa3ae42513f21735ef6acbc227d3dc577d6169aebe94f6",
+            "source_kind": "code-source",
+            "symbol": "import numpy as np",
+            "unused_reason": null
+          }
+        ],
+        "external_edges": [
+          {
+            "consumer": "pyitp",
+            "edge_id": "pyitp->external:itp-bindings:import",
+            "evidence_refs": [
+              "evidence:dependency:pyitp:pkg/mod.py:1:itp"
+            ],
+            "kind": "import",
+            "provider": "external:itp-bindings",
+            "scope": "external"
+          },
+          {
+            "consumer": "pyitp",
+            "edge_id": "pyitp->external:numpy:import",
+            "evidence_refs": [
+              "evidence:dependency:pyitp:pkg/mod.py:2:numpy"
+            ],
+            "kind": "import",
+            "provider": "external:numpy",
+            "scope": "external"
+          }
+        ],
+        "external_nodes": [
+          {
+            "kind": "external_package",
+            "package_id": "external:itp-bindings",
+            "package_version": "unknown",
+            "version_evidence": "unknown"
+          },
+          {
+            "kind": "external_package",
+            "package_id": "external:numpy",
+            "package_version": "unknown",
+            "version_evidence": "unknown"
+          }
+        ],
+        "false_pyitp_local_edges": 0,
+        "honest_external_edges": 2
+      },
+      "pass": true,
+      "prediction": "P5",
+      "process_exit": 0
+    },
+    "replay": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "external_fallback_detected": false,
+        "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/replay/bundle",
+        "replay_removed_exit": 2,
+        "replay_valid_exit": 0
+      },
+      "pass": true,
+      "prediction": "P6",
+      "process_exit": 0
+    },
+    "structured": {
+      "error": null,
+      "expected": [
+        "defect-caught",
+        "valid-control-preserved"
+      ],
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "missing_measurements_rejected": true,
+        "order_dependent": false
+      },
+      "pass": true,
+      "prediction": "P1",
+      "process_exit": 0
+    }
+  },
+  "full_domain_regression": {
+    "domain_sensitivity_sha256": "b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79",
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json",
+    "sha256": "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76",
+    "status": "pass"
+  },
+  "input_manifest_sha256": "5ceb423318b3c7a5f9921667e01947f15590cd90558bcc73bcf14038530cff0f",
+  "inputs_unchanged": true,
+  "instrument_errors": [],
+  "legacy_regression": {
+    "status": "pass",
+    "unexpected_changes": [],
+    "versioned_changes": [
+      "canonical-digest-v1",
+      "domain-result-format-2"
+    ]
+  },
+  "locale": "C",
+  "logs": {
+    "observations/digest/observation.log": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523",
+    "observations/domain-mutants/observation.log": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884",
+    "observations/globs/observation.log": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642",
+    "observations/imports/observation.log": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea",
+    "observations/replay/observation.log": "520660c5832db0baf87ee8970c9d485a668116abb2899509fdcba399630e6ffe",
+    "observations/structured/observation.log": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+  },
+  "manual_inspection": "blind-dbf4a15a706c",
+  "order": [
+    "old",
+    "new"
+  ],
+  "parent_snapshot": {
+    "old_skill_sha256": "0db3ddd8ff004ba994d7bc44e3dd2d7f0e92efcfbea481eaf9d8974c9a6ee983",
+    "preflight_sha256": "259f0a0e1e4b83466607072d33a5e795ae1925a357bd92deb96a80d5d2e4ad74"
+  },
+  "prediction_failures": {
+    "P1": [],
+    "P2": [],
+    "P3": [],
+    "P4": [],
+    "P5": [],
+    "P6": []
+  },
+  "repetition": 1,
+  "replay": {
+    "external_fallback_detected": false,
+    "isolated_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/replay/bundle",
+    "removed_exit": 2,
+    "valid_exit": 0
+  },
+  "run_id": "s1-r01-new",
+  "run_instrument_valid": true,
+  "run_pass": true,
+  "scenario": 1,
+  "skill_content_sha256": "c3a88d8eb21c427aed7d1e4d8580e67fcbf9176d83a4319e89c652b0543199af",
+  "tokens": {
+    "input": "unknown",
+    "output": "unknown",
+    "reasoning": "unknown"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "audit-manifest.schema.json",
+  "contract_version": "1",
+  "title": "Measured audit bundle manifest",
+  "description": "Closed per-file provenance and canonical identity for regular files measured before any bundle write.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "digest_policy", "byte_budget", "total_bytes", "regular_file_count", "instrument_digests", "working_deltas", "files"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]},
+    "byte_budget": {"type": "integer", "minimum": 1},
+    "total_bytes": {"type": "integer", "minimum": 0},
+    "regular_file_count": {"type": "integer", "minimum": 0},
+    "instrument_digests": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "working_deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_root", "path", "base_revision", "working_sha256"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "source_root": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"},
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"},
+          "base_revision": {"type": "string", "pattern": "^(?!(?:0){40}$)(?:[0-9a-f]{40}|unknown)$"},
+          "working_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "source_root", "source_revision", "path", "bundle_path", "mode", "sha256", "bytes"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["source", "instrument", "contract", "map-input"]},
+          "source_root": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"},
+          "source_revision": {"type": "string", "pattern": "^(?!(?:0){40}$)(?:[0-9a-f]{40}|unknown)$"},
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"},
+          "bundle_path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\s]+$"},
+          "mode": {"type": "string", "enum": ["head", "working"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "common_instruments": [
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 754,
+        "path": "08-validator/content_identity.py",
+        "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+      },
+      "path": "08-validator/content_identity.py",
+      "reference": {
+        "bytes": 754,
+        "path": "08-validator/content_identity.py",
+        "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+      }
+    },
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 8298,
+        "path": "08-validator/domain_results.py",
+        "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+      },
+      "path": "08-validator/domain_results.py",
+      "reference": {
+        "bytes": 8298,
+        "path": "08-validator/domain_results.py",
+        "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+      }
+    },
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 6102,
+        "path": "08-validator/path_resolution.py",
+        "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+      },
+      "path": "08-validator/path_resolution.py",
+      "reference": {
+        "bytes": 6102,
+        "path": "08-validator/path_resolution.py",
+        "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+      }
+    },
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 5225,
+        "path": "08-validator/finalization.py",
+        "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+      },
+      "path": "08-validator/finalization.py",
+      "reference": {
+        "bytes": 5225,
+        "path": "08-validator/finalization.py",
+        "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+      }
+    },
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 18487,
+        "path": "08-validator/domain_sensitivity.py",
+        "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+      },
+      "path": "08-validator/domain_sensitivity.py",
+      "reference": {
+        "bytes": 18487,
+        "path": "08-validator/domain_sensitivity.py",
+        "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+      }
+    },
+    {
+      "byte_identical": true,
+      "generated": {
+        "bytes": 4381,
+        "path": "05-contracts/domain-result.schema.json",
+        "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+      },
+      "path": "05-contracts/domain-result.schema.json",
+      "reference": {
+        "bytes": 4381,
+        "path": "05-contracts/domain-result.schema.json",
+        "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+      }
+    }
+  ],
+  "contract_version": "1",
+  "first_run": {
+    "exit_code": 0
+  },
+  "generated_cell": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/cell",
+  "generated_files": [
+    {
+      "bytes": 447,
+      "path": "00-brief.md",
+      "sha256": "3babbfcbec2cfdb560cda970edf1c3fda5fc64433fcd4669b615200a396871e6"
+    },
+    {
+      "bytes": 448,
+      "path": "01-sources-of-truth.md",
+      "sha256": "2d2b304d6bacb97991416a413d026a808c8638dc8377040bd2f24610080739ad"
+    },
+    {
+      "bytes": 1453,
+      "path": "02-canon.json",
+      "sha256": "7e328eb0364bb24d3c9c96fea0bb0df59da3a59025bdfb041ea91b3bb027c26f"
+    },
+    {
+      "bytes": 292,
+      "path": "03-artifacts.json",
+      "sha256": "a10ff0881847e54be1dc0b4da8e5dd81f7abf4bf73d44f5522778c820d455370"
+    },
+    {
+      "bytes": 293,
+      "path": "04-roles/evidence-verifier.md",
+      "sha256": "57fbfd2613a3ce2cfc434e6c92c2292b2a6ec91186c62c66868780dce03c9e80"
+    },
+    {
+      "bytes": 2696,
+      "path": "05-contracts/02-canon.schema.json",
+      "sha256": "16f64c92627cfb0c0f28101a9c17b5d34d17ff17688096c0088549899bfa9f3a"
+    },
+    {
+      "bytes": 598,
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "b4a74ccec13fe415da5fd1ff884644d4f95c7b4b81f254818c295a03a1dba49f"
+    },
+    {
+      "bytes": 1529,
+      "path": "05-contracts/domain-assertions.schema.json",
+      "sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd"
+    },
+    {
+      "bytes": 4381,
+      "path": "05-contracts/domain-result.schema.json",
+      "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+    },
+    {
+      "bytes": 8446,
+      "path": "05-contracts/domain-sensitivity.schema.json",
+      "sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896"
+    },
+    {
+      "bytes": 4258,
+      "path": "05-contracts/finalization.schema.json",
+      "sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd"
+    },
+    {
+      "bytes": 4092,
+      "path": "05-contracts/notes-status.schema.json",
+      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
+    },
+    {
+      "bytes": 2105,
+      "path": "05-contracts/notes.schema.json",
+      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
+    },
+    {
+      "bytes": 6893,
+      "path": "05-contracts/round-record.schema.json",
+      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
+    },
+    {
+      "bytes": 402,
+      "path": "06-gates.md",
+      "sha256": "0989c18de4a8b8918c7f5bcab264a812a303c5e81e8254e68f86a7f7cb9216cc"
+    },
+    {
+      "bytes": 790,
+      "path": "07-rubric.md",
+      "sha256": "4bf2c7ce02f20d813612cbc89709c973177571c8afcbbc495daddffb04b43930"
+    },
+    {
+      "bytes": 11,
+      "path": "07-rubric.sha256",
+      "sha256": "c39fe9a3cfbccd8233c6d26b56f2e04f15a1f20ff7af11ac298a2b3bac234224"
+    },
+    {
+      "bytes": 754,
+      "path": "08-validator/content_identity.py",
+      "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+    },
+    {
+      "bytes": 8298,
+      "path": "08-validator/domain_results.py",
+      "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+    },
+    {
+      "bytes": 18487,
+      "path": "08-validator/domain_sensitivity.py",
+      "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+    },
+    {
+      "bytes": 5225,
+      "path": "08-validator/finalization.py",
+      "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+    },
+    {
+      "bytes": 6102,
+      "path": "08-validator/path_resolution.py",
+      "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+    },
+    {
+      "bytes": 20847,
+      "path": "08-validator/perturbation_set.py",
+      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
+    },
+    {
+      "bytes": 537,
+      "path": "08-validator/perturbations.json",
+      "sha256": "789e1e8154aed445f4688cc32e6ee0fff1823bdbace583e03270e737833c2eeb"
+    },
+    {
+      "bytes": 28891,
+      "path": "08-validator/sensitivity.py",
+      "sha256": "d7873b3dda2a5db859cc10754ff17fef6dae395d4dd5f75858d56bb62b218bac"
+    },
+    {
+      "bytes": 263049,
+      "path": "08-validator/validator.py",
+      "sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f"
+    },
+    {
+      "bytes": 1249,
+      "path": "layout.json",
+      "sha256": "58afdd5cad919276d8784f44e520b5bf97adfe4e9c8ceeff2db32e3c3b56f9c5"
+    },
+    {
+      "bytes": 103,
+      "path": "lessons.md",
+      "sha256": "23b19f89423b4f7780781d34a1c25903cad5eb727b8e40846db99066ad5964c0"
+    },
+    {
+      "bytes": 3,
+      "path": "open-notes.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "bytes": 22,
+      "path": "priors.json",
+      "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96"
+    },
+    {
+      "bytes": 0,
+      "path": "state/notes-status.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "state/round-record.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "manifest_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
+  "protected_roots": [
+    {
+      "after": {
+        "file_count": 12,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
+        "tree_sha256": "0ef2053fff0488cea2c6d9d55de02cd5cf75da237f111c4bb75b3f11d3f5419d"
+      },
+      "before": {
+        "file_count": 12,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
+        "tree_sha256": "0ef2053fff0488cea2c6d9d55de02cd5cf75da237f111c4bb75b3f11d3f5419d"
+      },
+      "label": "evaluation-baseline",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "file_count": 197,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+        "tree_sha256": "5fdfa5db308241fb34d646aecae47d592f81c09f0096660e5f67ef541a39801b"
+      },
+      "before": {
+        "file_count": 197,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+        "tree_sha256": "5fdfa5db308241fb34d646aecae47d592f81c09f0096660e5f67ef541a39801b"
+      },
+      "label": "final-v2-cell",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "unchanged": true
+    },
+    {
+      "after": {
+        "file_count": 56,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+        "tree_sha256": "a659702e696a575a0df1e133d541a9fb848b5fa9a77b1acc49f6ea6bf5435538"
+      },
+      "before": {
+        "file_count": 56,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+        "tree_sha256": "a659702e696a575a0df1e133d541a9fb848b5fa9a77b1acc49f6ea6bf5435538"
+      },
+      "label": "v1-cell",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "unchanged": true
+    }
+  ],
+  "reasons": [],
+  "scaffold": {
+    "path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py",
+    "sha256": "b021ec932545f0dcde99db60dd36a0b5bf1e082633746f58c5913c78323b9e34"
+  },
+  "second_run": {
+    "exit_code": 2,
+    "stderr": "error: destination /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/cell already exists; refusing to overwrite\n",
+    "stdout": "",
+    "unchanged": true
+  },
+  "status": "pass",
+  "version_label": "v2"
+}

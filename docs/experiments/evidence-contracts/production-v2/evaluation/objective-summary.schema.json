@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frozen objective aggregate for the Cooperatio old/new pilot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "scheduled_run_count", "record_count", "replacement_count",
+    "scenario_arm", "prediction_flags", "divergent_cases",
+    "full_domain_regression_hashes", "runs", "history"
+  ],
+  "properties": {
+    "contract_version": {"const": "1"},
+    "scheduled_run_count": {"const": 20},
+    "record_count": {"type": "integer", "minimum": 20},
+    "replacement_count": {"type": "integer", "minimum": 0},
+    "scenario_arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["1:old", "1:new", "2:old", "2:new"],
+      "properties": {
+        "1:old": {"$ref": "#/definitions/arm"},
+        "1:new": {"$ref": "#/definitions/arm"},
+        "2:old": {"$ref": "#/definitions/arm"},
+        "2:new": {"$ref": "#/definitions/arm"}
+      }
+    },
+    "prediction_flags": {"$ref": "#/definitions/predictionFlags"},
+    "divergent_cases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "full_domain_regression_hashes": {"type": "array", "items": {"type": "string"}},
+    "runs": {"type": "array", "minItems": 20, "maxItems": 20},
+    "history": {"type": "array", "minItems": 20}
+  },
+  "definitions": {
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "median", "max", "sample_variance", "numeric_count"],
+      "properties": {
+        "min": {"$ref": "#/definitions/numberOrUnknown"},
+        "median": {"$ref": "#/definitions/numberOrUnknown"},
+        "max": {"$ref": "#/definitions/numberOrUnknown"},
+        "sample_variance": {"$ref": "#/definitions/numberOrUnknown"},
+        "numeric_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "numberOrUnknown": {
+      "oneOf": [{"type": "number"}, {"const": "unknown"}]
+    },
+    "arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "passes", "duration_ms", "tokens", "divergent_run_ids", "cost_usd"],
+      "properties": {
+        "total": {"const": 5},
+        "passes": {"type": "integer", "minimum": 0, "maximum": 5},
+        "duration_ms": {"$ref": "#/definitions/stat"},
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["input", "output", "reasoning"],
+          "properties": {
+            "input": {"$ref": "#/definitions/stat"},
+            "output": {"$ref": "#/definitions/stat"},
+            "reasoning": {"$ref": "#/definitions/stat"}
+          }
+        },
+        "divergent_run_ids": {"type": "array", "items": {"type": "string"}},
+        "cost_usd": {"$ref": "#/definitions/stat"}
+      }
+    },
+    "flagCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["old_defect_observed", "new_defect_caught"],
+      "properties": {
+        "old_defect_observed": {"type": "integer", "minimum": 0},
+        "new_defect_caught": {"type": "integer", "minimum": 0}
+      }
+    },
+    "predictionFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
+      "properties": {
+        "P1": {"$ref": "#/definitions/flagCounts"},
+        "P2": {"$ref": "#/definitions/flagCounts"},
+        "P3": {"$ref": "#/definitions/flagCounts"},
+        "P4": {"$ref": "#/definitions/flagCounts"},
+        "P5": {"$ref": "#/definitions/flagCounts"},
+        "P6": {"$ref": "#/definitions/flagCounts"},
+        "P7": {"$ref": "#/definitions/flagCounts"},
+        "P8": {"$ref": "#/definitions/flagCounts"}
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.1, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts
+plugins: zarr-3.1.3, typeguard-4.4.4, anyio-4.13.0
+collected 2 items
+
+test_scaffold.py FF                                                      [100%]
+
+=================================== FAILURES ===================================
+_ test_validator_support_modules_are_copied_into_the_cell[content_identity.py] _
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules0')
+module_name = 'content_identity.py'
+
+    @pytest.mark.parametrize("module_name", ["content_identity.py", "domain_results.py"])
+    def test_validator_support_modules_are_copied_into_the_cell(
+            tmp_path: Path, module_name: str) -> None:
+        out = tmp_path / "teamwork"
+        scaffold.scaffold("Demo", ["writer"], out)
+        copied = out / "08-validator" / module_name
+        source = scaffold.CORPUS_APPLICATION / "80-validator" / module_name
+>       assert copied.read_bytes() == source.read_bytes()
+               ^^^^^^^^^^^^^^^^^^^
+
+test_scaffold.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules0/teamwork/08-validator/content_identity.py')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules0/teamwork/08-validator/content_identity.py'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/pathlib.py:1013: FileNotFoundError
+__ test_validator_support_modules_are_copied_into_the_cell[domain_results.py] __
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules1')
+module_name = 'domain_results.py'
+
+    @pytest.mark.parametrize("module_name", ["content_identity.py", "domain_results.py"])
+    def test_validator_support_modules_are_copied_into_the_cell(
+            tmp_path: Path, module_name: str) -> None:
+        out = tmp_path / "teamwork"
+        scaffold.scaffold("Demo", ["writer"], out)
+        copied = out / "08-validator" / module_name
+        source = scaffold.CORPUS_APPLICATION / "80-validator" / module_name
+>       assert copied.read_bytes() == source.read_bytes()
+               ^^^^^^^^^^^^^^^^^^^
+
+test_scaffold.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/pathlib.py:1019: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules1/teamwork/08-validator/domain_results.py')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-fix1-domain-before/test_validator_support_modules1/teamwork/08-validator/domain_results.py'
+
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.12.1-g2e3yfhttc52rpqe25c3wwz5rhtf3z26/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED test_scaffold.py::test_validator_support_modules_are_copied_into_the_cell[content_identity.py]
+FAILED test_scaffold.py::test_validator_support_modules_are_copied_into_the_cell[domain_results.py]
+============================== 2 failed in 0.55s ===============================
+exit_code=1

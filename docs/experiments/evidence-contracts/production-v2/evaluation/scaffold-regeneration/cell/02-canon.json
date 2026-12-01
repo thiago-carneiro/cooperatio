@@ -1,0 +1,69 @@
+{
+  "target": "A3-T23 scaffold fidelity probe",
+  "note": "single source of numbers, names, variants and rules; every section has an owner and a version",
+  "version": "v1",
+  "sections": [
+    {
+      "name": "canonical numbers",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "pending"
+    },
+    {
+      "name": "accepted variants",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "pending"
+    },
+    {
+      "name": "names and terms",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "pending"
+    },
+    {
+      "name": "rules",
+      "owner": "evidence-verifier",
+      "version": "v1",
+      "state": "pending"
+    }
+  ],
+  "canonical numbers": [
+    {
+      "value": null,
+      "unit": null,
+      "spelling": {
+        "table": "",
+        "prose": "",
+        "code": ""
+      },
+      "nature": "fact or hypothesis",
+      "source": ""
+    }
+  ],
+  "accepted variants": [
+    {
+      "variant": "",
+      "holds where": "",
+      "why": ""
+    }
+  ],
+  "names and terms": [
+    {
+      "name": "",
+      "prefer": "",
+      "gloss marker": ""
+    }
+  ],
+  "rules": [],
+  "terms to avoid": [],
+  "instantiation table rows": [],
+  "mandatory sections": [],
+  "role card fields": [],
+  "origin labels": [],
+  "method components": [],
+  "prior-statement triggers": [],
+  "recorded facts": [],
+  "efficacy triggers": [],
+  "documents outside the artifact list": []
+}

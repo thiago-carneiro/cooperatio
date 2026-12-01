@@ -1,0 +1,10 @@
+{
+  "dependency": [
+    "unsupported: unknown handoff reference evidence:dependency:pyitp:invented on pyitp->external:numpy:import",
+    "unsupported: pyitp->external:numpy:import references missing evidence evidence:dependency:pyitp:invented"
+  ],
+  "diagram": [
+    "camadas: SVG is stale or has divergent graph metadata",
+    "dependencias: SVG is stale or has divergent graph metadata"
+  ]
+}

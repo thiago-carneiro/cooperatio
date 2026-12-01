@@ -1,0 +1,101 @@
+diff --git a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-preimage/validator.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+index 7d27799..0e916e5 100644
+--- a/tgdesenv/src/proj0/u4w7/home2/tmp/a1-t05-preimage/validator.py
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/validator.py
+@@ -55,6 +55,9 @@ from dataclasses import field as dataclass_field
+ from decimal import Decimal, InvalidOperation
+ from pathlib import Path
+ 
++from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
++from content_identity import content_digest as canonical_content_digest
++
+ # No bytecode cache in the material (v0.4.2). This module imports the
+ # perturbation set at run time (perturbation_set.py, a local module written
+ # next to it; since v0.6.0 it no longer imports the sensitivity script), and
+@@ -2839,13 +2842,9 @@ DOMAIN_RESULT_SCHEMA: dict = {
+ 
+ 
+ def content_digest(path: Path) -> str:
+-    """The sha256 of a file under the material's hash policy: its text as
+-    read() reads it (UTF-8, no BOM, LF); a file that is not UTF-8 text is
+-    hashed as its bytes."""
++    """The sha256 of a file under the material's canonical hash policy."""
+     try:
+-        return sha256_text(path.read_text(encoding="utf-8-sig"))
+-    except UnicodeDecodeError:
+-        return hashlib.sha256(path.read_bytes()).hexdigest()
++        return canonical_content_digest(path)
+     except OSError as exc:
+         raise InputError(f"could not read {path.name}: {exc.strerror}") from exc
+ 
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/content_identity.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/content_identity.py
+new file mode 100644
+index 0000000..130e5cc
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/content_identity.py
+@@ -0,0 +1,23 @@
++"""Canonical sha256 identity for UTF-8 text and arbitrary file bytes."""
++
++from __future__ import annotations
++
++import hashlib
++from pathlib import Path
++
++CONTENT_IDENTITY_POLICY = "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++
++
++def content_digest_bytes(data: bytes) -> str:
++    """Hash normalized UTF-8 text, or raw bytes when they are not UTF-8."""
++    try:
++        text = data.decode("utf-8-sig")
++    except UnicodeDecodeError:
++        return hashlib.sha256(data).hexdigest()
++    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
++    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
++
++
++def content_digest(path: Path) -> str:
++    """Return the canonical content identity of one file."""
++    return content_digest_bytes(path.read_bytes())
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_content_identity.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_content_identity.py
+new file mode 100644
+index 0000000..c49c3bc
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_content_identity.py
+@@ -0,0 +1,36 @@
++"""Byte-level fixtures for the canonical content identity policy."""
++
++from __future__ import annotations
++
++import hashlib
++from pathlib import Path
++
++import pytest
++
++import content_identity as ci
++
++
++@pytest.mark.parametrize("data", [
++    b"alpha\n", b"\xef\xbb\xbfalpha\r\n", b"\xef\xbb\xbfalpha\r",
++    b"alpha\r\nbeta\rgamma\n", "café\n".encode(),
++])
++def test_utf8_variants_have_lf_bom_normalized_identity(data: bytes) -> None:
++    decoded = data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
++    assert ci.content_digest_bytes(data) == hashlib.sha256(decoded.encode()).hexdigest()
++
++
++def test_non_utf8_uses_raw_bytes_not_latin1_roundtrip() -> None:
++    data = b"caf\xe9\r\n\xff\r"
++    assert ci.content_digest_bytes(data) == hashlib.sha256(data).hexdigest()
++    assert ci.content_digest_bytes(data) != hashlib.sha256(data.decode("latin-1").encode()).hexdigest()
++
++
++def test_path_wrapper_reads_the_file_bytes(tmp_path: Path) -> None:
++    data = b"\xef\xbb\xbfalpha\r\nbeta\r"
++    source = tmp_path / "source.txt"
++    source.write_bytes(data)
++    assert ci.content_digest(source) == ci.content_digest_bytes(data)
++
++
++def test_policy_id_is_exact() -> None:
++    assert ci.CONTENT_IDENTITY_POLICY == "cooperatio-sha256-utf8-sig-lf-or-raw-v1"

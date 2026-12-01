@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "tupi",
+  "status": "failed",
+  "errors": [
+    "missing:library-map-guides:tupi.md",
+    "evidence ids diverge: map-only ids=[]; guide-only ids=[]; catalog-only ids=[]"
+  ],
+  "measured": {
+    "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+    "inputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/tupi.map.json",
+        "sha256": "a379527f49468f488e8fe9d4413cfaeae853e6ecd80f987f302654ae19633192"
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+        "sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e"
+      }
+    ],
+    "outputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/tupi.map.json",
+        "present": true
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/tupi.md",
+        "present": false
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+        "present": true
+      }
+    ],
+    "missing": [
+      "library-map-guides"
+    ],
+    "evidence_counts": {
+      "map": 3,
+      "guide": 0,
+      "catalog": 3
+    }
+  }
+}

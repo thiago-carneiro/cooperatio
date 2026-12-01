@@ -1,0 +1,16 @@
+[
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/capture_baseline.py",
+    "status": "checked",
+    "rules_applied": ["PARSE-01", "FUNC-01", "NAME-01", "IMPORT-01", "TEST-01", "DIP-01"],
+    "violations": [],
+    "total": 0
+  },
+  {
+    "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_capture_baseline.py",
+    "status": "checked",
+    "rules_applied": ["PARSE-01", "FUNC-01", "NAME-01", "IMPORT-01", "TEST-01", "DIP-01"],
+    "violations": [],
+    "total": 0
+  }
+]

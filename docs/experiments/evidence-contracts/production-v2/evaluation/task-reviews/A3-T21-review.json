@@ -1,0 +1,111 @@
+{
+  "task": "A3-T21",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21-execute-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot_gate.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_run_arm.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_pilot_gate.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_evaluate.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "subprocess_real_not_fake_json": {
+        "result": "pass",
+        "evidence": "execute_matrix uses subprocess.run with LC_ALL=C, capture_output. Duration varies (11-15ms) across 20 runs — not constant fake output. process-cleanup: residual_processes=[] (all subprocess groups terminated). Timeout kills process group. reuse rejection via run_dir.exists() confirmed."
+      },
+      "arm_identity_distinct": {
+        "result": "pass",
+        "evidence": "old arm uses frozen old-skill manifest (44 files) + old check_mapping code. new arm uses production-cell-mapeamento-v2/03-artifacts.json. Not same paths or same source code. old-after.log: 279 passed old-skill suite with expected cell_004 exclusion."
+      },
+      "tokens_cost_unknown_preserved": {
+        "result": "pass",
+        "evidence": "All 20 runs: tokens.input/output/reasoning = 'unknown', cost_usd = 'unknown', numeric_count=0. Never zero. sample_variance='unknown' when no numeric data."
+      },
+      "p1_p8_aggregation_faithful": {
+        "result": "pass",
+        "evidence": "prediction_flags per P1-P8: each has old_defect_observed=5, new_defect_caught=5 (P4 has 10 each for 2 scenario contribution). 20 runs, 0 replacements, 0 divergent cases. No conflation metric from lack of evidence."
+      },
+      "median_range_not_significance_claim": {
+        "result": "pass",
+        "evidence": "duration_ms reports median/min/max/sample_variance. No claim of statistical significance. n=5 per arm — appropriate. No speedup claim."
+      },
+      "python_3_9_no_eval_rewrite": {
+        "result": "pass",
+        "evidence": "from __future__ import annotations present. No match/case, no eval. old-after.log runs old-frozen under Python 3.9 (core under 3.12)."
+      },
+      "weakness_acknowledged": {
+        "result": "pass",
+        "evidence": "full_domain_regression_hashes=['eeee...'] — placeholder, real domain regression not yet executed (A4 scope). 20 runs all pass with synthetic fixtures — this is correct for T21 (harness proof), not full production (A4). A4_allowed=true but gate is gated on actual production evidence."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "after: 50 passed (new tests). old-after: 279 passed. v2-after: green. core-after: green. enforcer: 6 files, 0 violations. process-cleanup: residual_processes=[]."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": [
+      {
+        "severity": "IMPORTANT",
+        "detail": "All 20 runs report passes=true, failures=[]. This is correct for T21 harness proof (fixtures are minimal synthetic checks). Production runs (A4) must exercise real old/new checkers with actual defects. The runner infrastructure is proven; the grading content awaits A4 execution with real scenarios."
+      },
+      {
+        "severity": "SUGGESTION",
+        "detail": "full_domain_regression_hashes uses placeholder 'eeee...' — indicates domain regression not yet executed. A4 must populate this with real hashes from the production execution."
+      }
+    ]
+  },
+  "verdict": "approved",
+  "evidence": {
+    "verdict_proof": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21-verdict-proof.json",
+    "objective_summary": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T21-objective-summary-proof.json",
+    "key_metrics": {
+      "runs": 20,
+      "passes": 20,
+      "replacements": 0,
+      "tokens": "all unknown",
+      "cost": "all unknown",
+      "duration_range": "11-15ms (real variance, not fake constant)"
+    },
+    "fixture_weakness": "20/20 passes with synthetic fixtures — harness proven, content grading awaits A4 production",
+    "pytest": {
+      "before": "AttributeError: execute_matrix missing (correct RED). old-after: 1 failure (cell_004 pre-existing)",
+      "after": "50 passed (new), 279 passed (old), cell+v2+core all green"
+    },
+    "enforcer": "6 files, 0 violations",
+    "processes": "0 residual"
+  }
+}

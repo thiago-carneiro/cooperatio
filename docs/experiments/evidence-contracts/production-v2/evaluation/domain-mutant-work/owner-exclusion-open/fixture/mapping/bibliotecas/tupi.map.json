@@ -1,0 +1,46 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "tupi",
+  "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+  "provenance": {
+    "head": 1,
+    "working_delta": 0,
+    "total": 1
+  },
+  "layers": [],
+  "modules": [
+    {
+      "module_id": "public-core",
+      "name": "Public core",
+      "responsibility": "Export the public run contract",
+      "visibility": "public",
+      "source_files": [
+        "Include/api.h"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:module"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "function-run",
+      "symbol": "run",
+      "kind": "function",
+      "signature": "void run(void)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api"
+      ]
+    }
+  ],
+  "states": [],
+  "coupling": [],
+  "limitations": [],
+  "evidence_refs": [
+    "evidence:tupi:module",
+    "evidence:tupi:api",
+    "evidence:tupi:root"
+  ]
+}

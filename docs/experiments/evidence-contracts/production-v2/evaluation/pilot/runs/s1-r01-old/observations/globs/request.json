@@ -1,0 +1,12 @@
+{
+  "arm": "old",
+  "fixture_id": "globs",
+  "input": {
+    "files": {
+      "external/existing.json": "{}"
+    }
+  },
+  "kind": "globs",
+  "prediction": "P3",
+  "scenario": 1
+}

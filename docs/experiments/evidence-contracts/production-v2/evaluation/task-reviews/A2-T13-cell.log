@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.18, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2
+collected 188 items
+
+test_check_inventory.py .........                                        [  4%]
+test_check_mapper.py ................................                    [ 21%]
+test_check_mapping.py .........................                          [ 35%]
+test_check_review_findings.py ...........                                [ 40%]
+test_contracts.py ...................................................... [ 69%]
+                                                                         [ 69%]
+test_dependency_contracts.py ................                            [ 78%]
+test_domain_result_emission.py ........................                  [ 90%]
+test_sensitivity_notes.py ....                                           [ 93%]
+../09-engine/test_assembly.py ............                               [ 99%]
+../09-engine/test_check_diagrams.py .                                    [100%]
+
+============================= 188 passed in 7.27s ==============================
+
+exit_code=0

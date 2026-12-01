@@ -1,0 +1,138 @@
+{
+  "citation_magnitude": "100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides",
+  "schema_magnitude": "11 invalid documents/relationships across 7 schema documents; 0 unknown fields",
+  "coverage_magnitude": "0.00% of 1 eligible identities accounted (0 real maps, 0 valid owner exclusions); 1 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses",
+  "citation_by_library": {
+    "pyitp": {
+      "verified": 3
+    },
+    "tupi": {
+      "verified": 4
+    }
+  },
+  "coverage": {
+    "eligible_total": 1,
+    "mapped_total": 0,
+    "declared_mapped_total": 1,
+    "owner_excluded_total": 0,
+    "valid_owner_excluded_total": 0,
+    "invalid_owner_excluded_total": 0,
+    "not_library_total": 1,
+    "pending_total": 0,
+    "accounted_total": 0,
+    "unexplained_total": 1,
+    "incomplete_package_total": 1,
+    "mapped_ids": [],
+    "pending_ids": [],
+    "mapping_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/domain-mutant-work/working-outside-allowlist/fixture/mapping"
+  },
+  "manifest": {
+    "current": 0,
+    "stale": 0,
+    "pending": 0,
+    "stale_entries": [],
+    "pending_entries": [],
+    "false_current_mismatches": []
+  },
+  "finding_groups": [
+    {
+      "gate": "d-coverage",
+      "artifact": "library-inventory",
+      "library_id": "tupi",
+      "count": 2
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "count": 4
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "count": 7
+    }
+  ],
+  "finding_examples": [
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "tupi:function-run: working evidence evidence:tupi:not-allowlisted-working is not allowlisted"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "global: provenance.head diverges: declared 0, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "global: provenance.working_delta diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "global: provenance.total diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "target tupi: provenance.head diverges: declared 0, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "target tupi: provenance.working_delta diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "public-api-catalog",
+      "library_id": "",
+      "message": "target tupi: provenance.total diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "message": "function-run: working evidence evidence:tupi:not-allowlisted-working is not allowlisted"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "message": "global: provenance.head diverges: declared 0, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "message": "global: provenance.working_delta diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-schema-validation",
+      "artifact": "library-maps",
+      "library_id": "tupi",
+      "message": "global: provenance.total diverges: declared 1, recomputed 'unknown'"
+    },
+    {
+      "gate": "d-coverage",
+      "artifact": "library-inventory",
+      "library_id": "tupi",
+      "message": "eligible project is not mapped or legitimately excluded"
+    },
+    {
+      "gate": "d-coverage",
+      "artifact": "library-inventory",
+      "library_id": "tupi",
+      "message": "declared map is missing or lacks matching mapper completion"
+    }
+  ],
+  "findings_total": 13
+}

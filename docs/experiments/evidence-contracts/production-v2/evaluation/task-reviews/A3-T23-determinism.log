@@ -1,0 +1,3 @@
+[final v2 validator determinism]
+validator: layout: unknown 'artifacts' key(s) 'audit-replay', 'evaluation-protocol', 'manual-inspection', 'objective-grading', 'pilot-runs', 'scenario-fixtures'; the known 'artifacts' keys are canon, artifacts, gates-and-rubric, roles-dir, sensitivity, experiments, gate-semantics, notes-status, round-record, lessons, report, brief, owner-decisions, rubric, perturbations
+exit_code=2

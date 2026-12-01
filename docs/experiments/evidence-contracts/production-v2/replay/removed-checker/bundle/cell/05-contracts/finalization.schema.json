@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "finalization.schema.json",
+  "contract_version": "1",
+  "title": "Bounded finalization record",
+  "description": "Every full rebuild/refresh/validation attempt, the effective iteration bound, exact four-component fingerprints and independent audit dimensions. Stable fail and pending exits survive convergence; oscillation and exhaustion are tool failures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "max_iterations",
+    "cycles",
+    "converged",
+    "reason",
+    "exit_code",
+    "final_fingerprint",
+    "dimensions"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cycles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "iteration",
+          "domain_wrote",
+          "manifest_wrote",
+          "validator_exit",
+          "fingerprint"
+        ],
+        "properties": {
+          "iteration": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "domain_wrote": {
+            "type": "boolean"
+          },
+          "manifest_wrote": {
+            "type": "boolean"
+          },
+          "validator_exit": {
+            "type": "integer",
+            "enum": [0, 1, 2, 4]
+          },
+          "fingerprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["domain_results", "manifest", "report", "exit_code"],
+            "properties": {
+              "domain_results": {
+                "type": "string"
+              },
+              "manifest": {
+                "type": "string"
+              },
+              "report": {
+                "type": "string"
+              },
+              "exit_code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "converged": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string",
+      "enum": ["converged", "oscillation", "iteration-limit"]
+    },
+    "exit_code": {
+      "type": "integer",
+      "enum": [0, 1, 2, 4]
+    },
+    "final_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain_results", "manifest", "report", "exit_code"],
+      "properties": {
+        "domain_results": {
+          "type": "string"
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "report": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "string"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["existence", "freshness", "promotion", "measurement"],
+      "properties": {
+        "existence": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["present", "missing"]
+          }
+        },
+        "freshness": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["current", "stale", "pending"]
+          }
+        },
+        "promotion": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["proposed", "accepted"]
+          }
+        },
+        "measurement": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["pass", "fail", "pending", "tool-failure"]
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["converged", "reason"],
+      "properties": {
+        "converged": {
+          "enum": [true]
+        },
+        "reason": {
+          "enum": ["converged"]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["converged", "reason", "exit_code"],
+      "properties": {
+        "converged": {
+          "enum": [false]
+        },
+        "reason": {
+          "enum": ["oscillation", "iteration-limit"]
+        },
+        "exit_code": {
+          "enum": [2]
+        }
+      }
+    }
+  ]
+}

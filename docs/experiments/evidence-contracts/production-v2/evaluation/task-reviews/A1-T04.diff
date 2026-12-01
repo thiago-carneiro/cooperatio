@@ -1,0 +1,1362 @@
+diff --git a/02-reflexive-application/05-contracts/domain-result.schema.json b/02-reflexive-application/05-contracts/domain-result.schema.json
+index 4589d47..f71c0c6 100644
+--- a/02-reflexive-application/05-contracts/domain-result.schema.json
++++ b/02-reflexive-application/05-contracts/domain-result.schema.json
+@@ -3,61 +3,175 @@
+   "$id": "domain-result.schema.json",
+   "contract_version": "1",
+   "title": "Domain result contract",
+-  "description": "The result of one gate of the target's domain, written by the cell's own code and read by the validator: the gate id (d-<name>), the magnitude it measured, the limit it applied, the result, and the sha256 of every input it measured (path relative to the production folder, sha256 under the material's hash policy). The validator recomputes each sha256; a divergence makes the result stale (blocking), 'fail' is a note of the gate, 'tool-failure' ends the run with exit 2.",
+-  "type": "object",
+-  "additionalProperties": false,
+-  "required": [
+-    "contract_version",
+-    "gate",
+-    "magnitude",
+-    "limit",
+-    "result",
+-    "inputs"
+-  ],
+-  "properties": {
+-    "contract_version": {
+-      "type": "string",
+-      "enum": [
+-        "1"
+-      ]
+-    },
+-    "gate": {
+-      "type": "string",
+-      "pattern": "^d-[a-z0-9][a-z0-9-]*$"
+-    },
+-    "magnitude": {
+-      "type": "string"
+-    },
+-    "limit": {
+-      "type": "string"
+-    },
+-    "result": {
+-      "type": "string",
+-      "enum": [
+-        "pass",
+-        "fail",
+-        "tool-failure"
+-      ]
++  "description": "A domain gate result in legacy textual contract v1 or structured format v2. Legacy v1 keeps its original textual comparison semantics. Format v2 evaluates required (name, scope) measurements against external numeric assertions; human magnitude and limit text is derived output. Every measured input carries its canonical sha256; stale inputs are blocking and tool-failure exits 2.",
++  "oneOf": [
++    {
++      "type": "object",
++      "additionalProperties": false,
++      "required": [
++        "contract_version",
++        "gate",
++        "magnitude",
++        "limit",
++        "result",
++        "inputs"
++      ],
++      "properties": {
++        "contract_version": {
++          "type": "string",
++          "enum": [
++            "1"
++          ]
++        },
++        "gate": {
++          "type": "string",
++          "pattern": "^d-[a-z0-9][a-z0-9-]*$"
++        },
++        "magnitude": {
++          "type": "string"
++        },
++        "limit": {
++          "type": "string"
++        },
++        "result": {
++          "type": "string",
++          "enum": [
++            "pass",
++            "fail",
++            "tool-failure"
++          ]
++        },
++        "inputs": {
++          "type": "array",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "path",
++              "sha256"
++            ],
++            "properties": {
++              "path": {
++                "type": "string"
++              },
++              "sha256": {
++                "type": "string",
++                "pattern": "^[0-9a-f]{64}$"
++              }
++            }
++          }
++        }
++      }
+     },
+-    "inputs": {
+-      "type": "array",
+-      "items": {
+-        "type": "object",
+-        "additionalProperties": false,
+-        "required": [
+-          "path",
+-          "sha256"
+-        ],
+-        "properties": {
+-          "path": {
+-            "type": "string"
+-          },
+-          "sha256": {
+-            "type": "string",
+-            "pattern": "^[0-9a-f]{64}$"
++    {
++      "type": "object",
++      "additionalProperties": false,
++      "required": [
++        "format_version",
++        "gate",
++        "magnitude",
++        "limit",
++        "measurements",
++        "result",
++        "inputs"
++      ],
++      "properties": {
++        "format_version": {
++          "type": "string",
++          "enum": [
++            "2"
++          ]
++        },
++        "gate": {
++          "type": "string",
++          "pattern": "^d-[a-z0-9][a-z0-9-]*$"
++        },
++        "magnitude": {
++          "type": "string"
++        },
++        "limit": {
++          "type": "string"
++        },
++        "measurements": {
++          "type": "array",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "name",
++              "value",
++              "unit",
++              "scope"
++            ],
++            "properties": {
++              "name": {
++                "type": "string"
++              },
++              "value": {
++                "type": "number"
++              },
++              "unit": {
++                "type": "string"
++              },
++              "scope": {
++                "type": "string"
++              },
++              "comparison": {
++                "type": "object",
++                "additionalProperties": false,
++                "required": [
++                  "operator",
++                  "value"
++                ],
++                "properties": {
++                  "operator": {
++                    "type": "string",
++                    "enum": [
++                      "eq",
++                      "ne",
++                      "lt",
++                      "lte",
++                      "gt",
++                      "gte"
++                    ]
++                  },
++                  "value": {
++                    "type": "number"
++                  }
++                }
++              }
++            }
++          }
++        },
++        "result": {
++          "type": "string",
++          "enum": [
++            "pass",
++            "fail",
++            "tool-failure"
++          ]
++        },
++        "inputs": {
++          "type": "array",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "path",
++              "sha256"
++            ],
++            "properties": {
++              "path": {
++                "type": "string"
++              },
++              "sha256": {
++                "type": "string",
++                "pattern": "^[0-9a-f]{64}$"
++              }
++            }
+           }
+         }
+       }
+     }
+-  }
++  ]
+ }
+diff --git a/02-reflexive-application/80-validator/test_validator.py b/02-reflexive-application/80-validator/test_validator.py
+index 5e18e84..ceccb38 100644
+--- a/02-reflexive-application/80-validator/test_validator.py
++++ b/02-reflexive-application/80-validator/test_validator.py
+@@ -2860,6 +2860,123 @@ def test_a_failed_domain_gate_is_at_least_high_unless_the_owner_decided(fixture:
+     assert "| low | d-identity:" in proc.stdout, proc.stdout
+ 
+ 
++def structured_assertion_payload() -> dict:
++    """Three external assertions used by the version-2 integration fixture."""
++    scope = "declared-static-dependencies"
++    rows = [("supported_edges", "eq", 99), ("unsupported_edges", "lte", 0),
++            ("reversed_edges", "lte", 0)]
++    return {"contract_version": "1", "gates": {"d-identity": [
++        {"name": name, "scope": scope, "unit": "edge", "operator": operator, "value": bound}
++        for name, operator, bound in rows]}}
++
++
++def structured_measurements() -> list[dict]:
++    """Measurements satisfying every assertion of the version-2 fixture."""
++    scope = "declared-static-dependencies"
++    rows = [("supported_edges", 99, "eq", 99), ("unsupported_edges", 0, "lte", 0),
++            ("reversed_edges", 0, "lte", 0)]
++    return [{"name": name, "value": value, "unit": "edge", "scope": scope,
++             "comparison": {"operator": operator, "value": bound}}
++            for name, value, operator, bound in rows]
++
++
++def structured_domain_fixture(fixture: Path) -> tuple[str, ...]:
++    """Write a valid v2 result and its externally owned assertion config."""
++    domain_fixture(fixture)
++    config_path = fixture / "05-contracts" / "domain-assertions.json"
++    write(config_path, json.dumps(structured_assertion_payload(), indent=2) + "\n")
++    inputs = [{"path": path, "sha256": validator.content_digest(fixture / path)}
++              for path in ("10-doc1.md", "05-contracts/domain-assertions.json")]
++    result = {"format_version": "2", "gate": "d-identity",
++              "magnitude": "99 supported; 0 unsupported; 0 reversed",
++              "limit": "supported eq 99; unsupported lte 0; reversed lte 0",
++              "measurements": structured_measurements(), "result": "pass", "inputs": inputs}
++    write(fixture / "results" / "identity.json", json.dumps(result, indent=2) + "\n")
++    layout = fixture.parent / "domain-layout.json"
++    layout.write_text(json.dumps({"version": 1, "domain-results": ["results/*.json"],
++                                  "domain-assertions": "05-contracts/domain-assertions.json"}),
++                      encoding="utf-8")
++    return ("--layout", str(layout))
++
++
++def test_structured_v2_result_is_evaluated_and_labeled(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    proc = run_validator(fixture, *layout)
++    assert "| `results/identity.json` | `d-identity` | 99 supported" in proc.stdout
++    assert "structured-v2" in proc.stdout
++    assert "structured result says" not in proc.stdout
++
++
++def test_legacy_v1_result_keeps_textual_rules_and_compatibility_label(fixture: Path) -> None:
++    layout = domain_fixture(fixture, magnitude="7 divergent of 38")
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 1
++    assert "legacy-textual" in proc.stdout
++    assert "its magnitude 7 divergent of 38" in proc.stdout
++
++
++def test_malformed_v2_result_is_exit_2_never_a_legacy_fallback(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    result_path = fixture / "results" / "identity.json"
++    result = json.loads(result_path.read_text(encoding="utf-8"))
++    del result["measurements"]
++    write(result_path, json.dumps(result))
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 2
++    assert "breaks domain-result.schema.json" in proc.stderr
++    assert "legacy-textual" not in proc.stdout
++
++
++def test_missing_required_v2_measurement_is_exit_2(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    result_path = fixture / "results" / "identity.json"
++    result = json.loads(result_path.read_text(encoding="utf-8"))
++    result["measurements"] = result["measurements"][:1]
++    write(result_path, json.dumps(result))
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 2
++    assert "unsupported_edges" in proc.stderr and "reversed_edges" in proc.stderr
++
++
++def test_duplicate_domain_result_gate_is_exit_2(fixture: Path) -> None:
++    layout = domain_fixture(fixture)
++    original = (fixture / "results" / "identity.json").read_text(encoding="utf-8")
++    write(fixture / "results" / "duplicate.json", original)
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 2
++    assert "duplicate domain result for gate 'd-identity'" in proc.stderr
++
++
++def test_changed_external_assertion_file_makes_v2_result_stale(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    config_path = fixture / "05-contracts" / "domain-assertions.json"
++    config = json.loads(config_path.read_text(encoding="utf-8"))
++    config["gates"]["d-identity"][0]["value"] = 98
++    write(config_path, json.dumps(config, indent=2) + "\n")
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 1
++    assert "stale domain result: input `05-contracts/domain-assertions.json` changed" in proc.stdout
++
++
++def test_v2_result_must_measure_its_external_assertion_file(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    result_path = fixture / "results" / "identity.json"
++    result = json.loads(result_path.read_text(encoding="utf-8"))
++    result["inputs"] = result["inputs"][:1]
++    write(result_path, json.dumps(result))
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 1
++    assert "does not measure `05-contracts/domain-assertions.json`" in proc.stdout
++
++
++def test_v2_result_without_an_assertion_file_is_exit_2(fixture: Path) -> None:
++    layout = structured_domain_fixture(fixture)
++    (fixture / "05-contracts" / "domain-assertions.json").unlink()
++    proc = run_validator(fixture, *layout)
++    assert proc.returncode == 2
++    assert "domain-assertions" in proc.stderr
++
++
+ def test_the_shipped_domain_result_contract_is_the_validators() -> None:
+     shipped = CORPUS_CANON.parent / "05-contracts" / "domain-result.schema.json"
+     assert json.loads(shipped.read_text(encoding="utf-8")) == validator.DOMAIN_RESULT_SCHEMA
+diff --git a/02-reflexive-application/80-validator/validator.py b/02-reflexive-application/80-validator/validator.py
+index 54be089..7d27799 100644
+--- a/02-reflexive-application/80-validator/validator.py
++++ b/02-reflexive-application/80-validator/validator.py
+@@ -40,6 +40,7 @@ import argparse
+ import fnmatch
+ import hashlib
+ import json
++import math
+ import os
+ import posixpath
+ import re
+@@ -192,7 +193,7 @@ PARSERS = ("builtin-markdown", "builtin-json-canon")
+ # ignored as if fully validated).
+ SUPPORTED_KEYWORDS = frozenset(
+     ("$schema", "$id", "title", "description", "type", "enum", "pattern",
+-     "required", "properties", "additionalProperties", "items", "minimum",
++     "required", "properties", "additionalProperties", "items", "oneOf", "minimum",
+      "contract_version"))
+ # Every contract declares the version of its shape at its top level (since
+ # v0.5.0), and this validator reads one version: a contract without it, or
+@@ -276,7 +277,8 @@ DEFAULT_LAYOUT: dict = {
+ # default: a cell names its dedicated rubric file, the corpus falls back to
+ # the gates file; a cell names the data file of its perturbations (v0.5.0),
+ # the corpus keeps its set in sensitivity.py.
+-LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "version-label")
++LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "domain-assertions",
++                   "version-label")
+ LAYOUT_ARTIFACT_KEYS = (*DEFAULT_LAYOUT["artifacts"], "rubric", "perturbations")
+ # The number formats a registered prior declares (v0.4.0): a token
+ # of a prior method document has one value reading, in its own format. The
+@@ -1001,6 +1003,16 @@ def mixed_parsers_message(base: dict, gates: dict) -> str:
+             "a layout runs on exactly one of them" + hint)
+ 
+ 
++def merge_domain_assertions_layout(merged: dict, override: dict) -> None:
++    """Merge the optional cell-owned assertion config path."""
++    if "domain-assertions" not in override:
++        return
++    assertions = override["domain-assertions"]
++    if not isinstance(assertions, str) or not assertions:
++        raise InputError("layout: 'domain-assertions' has to be a non-empty path string")
++    merged["domain-assertions"] = assertions
++
++
+ def merge_layout(base: dict, override: dict) -> dict:
+     """Overlay a layout file onto the default layout, validating its shape."""
+     if not isinstance(override, dict) or override.get("version") != base["version"]:
+@@ -1033,6 +1045,7 @@ def merge_layout(base: dict, override: dict) -> dict:
+             raise InputError("layout: 'domain-results' has to be a list of path strings "
+                              "(the result files the cell's domain gates write)")
+         merged["domain-results"] = list(results)
++    merge_domain_assertions_layout(merged, override)
+     if "version-label" in override:
+         if not isinstance(override["version-label"], str) or not override["version-label"]:
+             raise InputError("layout: 'version-label' has to be a non-empty string (e.g. 'v2')")
+@@ -1073,10 +1086,12 @@ def schema_keyword_set(schema: object, found: set[str] | None = None) -> set[str
+         if key == "properties" and isinstance(value, dict):
+             for subschema in value.values():
+                 schema_keyword_set(subschema, found)
+-        elif key == "items":
++        elif key in ("items", "oneOf"):
+             subschemas = value if isinstance(value, list) else [value]
+             for subschema in subschemas:
+                 schema_keyword_set(subschema, found)
++        elif key == "additionalProperties" and isinstance(value, dict):
++            schema_keyword_set(value, found)
+     return found
+ 
+ 
+@@ -1094,7 +1109,7 @@ def type_matches(value: object, expected: str) -> bool:
+     if expected == "integer":
+         return isinstance(value, int) and not isinstance(value, bool)
+     if expected == "number":
+-        return isinstance(value, (int, float)) and not isinstance(value, bool)
++        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+     if expected == "boolean":
+         return isinstance(value, bool)
+     if expected == "null":
+@@ -1102,10 +1117,25 @@ def type_matches(value: object, expected: str) -> bool:
+     return True
+ 
+ 
++def one_of_hits(value: object, schema: dict, path: str) -> list[str]:
++    """Validate oneOf, retaining branch paths when zero or several branches match."""
++    outcomes = [check_against_schema(value, branch, f"{path}.oneOf[{index}]")
++                for index, branch in enumerate(schema["oneOf"])]
++    if sum(not branch_hits for branch_hits in outcomes) == 1:
++        return []
++    matched = sum(not branch_hits for branch_hits in outcomes)
++    hits = [f"{path}: expected exactly one oneOf branch to match ({matched} matched)"]
++    return hits + [hit for branch_hits in outcomes for hit in branch_hits]
++
++
+ def check_against_schema(value: object, schema: dict, path: str) -> list[str]:
+     """Apply the supported subset of JSON Schema; unknown keywords are ignored
+     here (they are a note of the keyword census, never a silent pass)."""
+     hits: list[str] = []
++    if "oneOf" in schema:
++        hits = one_of_hits(value, schema, path)
++        if hits:
++            return hits
+     if "type" in schema:
+         types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
+         if not any(type_matches(value, t) for t in types):
+@@ -1123,10 +1153,14 @@ def check_against_schema(value: object, schema: dict, path: str) -> list[str]:
+             if required not in value:
+                 hits.append(f"{path}: required field '{required}' is missing")
+         properties = schema.get("properties", {})
+-        if schema.get("additionalProperties") is False:
+-            for key in sorted(value):
+-                if key not in properties:
+-                    hits.append(f"{path}: unknown field '{key}'")
++        additional = schema.get("additionalProperties")
++        for key in sorted(value):
++            if key in properties:
++                continue
++            if additional is False:
++                hits.append(f"{path}: unknown field '{key}'")
++            elif isinstance(additional, dict):
++                hits += check_against_schema(value[key], additional, f"{path}.{key}")
+         for key in sorted(properties):
+             if key in value:
+                 hits += check_against_schema(value[key], properties[key], f"{path}.{key}")
+@@ -2758,35 +2792,50 @@ def sensitivity_row_hits(content: str, count: int) -> list[str]:
+     return []
+ 
+ 
+-# The contract of a domain result (v0.6.0), the one source of
+-# 05-contracts/domain-result.schema.json (a test keeps the file equal).
+-DOMAIN_RESULT_SCHEMA: dict = {
+-    "$schema": "http://json-schema.org/draft-07/schema#",
+-    "$id": "domain-result.schema.json",
+-    "contract_version": CONTRACT_VERSION,
+-    "title": "Domain result contract",
+-    "description": ("The result of one gate of the target's domain, written by the cell's own "
+-                    "code and read by the validator: the gate id (d-<name>), the magnitude it "
+-                    "measured, the limit it applied, the result, and the sha256 of every input "
+-                    "it measured (path relative to the production folder, sha256 under the "
+-                    "material's hash policy). The validator recomputes each sha256; a "
+-                    "divergence makes the result stale (blocking), 'fail' is a note of the "
+-                    "gate, 'tool-failure' ends the run with exit 2."),
+-    "type": "object",
+-    "additionalProperties": False,
+-    "required": list(DOMAIN_RESULT_KEYS),
++# The dual-version contract of a domain result, kept equal to its shipped JSON.
++DOMAIN_RESULT_INPUT_SCHEMA = {
++    "type": "object", "additionalProperties": False, "required": ["path", "sha256"],
++    "properties": {"path": {"type": "string"},
++                   "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
++DOMAIN_RESULT_V1_BRANCH = {
++    "type": "object", "additionalProperties": False, "required": list(DOMAIN_RESULT_KEYS),
+     "properties": {
+         "contract_version": {"type": "string", "enum": [CONTRACT_VERSION]},
+         "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
+-        "magnitude": {"type": "string"},
+-        "limit": {"type": "string"},
++        "magnitude": {"type": "string"}, "limit": {"type": "string"},
+         "result": {"type": "string", "enum": list(DOMAIN_RESULTS)},
+-        "inputs": {"type": "array", "items": {
+-            "type": "object", "additionalProperties": False, "required": ["path", "sha256"],
+-            "properties": {"path": {"type": "string"},
+-                           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+-    },
+-}
++        "inputs": {"type": "array", "items": DOMAIN_RESULT_INPUT_SCHEMA}}}
++DOMAIN_RESULT_V2_MEASUREMENT_SCHEMA = {
++    "type": "object", "additionalProperties": False,
++    "required": ["name", "value", "unit", "scope"],
++    "properties": {
++        "name": {"type": "string"}, "value": {"type": "number"},
++        "unit": {"type": "string"}, "scope": {"type": "string"},
++        "comparison": {
++            "type": "object", "additionalProperties": False, "required": ["operator", "value"],
++            "properties": {
++                "operator": {"type": "string", "enum": ["eq", "ne", "lt", "lte", "gt", "gte"]},
++                "value": {"type": "number"}}}}}
++DOMAIN_RESULT_V2_BRANCH = {
++    "type": "object", "additionalProperties": False,
++    "required": ["format_version", "gate", "magnitude", "limit", "measurements", "result", "inputs"],
++    "properties": {
++        "format_version": {"type": "string", "enum": ["2"]},
++        "gate": {"type": "string", "pattern": "^d-[a-z0-9][a-z0-9-]*$"},
++        "magnitude": {"type": "string"}, "limit": {"type": "string"},
++        "measurements": {"type": "array", "items": DOMAIN_RESULT_V2_MEASUREMENT_SCHEMA},
++        "result": {"type": "string", "enum": list(DOMAIN_RESULTS)},
++        "inputs": {"type": "array", "items": DOMAIN_RESULT_INPUT_SCHEMA}}}
++DOMAIN_RESULT_SCHEMA: dict = {
++    "$schema": "http://json-schema.org/draft-07/schema#",
++    "$id": "domain-result.schema.json", "contract_version": CONTRACT_VERSION,
++    "title": "Domain result contract",
++    "description": ("A domain gate result in legacy textual contract v1 or structured format v2. "
++                    "Legacy v1 keeps its original textual comparison semantics. Format v2 evaluates "
++                    "required (name, scope) measurements against external numeric assertions; human "
++                    "magnitude and limit text is derived output. Every measured input carries its "
++                    "canonical sha256; stale inputs are blocking and tool-failure exits 2."),
++    "oneOf": [DOMAIN_RESULT_V1_BRANCH, DOMAIN_RESULT_V2_BRANCH]}
+ 
+ 
+ def content_digest(path: Path) -> str:
+@@ -2804,14 +2853,18 @@ def content_digest(path: Path) -> str:
+ def load_domain_result(path: Path, rel: str) -> dict:
+     """One result file, checked against its contract; anything else is a
+     tool failure of the cell's instrument (exit 2), never a finding."""
++    repeated: list[str] = []
+     try:
+-        data = json.loads(read(path))
++        data = json.loads(read(path), object_pairs_hook=lambda pairs: no_repeated_keys(pairs, repeated))
+     except json.JSONDecodeError as exc:
+         raise InputError(f"domain result {rel}: invalid JSON ({exc.msg})") from exc
+     violations = check_against_schema(data, DOMAIN_RESULT_SCHEMA, "$")
+     if violations:
+         raise InputError(f"domain result {rel} breaks domain-result.schema.json: "
+                          + "; ".join(violations))
++    if data.get("format_version") == "2" and repeated:
++        raise InputError(f"domain result {rel}: duplicate JSON object key(s) "
++                         + ", ".join(sorted(repeated)))
+     if data["result"] == "tool-failure":
+         raise InputError(f"domain result {rel}: the cell's instrument of {data['gate']} "
+                          f"reports a tool failure ({data['magnitude']})")
+@@ -3746,7 +3799,11 @@ class DomainGates:
+             if gate not in declared:
+                 raise InputError(f"domain result {rel} is for '{gate}', which the gate table "
+                                  "does not declare")
++            if gate in seen:
++                raise InputError(f"duplicate domain result for gate '{gate}'")
+             seen.add(gate)
++            self.domain_result_modes[rel] = ("structured-v2" if result.get("format_version") == "2"
++                                             else "legacy-textual")
+             hits = self.domain_result_hits(gate, result)
+             severity = "blocking" if hits else self.row_severity(gate)
+             if not hits and result["result"] == "fail":
+@@ -3758,19 +3815,49 @@ class DomainGates:
+                 self.pending(self.gates_file, gate, "not measured (no domain result for this "
+                              "gate under the layout key domain-results)", "a result file")
+ 
++    def domain_assertions(self, gate: str) -> tuple[str, tuple]:
++        """Load one v2 gate's external assertions; a malformed config is exit 2."""
++        try:
++            import domain_results as dr
++        except ImportError as exc:
++            raise InputError("structured domain results need domain_results.py next to validator.py") from exc
++        relative = self.layout.get("domain-assertions")
++        if not relative:
++            raise InputError(f"structured domain result for {gate} has no layout domain-assertions")
++        try:
++            payload = dr.strict_json_loads(read(self.folder / relative))
++            config = dr.load_assertion_config(payload)
++        except dr.DomainResultError as exc:
++            raise InputError(f"domain assertions {relative}: {exc}") from exc
++        if gate not in config:
++            raise InputError(f"domain assertions {relative}: no assertions for gate {gate}")
++        return relative, config[gate]
++
+     def domain_result_hits(self, gate: str, result: dict) -> list[str]:
+-        """What makes a result untrustworthy (blocking): a stale or missing
+-        input, no input at all, a file of the gate row's artifacts the result
+-        did not measure, and a result its own numbers contradict (rework of
+-        v0.6.0: a result over the canon alone passed for the candidate)."""
++        """Check freshness and the version's own measurement contradiction rules."""
++        structured = result.get("format_version") == "2"
++        assertion_file = ""
++        assertions = ()
++        if structured:
++            assertion_file, assertions = self.domain_assertions(gate)
+         hits = stale_input_hits(self.folder, result) or (
+             [] if result["inputs"] else ["the result names no input it measured"])
+         measured = {posixpath.normpath(item["path"]) for item in result["inputs"]}
+         files = sorted({path for art in self.gate_map.get(gate, []) if art in self.artifacts
+                         for path in resolve_patterns(self.folder, self.artifacts[art].files)})
++        if structured:
++            files.append(assertion_file)
+         hits += [f"the result does not measure `{path}`, a file of the artifacts of its gate row"
+                  for path in files if posixpath.normpath(path) not in measured]
+-        return hits + contradiction_hits(result)
++        if not structured:
++            return hits + contradiction_hits(result)
++        if hits:
++            return hits
++        try:
++            import domain_results as dr
++            return dr.structured_result_hits(result, assertions)
++        except dr.DomainResultError as exc:
++            raise InputError(f"structured domain result for {gate}: {exc}") from exc
+ 
+     def row_severity(self, gate: str) -> str:
+         """The severity a failing domain gate carries: the optional Severity
+@@ -3801,17 +3888,7 @@ class CheckerCore:
+         self.rubric_hash_file = rubric_hash_file
+         self.notes_file = notes_file
+         self.layout = layout if layout is not None else dict(DEFAULT_LAYOUT)
+-        # Every artifact path is resolved through the layout, in this
+-        # constructor only: no check reads a module constant for a path.
+-        self.canon_file = self.layout["artifacts"]["canon"]
+-        self.artifacts_file = self.layout["artifacts"]["artifacts"]
+-        self.gates_file = self.layout["artifacts"]["gates-and-rubric"]
+-        self.roles_dir = self.layout["artifacts"]["roles-dir"]
+-        self.sensitivity_file = self.layout["artifacts"]["sensitivity"]
+-        # The rubric source is a layout key too (v0.3.0): a cell names its
+-        # dedicated rubric file; the corpus has none and falls back to the
+-        # "## Rubric" section of the gates file.
+-        self.rubric_file = self.layout["artifacts"].get("rubric")
++        self.configure_control_paths()
+         self.parser = layout_parser(self.layout)
+         check_parser_extension(self.parser, self.layout)
+         self.experiments_file = self.layout["artifacts"]["experiments"]
+@@ -3821,6 +3898,7 @@ class CheckerCore:
+         self.roles = {role_name(p) for p in (folder / self.roles_dir).glob("*.md")}
+         self.measurements: list[Measurement] = []
+         self.notes: list[Note] = []
++        self.domain_result_modes: dict[str, str] = {}
+         self.current_artifact = ""
+         self.cited_prior_ids: set[str] = set()
+         self.handlers: dict[str, Callable[[str, str], None]] = {
+@@ -3839,6 +3917,16 @@ class CheckerCore:
+         # instrument is rendered by main(), which needs two runs to say it.
+         self.global_gates = set(GLOBAL_GATES)
+ 
++    def configure_control_paths(self) -> None:
++        """Resolve every control-document path through the layout exactly once."""
++        self.canon_file = self.layout["artifacts"]["canon"]
++        self.artifacts_file = self.layout["artifacts"]["artifacts"]
++        self.gates_file = self.layout["artifacts"]["gates-and-rubric"]
++        self.roles_dir = self.layout["artifacts"]["roles-dir"]
++        self.sensitivity_file = self.layout["artifacts"]["sensitivity"]
++        # A cell names a dedicated rubric; the corpus falls back to the gates file.
++        self.rubric_file = self.layout["artifacts"].get("rubric")
++
+     @property
+     def lessons_file(self) -> str:
+         """The lessons file a [lessons:<title>] label resolves in (v0.6.0)."""
+@@ -4024,6 +4112,15 @@ class CheckerCore:
+             lines.append("Accepted but not pending: " + ", ".join(f"`{g}`" for g in idle) + ".")
+         return lines
+ 
++    def domain_compatibility_lines(self) -> list[str]:
++        """Identify the semantics applied to each accepted domain result."""
++        lines = ["", "## Domain result compatibility", ""]
++        if not self.domain_result_modes:
++            lines.append("No domain results.")
++        else:
++            lines += [f"- `{rel}`: {mode}" for rel, mode in sorted(self.domain_result_modes.items())]
++        return lines
++
+     def report(self, allowed: frozenset[str] = frozenset()) -> str:
+         report_file = self.layout["artifacts"].get("report", REPORT_FILE)
+         lines = ["# Validator report", "",
+@@ -4039,6 +4136,7 @@ class CheckerCore:
+             result = "pending" if m.passed is None else ("pass" if m.passed else "fail")
+             lines.append(f"| `{m.document}` | `{m.gate}` | {m.magnitude} | {m.limit} | {result} |")
+         lines += self.pending_lines(allowed)
++        lines += self.domain_compatibility_lines()
+         lines += ["", "## Instrument measurement", "",
+                   "`m-determinism` measures the instrument (this validator: two runs",
+                   "on the same input produce the same report), not an artifact of the",
+@@ -4085,9 +4183,8 @@ class SelfTest:
+             raise SelfTestError(f"self-test case failed: {label}")
+ 
+ 
+-def self_test() -> int:
+-    """One positive and one negative case per rule; each root-cause fix adds one."""
+-    t = SelfTest()
++def self_test_terms_and_anonymity(t: SelfTest) -> None:
++    """Execute the original terms_and_anonymity checks in order."""
+     # p-terms: whole word, case-insensitive, outside code and link targets.
+     t.expect(count_avoid_terms("a Pipeline here", ["pipeline"]) == [("pipeline", 1)], "avoid-word found")
+     t.expect(count_avoid_terms("the `sprint` in code, [x](sprint.md) and a sprinter", ["sprint"]) == [],
+@@ -4111,6 +4208,10 @@ def self_test() -> int:
+     t.expect(anonymity_hits(f"on {dmy_sample}", []) != [], "day/month/year date")
+     t.expect(anonymity_hits("built by acme-lab", ["acme-lab"]) != [], "forbidden identifier")
+     t.expect(anonymity_hits("built by acme-labs", ["acme-lab"]) == [], "forbidden identifier is whole word")
++
++
++def self_test_form_and_prior_numbers(t: SelfTest) -> None:
++    """Execute the original form_and_prior_numbers checks in order."""
+     # p-form.
+     t.expect(form_hits("text <b>x</b>") != [], "HTML tag")
+     t.expect(form_hits("a `<b>` in code and x \u2264 2 -> y") == [], "tag in code, arrows, comparisons")
+@@ -4143,8 +4244,13 @@ def self_test() -> int:
+              "digits inside the mark are never checked")
+     t.expect(prior_ids("one [prior:000-demo] and [prior:001-other]") ==
+              ["000-demo", "001-other"], "prior ids extracted")
++
++
++def self_test_prior_section_facts(t: SelfTest) -> None:
++    """Execute the original prior_section_facts checks in order."""
+     # p-prior, section check: a number with a recorded-fact row is verified
+     # in the union of the sections that row cites.
++    case = case_number_index("49 items, 0,546 s and 1.200 notes; section 1.10")
+     facts = [RecordedFact(numbers=["49"], sections=["2.1"]),
+              RecordedFact(numbers=["38", "2"], sections=["14"])]
+     sections = {"2.1": case_number_index("the graph had 49 artifacts"),
+@@ -4162,6 +4268,10 @@ def self_test() -> int:
+              "numbers with a row are not counted as global checks")
+     t.expect(prior_number_findings("section 1.10 [prior:000-demo]", case, facts, sections)[1] == 1,
+              "numbers without a row are counted as global checks")
++
++
++def self_test_prior_markers(t: SelfTest) -> None:
++    """Execute the original prior_markers checks in order."""
+     # p-prior-mark: the trigger phrases come from the canon's table.
+     triggers = ["reference case", "reference-case", "prior instance", "of the case",
+                 "the executed instance", "instance 0"]
+@@ -4186,6 +4296,10 @@ def self_test() -> int:
+     t.expect(re.search(trigger_pattern("instance 0"), "see instance 0 for this", re.I) is not None
+              and re.search(trigger_pattern("instance 0"), "see instance 01", re.I) is None,
+              "multiword trigger is whole word on both sides")
++
++
++def self_test_references_and_components(t: SelfTest) -> None:
++    """Execute the original references_and_components checks in order."""
+     # p-references.
+     t.expect(find_cycle({"a": ["b"], "b": ["a"]}) != [], "cycle")
+     t.expect(find_cycle({"a": ["b"], "b": []}) == [], "no cycle")
+@@ -4208,6 +4322,10 @@ def self_test() -> int:
+              "Greek plural")
+     t.expect(re.search(component_pattern("gate sensitivity test"), "the gate\nsensitivity tests", flags=re.I),
+              "term across a line break")
++
++
++def self_test_limits_and_registry(t: SelfTest) -> None:
++    """Execute the original limits_and_registry checks in order."""
+     # p-limit.
+     gates = ("| Gate | Artifact | Magnitude | Limit | Justification |\n| --- | --- | --- | --- | --- |\n"
+              "| `g` | `a` | m | 1 | [method] six words make the minimum here |\n"
+@@ -4231,6 +4349,10 @@ def self_test() -> int:
+             t.expect(True, "registry shape rejected")
+         else:
+             t.expect(False, "registry shape rejected")
++
++
++def self_test_layout_overrides(t: SelfTest) -> None:
++    """Execute the original layout_overrides checks in order."""
+     # layout overlay and the parser registry.
+     custom = merge_layout(DEFAULT_LAYOUT, {"version": 1, "artifacts": {"canon": "canon.md"}})
+     t.expect(custom["artifacts"]["canon"] == "canon.md", "layout remaps the canon path")
+@@ -4261,6 +4383,10 @@ def self_test() -> int:
+         t.expect(True, "parser disagrees with the file extension")
+     else:
+         t.expect(False, "parser disagrees with the file extension")
++
++
++def self_test_json_canon(t: SelfTest) -> None:
++    """Execute the original json_canon checks in order."""
+     # builtin-json-canon: the Canon loads from the scaffold's JSON.
+     canon_json = {key: [] for key in JSON_CANON_KEYS}
+     canon_json["version"] = CANON_SCHEMA_VERSION
+@@ -4294,6 +4420,10 @@ def self_test() -> int:
+             t.expect(True, "JSON canon that does not parse is rejected")
+         else:
+             t.expect(False, "JSON canon that does not parse is rejected")
++
++
++def self_test_version_layout_and_prior_pins(t: SelfTest) -> None:
++    """Execute the original version_layout_and_prior_pins checks in order."""
+     try:
+         merge_layout(DEFAULT_LAYOUT, {"version": 2})
+     except InputError:
+@@ -4314,6 +4444,10 @@ def self_test() -> int:
+              "without the prior document the pin finds nothing (pending, never a pass)")
+     t.expect(pin_findings({"001-designed"}, registry, {"a" * 64}) == ([], 0),
+              "a designed instance is not pinned")
++
++
++def self_test_schema_and_measurements(t: SelfTest) -> None:
++    """Execute the original schema_and_measurements checks in order."""
+     # p-contract-shape: keyword census and the stdlib mini-validator.
+     t.expect(unsupported_keywords({"type": "string", "format": "date"}) == ["format"],
+              "keyword outside the supported subset is flagged")
+@@ -4339,6 +4473,22 @@ def self_test() -> int:
+         "| `m-determinism` |"), "the instrument measurement names itself, not a document gate")
+     t.expect("p-determinism" not in determinism_row("pass", "sha256 equal in 2 runs"),
+              "the determinism row carries no gate name")
++
++
++
++def self_test() -> int:
++    """Run every original positive and negative self-test in the original order."""
++    t = SelfTest()
++    self_test_terms_and_anonymity(t)
++    self_test_form_and_prior_numbers(t)
++    self_test_prior_section_facts(t)
++    self_test_prior_markers(t)
++    self_test_references_and_components(t)
++    self_test_limits_and_registry(t)
++    self_test_layout_overrides(t)
++    self_test_json_canon(t)
++    self_test_version_layout_and_prior_pins(t)
++    self_test_schema_and_measurements(t)
+     return self_test_later_rules(t)
+ 
+ 
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_results.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_results.py
+new file mode 100644
+index 0000000..6672047
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/domain_results.py
+@@ -0,0 +1,185 @@
++"""Structured measurements and external assertions for domain-result v2.
++
++Version 2 is decided only by ``(name, scope)`` measurements and numeric
++comparisons. Human-readable magnitude and limit fields are derived output and
++are never parsed back into a verdict.
++"""
++
++from __future__ import annotations
++
++import json
++import math
++import operator
++import re
++from dataclasses import dataclass
++from typing import Sequence
++
++
++@dataclass(frozen=True)
++class GateAssertion:
++    """One externally declared numeric requirement of a domain gate."""
++
++    name: str
++    scope: str
++    unit: str
++    operator: str
++    value: int | float
++
++
++class DomainResultError(ValueError):
++    """Raised when a structured domain result or assertion is untrustworthy."""
++
++
++OPERATORS = {"eq": operator.eq, "ne": operator.ne, "lt": operator.lt,
++             "lte": operator.le, "gt": operator.gt, "gte": operator.ge}
++GATE_ID = re.compile(r"d-[a-z0-9][a-z0-9-]*")
++ASSERTION_FIELDS = frozenset(("name", "scope", "unit", "operator", "value"))
++CONFIG_FIELDS = frozenset(("contract_version", "gates"))
++
++
++def finite_number(value: object) -> bool:
++    """Return whether value is a JSON-compatible finite number, never a bool."""
++    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
++
++
++def domain_result_mode(result: dict) -> str:
++    """Identify the compatibility path without inferring one format from the other."""
++    if result.get("format_version") == "2":
++        return "structured-v2"
++    if result.get("contract_version") == "1":
++        return "legacy-textual"
++    raise DomainResultError("domain result has no supported version discriminator")
++
++
++def _validate_assertions(assertions: Sequence[GateAssertion]) -> tuple[GateAssertion, ...]:
++    expected = tuple(assertions)
++    if not expected:
++        raise DomainResultError("structured gate declares no required assertions")
++    seen = set()
++    for assertion in expected:
++        key = (assertion.name, assertion.scope)
++        if key in seen:
++            raise DomainResultError(f"duplicate gate assertion {key}")
++        seen.add(key)
++        if not all(isinstance(text, str) and text for text in
++                   (assertion.name, assertion.scope, assertion.unit)):
++            raise DomainResultError(f"invalid gate assertion identity {key}")
++        if assertion.operator not in OPERATORS or not finite_number(assertion.value):
++            raise DomainResultError(f"invalid gate assertion comparison {key}")
++    return expected
++
++
++def _measurement_index(measurements: list[dict]) -> dict[tuple[str, str], dict]:
++    by_key = {}
++    for row in measurements:
++        if not isinstance(row, dict) or not all(isinstance(row.get(field), str) and row[field]
++                                                for field in ("name", "scope", "unit")):
++            raise DomainResultError("invalid measurement identity")
++        key = (row["name"], row["scope"])
++        if key in by_key:
++            raise DomainResultError(f"duplicate measurement {key}")
++        if not finite_number(row.get("value")):
++            raise DomainResultError(f"invalid measurement {key}: value is not a finite number")
++        comparison = row.get("comparison")
++        if comparison is not None and (not isinstance(comparison, dict)
++                                       or not finite_number(comparison.get("value"))):
++            raise DomainResultError(f"invalid measurement comparison {key}")
++        by_key[key] = row
++    return by_key
++
++
++def _measurement_outcome(row: dict, expected: GateAssertion) -> bool:
++    key = (expected.name, expected.scope)
++    if row["unit"] != expected.unit:
++        raise DomainResultError(f"invalid measurement {key}: wrong unit")
++    comparison = row.get("comparison")
++    if comparison is None:
++        raise DomainResultError(f"missing comparison for required measurement {key}")
++    if (comparison.get("operator") != expected.operator
++            or comparison["value"] != expected.value):
++        raise DomainResultError(f"comparison differs from gate assertion {key}")
++    return OPERATORS[expected.operator](row["value"], comparison["value"])
++
++
++def evaluate_measurements(measurements: list[dict], assertions: Sequence[GateAssertion]) -> str:
++    """Evaluate every required named measurement, with scope and failure first."""
++    expected = _validate_assertions(assertions)
++    by_key = _measurement_index(measurements)
++    missing = [(item.name, item.scope) for item in expected if (item.name, item.scope) not in by_key]
++    if missing:
++        names = ", ".join(repr(key) for key in missing)
++        raise DomainResultError(f"missing required measurement(s): {names}")
++    outcomes = [_measurement_outcome(by_key[(item.name, item.scope)], item) for item in expected]
++    return "pass" if all(outcomes) else "fail"
++
++
++def structured_result_hits(result: dict, assertions: Sequence[GateAssertion]) -> list[str]:
++    """Compare the emitted verdict with the one recomputed from structured data."""
++    measured = evaluate_measurements(result["measurements"], assertions)
++    return [] if measured == result["result"] else [
++        f"structured result says {result['result']} but measurements say {measured}"]
++
++
++def _single_object(pairs: list[tuple[str, object]]) -> dict:
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise DomainResultError(f"duplicate JSON object key {key!r}")
++        result[key] = value
++    return result
++
++
++def _reject_json_constant(constant: str) -> object:
++    raise DomainResultError(f"non-finite JSON number {constant!r}")
++
++
++def strict_json_loads(text: str) -> object:
++    """Parse new JSON without duplicate-key wins or NaN/Infinity extensions."""
++    try:
++        return json.loads(text, object_pairs_hook=_single_object,
++                          parse_constant=_reject_json_constant)
++    except json.JSONDecodeError as exc:
++        raise DomainResultError(f"invalid JSON ({exc.msg}, line {exc.lineno})") from exc
++
++
++def _assertion_from_row(row: object) -> GateAssertion:
++    if not isinstance(row, dict) or set(row) != ASSERTION_FIELDS:
++        raise DomainResultError("gate assertion fields are incomplete or unknown")
++    return GateAssertion(row["name"], row["scope"], row["unit"], row["operator"], row["value"])
++
++
++def load_assertion_config(payload: dict) -> dict[str, tuple[GateAssertion, ...]]:
++    """Validate and index the cell-owned assertions for every declared gate."""
++    if not isinstance(payload, dict) or set(payload) != CONFIG_FIELDS:
++        raise DomainResultError("domain assertions have incomplete or unknown top-level fields")
++    if payload["contract_version"] != "1" or not isinstance(payload["gates"], dict):
++        raise DomainResultError("unsupported domain assertion contract")
++    if not payload["gates"]:
++        raise DomainResultError("domain assertion config declares no gates")
++    loaded = {}
++    for gate, rows in payload["gates"].items():
++        if not isinstance(gate, str) or not GATE_ID.fullmatch(gate):
++            raise DomainResultError(f"invalid domain gate id {gate!r}")
++        if not isinstance(rows, list) or not rows:
++            raise DomainResultError(f"structured gate {gate} declares no required assertions")
++        loaded[gate] = _validate_assertions([_assertion_from_row(row) for row in rows])
++    return loaded
++
++
++def _render_magnitude(measurements: list[dict]) -> str:
++    return "; ".join(f"{row['name']}={row['value']} {row['unit']}" for row in measurements)
++
++
++def _render_limit(assertions: Sequence[GateAssertion]) -> str:
++    return "; ".join(f"{item.name} {item.operator} {item.value} {item.unit}" for item in assertions)
++
++
++def build_domain_result(gate: str, measurements: Sequence[dict],
++                        assertions: Sequence[GateAssertion], inputs: Sequence[dict]) -> dict:
++    """Build a v2 result whose text and verdict derive only from measurements."""
++    rendered = sorted((dict(row) for row in measurements), key=lambda row: (row["name"], row["scope"]))
++    expected = _validate_assertions(assertions)
++    verdict = evaluate_measurements(rendered, expected)
++    return {"format_version": "2", "gate": gate, "magnitude": _render_magnitude(rendered),
++            "limit": _render_limit(expected), "measurements": rendered, "result": verdict,
++            "inputs": list(inputs)}
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_results.py b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_results.py
+new file mode 100644
+index 0000000..8953b13
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/80-validator/test_domain_results.py
+@@ -0,0 +1,210 @@
++"""Contract tests for structured version-2 domain measurement results."""
++
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import pytest
++
++import domain_results as dr
++import validator
++
++SCOPE = "declared-static-dependencies"
++ASSERTIONS = (
++    dr.GateAssertion("supported_edges", SCOPE, "edge", "eq", 99),
++    dr.GateAssertion("unsupported_edges", SCOPE, "edge", "lte", 0),
++    dr.GateAssertion("reversed_edges", SCOPE, "edge", "lte", 0),
++)
++CONTRACTS = Path(__file__).resolve().parents[1] / "05-contracts"
++
++
++def measurement(name: str, value: object, *, scope: str = SCOPE,
++                operator: str | None = "lte", bound: object = 0) -> dict:
++    """Build one measurement with an optional structured comparison."""
++    row = {"name": name, "value": value, "unit": "edge", "scope": scope}
++    if operator is not None:
++        row["comparison"] = {"operator": operator, "value": bound}
++    return row
++
++
++def valid_measurements() -> list[dict]:
++    """Return the three required measurements in a passing state."""
++    return [
++        measurement("supported_edges", 99, operator="eq", bound=99),
++        measurement("unsupported_edges", 0),
++        measurement("reversed_edges", 0),
++    ]
++
++
++def replace_measurement(rows: list[dict], name: str, value: object) -> list[dict]:
++    """Replace one named value while retaining the other measurements."""
++    return [dict(row, value=value) if row["name"] == name else row for row in rows]
++
++
++def test_informational_scope_summary_never_substitutes_required_measurements() -> None:
++    rows = [{"name": "scope_summary", "value": 99, "unit": "edge", "scope": "informational"}]
++    rows += valid_measurements()
++    assert dr.evaluate_measurements(rows, ASSERTIONS) == "pass"
++
++
++def test_scope_and_order_do_not_change_verdict() -> None:
++    rows = [measurement("supported_edges", 99, operator="eq", bound=99),
++            measurement("unsupported_edges", 0), measurement("reversed_edges", 7),
++            {"name": "scope_summary", "value": 99, "unit": "edge", "scope": "informational"}]
++    assert dr.evaluate_measurements(rows, ASSERTIONS) == "fail"
++    assert dr.evaluate_measurements(list(reversed(rows)), ASSERTIONS) == "fail"
++
++
++def test_required_name_at_another_scope_is_a_tool_failure() -> None:
++    rows = valid_measurements()
++    rows[1] = measurement("unsupported_edges", 0, scope="another-scope")
++    with pytest.raises(dr.DomainResultError, match="unsupported_edges.*declared-static-dependencies"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++def test_one_of_three_required_measurements_names_both_absences() -> None:
++    with pytest.raises(dr.DomainResultError) as caught:
++        dr.evaluate_measurements([valid_measurements()[0]], ASSERTIONS)
++    assert "unsupported_edges" in str(caught.value)
++    assert "reversed_edges" in str(caught.value)
++
++
++@pytest.mark.parametrize("value,expected", [(0, "pass"), (1, "fail")])
++def test_lte_zero_boundary_uses_the_numeric_value(value: int, expected: str) -> None:
++    rows = replace_measurement(valid_measurements(), "reversed_edges", value)
++    assert dr.evaluate_measurements(rows, ASSERTIONS) == expected
++
++
++@pytest.mark.parametrize("invalid", [True, False, float("nan"), float("inf"), "0", None])
++@pytest.mark.parametrize("part", ["value", "bound"])
++def test_non_finite_or_non_numeric_limits_are_tool_failures(part: str, invalid: object) -> None:
++    rows = valid_measurements()
++    if part == "value":
++        rows[1]["value"] = invalid
++    else:
++        rows[1]["comparison"]["value"] = invalid
++    with pytest.raises(dr.DomainResultError, match="invalid measurement|comparison differs"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++def test_duplicate_name_and_scope_has_no_first_or_last_wins() -> None:
++    rows = valid_measurements() + [measurement("reversed_edges", 7)]
++    with pytest.raises(dr.DomainResultError, match="duplicate measurement"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++def test_wrong_unit_is_a_tool_failure() -> None:
++    rows = valid_measurements()
++    rows[0]["unit"] = "identity"
++    with pytest.raises(dr.DomainResultError, match="invalid measurement"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++def test_missing_required_comparison_is_a_tool_failure() -> None:
++    rows = valid_measurements()
++    del rows[1]["comparison"]
++    with pytest.raises(dr.DomainResultError, match="missing comparison"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++@pytest.mark.parametrize("operator,bound", [("gte", 0), ("lte", 1)])
++def test_comparison_must_match_the_external_assertion(operator: str, bound: int) -> None:
++    rows = valid_measurements()
++    rows[1]["comparison"] = {"operator": operator, "value": bound}
++    with pytest.raises(dr.DomainResultError, match="comparison differs"):
++        dr.evaluate_measurements(rows, ASSERTIONS)
++
++
++def test_empty_assertions_cannot_turn_informational_data_green() -> None:
++    rows = [{"name": "scope_summary", "value": 99, "unit": "edge", "scope": "informational"}]
++    with pytest.raises(dr.DomainResultError, match="no required assertions"):
++        dr.evaluate_measurements(rows, [])
++    with pytest.raises(dr.DomainResultError, match="no required assertions|at least one"):
++        dr.load_assertion_config({"contract_version": "1", "gates": {"d-x": []}})
++
++
++def test_human_text_edits_do_not_change_structured_verdict() -> None:
++    result = {"format_version": "2", "magnitude": "human edit", "limit": "another edit",
++              "measurements": valid_measurements(), "result": "pass"}
++    assert dr.structured_result_hits(result, ASSERTIONS) == []
++    result["result"] = "fail"
++    assert "measurements say pass" in dr.structured_result_hits(result, ASSERTIONS)[0]
++
++
++def test_builder_derives_text_and_verdict_from_sorted_measurements() -> None:
++    inputs = [{"path": "graph.json", "sha256": "0" * 64}]
++    result = dr.build_domain_result("d-dependency-evidence", reversed(valid_measurements()),
++                                    ASSERTIONS, inputs)
++    assert result["result"] == "pass"
++    assert result["format_version"] == "2"
++    assert [row["name"] for row in result["measurements"]] == sorted(
++        row["name"] for row in valid_measurements())
++    assert "supported_edges=99 edge" in result["magnitude"]
++    assert "reversed_edges lte 0 edge" in result["limit"]
++    assert result["inputs"] == inputs
++
++
++def test_version_discriminator_never_falls_back_between_formats() -> None:
++    assert dr.domain_result_mode({"contract_version": "1"}) == "legacy-textual"
++    assert dr.domain_result_mode({"format_version": "2"}) == "structured-v2"
++    with pytest.raises(dr.DomainResultError, match="supported version"):
++        dr.domain_result_mode({"gate": "d-x"})
++
++
++def assertion_rows() -> list[dict]:
++    """Return the shipped assertion shape as JSON-compatible dictionaries."""
++    return [{"name": row.name, "scope": row.scope, "unit": row.unit,
++             "operator": row.operator, "value": row.value} for row in ASSERTIONS]
++
++
++def test_assertion_config_loads_closed_typed_gate_tuples() -> None:
++    payload = {"contract_version": "1", "gates": {"d-dependency-evidence": assertion_rows()}}
++    loaded = dr.load_assertion_config(payload)
++    assert loaded == {"d-dependency-evidence": ASSERTIONS}
++
++
++@pytest.mark.parametrize("rows", [
++    [assertion_rows()[0], assertion_rows()[0]],
++    [dict(assertion_rows()[0], value="99")],
++    [dict(assertion_rows()[0], operator="unknown")],
++    [dict(assertion_rows()[0], value=float("nan"))],
++])
++def test_assertion_config_rejects_duplicate_or_invalid_assertions(rows: list[dict]) -> None:
++    with pytest.raises(dr.DomainResultError):
++        dr.load_assertion_config({"contract_version": "1", "gates": {"d-x": rows}})
++
++
++@pytest.mark.parametrize("text", [
++    '{"contract_version":"1","contract_version":"1","gates":{}}',
++    '{"contract_version":"1","gates":NaN}',
++])
++def test_new_assertion_json_rejects_duplicate_keys_and_non_finite_constants(text: str) -> None:
++    with pytest.raises(dr.DomainResultError):
++        dr.strict_json_loads(text)
++
++
++def test_one_of_schema_requires_exactly_one_matching_branch() -> None:
++    schema = {"oneOf": [{"type": "number"}, {"type": "integer"}]}
++    assert "exactly one" in validator.check_against_schema(1, schema, "$")[0]
++    misses = validator.check_against_schema("x", schema, "$")
++    assert any("oneOf[0]" in hit for hit in misses)
++    assert any("oneOf[1]" in hit for hit in misses)
++
++
++def test_shipped_schemas_accept_valid_examples_and_reject_missing_fields() -> None:
++    result_schema = json.loads((CONTRACTS / "domain-result.schema.json").read_text())
++    assertion_schema = json.loads((CONTRACTS / "domain-assertions.schema.json").read_text())
++    example = dr.build_domain_result("d-dependency-evidence", valid_measurements(), ASSERTIONS, [])
++    assert validator.check_against_schema(example, result_schema, "$") == []
++    assert validator.check_against_schema({"format_version": "2"}, result_schema, "$")
++    assertion_config = json.loads((CONTRACTS / "domain-assertions.json").read_text())
++    assert validator.check_against_schema(assertion_config, assertion_schema, "$") == []
++    assert validator.check_against_schema({"contract_version": "1"}, assertion_schema, "$")
++    assert validator.unsupported_keywords(result_schema) == []
++    assert validator.unsupported_keywords(assertion_schema) == []
++
++
++@pytest.mark.parametrize("value", [float("nan"), float("inf"), True])
++def test_schema_number_type_rejects_non_finite_and_boolean_values(value: object) -> None:
++    assert validator.check_against_schema(value, {"type": "number"}, "$")
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.schema.json b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.schema.json
+new file mode 100644
+index 0000000..abc97ef
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.schema.json
+@@ -0,0 +1,63 @@
++{
++  "$schema": "http://json-schema.org/draft-07/schema#",
++  "$id": "domain-assertions.schema.json",
++  "contract_version": "1",
++  "title": "External domain gate assertions",
++  "description": "The cell-owned required measurements for each domain gate. Every gate declares at least one finite numeric comparison identified by exact name and scope; empty assertion lists cannot make a gate green.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": [
++    "contract_version",
++    "gates"
++  ],
++  "properties": {
++    "contract_version": {
++      "type": "string",
++      "enum": [
++        "1"
++      ]
++    },
++    "gates": {
++      "type": "object",
++      "additionalProperties": {
++        "type": "array",
++        "items": {
++          "type": "object",
++          "additionalProperties": false,
++          "required": [
++            "name",
++            "scope",
++            "unit",
++            "operator",
++            "value"
++          ],
++          "properties": {
++            "name": {
++              "type": "string"
++            },
++            "scope": {
++              "type": "string"
++            },
++            "unit": {
++              "type": "string"
++            },
++            "operator": {
++              "type": "string",
++              "enum": [
++                "eq",
++                "ne",
++                "lt",
++                "lte",
++                "gt",
++                "gte"
++              ]
++            },
++            "value": {
++              "type": "number"
++            }
++          }
++        }
++      }
++    }
++  }
++}
+diff --git a/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.json b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.json
+new file mode 100644
+index 0000000..e3e1908
+--- /dev/null
++++ b/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application/05-contracts/domain-assertions.json
+@@ -0,0 +1,28 @@
++{
++  "contract_version": "1",
++  "gates": {
++    "d-dependency-evidence": [
++      {
++        "name": "supported_edges",
++        "scope": "declared-static-dependencies",
++        "unit": "edge",
++        "operator": "eq",
++        "value": 99
++      },
++      {
++        "name": "unsupported_edges",
++        "scope": "declared-static-dependencies",
++        "unit": "edge",
++        "operator": "lte",
++        "value": 0
++      },
++      {
++        "name": "reversed_edges",
++        "scope": "declared-static-dependencies",
++        "unit": "edge",
++        "operator": "lte",
++        "value": 0
++      }
++    ]
++  }
++}

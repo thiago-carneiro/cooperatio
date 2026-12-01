@@ -1,0 +1,509 @@
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+@@ -19,6 +19,7 @@
+ 
+ import check_inventory
+ import domain_results as dr
++import owner_coverage
+ from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
+ 
+ CELL_ROOT = Path(__file__).resolve().parents[1]
+@@ -960,22 +961,29 @@
+                            f"state '{item['object_name']}' differs in fields {mismatches}")
+ 
+ 
+-def coverage_populations(projects: list[dict], maps: dict[str, dict]) -> tuple:
+-    """Classify identities before recording their coverage failures."""
++def coverage_populations(
++    projects: list[dict],
++    maps: dict[str, dict],
++    completed_library_ids: set[str],
++    owner_decisions: dict[str, dict],
++) -> tuple:
++    """Classify identities using semantic exclusions and completed maps."""
+     eligible = [item for item in projects if item["eligibility"] == "eligible"]
+-    mapped = {item["library_id"] for item in eligible if item["library_id"] in maps}
++    mapped = {item["library_id"] for item in eligible
++              if item["library_id"] in completed_library_ids
++              and item["root_commit"] == maps.get(item["library_id"], {}).get("root_commit")}
+     declared = {item["library_id"] for item in eligible if item["coverage_status"] == "mapped"}
+     owner = {item["library_id"] for item in eligible if item["coverage_status"] == "excluded-by-owner"}
+     not_library = {item["library_id"] for item in projects if item["eligibility"] == "not-library"}
+     pending = {item["library_id"] for item in eligible if item["coverage_status"] == "pending"}
++    invalid_owner = set(owner_coverage.owner_exclusion_errors(projects, owner_decisions))
++    valid_owner = owner - invalid_owner
+     incomplete = mapped ^ declared
+-    invalid_owner = {item["library_id"] for item in eligible if item["library_id"] in owner
+-                     and item.get("owner_decision") != "production-exclusions"}
+-    for project in eligible:
+-        library_id = project["library_id"]
+-        if library_id in maps and project["root_commit"] != maps[library_id].get("root_commit"):
+-            incomplete.add(library_id)
+-    return eligible, mapped, declared, owner, not_library, pending, incomplete, invalid_owner
++    incomplete.update(item["library_id"] for item in eligible
++                      if item["library_id"] in maps
++                      and (item["library_id"] not in completed_library_ids
++                           or item["root_commit"] != maps[item["library_id"]].get("root_commit")))
++    return eligible, mapped, declared, owner, not_library, pending, incomplete, invalid_owner, valid_owner
+ 
+ 
+ def measure_coverage(
+@@ -983,17 +991,41 @@
+     inventory: dict,
+     maps: dict[str, dict],
+     mapping_root: Path,
++    completed_library_ids: set[str],
++    owner_decisions: dict[str, dict],
+ ) -> None:
+-    """Measure all eligible identities against real maps and accepted exclusions."""
+-    populations = coverage_populations(inventory["projects"], maps)
+-    eligible, mapped, declared_mapped, owner_excluded, not_library, pending, incomplete, invalid_owner = populations
+-    account = (mapped & declared_mapped) | owner_excluded
++    """Measure eligible identities against completed maps and exact exclusions."""
++    populations = coverage_populations(inventory["projects"], maps, completed_library_ids, owner_decisions)
++    eligible, mapped, declared, owner, not_library, pending, incomplete, invalid, valid = populations
++    account = (mapped & declared) | valid
++    record_coverage_findings(report, eligible, maps, mapped, account, invalid)
++    report.coverage = {
++        "eligible_total": len(eligible), "mapped_total": len(mapped),
++        "declared_mapped_total": len(declared), "owner_excluded_total": len(owner),
++        "valid_owner_excluded_total": len(valid), "invalid_owner_excluded_total": len(invalid),
++        "not_library_total": len(not_library), "pending_total": len(pending),
++        "accounted_total": len(account),
++        "unexplained_total": len({item["library_id"] for item in eligible} - account),
++        "incomplete_package_total": len(incomplete), "mapped_ids": sorted(mapped),
++        "pending_ids": sorted(pending), "mapping_root": str(mapping_root),
++    }
++
++
++def record_coverage_findings(
++    report: MappingReport,
++    eligible: list[dict],
++    maps: dict[str, dict],
++    mapped: set[str],
++    account: set[str],
++    invalid_owner: set[str],
++) -> None:
++    """Route every unaccounted, invalid or identity-mismatched target."""
+     for project in eligible:
+         library_id = project["library_id"]
+         if library_id in invalid_owner:
+             report.fail("d-coverage", "library-inventory", library_id,
+-                        "owner exclusion lacks production-exclusions")
+-        if library_id in mapped and project["coverage_status"] != "mapped":
++                        "owner exclusion lacks decided exact production-exclusions cover")
++        if library_id in maps and project["coverage_status"] != "mapped":
+             report.fail("d-coverage", "library-inventory", library_id,
+                         f"real map exists but coverage_status is '{project['coverage_status']}'")
+         if library_id not in account:
+@@ -1002,16 +1034,8 @@
+         if project["root_commit"] != maps.get(library_id, {}).get("root_commit", project["root_commit"]):
+             report.fail("d-coverage", "library-maps", library_id, "map root commit differs from inventory")
+         if project["coverage_status"] == "mapped" and library_id not in mapped:
+-            report.fail("d-coverage", "library-inventory", library_id, "declared map is missing")
+-    report.coverage = {
+-        "eligible_total": len(eligible), "mapped_total": len(mapped),
+-        "declared_mapped_total": len(declared_mapped), "owner_excluded_total": len(owner_excluded),
+-        "not_library_total": len(not_library), "pending_total": len(pending),
+-        "accounted_total": len(account), "unexplained_total": len(set(item["library_id"] for item in eligible) - account),
+-        "incomplete_package_total": len(incomplete), "invalid_owner_excluded_total": len(invalid_owner),
+-        "mapped_ids": sorted(mapped), "pending_ids": sorted(pending),
+-        "mapping_root": str(mapping_root),
+-    }
++            report.fail("d-coverage", "library-inventory", library_id,
++                        "declared map is missing or lacks matching mapper completion")
+ 
+ 
+ def make_specs(
+@@ -1070,7 +1094,7 @@
+     total = data["eligible_total"]
+     percent = 100.0 * data["accounted_total"] / total if total else 0.0
+     return (f"{percent:.2f}% of {total} eligible identities accounted ({data['mapped_total']} real maps, "
+-            f"{data['owner_excluded_total']} owner exclusions); {data['unexplained_total']} unexplained; "
++            f"{data['valid_owner_excluded_total']} valid owner exclusions); {data['unexplained_total']} unexplained; "
+             f"{data['not_library_total']} automatic not-library exclusions; {data['pending_total']} stale pending statuses")
+ 
+ 
+@@ -1373,6 +1397,20 @@
+     return apis_path, states_path, apis, states
+ 
+ 
++def load_coverage_state(
++    report: MappingReport,
++    mapping_root: Path,
++) -> tuple[set[str], dict[str, dict]]:
++    """Load the owner ledger once and the early completion handoffs once."""
++    decision_path = CELL_ROOT / "state" / "owner-decisions.jsonl"
++    decision_lines = decision_path.read_text(encoding="utf-8-sig").splitlines()
++    decisions = owner_coverage.latest_owner_decisions(decision_lines)
++    completion_paths = sorted((mapping_root / "handoffs").glob("*.completion.json"))
++    report.input_files["d-coverage"].update(completion_paths)
++    completed = owner_coverage.completed_library_ids(mapping_root)
++    return completed, decisions
++
++
+ def validate_mapping(
+     mapping_root: Path,
+     tree_root: Path,
+@@ -1382,6 +1420,7 @@
+     """Run all three domains and optionally write their contracted artifacts."""
+     report = MappingReport()
+     validator = check_inventory.load_cell_validator()
++    completed, decisions = load_coverage_state(report, mapping_root)
+     inventory, map_paths, maps = prepare_map_inputs(report, mapping_root, auxiliary_root)
+     gather_dependency_inputs(report, mapping_root / "dependencias" / "dependency-graph.json",
+                              auxiliary_root / DEPENDENCY_DATA)
+@@ -1395,7 +1434,7 @@
+     check_map_structure(report, maps, reader)
+     check_api_projection(report, maps, apis)
+     check_state_projection(report, maps, states)
+-    measure_coverage(report, inventory, maps, mapping_root)
++    measure_coverage(report, inventory, maps, mapping_root, completed, decisions)
+     emit_production_outputs(report, mapping_root, emit)
+     measure_manifest(report, mapping_root / "assembly-manifest.json", mapping_root, validator)
+     evidence_path = mapping_root / "evidencias" / "evidence-report.json"
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+@@ -215,7 +215,7 @@
+     report = check_mapping.MappingReport()
+     maps = {"itp": {"root_commit": ROOT_COMMIT}}
+ 
+-    check_mapping.measure_coverage(report, inventory_fixture(), maps, tmp_path)
++    check_mapping.measure_coverage(report, inventory_fixture(), maps, tmp_path, {"itp"}, {})
+ 
+     assert report.coverage["mapped_total"] == 1
+     assert report.coverage["accounted_total"] == 0
+@@ -229,7 +229,9 @@
+     inventory = inventory_fixture()
+     inventory["projects"][0]["coverage_status"] = "mapped"
+ 
+-    check_mapping.measure_coverage(report, inventory, {"itp": {"root_commit": ROOT_COMMIT}}, tmp_path)
++    check_mapping.measure_coverage(
++        report, inventory, {"itp": {"root_commit": ROOT_COMMIT}}, tmp_path, {"itp"}, {},
++    )
+ 
+     assert report.coverage["accounted_total"] == 1
+     assert check_mapping.gate_result("d-coverage", report) == "pass"
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/owner_coverage.py
+@@ -0,0 +1,86 @@
++"""Semantic owner decisions and early mapper completion for coverage."""
++
++from __future__ import annotations
++
++import json
++from pathlib import Path
++from typing import Iterable
++
++
++DECISION_NAME = "production-exclusions"
++
++
++class OwnerCoverageError(ValueError):
++    """Owner or completion state is too malformed to measure honestly."""
++
++
++def latest_owner_decisions(lines: Iterable[str]) -> dict[str, dict]:
++    """Parse an append-only ledger and retain the last object for each name."""
++    latest = {}
++    for line_number, line in enumerate(lines, start=1):
++        if not line.strip():
++            continue
++        try:
++            row = json.loads(line)
++        except json.JSONDecodeError as exc:
++            raise OwnerCoverageError(f"invalid owner decision at line {line_number}: {exc}") from exc
++        if not isinstance(row, dict) or not isinstance(row.get("name"), str) or not row["name"]:
++            raise OwnerCoverageError(f"owner decision at line {line_number} has no valid name")
++        latest[row["name"]] = row
++    return latest
++
++
++def owner_exclusion_errors(projects: list[dict], decisions: dict[str, dict]) -> dict[str, str]:
++    """Require a decided exact library cover for each real owner exclusion."""
++    errors = {}
++    for project in projects:
++        if project.get("eligibility") != "eligible":
++            continue
++        if project.get("coverage_status") != "excluded-by-owner":
++            continue
++        library_id = project["library_id"]
++        if project.get("owner_decision") != DECISION_NAME:
++            errors[library_id] = f"owner exclusion does not name {DECISION_NAME}"
++            continue
++        if not _decision_covers(decisions.get(DECISION_NAME), library_id):
++            errors[library_id] = "owner exclusion lacks a decided exact library_id cover"
++    return errors
++
++
++def _decision_covers(decision: dict | None, library_id: str) -> bool:
++    """Accept only an exact string in the covers array of a decided decision."""
++    if decision is None or decision.get("status") != "decided":
++        return False
++    covers = decision.get("covers")
++    return isinstance(covers, list) and library_id in covers
++
++
++def completed_library_ids(mapping_root: Path) -> set[str]:
++    """Return libraries whose real early handoff records a complete package."""
++    completed = set()
++    paths = sorted((mapping_root / "handoffs").glob("*.completion.json"))
++    for path in paths:
++        payload = _read_completion(path)
++        if _completion_is_done(payload):
++            completed.add(payload["library_id"])
++    return completed
++
++
++def _read_completion(path: Path) -> dict:
++    """Read one completion object without treating malformed state as pending."""
++    try:
++        payload = json.loads(path.read_text(encoding="utf-8-sig"))
++    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
++        raise OwnerCoverageError(f"cannot read mapper completion {path}: {exc}") from exc
++    if not isinstance(payload, dict) or not isinstance(payload.get("library_id"), str):
++        raise OwnerCoverageError(f"mapper completion {path} has no valid library_id")
++    if not payload["library_id"] or not isinstance(payload.get("measured"), dict):
++        raise OwnerCoverageError(f"mapper completion {path} has incomplete measurements")
++    return payload
++
++
++def _completion_is_done(payload: dict) -> bool:
++    """Require done status, no errors and no measured missing package output."""
++    measured = payload["measured"]
++    return (payload.get("status") == "done" and payload.get("errors") == []
++            and measured.get("missing") == [])
+--- /dev/null
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py
+@@ -0,0 +1,231 @@
++"""Behavioral tests for owner-exclusion and mapper-completion coverage."""
++
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import pytest
++
++import check_mapping
++import owner_coverage as coverage
++
++
++ROOT_COMMIT = "a" * 40
++OTHER_ROOT_COMMIT = "b" * 40
++DECISION_NAME = "production-exclusions"
++
++
++def project_fixture(status: str = "mapped") -> dict:
++    """Build one eligible inventory identity in the requested coverage state."""
++    return {
++        "library_id": "lib",
++        "root_commit": ROOT_COMMIT,
++        "eligibility": "eligible",
++        "coverage_status": status,
++        "owner_decision": DECISION_NAME if status == "excluded-by-owner" else None,
++    }
++
++
++def decision_fixture(status: str = "open", covers: list[str] | None = None) -> dict:
++    """Build an owner-decision ledger row with only the relevant semantics."""
++    row = {"name": DECISION_NAME, "status": status, "summary": "owner choice"}
++    if covers is not None:
++        row["covers"] = covers
++    return row
++
++
++def latest_decisions(rows: list[dict]) -> dict[str, dict]:
++    """Parse ledger lines through the same semantic entry point as production."""
++    return coverage.latest_owner_decisions(json.dumps(row) for row in rows)
++
++
++@pytest.mark.parametrize("decision,expected_errors", [
++    (None, True),
++    (decision_fixture("open", []), True),
++    (decision_fixture("decided", []), True),
++    (decision_fixture("decided", ["other"]), True),
++    (decision_fixture("decided", ["library"]), True),
++    (decision_fixture("decided", ["other-lib"]), True),
++    (decision_fixture("decided", ["lib"]), False),
++])
++def test_real_exclusion_requires_decided_exact_cover(
++    decision: dict | None,
++    expected_errors: bool,
++) -> None:
++    """Only an exact library id in a decided owner decision covers an exclusion."""
++    rows = [] if decision is None else [decision]
++
++    errors = coverage.owner_exclusion_errors(
++        [project_fixture("excluded-by-owner")], latest_decisions(rows),
++    )
++
++    assert bool(errors) is expected_errors
++
++
++def test_zero_exclusions_with_open_decision_still_passes() -> None:
++    """An open exclusion decision does not block targets that remain mapped."""
++    decisions = latest_decisions([decision_fixture("open", [])])
++
++    errors = coverage.owner_exclusion_errors([project_fixture()], decisions)
++
++    assert errors == {}
++
++
++def test_not_library_exclusion_does_not_depend_on_owner_decision() -> None:
++    """Automatic not-library classification stays outside owner coverage."""
++    project = project_fixture("excluded-by-not-library")
++    project["eligibility"] = "not-library"
++    project["owner_decision"] = None
++    decisions = latest_decisions([decision_fixture("open", [])])
++
++    assert coverage.owner_exclusion_errors([project], decisions) == {}
++
++
++@pytest.mark.parametrize("rows,expected_errors", [
++    ([decision_fixture("decided", ["lib"]), decision_fixture("open")], True),
++    ([decision_fixture("open"), decision_fixture("decided", ["lib"])], False),
++])
++def test_latest_named_decision_alone_controls_exclusion(
++    rows: list[dict],
++    expected_errors: bool,
++) -> None:
++    """Append-only history cannot resurrect an earlier status or cover list."""
++    errors = coverage.owner_exclusion_errors(
++        [project_fixture("excluded-by-owner")], latest_decisions(rows),
++    )
++
++    assert bool(errors) is expected_errors
++
++
++def coverage_result(
++    tmp_path: Path,
++    project: dict,
++    completed_ids: set[str],
++    decisions: dict[str, dict],
++    root_commit: str = ROOT_COMMIT,
++) -> tuple[check_mapping.MappingReport, dict]:
++    """Measure one identity and rebuild its v2 coverage result structurally."""
++    report = check_mapping.MappingReport()
++    maps = {"lib": {"root_commit": root_commit}} if project["coverage_status"] == "mapped" else {}
++    check_mapping.measure_coverage(
++        report, {"projects": [project]}, maps, tmp_path, completed_ids, decisions,
++    )
++    result = check_mapping.domain_result("d-coverage", report, [])
++    return report, result
++
++
++def test_declared_map_without_real_completion_is_unaccounted(tmp_path: Path) -> None:
++    """An inventory map path alone cannot satisfy mapper package completeness."""
++    report, result = coverage_result(tmp_path, project_fixture(), set(), {})
++
++    assert report.coverage["mapped_total"] == 0
++    assert report.coverage["accounted_total"] == 0
++    assert report.coverage["incomplete_package_total"] == 1
++    assert result["result"] == "fail"
++
++
++def test_completed_matching_map_is_accounted(tmp_path: Path) -> None:
++    """An early-completed map at the inventory root satisfies the mapper arm."""
++    report, result = coverage_result(tmp_path, project_fixture(), {"lib"}, {})
++
++    assert report.coverage["mapped_total"] == 1
++    assert report.coverage["accounted_total"] == 1
++    assert report.coverage["incomplete_package_total"] == 0
++    assert result["result"] == "pass"
++
++
++def test_completed_map_with_wrong_root_is_incomplete(tmp_path: Path) -> None:
++    """Completion cannot make a map from another project revision eligible."""
++    report, result = coverage_result(
++        tmp_path, project_fixture(), {"lib"}, {}, root_commit=OTHER_ROOT_COMMIT,
++    )
++
++    assert report.coverage["accounted_total"] == 0
++    assert report.coverage["incomplete_package_total"] == 1
++    assert result["result"] == "fail"
++
++
++def test_open_decision_cannot_cover_real_exclusion_or_emit_pass(tmp_path: Path) -> None:
++    """A real exclusion fails numerically while its production decision is open."""
++    decisions = latest_decisions([decision_fixture("open", [])])
++
++    report, result = coverage_result(
++        tmp_path, project_fixture("excluded-by-owner"), set(), decisions,
++    )
++
++    assert report.coverage["valid_owner_excluded_total"] == 0
++    assert report.coverage["invalid_owner_excluded_total"] == 1
++    assert report.coverage["accounted_total"] == 0
++    assert result["result"] == "fail"
++    assert measurement(result, "invalid_owner_exclusions")["value"] == 1
++    assert measurement(result, "unexplained_eligible")["value"] == 1
++
++
++def test_decided_exact_cover_emits_valid_owner_exclusion(tmp_path: Path) -> None:
++    """A semantically covered exclusion is distinct from an automatic exclusion."""
++    decisions = latest_decisions([decision_fixture("decided", ["lib"])])
++
++    report, result = coverage_result(
++        tmp_path, project_fixture("excluded-by-owner"), set(), decisions,
++    )
++
++    assert report.coverage["valid_owner_excluded_total"] == 1
++    assert report.coverage["invalid_owner_excluded_total"] == 0
++    assert report.coverage["not_library_total"] == 0
++    assert result["result"] == "pass"
++
++
++def test_open_zero_exclusion_keeps_structured_coverage_green(tmp_path: Path) -> None:
++    """The no-exclusions arm passes with measurements, not magnitude parsing."""
++    decisions = latest_decisions([decision_fixture("open", [])])
++
++    report, result = coverage_result(tmp_path, project_fixture(), {"lib"}, decisions)
++
++    assert report.coverage["invalid_owner_excluded_total"] == 0
++    assert result["format_version"] == "2"
++    assert result["result"] == "pass"
++    assert measurement(result, "incomplete_packages")["comparison"] == {
++        "operator": "lte", "value": 0,
++    }
++    assert "comparison" not in measurement(result, "accounted_identities")
++    assert measurement(result, "eligible_identities")["value"] == 1
++
++
++def test_unexplained_identity_is_counted_not_fake_zero(tmp_path: Path) -> None:
++    """A pending eligible target remains visible in structured coverage counts."""
++    report, result = coverage_result(tmp_path, project_fixture("pending"), set(), {})
++
++    assert report.coverage["unexplained_total"] == 1
++    assert measurement(result, "unexplained_eligible")["value"] == 1
++    assert measurement(result, "accounted_identities")["value"] == 0
++    assert result["result"] == "fail"
++
++
++def measurement(result: dict, name: str) -> dict:
++    """Return one structured measurement by its external assertion name."""
++    return next(row for row in result["measurements"] if row["name"] == name)
++
++
++def test_completion_loader_accepts_only_done_complete_handoffs(tmp_path: Path) -> None:
++    """Missing, pending, failed and incomplete handoffs never confer completion."""
++    handoffs = tmp_path / "handoffs"
++    handoffs.mkdir()
++    write_completion(handoffs / "done.completion.json", "done", [])
++    write_completion(handoffs / "pending.completion.json", "pending", [])
++    write_completion(handoffs / "failed.completion.json", "failed", [])
++    write_completion(handoffs / "missing.completion.json", "done", ["library-map-guides"])
++
++    assert coverage.completed_library_ids(tmp_path) == {"done"}
++
++
++def write_completion(path: Path, status: str, missing: list[str]) -> None:
++    """Write the minimal real handoff fields consumed by the coverage gate."""
++    library_id = path.name.removesuffix(".completion.json")
++    payload = {
++        "library_id": library_id,
++        "status": status,
++        "errors": [] if status == "done" else ["not complete"],
++        "measured": {"missing": missing},
++    }
++    path.write_text(json.dumps(payload), encoding="utf-8")

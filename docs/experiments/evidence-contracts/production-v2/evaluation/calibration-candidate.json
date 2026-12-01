@@ -1,0 +1,999 @@
+{
+  "contract_version": "1",
+  "kind": "v2-current-cell-state-manifest",
+  "evaluation_status": "calibration-candidate, not accepted",
+  "complete_consistent_team": false,
+  "reasons": [
+    "no ten-target mapping trios produced",
+    "validator test_check_mapper.py currently has 3 failures"
+  ],
+  "entries": [
+    {
+      "path": "00-brief.md",
+      "bytes": 5929,
+      "sha256": "be8dd7b247820ce332f7b890e52c6d67d1ac1f95cfdf75307a2b294995a788d6"
+    },
+    {
+      "path": "01-sources-of-truth.md",
+      "bytes": 5011,
+      "sha256": "dece75526d66758b76be92b6c03878d77ba93b54ce6bba6dce74bcf69ec115c8"
+    },
+    {
+      "path": "02-canon.json",
+      "bytes": 10860,
+      "sha256": "236bfbef17a6c2473ccffa24f2206d36e8e9866a4f17c877bcbfad32c32ddd75"
+    },
+    {
+      "path": "03-artifacts.json",
+      "bytes": 16490,
+      "sha256": "93fc1c125ae266e11056831be6c8c930347d6914f0cc42ad46564eaf1ee8d050"
+    },
+    {
+      "path": "04-roles/dependency-analyst.md",
+      "bytes": 1627,
+      "sha256": "6b8721c5dbf01a05c9e9adaeba3183102785e4642866fa2874f59fdb37a1e44c"
+    },
+    {
+      "path": "04-roles/evidence-verifier.md",
+      "bytes": 1764,
+      "sha256": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484"
+    },
+    {
+      "path": "04-roles/independent-reviewer.md",
+      "bytes": 1639,
+      "sha256": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700"
+    },
+    {
+      "path": "04-roles/integrator.md",
+      "bytes": 2242,
+      "sha256": "71b3708449300d95da61d50cf4ebe7deebeded5d6b39572b27b9ffe12d982a27"
+    },
+    {
+      "path": "04-roles/inventory-cartographer.md",
+      "bytes": 1509,
+      "sha256": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7"
+    },
+    {
+      "path": "04-roles/library-mapper.md",
+      "bytes": 2205,
+      "sha256": "3d77b5254d90fa8a24f38da6d45d68ceab3590541cdfac5112042989315582a0"
+    },
+    {
+      "path": "05-contracts/02-canon.schema.json",
+      "bytes": 3283,
+      "sha256": "6d4690457e4fdadff5dcdce5c83c67a2afae350a5cd25e66f81ba5c23bde3b47"
+    },
+    {
+      "path": "05-contracts/acceptance-record.schema.json",
+      "bytes": 1049,
+      "sha256": "b88fbd6010db2c1331ff39895585bc368ed70b3593132ee6e331777897317ec7"
+    },
+    {
+      "path": "05-contracts/assembly-manifest.schema.json",
+      "bytes": 1895,
+      "sha256": "b4d5f81b40fd6dd8b1c8b39fb4a8727ffc996869604824bd55b2ca1498c7fce8"
+    },
+    {
+      "path": "05-contracts/audit-manifest.schema.json",
+      "bytes": 2731,
+      "sha256": "4c6361da4ef45a8e564f966822c654fd31a2b82b63dc878c0f4fe13c7410f802"
+    },
+    {
+      "path": "05-contracts/bundle-roots.schema.json",
+      "bytes": 1780,
+      "sha256": "3f31e61d9f8643c3b03548e6134ae857e21a01c2ef5392d1303e9d57b9b03ebe"
+    },
+    {
+      "path": "05-contracts/contract-examples.json",
+      "bytes": 13975,
+      "sha256": "5601ffbf960134e25827bf770053fc156da6a1bbedc93433163f872dd2d7b1f5"
+    },
+    {
+      "path": "05-contracts/dependency-edge.schema.json",
+      "bytes": 950,
+      "sha256": "febf54bdab9201082452037d9dd4c62484532ec85e52bb4b20c1590b5b1ddea4"
+    },
+    {
+      "path": "05-contracts/dependency-graph.schema.json",
+      "bytes": 4794,
+      "sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "bytes": 3322,
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "05-contracts/domain-assertions.schema.json",
+      "bytes": 1529,
+      "sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd"
+    },
+    {
+      "path": "05-contracts/domain-result.schema.json",
+      "bytes": 4381,
+      "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+    },
+    {
+      "path": "05-contracts/domain-sensitivity.schema.json",
+      "bytes": 8446,
+      "sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896"
+    },
+    {
+      "path": "05-contracts/evidence-handoff.schema.json",
+      "bytes": 5392,
+      "sha256": "48905c1481256022668e30378b46491bbacb761a97c0470665ae8a64caa5f39e"
+    },
+    {
+      "path": "05-contracts/evidence-report.schema.json",
+      "bytes": 2617,
+      "sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347"
+    },
+    {
+      "path": "05-contracts/evidence.schema.json",
+      "bytes": 891,
+      "sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e"
+    },
+    {
+      "path": "05-contracts/finalization.schema.json",
+      "bytes": 4258,
+      "sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd"
+    },
+    {
+      "path": "05-contracts/library-inventory.schema.json",
+      "bytes": 2769,
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "path": "05-contracts/library-map.schema.json",
+      "bytes": 5168,
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "path": "05-contracts/mapper-completion.schema.json",
+      "bytes": 2740,
+      "sha256": "73eb3503fc41b78cca8c004b8137d371bbc04420dd4697b9e78a5f17ae67150c"
+    },
+    {
+      "path": "05-contracts/mapper-evidence-catalog.schema.json",
+      "bytes": 2310,
+      "sha256": "f253028cc1312b73217a519bd3b9d6ca834a45b07fab285fef6d027547a83c09"
+    },
+    {
+      "path": "05-contracts/notes-status.schema.json",
+      "bytes": 4092,
+      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
+    },
+    {
+      "path": "05-contracts/notes.schema.json",
+      "bytes": 2105,
+      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
+    },
+    {
+      "path": "05-contracts/owner-decisions.schema.json",
+      "bytes": 1611,
+      "sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065"
+    },
+    {
+      "path": "05-contracts/public-api-catalog.schema.json",
+      "bytes": 3219,
+      "sha256": "c3684d008432351310a25972f9e63202cb62b0e76d4c01ea976bd921c67b50df"
+    },
+    {
+      "path": "05-contracts/registry.schema.json",
+      "bytes": 3900,
+      "sha256": "eae02e1446fd32db521c65c760cac370e361c58e312ba1005ab4e020f8dc7973"
+    },
+    {
+      "path": "05-contracts/round-record.schema.json",
+      "bytes": 6893,
+      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
+    },
+    {
+      "path": "05-contracts/state-ownership.schema.json",
+      "bytes": 1807,
+      "sha256": "12fc92f1f5f3aaccc096396ca2efffb9797e44070b8ab56e932a63f3a233352a"
+    },
+    {
+      "path": "06-gates.md",
+      "bytes": 10367,
+      "sha256": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a"
+    },
+    {
+      "path": "07-rubric.md",
+      "bytes": 5330,
+      "sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f"
+    },
+    {
+      "path": "07-rubric.sha256",
+      "bytes": 65,
+      "sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4"
+    },
+    {
+      "path": "08-validator/api_provenance.py",
+      "bytes": 8566,
+      "sha256": "72f9d34da59385c1a60e9b9709df103295a1d0e435d196a3484ad8b88a9ff98d"
+    },
+    {
+      "path": "08-validator/check_inventory.py",
+      "bytes": 20950,
+      "sha256": "527ecf1bf15ef7e1cdb8418f53fef99e51078ecffb40ea3e9b3a46ab8d3a25c5"
+    },
+    {
+      "path": "08-validator/check_mapper.py",
+      "bytes": 14657,
+      "sha256": "10a421cda33d43bf462a77a3356b0f37754d621dc7e6a7e5c3355c1ddba518c9"
+    },
+    {
+      "path": "08-validator/check_mapping.py",
+      "bytes": 76343,
+      "sha256": "9d8dfc30efbd078428bf72761cb313db9be997e76f64109d6173069a5a77ea34"
+    },
+    {
+      "path": "08-validator/check_review_findings.py",
+      "bytes": 6693,
+      "sha256": "c5763bd53525f64cf3270104cb25d70cc683ef2b4f5b7e5013e9c59252732c65"
+    },
+    {
+      "path": "08-validator/content_identity.py",
+      "bytes": 754,
+      "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+    },
+    {
+      "path": "08-validator/dependency_contracts.py",
+      "bytes": 14524,
+      "sha256": "dd7db08a2972dfe28792380bd3c5b339b8a0d3db9da6499497bad071055f8bce"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/aux/mapper-tupi-evidence.json",
+      "bytes": 2063,
+      "sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/bin/git",
+      "bytes": 867,
+      "sha256": "1436eb1e8c5644777084c8034ae971f4ca031ac7d689a0965081d2652844ba1a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/00-brief.md",
+      "bytes": 5929,
+      "sha256": "be8dd7b247820ce332f7b890e52c6d67d1ac1f95cfdf75307a2b294995a788d6"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/01-sources-of-truth.md",
+      "bytes": 5011,
+      "sha256": "dece75526d66758b76be92b6c03878d77ba93b54ce6bba6dce74bcf69ec115c8"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/02-canon.json",
+      "bytes": 10819,
+      "sha256": "5f659c20cb085231e6400b15f1ec51a65e03543f4924110fd0a02aeeeb99cead"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/03-artifacts.json",
+      "bytes": 12353,
+      "sha256": "c99d7de82608440f101de3636b0a2214af4be66dbe8e389b5bbc776b4c3527fe"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/dependency-analyst.md",
+      "bytes": 1627,
+      "sha256": "6b8721c5dbf01a05c9e9adaeba3183102785e4642866fa2874f59fdb37a1e44c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/evidence-verifier.md",
+      "bytes": 1764,
+      "sha256": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/independent-reviewer.md",
+      "bytes": 1639,
+      "sha256": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/integrator.md",
+      "bytes": 2242,
+      "sha256": "71b3708449300d95da61d50cf4ebe7deebeded5d6b39572b27b9ffe12d982a27"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/inventory-cartographer.md",
+      "bytes": 1509,
+      "sha256": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/04-roles/library-mapper.md",
+      "bytes": 2205,
+      "sha256": "3d77b5254d90fa8a24f38da6d45d68ceab3590541cdfac5112042989315582a0"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/02-canon.schema.json",
+      "bytes": 3087,
+      "sha256": "afb7f616e36e7c97a75ffcbd32446050069a07220463ebe319f0b5c956415b3d"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/acceptance-record.schema.json",
+      "bytes": 1049,
+      "sha256": "b88fbd6010db2c1331ff39895585bc368ed70b3593132ee6e331777897317ec7"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/assembly-manifest.schema.json",
+      "bytes": 1875,
+      "sha256": "5245ee6e3bf463ba32bd192af4625a224819129d110564dac540ebe2582e094b"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/contract-examples.json",
+      "bytes": 13975,
+      "sha256": "5601ffbf960134e25827bf770053fc156da6a1bbedc93433163f872dd2d7b1f5"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/dependency-edge.schema.json",
+      "bytes": 950,
+      "sha256": "febf54bdab9201082452037d9dd4c62484532ec85e52bb4b20c1590b5b1ddea4"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/dependency-graph.schema.json",
+      "bytes": 4794,
+      "sha256": "06cc706a2d5858b57832a841a52ce751e1316ca51783207cdbf3b4efa19ab696"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/domain-assertions.json",
+      "bytes": 3322,
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/domain-assertions.schema.json",
+      "bytes": 1529,
+      "sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/domain-result.schema.json",
+      "bytes": 4381,
+      "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/domain-sensitivity.schema.json",
+      "bytes": 8446,
+      "sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/evidence-handoff.schema.json",
+      "bytes": 5392,
+      "sha256": "48905c1481256022668e30378b46491bbacb761a97c0470665ae8a64caa5f39e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/evidence-report.schema.json",
+      "bytes": 2617,
+      "sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/evidence.schema.json",
+      "bytes": 891,
+      "sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/finalization.schema.json",
+      "bytes": 4258,
+      "sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/library-inventory.schema.json",
+      "bytes": 2769,
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/library-map.schema.json",
+      "bytes": 5168,
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/mapper-completion.schema.json",
+      "bytes": 2740,
+      "sha256": "73eb3503fc41b78cca8c004b8137d371bbc04420dd4697b9e78a5f17ae67150c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/mapper-evidence-catalog.schema.json",
+      "bytes": 2299,
+      "sha256": "ff8071c1019e01c264a0093c2e51af76eec4150e5f2b0fcb423238125d6d71a8"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/notes-status.schema.json",
+      "bytes": 4092,
+      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/notes.schema.json",
+      "bytes": 2105,
+      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/owner-decisions.schema.json",
+      "bytes": 1611,
+      "sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/public-api-catalog.schema.json",
+      "bytes": 3219,
+      "sha256": "c3684d008432351310a25972f9e63202cb62b0e76d4c01ea976bd921c67b50df"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/registry.schema.json",
+      "bytes": 3900,
+      "sha256": "eae02e1446fd32db521c65c760cac370e361c58e312ba1005ab4e020f8dc7973"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/round-record.schema.json",
+      "bytes": 6893,
+      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/05-contracts/state-ownership.schema.json",
+      "bytes": 1807,
+      "sha256": "12fc92f1f5f3aaccc096396ca2efffb9797e44070b8ab56e932a63f3a233352a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/06-gates.md",
+      "bytes": 10367,
+      "sha256": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/07-rubric.md",
+      "bytes": 5330,
+      "sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/07-rubric.sha256",
+      "bytes": 65,
+      "sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/api_provenance.py",
+      "bytes": 8566,
+      "sha256": "72f9d34da59385c1a60e9b9709df103295a1d0e435d196a3484ad8b88a9ff98d"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/check_inventory.py",
+      "bytes": 20950,
+      "sha256": "527ecf1bf15ef7e1cdb8418f53fef99e51078ecffb40ea3e9b3a46ab8d3a25c5"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/check_mapper.py",
+      "bytes": 14209,
+      "sha256": "0f4a6bae6a9d185f470a991911c51d28f293a82444360b6119a9210bd4c63571"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/check_mapping.py",
+      "bytes": 75632,
+      "sha256": "a66a20909237d5466ec9770662c5c14b22a534135bb14cba3bd65ee6c6a069bc"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/check_review_findings.py",
+      "bytes": 6693,
+      "sha256": "c5763bd53525f64cf3270104cb25d70cc683ef2b4f5b7e5013e9c59252732c65"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/content_identity.py",
+      "bytes": 754,
+      "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/dependency_contracts.py",
+      "bytes": 14524,
+      "sha256": "dd7db08a2972dfe28792380bd3c5b339b8a0d3db9da6499497bad071055f8bce"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/domain_results.py",
+      "bytes": 8298,
+      "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/domain_sensitivity.py",
+      "bytes": 18487,
+      "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/evidence_handoff.py",
+      "bytes": 10656,
+      "sha256": "bd83a58ebea5adc9d47875d729ac40e3ff358fc959a17628a5e340a59ab64fc1"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/finalization.py",
+      "bytes": 5225,
+      "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/owner_coverage.py",
+      "bytes": 3573,
+      "sha256": "4ac2a94819f5cf5c6b54a4480677524ccd6e07be2108d47a79f6d7cb5fb63562"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/path_resolution.py",
+      "bytes": 6102,
+      "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/perturbation_set.py",
+      "bytes": 20847,
+      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/perturbations.json",
+      "bytes": 5961,
+      "sha256": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/sensitivity.py",
+      "bytes": 31713,
+      "sha256": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_api_provenance.py",
+      "bytes": 9193,
+      "sha256": "308fb6a7c34885c82c6959bceecaea5893f532ac610e678a3d0ff7191b8ea259"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_check_inventory.py",
+      "bytes": 7847,
+      "sha256": "14057d693387bed1fc2555b801bfff3ce5e27e6f7016d08c919c8fed51decb1e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapper.py",
+      "bytes": 16295,
+      "sha256": "9d2d6252abed7b38e922dde0947020b628f772fab2dd4e29b66698cf993f74c5"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_check_mapping.py",
+      "bytes": 28669,
+      "sha256": "b7957e9c6724180493c0d0e335d0bdcbda2a452603620352540e42342d9c259a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_check_review_findings.py",
+      "bytes": 8019,
+      "sha256": "fb85f4fd0d8d52ecaf57f3e23cc6437ee7af9f74837d707706e3532f7eb441ce"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_contracts.py",
+      "bytes": 3003,
+      "sha256": "14003e41ae5341a74d68e41bed0b961ca69d09ee5ed41067f441f7874ea6cf8c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_dependency_contracts.py",
+      "bytes": 13151,
+      "sha256": "09158cfbf673ef21ca70dbdc7d794988476dfa85303ce77284c325f688ae701c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_domain_result_emission.py",
+      "bytes": 10886,
+      "sha256": "8e6f3536bada713d87fa178332ba8173f57888c600b9c4cbb05f89bd576a48f5"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_evidence_handoff.py",
+      "bytes": 14570,
+      "sha256": "34438036b5002b00469ac995cb8a66fde5a1450f4e3b4a22b4e838f258bdd392"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_owner_coverage.py",
+      "bytes": 9080,
+      "sha256": "68081a68a67e4930d165c9ea3f89a5d30e9a43e8159a94fee3b4836ded3e751e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/test_sensitivity_notes.py",
+      "bytes": 3308,
+      "sha256": "818dad023ab7a67bfa4505934a525845dd3d0a91aef47992c3e63e69d4062d73"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/08-validator/validator.py",
+      "bytes": 263049,
+      "sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/README.md",
+      "bytes": 6629,
+      "sha256": "d7073ad6c86cb5a52c991ac3b45c6500b89af1a662dbbec335d12a25631519ea"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/assembly.py",
+      "bytes": 51643,
+      "sha256": "36ab13783e97d3cbc13f1b5ad6877788dda031ab5f8d2ae0bcb73f87d011b467"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/check_diagrams.py",
+      "bytes": 9374,
+      "sha256": "7944d61f6aa525e9c1d3f6522219c7cccde9f6aac22c5be9006959b874ea051e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/finalize.py",
+      "bytes": 13210,
+      "sha256": "e881c99567589a5444f90110008a1b3223d541cf0e287e764b7064449a491a25"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/test_assembly.py",
+      "bytes": 17060,
+      "sha256": "d8e7428788ac3351e5d0839d80d63c625fe15a3e2033be671c54e55a5c870626"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/test_check_diagrams.py",
+      "bytes": 840,
+      "sha256": "4d1ee04d51dafad3a3387c755a48df8aad5218f3fb4943549255e8abdaa8631d"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/09-engine/test_finalize.py",
+      "bytes": 11094,
+      "sha256": "1f0f0ab8fb0cdfec4939c238ea5344aa682aa6cb64bacca0e83c132df4506bd7"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/layout.json",
+      "bytes": 1732,
+      "sha256": "5a41f5a8892d3dfdf50963cc167dc4ff9f42d5118f5840eda5a7e376414016a5"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/lessons.md",
+      "bytes": 114,
+      "sha256": "91429eed59da8155797993b8d590e91525329a405ffe1fde98843e87d9356c89"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/open-notes.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/priors.json",
+      "bytes": 22,
+      "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/state/notes-status.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/state/owner-decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/cell/state/round-record.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/apis/public-apis.json",
+      "bytes": 643,
+      "sha256": "828611a2d0f6dee828129c572b4f4320b8bb90b3f73174547e31caa468051077"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/assembly-manifest.json",
+      "bytes": 155,
+      "sha256": "511e42ee9553d5e5e36750bf65d384ce065fcc886e6d4b28ff4c1e0707500867"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.map.json",
+      "bytes": 927,
+      "sha256": "a379527f49468f488e8fe9d4413cfaeae853e6ecd80f987f302654ae19633192"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/bibliotecas/tupi.md",
+      "bytes": 2106,
+      "sha256": "27e545df83f692d1ed8e1e63c37f5bfdf226e1150570accb41343cbe01680531"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/consolidado/acoplamento.md",
+      "bytes": 19,
+      "sha256": "8514abe4cc63d8aefe733e09f3863a2033376752ff81abd6ddd961db9f711226"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/consolidado/index.md",
+      "bytes": 23,
+      "sha256": "261877a683f5ebb1a7b81fdddcd0df6610eded0b5db62368cd99fbea563c8de1"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/dependencias/dependency-graph.json",
+      "bytes": 2065,
+      "sha256": "830104a1b320665ef3bac69de7cfbd41759b6b4d6d82d375e3f3f2736126ca5a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/diagramas/camadas.mmd",
+      "bytes": 351,
+      "sha256": "ccaef67f8fe741f168ba8bf1ac9a13af2f6917af8faeaf876d8fa156d8c5048e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/diagramas/camadas.svg",
+      "bytes": 3454,
+      "sha256": "705ee165897f636ae47feb1728bee70cb007f7aa529fe17bd80d6f9e88a331c1"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/diagramas/dependencias.mmd",
+      "bytes": 273,
+      "sha256": "80efe040b2df98c57952515be1dff41e833f133e9576a0d87aa1155403a6f112"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/diagramas/dependencias.svg",
+      "bytes": 3063,
+      "sha256": "53eeb746321d1db7a33b1f9043b84ddfa8eabd6811db4149b21d693a8604c847"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/estado/state-ownership.json",
+      "bytes": 66,
+      "sha256": "500f05b82496d2c63ed8f5d86e73440f0bfe5600760f2b7ac7d4d2e4584784fa"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/evidencias/catalogs/tupi.mapper-evidence-catalog.json",
+      "bytes": 2063,
+      "sha256": "04ab740f3d1856dd9723ef11314a373efeea13f4ff07bfb3402aa63578abc05e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/handoffs/pyitp.dependency-evidence.json",
+      "bytes": 2205,
+      "sha256": "22bc2a9bf290416499f2dee24500d079d294754ed846642e84cbfbbe08b4a74c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/handoffs/tupi.completion.json",
+      "bytes": 1337,
+      "sha256": "8153bf2583f61ae3351e9776f891c6e3c92ce89c370f6ab0b6dc43f6bd8c6940"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/inventario/README.md",
+      "bytes": 55,
+      "sha256": "9acd80fb92e6dbf7904ed89b35d1f335f5aa0573baa61ccf23e3d65db41efe3c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/inventario/bibliotecas.json",
+      "bytes": 1411,
+      "sha256": "d8f7ed79690572815af0a0ea1ea4c650f6d5967f5a721981944d61c8d8ed066f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/mapping/open-notes.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/pyitp/.fixture-identity.json",
+      "bytes": 111,
+      "sha256": "d24da72793915e4630e512976af22f1cfaaf69ddd5add8b5e8d52d89d648738f"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/pyitp/.head-manifest.json",
+      "bytes": 37,
+      "sha256": "ec91c991c76591cd6846270f653c9e90683d1610378ad86fd81c2d3fb2b47dea"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/pyitp/CMakeLists.txt",
+      "bytes": 27,
+      "sha256": "3e0790df24c5400a22c94fd8affc2be2527db785cf07e7d8c844974e54bda09e"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/pyitp/pyitp.py",
+      "bytes": 45,
+      "sha256": "9457cb6b5264a7af45e6146ae168b2454940d945b62eae28ba94154f024cabad"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/tupi/.fixture-identity.json",
+      "bytes": 111,
+      "sha256": "bd4a51bdc4b02e0b448da86906de48d3c8005f2c182b40176992f1f8394b3bc6"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/tupi/.head-manifest.json",
+      "bytes": 42,
+      "sha256": "db55014c9b6dc9433140d97986cebbb9c3b48e795feaad780be7fe22a543fb1a"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/tupi/CMakeLists.txt",
+      "bytes": 26,
+      "sha256": "1b97311fa380f932057a7e59ce525f1c63d5f73f7387b0a2392376f24a3a537c"
+    },
+    {
+      "path": "08-validator/domain-fixtures/valid/tree/tupi/Include/api.h",
+      "bytes": 48,
+      "sha256": "c787756bae00f1a31364d7255df93c645a6f790f2de6507a9d0b9b911c109645"
+    },
+    {
+      "path": "08-validator/domain-mutants.json",
+      "bytes": 30108,
+      "sha256": "58f99a993315a33065b554bf7298c9e73187cbf14118108f171e7c11861fc494"
+    },
+    {
+      "path": "08-validator/domain_mutations.py",
+      "bytes": 30362,
+      "sha256": "798ad4f6605dd82d94c47897ccf8aa10dba84c4a0621e6ed934cfab3681e2db8"
+    },
+    {
+      "path": "08-validator/domain_results.py",
+      "bytes": 8298,
+      "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
+    },
+    {
+      "path": "08-validator/domain_sensitivity.py",
+      "bytes": 18487,
+      "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
+    },
+    {
+      "path": "08-validator/evidence_handoff.py",
+      "bytes": 10656,
+      "sha256": "bd83a58ebea5adc9d47875d729ac40e3ff358fc959a17628a5e340a59ab64fc1"
+    },
+    {
+      "path": "08-validator/finalization.py",
+      "bytes": 5225,
+      "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
+    },
+    {
+      "path": "08-validator/owner_coverage.py",
+      "bytes": 3573,
+      "sha256": "4ac2a94819f5cf5c6b54a4480677524ccd6e07be2108d47a79f6d7cb5fb63562"
+    },
+    {
+      "path": "08-validator/path_resolution.py",
+      "bytes": 6102,
+      "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
+    },
+    {
+      "path": "08-validator/perturbation_set.py",
+      "bytes": 20847,
+      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
+    },
+    {
+      "path": "08-validator/perturbations.json",
+      "bytes": 5961,
+      "sha256": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac"
+    },
+    {
+      "path": "08-validator/sensitivity.py",
+      "bytes": 31713,
+      "sha256": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c"
+    },
+    {
+      "path": "08-validator/test_api_provenance.py",
+      "bytes": 9193,
+      "sha256": "308fb6a7c34885c82c6959bceecaea5893f532ac610e678a3d0ff7191b8ea259"
+    },
+    {
+      "path": "08-validator/test_check_inventory.py",
+      "bytes": 7847,
+      "sha256": "14057d693387bed1fc2555b801bfff3ce5e27e6f7016d08c919c8fed51decb1e"
+    },
+    {
+      "path": "08-validator/test_check_mapper.py",
+      "bytes": 16938,
+      "sha256": "ea5a8b13644c9a439677825365dafccd46561ce62841ab7ffa9e246d585ac490"
+    },
+    {
+      "path": "08-validator/test_check_mapping.py",
+      "bytes": 28699,
+      "sha256": "710f59dcad901b09192fc46fb081261d08f5eb6930b22b350c853d39edb160bc"
+    },
+    {
+      "path": "08-validator/test_check_review_findings.py",
+      "bytes": 8019,
+      "sha256": "fb85f4fd0d8d52ecaf57f3e23cc6437ee7af9f74837d707706e3532f7eb441ce"
+    },
+    {
+      "path": "08-validator/test_contracts.py",
+      "bytes": 3003,
+      "sha256": "14003e41ae5341a74d68e41bed0b961ca69d09ee5ed41067f441f7874ea6cf8c"
+    },
+    {
+      "path": "08-validator/test_dependency_contracts.py",
+      "bytes": 13151,
+      "sha256": "09158cfbf673ef21ca70dbdc7d794988476dfa85303ce77284c325f688ae701c"
+    },
+    {
+      "path": "08-validator/test_domain_mutations.py",
+      "bytes": 10266,
+      "sha256": "14aa6cdb000042974fc6099d6b3d7b9cc95e051321c567d32822fb517a522db0"
+    },
+    {
+      "path": "08-validator/test_domain_result_emission.py",
+      "bytes": 10886,
+      "sha256": "8e6f3536bada713d87fa178332ba8173f57888c600b9c4cbb05f89bd576a48f5"
+    },
+    {
+      "path": "08-validator/test_evidence_handoff.py",
+      "bytes": 14570,
+      "sha256": "34438036b5002b00469ac995cb8a66fde5a1450f4e3b4a22b4e838f258bdd392"
+    },
+    {
+      "path": "08-validator/test_owner_coverage.py",
+      "bytes": 9080,
+      "sha256": "68081a68a67e4930d165c9ea3f89a5d30e9a43e8159a94fee3b4836ded3e751e"
+    },
+    {
+      "path": "08-validator/test_sensitivity_notes.py",
+      "bytes": 3308,
+      "sha256": "818dad023ab7a67bfa4505934a525845dd3d0a91aef47992c3e63e69d4062d73"
+    },
+    {
+      "path": "08-validator/validator.py",
+      "bytes": 263049,
+      "sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f"
+    },
+    {
+      "path": "09-engine/README.md",
+      "bytes": 6629,
+      "sha256": "d7073ad6c86cb5a52c991ac3b45c6500b89af1a662dbbec335d12a25631519ea"
+    },
+    {
+      "path": "09-engine/assembly.py",
+      "bytes": 51643,
+      "sha256": "36ab13783e97d3cbc13f1b5ad6877788dda031ab5f8d2ae0bcb73f87d011b467"
+    },
+    {
+      "path": "09-engine/audit_bundle.py",
+      "bytes": 31051,
+      "sha256": "f0e1973daccb1a2ec657ded0879a25e8fb32067925b3b27fbacdbc734742cbc3"
+    },
+    {
+      "path": "09-engine/check_diagrams.py",
+      "bytes": 9374,
+      "sha256": "7944d61f6aa525e9c1d3f6522219c7cccde9f6aac22c5be9006959b874ea051e"
+    },
+    {
+      "path": "09-engine/finalize.py",
+      "bytes": 13210,
+      "sha256": "e881c99567589a5444f90110008a1b3223d541cf0e287e764b7064449a491a25"
+    },
+    {
+      "path": "09-engine/replay.py",
+      "bytes": 15424,
+      "sha256": "e46227130a732a4cc49b865868d20da168d8074c2c955b2004cf5aeb80962f9c"
+    },
+    {
+      "path": "09-engine/test_assembly.py",
+      "bytes": 17060,
+      "sha256": "d8e7428788ac3351e5d0839d80d63c625fe15a3e2033be671c54e55a5c870626"
+    },
+    {
+      "path": "09-engine/test_audit_bundle.py",
+      "bytes": 12933,
+      "sha256": "c94bfea515daabaea8008e23271f6b7f82c332d0afd06351571696ce21f6a40e"
+    },
+    {
+      "path": "09-engine/test_check_diagrams.py",
+      "bytes": 840,
+      "sha256": "4d1ee04d51dafad3a3387c755a48df8aad5218f3fb4943549255e8abdaa8631d"
+    },
+    {
+      "path": "09-engine/test_finalize.py",
+      "bytes": 11094,
+      "sha256": "1f0f0ab8fb0cdfec4939c238ea5344aa682aa6cb64bacca0e83c132df4506bd7"
+    },
+    {
+      "path": "09-engine/test_replay.py",
+      "bytes": 9934,
+      "sha256": "e6a513dfb7c08d5f5570125d5e64b3e55d0047d0e5f2c4131daa55db648569fa"
+    },
+    {
+      "path": "layout.json",
+      "bytes": 2271,
+      "sha256": "4eca55e0a64173f90659f0de1408bf32e2e51d6e050b9891590b835461a629ef"
+    },
+    {
+      "path": "lessons.md",
+      "bytes": 114,
+      "sha256": "91429eed59da8155797993b8d590e91525329a405ffe1fde98843e87d9356c89"
+    },
+    {
+      "path": "open-notes.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "priors.json",
+      "bytes": 22,
+      "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96"
+    },
+    {
+      "path": "state/notes-status.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "state/owner-decisions.jsonl",
+      "bytes": 637,
+      "sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2"
+    },
+    {
+      "path": "state/round-record.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_cell_file_count": 197,
+  "current_cell_manifest_sha256": "fef732070952c15a02894ed9ff3fdeff16a85637314aa3274484510a8885d61a"
+}

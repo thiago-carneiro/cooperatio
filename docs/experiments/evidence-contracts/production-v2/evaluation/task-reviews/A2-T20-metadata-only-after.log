@@ -1,0 +1,2 @@
+replay_error=missing regular bundle metadata: bundle-roots.json
+replay_status=error; replay_exit=2

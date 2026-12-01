@@ -1,0 +1,153 @@
+..FF..EEEF                                                               [100%]
+==================================== ERRORS ====================================
+__ ERROR at setup of test_live_matrix_catches_each_mandatory_specific_defect ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _trace=<pluggy._tra...asetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def live_report(tmp_path_factory: pytest.TempPathFactory) -> dict:
+        """Run the expensive real matrix once and share only its JSON result."""
+        work = tmp_path_factory.mktemp("domain-live-matrix")
+        report = run_matrix(work)
+>       assert report["summary"]["caught"] == len(MANDATORY_CASES)
+E       AssertionError: assert 13 == 16
+E        +  where 16 = len({'diagram-node-missing', 'duplicate-api-id', 'generated-reference-outside-head', 'guide-missing', 'handoff-graph-invented', 'handoff-orphan', ...})
+
+test_domain_mutations.py:86: AssertionError
+_ ERROR at setup of test_live_matrix_measures_baseline_identity_and_gate_counts _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _trace=<pluggy._tra...asetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def live_report(tmp_path_factory: pytest.TempPathFactory) -> dict:
+        """Run the expensive real matrix once and share only its JSON result."""
+        work = tmp_path_factory.mktemp("domain-live-matrix")
+        report = run_matrix(work)
+>       assert report["summary"]["caught"] == len(MANDATORY_CASES)
+E       AssertionError: assert 13 == 16
+E        +  where 16 = len({'diagram-node-missing', 'duplicate-api-id', 'generated-reference-outside-head', 'guide-missing', 'handoff-graph-invented', 'handoff-orphan', ...})
+
+test_domain_mutations.py:86: AssertionError
+____ ERROR at setup of test_live_matrix_satisfies_the_closed_report_schema _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _trace=<pluggy._tra...asetemp=PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def live_report(tmp_path_factory: pytest.TempPathFactory) -> dict:
+        """Run the expensive real matrix once and share only its JSON result."""
+        work = tmp_path_factory.mktemp("domain-live-matrix")
+        report = run_matrix(work)
+>       assert report["summary"]["caught"] == len(MANDATORY_CASES)
+E       AssertionError: assert 13 == 16
+E        +  where 16 = len({'diagram-node-missing', 'duplicate-api-id', 'generated-reference-outside-head', 'guide-missing', 'handoff-graph-invented', 'handoff-orphan', ...})
+
+test_domain_mutations.py:86: AssertionError
+=================================== FAILURES ===================================
+____________ test_unitary_magnitude_reports_two_missing_assertions _____________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2/test_unitary_magnitude_reports0')
+
+    def test_unitary_magnitude_reports_two_missing_assertions(tmp_path: Path) -> None:
+        work = copy_valid_fixture(tmp_path / "unitary")
+        assert mutations.run_case(work, "unitary-magnitude") == 0
+    
+        assert run_mutation(work, "unitary-magnitude") == 0
+        exit_code = mutations.run_case(work, "unitary-magnitude")
+        measurement = json.loads((work / "domain-measurement.json").read_text(encoding="utf-8"))
+    
+>       assert exit_code == 2
+E       assert 0 == 2
+
+test_domain_mutations.py:127: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[mapper]
+{
+  "library_id": "tupi",
+  "status": "done",
+  "errors": [],
+  "missing": []
+}
+[inventory]
+d-schema-validation: pass
+inventory-structure: pass
+d-citation-resolution: pass
+d-coverage: pass
+inventory-magnitude: 2 project identities; 1 eligible; 1 not-library; 2 checkouts; 0 worktrees
+citation-magnitude: 2 citations inspected
+coverage-pending: none
+[mapping]
+d-citation-resolution: pass
+d-schema-validation: pass
+d-coverage: pass
+100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides
+0 invalid documents/relationships across 7 schema documents; 0 unknown fields
+100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses
+finding-groups: 0; occurrences: 0
+[derived]
+dependency=pass diagram=pass
+[review]
+uncovered_open_high_blocking=0 note
+d-review-findings: pass
+______________________ test_escaped_control_blocks_report ______________________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2/test_escaped_control_blocks_re0')
+
+    def test_escaped_control_blocks_report(tmp_path: Path) -> None:
+        manifest = load_manifest()
+        manifest["declared_gates"] = ["d-coverage"]
+        manifest["mutants"] = [copy.deepcopy(next(
+            row for row in manifest["mutants"] if row["id"] == "guide-missing"
+        ))]
+        manifest["mutants"][0]["mutation_argv"] = [sys.executable, "-c", ""]
+    
+>       report = sensitivity.run_domain_sensitivity(manifest, tmp_path / "escaped")
+
+test_domain_mutations.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+domain_sensitivity.py:332: in run_domain_sensitivity
+    rows = validate_manifest(manifest, work_root)
+domain_sensitivity.py:105: in validate_manifest
+    rows = [validate_mutant(row, set(gates)) for row in manifest["mutants"]]
+domain_sensitivity.py:105: in <listcomp>
+    rows = [validate_mutant(row, set(gates)) for row in manifest["mutants"]]
+domain_sensitivity.py:87: in validate_mutant
+    validate_argv(row[field], field)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = ['/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/bin/python3.9', '-c', '']
+label = 'mutation_argv'
+
+    def validate_argv(value: object, label: str) -> None:
+        """Accept only a nonempty explicit argument vector."""
+        if (not isinstance(value, list) or not value
+                or not all(isinstance(part, str) and part for part in value)):
+>           raise SensitivityError(f"{label} must be a nonempty string array")
+E           domain_sensitivity.SensitivityError: mutation_argv must be a nonempty string array
+
+domain_sensitivity.py:57: SensitivityError
+__________ test_shipped_cli_executes_the_live_matrix_and_returns_zero __________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T18-focused-r2/test_shipped_cli_executes_the_0')
+
+    def test_shipped_cli_executes_the_live_matrix_and_returns_zero(tmp_path: Path) -> None:
+        output = tmp_path / "domain-sensitivity.json"
+        argv = [
+            sys.executable, "-B", str(VALIDATOR_ROOT / "domain_sensitivity.py"),
+            "--manifest", str(MANIFEST_PATH), "--work", str(tmp_path / "work"),
+            "--output", str(output),
+        ]
+        completed = subprocess.run(argv, check=False, capture_output=True)
+>       assert completed.returncode == 0, completed.stdout + completed.stderr
+E       AssertionError: b''
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzx.../tmp/A2-T18-focused-r2/test_shipped_cli_executes_the_0/domain-sensitivity.json'], returncode=2, stdout=b'', stderr=b'').returncode
+
+test_domain_mutations.py:228: AssertionError
+=========================== short test summary info ============================
+FAILED test_domain_mutations.py::test_unitary_magnitude_reports_two_missing_assertions
+FAILED test_domain_mutations.py::test_escaped_control_blocks_report - domain_...
+FAILED test_domain_mutations.py::test_shipped_cli_executes_the_live_matrix_and_returns_zero
+ERROR test_domain_mutations.py::test_live_matrix_catches_each_mandatory_specific_defect
+ERROR test_domain_mutations.py::test_live_matrix_measures_baseline_identity_and_gate_counts
+ERROR test_domain_mutations.py::test_live_matrix_satisfies_the_closed_report_schema
+3 failed, 4 passed, 3 errors in 290.41s (0:04:50)

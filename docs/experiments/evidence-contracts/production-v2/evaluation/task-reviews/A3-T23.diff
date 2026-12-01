@@ -1,0 +1,1045 @@
+# A3-T23 task-scoped diff
+# The two scaffold before-texts are reconstructed by exact inverse of the small A3-T23 edits; all created files diff from /dev/null.
+# Regenerated cell file bytes/hashes are inventoried in scaffold-regeneration/manifest.json rather than duplicated below.
+--- a//tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py
++++ b//tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py
+@@ -257,10 +257,9 @@
+     }]
+ 
+ 
+-def layout_doc() -> dict:
+-    """The layout the cell ships: the JSON parser for the canon and the
+-    artifact list, and the cell's own registry of priors."""
+-    return {
++def layout_doc(version_label: str | None = None) -> dict:
++    """The layout the cell ships: JSON inputs and optional versioned outputs."""
++    layout = {
+         "version": 1,
+         "artifacts": {
+             "canon": "02-canon.json",
+@@ -281,6 +280,10 @@
+         # gates (contract 05-contracts/domain-result.schema.json, v0.6.0).
+         "domain-results": [],
+     }
++    if version_label is not None:
++        layout["version-label"] = version_label
++    return layout
++
+ 
+ def role_card_text(role: str) -> str:
+     """The card in bold fields — the format the `p-card` gate reads."""
+@@ -427,8 +430,18 @@
+     return files, json_files
+ 
+ 
+-def build_cell(target: str, roles: list[str], staging: Path) -> list[Path]:
+-    """Write the whole cell into the staging folder (atomic scaffold, v0.2.2)."""
++def validate_version_label(version_label: str | None) -> None:
++    """Reject a label that could escape an explicitly versioned output root."""
++    if version_label is None:
++        return
++    if not version_label or version_label == ".." or any(
++            separator in version_label for separator in ("/", "\\")):
++        raise ScaffoldError("version-label must be nonempty and contain no path separators or '..'")
++
++
++def build_cell(target: str, roles: list[str], staging: Path,
++               version_label: str | None = None) -> list[Path]:
++    """Write the whole cell into staging before the atomic destination rename."""
+     files, json_files = layout_files(target, roles, staging)
+     created: list[Path] = []
+     for name in EMPTY_DIRS:
+@@ -442,13 +455,15 @@
+         created.append(path)
+     write_json_new(canon_schema_path, canon_schema_doc())
+     created.append(canon_schema_path)
+-    write_json_new(staging / "layout.json", layout_doc())
++    write_json_new(staging / "layout.json", layout_doc(version_label))
+     created.append(staging / "layout.json")
+     copy_corpus_files(staging, created)
+     return sorted(created)
+ 
+ 
+-def scaffold(target: str, roles: list[str], out: Path) -> list[Path]:
++def scaffold(target: str, roles: list[str], out: Path,
++             version_label: str | None = None) -> list[Path]:
++    validate_version_label(version_label)
+     if not target.strip():
+         raise ScaffoldError("--target must not be empty")
+     if any(ch in target for ch in "\r\n"):
+@@ -476,7 +491,7 @@
+     if staging.exists():
+         raise ScaffoldError(f"staging folder {staging} already exists; refusing to overwrite")
+     try:
+-        created = build_cell(target, roles, staging)
++        created = build_cell(target, roles, staging, version_label)
+         os.rename(staging, out)
+     except BaseException:
+         shutil.rmtree(staging, ignore_errors=True)
+@@ -495,9 +510,10 @@
+     parser.add_argument("--target", required=True, help="name of the target")
+     parser.add_argument("--roles", nargs="+", required=True, help="role ids, e.g. writer verifier")
+     parser.add_argument("--out", required=True, type=Path, help="destination folder")
++    parser.add_argument("--version-label", help="label substituted for {version} in output paths")
+     args = parser.parse_args(argv)
+     try:
+-        created = scaffold(args.target, args.roles, args.out)
++        created = scaffold(args.target, args.roles, args.out, args.version_label)
+     except ScaffoldError as error:
+         print(f"error: {error}", file=sys.stderr)
+         return 2
+--- a//tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py
++++ b//tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/test_scaffold.py
+@@ -476,3 +476,12 @@
+     assert list(out.iterdir()) == []
+     assert [p.name for p in tmp_path.iterdir()] == ["cell"]
+ 
++
++def test_version_label_is_configurable_without_weakening_path_safety(tmp_path: Path) -> None:
++    out = tmp_path / "cell-v2"
++    scaffold.scaffold("Demo", ["writer"], out, version_label="v2")
++    layout = json.loads((out / "layout.json").read_text(encoding="utf-8"))
++    assert layout["version-label"] == "v2"
++    with pytest.raises(scaffold.ScaffoldError, match="version-label"):
++        scaffold.scaffold("Demo", ["writer"], tmp_path / "escape", version_label="../v2")
++    assert not (tmp_path / "escape").exists()
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/production_authorization.py
+@@ -0,0 +1,373 @@
++#!/usr/bin/env python3
++"""Regenerate the scaffold and keep objective authorization separate from calibration."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++EVALUATION_ROOT = Path(__file__).resolve().parent
++ITP_DOCS = EVALUATION_ROOT.parents[2]
++FINAL_CELL = ITP_DOCS / "production-cell-mapeamento-v2"
++V1_CELL = ITP_DOCS / "production-cell-mapeamento"
++BASELINE_ROOT = EVALUATION_ROOT / "baseline"
++SCAFFOLD_SCRIPT = Path(
++    "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py"
++)
++COMMON_INSTRUMENTS = (
++    "08-validator/content_identity.py",
++    "08-validator/domain_results.py",
++    "08-validator/path_resolution.py",
++    "08-validator/finalization.py",
++    "08-validator/domain_sensitivity.py",
++    "05-contracts/domain-result.schema.json",
++)
++CALIBRATION_OUTPUTS = (
++    "mapeamento/v2/checks/coverage.json",
++    "mapeamento/v2/checks/citation-resolution.json",
++)
++CANDIDATE_STAGES = (
++    "inventory", "library-maps-guides-catalogs", "dependency-analysis",
++    "integration", "domain-results", "finalization",
++)
++EXPECTED_RUN_COUNT = 20
++MINIMUM_LEGACY_TESTS = 309
++PASS = "pass"
++BLOCKED = "blocked"
++EXIT_BLOCKED = 2
++CACHE_DIRECTORIES = {"__pycache__", ".pytest_cache"}
++
++
++class AuthorizationError(ValueError):
++    """Raised when an input cannot establish the requested authorization."""
++
++
++def sha256_bytes(data: bytes) -> str:
++    """Return raw-byte evidence identity, never a normalized source digest."""
++    return hashlib.sha256(data).hexdigest()
++
++
++def sha256_file(path: Path) -> str:
++    """Hash one existing file and fail loudly on filesystem errors."""
++    try:
++        return sha256_bytes(path.read_bytes())
++    except OSError as exc:
++        raise AuthorizationError(f"unreadable evidence: {path}: {exc}") from exc
++
++
++def load_object(path: Path) -> dict:
++    """Read one JSON object used as gate evidence."""
++    try:
++        value = json.loads(path.read_text(encoding="utf-8"))
++    except (OSError, json.JSONDecodeError) as exc:
++        raise AuthorizationError(f"unreadable JSON evidence: {path}: {exc}") from exc
++    if not isinstance(value, dict):
++        raise AuthorizationError(f"evidence must be a JSON object: {path}")
++    return value
++
++
++def input_record(path: Path) -> dict:
++    """Bind every authorization decision to the exact input bytes."""
++    resolved = path.resolve()
++    return {"path": str(resolved), "sha256": sha256_file(resolved)}
++
++
++def write_json_new(path: Path, payload: dict) -> None:
++    """Write one fresh deterministic JSON artifact without overwriting."""
++    path.parent.mkdir(parents=True, exist_ok=True)
++    text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
++    try:
++        with path.open("x", encoding="utf-8") as handle:
++            handle.write(text)
++    except OSError as exc:
++        raise AuthorizationError(f"cannot create fresh output {path}: {exc}") from exc
++
++
++def pilot_reasons(verdict: dict) -> list[str]:
++    """Recompute the hard preconditions of objective pilot success."""
++    reasons = []
++    if verdict.get("status") != PASS or verdict.get("A4_allowed") is not True:
++        reasons.append("pilot-not-objective-pass")
++    if verdict.get("failures") or verdict.get("manual_disagreements"):
++        reasons.append("pilot-structural-failure-present")
++    summary = verdict.get("objective_summary", {})
++    if summary.get("scheduled_run_count") != EXPECTED_RUN_COUNT:
++        reasons.append("pilot-run-matrix-incomplete")
++    if summary.get("divergent_cases"):
++        reasons.append("pilot-divergent-cases-present")
++    reasons.extend(prediction_reasons(verdict, summary))
++    return reasons
++
++
++def prediction_reasons(verdict: dict, summary: dict) -> list[str]:
++    """Require all eight predictions, not run counts or producer prose."""
++    flags = verdict.get("prediction_flags", {})
++    expected = {f"P{index}" for index in range(1, 9)}
++    if set(flags) != expected or summary.get("prediction_flags") != flags:
++        return ["pilot-predictions-incomplete"]
++    insufficient = [name for name, row in sorted(flags.items())
++                    if row.get("old_defect_observed", 0) <= 0
++                    or row.get("new_defect_caught", 0) <= 0]
++    return [f"pilot-prediction-unsupported:{name}" for name in insufficient]
++
++
++def legacy_reasons(suite: dict) -> list[str]:
++    """Require an executed legacy suite result with the contracted depth."""
++    if suite.get("status") != PASS or suite.get("exit_code") != 0:
++        return ["legacy-suite-not-green"]
++    if suite.get("tests_passed", 0) < MINIMUM_LEGACY_TESTS:
++        return ["legacy-suite-depth-insufficient"]
++    return []
++
++
++def regeneration_reasons(manifest: dict) -> list[str]:
++    """Validate fresh no-overwrite, fidelity and protected-root evidence."""
++    reasons = []
++    if manifest.get("status") != PASS or manifest.get("version_label") != "v2":
++        reasons.append("regeneration-not-successful-v2")
++    second = manifest.get("second_run", {})
++    if second.get("exit_code") != EXIT_BLOCKED or second.get("unchanged") is not True:
++        reasons.append("regeneration-overwrite-proof-failed")
++    common = manifest.get("common_instruments", [])
++    paths = {row.get("path") for row in common}
++    if paths != set(COMMON_INSTRUMENTS) or not all(
++            row.get("byte_identical") is True for row in common):
++        reasons.append("regeneration-common-instrument-divergence")
++    protected = manifest.get("protected_roots", [])
++    if not protected or not all(row.get("unchanged") is True for row in protected):
++        reasons.append("regeneration-protected-root-changed")
++    return reasons
++
++
++def base_result(reasons: list[str], inputs: dict) -> dict:
++    """Shape an object that can never imply acceptance while reasons remain."""
++    return {"contract_version": "1", "status": PASS if not reasons else BLOCKED,
++            "A4_allowed": not reasons, "reasons": reasons, "inputs": inputs}
++
++
++def authorize_production(verdict_path: Path, legacy_suite_log: Path,
++                         regeneration_manifest: Path) -> dict:
++    """Authorize A4 only for objective pass, green legacy and fresh fidelity."""
++    verdict = load_object(verdict_path)
++    suite = load_object(legacy_suite_log)
++    manifest = load_object(regeneration_manifest)
++    reasons = pilot_reasons(verdict) + legacy_reasons(suite) + regeneration_reasons(manifest)
++    inputs = {"verdict": input_record(verdict_path),
++              "legacy_suite_log": input_record(legacy_suite_log),
++              "regeneration_manifest": input_record(regeneration_manifest)}
++    return base_result(reasons, inputs)
++
++
++def file_record(path: Path, relative: str) -> dict:
++    """Describe one raw file for byte-level regeneration comparison."""
++    return {"path": relative, "bytes": path.stat().st_size, "sha256": sha256_file(path)}
++
++
++def common_instrument_records(generated: Path, reference: Path,
++                              relatives: tuple[str, ...] = COMMON_INSTRUMENTS) -> list[dict]:
++    """Compare every common instrument byte-for-byte with the final v2 cell."""
++    rows = []
++    for relative in relatives:
++        generated_file = generated / relative
++        reference_file = reference / relative
++        rows.append({"path": relative,
++                     "generated": file_record(generated_file, relative),
++                     "reference": file_record(reference_file, relative),
++                     "byte_identical": generated_file.read_bytes() == reference_file.read_bytes()})
++    return rows
++
++
++def directory_records(root: Path) -> list[dict]:
++    """Inventory all non-cache files below one root in stable order."""
++    paths = sorted(path for path in root.rglob("*") if path.is_file()
++                   and not CACHE_DIRECTORIES.intersection(path.relative_to(root).parts))
++    return [file_record(path, path.relative_to(root).as_posix()) for path in paths]
++
++
++def snapshot_tree(root: Path) -> dict:
++    """Commit to an entire protected tree, including filenames and byte sizes."""
++    records = directory_records(root)
++    canonical = json.dumps(records, sort_keys=True, separators=(",", ":")).encode("utf-8")
++    return {"path": str(root.resolve()), "file_count": len(records),
++            "tree_sha256": sha256_bytes(canonical)}
++
++
++def protected_comparison(label: str, before: dict, after: dict) -> dict:
++    """Expose both snapshots instead of merely asserting unchanged afterwards."""
++    return {"label": label, "path": before["path"], "before": before, "after": after,
++            "unchanged": before == after}
++
++
++def scaffold_command(output: Path) -> list[str]:
++    """Return the one-role v2 evaluation-only scaffold invocation."""
++    return [sys.executable, "-B", str(SCAFFOLD_SCRIPT), "--target",
++            "A3-T23 scaffold fidelity probe", "--roles", "evidence-verifier",
++            "--version-label", "v2", "--out", str(output)]
++
++
++def run_command(command: list[str]) -> subprocess.CompletedProcess[str]:
++    """Run scaffold with an explicit argv and deterministic locale."""
++    return subprocess.run(command, capture_output=True, text=True, check=False,
++                          env={**os.environ, "LC_ALL": "C"}, timeout=60)
++
++
++def regenerate_scaffold(manifest_path: Path, reference_cell: Path = FINAL_CELL) -> dict:
++    """Generate evaluation-only evidence and prove every protected root unchanged."""
++    output_root = manifest_path.parent
++    generated = output_root / "cell"
++    protected_roots = {"v1-cell": V1_CELL, "evaluation-baseline": BASELINE_ROOT,
++                       "final-v2-cell": reference_cell}
++    before = {name: snapshot_tree(root) for name, root in protected_roots.items()}
++    first = run_command(scaffold_command(generated))
++    if first.returncode != 0:
++        raise AuthorizationError(f"first scaffold failed: {first.stdout}{first.stderr}")
++    first_tree = directory_records(generated)
++    second = run_command(scaffold_command(generated))
++    second_tree = directory_records(generated)
++    after = {name: snapshot_tree(root) for name, root in protected_roots.items()}
++    return regeneration_payload(manifest_path, generated, reference_cell, before, after,
++                                first, second, first_tree, second_tree)
++
++
++def regeneration_payload(manifest_path: Path, generated: Path, reference_cell: Path,
++                         before: dict, after: dict, first: subprocess.CompletedProcess,
++                         second: subprocess.CompletedProcess, first_tree: list[dict],
++                         second_tree: list[dict]) -> dict:
++    """Assemble and validate the complete deterministic regeneration record."""
++    overwrite_ok = second.returncode == EXIT_BLOCKED and first_tree == second_tree
++    common = common_instrument_records(generated, reference_cell)
++    protected = [protected_comparison(name, before[name], after[name])
++                 for name in sorted(before)]
++    payload = {"contract_version": "1", "status": PASS, "version_label": "v2",
++               "generated_cell": str(generated.resolve()),
++               "scaffold": input_record(SCAFFOLD_SCRIPT),
++               "first_run": {"exit_code": first.returncode},
++               "second_run": {"exit_code": second.returncode, "unchanged": overwrite_ok,
++                              "stdout": second.stdout, "stderr": second.stderr},
++               "generated_files": second_tree, "common_instruments": common,
++               "protected_roots": protected, "manifest_path": str(manifest_path.resolve())}
++    reasons = regeneration_reasons(payload)
++    payload["status"] = PASS if not reasons else BLOCKED
++    payload["reasons"] = reasons
++    return payload
++
++
++def latest_owner_decision(ledger_path: Path) -> tuple[int, dict, str]:
++    """Read the scoped decision and verify prior links on every chained line."""
++    try:
++        lines = ledger_path.read_text(encoding="utf-8").splitlines()
++    except OSError as exc:
++        raise AuthorizationError(f"unreadable owner ledger: {exc}") from exc
++    previous_bytes = b""
++    selected = None
++    for index, line in enumerate(lines, start=1):
++        record = load_ledger_line(line, index)
++        expected_prev = sha256_bytes(previous_bytes)
++        if index > 1 and record.get("prev") != expected_prev:
++            raise AuthorizationError(f"broken owner hash chain at line {index}")
++        if record.get("name") == "calibration-production-for-p8":
++            selected = (index, record, sha256_bytes((line + "\n").encode("utf-8")))
++        previous_bytes += (line + "\n").encode("utf-8")
++    if selected is None:
++        raise AuthorizationError("calibration owner decision is absent")
++    return selected
++
++
++def load_ledger_line(line: str, index: int) -> dict:
++    """Parse one nonblank append-only owner decision line."""
++    try:
++        record = json.loads(line)
++    except json.JSONDecodeError as exc:
++        raise AuthorizationError(f"invalid owner ledger line {index}") from exc
++    if not isinstance(record, dict):
++        raise AuthorizationError(f"owner ledger line {index} is not an object")
++    return record
++
++
++def calibration_reasons(verdict: dict, decision: dict, manifest: dict,
++                        suite: dict) -> list[str]:
++    """Require preserved NO-GO plus an exact two-output owner authorization."""
++    reasons = legacy_reasons(suite) + regeneration_reasons(manifest)
++    if verdict.get("status") != BLOCKED or verdict.get("A4_allowed") is not False:
++        reasons.append("pilot-no-go-not-preserved")
++    if decision.get("status") != "decided":
++        reasons.append("owner-decision-not-decided")
++    if decision.get("covers") != list(CALIBRATION_OUTPUTS):
++        reasons.append("owner-decision-scope-mismatch")
++    return reasons
++
++
++def authorize_calibration(verdict_path: Path, legacy_suite_log: Path,
++                          regeneration_manifest: Path, owner_ledger: Path) -> dict:
++    """Permit only a candidate experiment, never A4, improvement or acceptance."""
++    verdict = load_object(verdict_path)
++    suite = load_object(legacy_suite_log)
++    manifest = load_object(regeneration_manifest)
++    line, decision, decision_hash = latest_owner_decision(owner_ledger)
++    reasons = calibration_reasons(verdict, decision, manifest, suite)
++    inputs = {"verdict": input_record(verdict_path),
++              "legacy_suite_log": input_record(legacy_suite_log),
++              "regeneration_manifest": input_record(regeneration_manifest),
++              "owner_decision": input_record(owner_ledger) | {"line": line,
++                                                               "record_sha256": decision_hash}}
++    return {"contract_version": "1", "kind": "p8-calibration-candidate",
++            "status": "authorized" if not reasons else BLOCKED,
++            "candidate_production_allowed": not reasons, "calibration_only": True,
++            "A4_allowed": False, "acceptance_allowed": False,
++            "improvement_proven": False, "independent_review_complete": False,
++            "authorized_outputs": list(CALIBRATION_OUTPUTS), "reasons": reasons,
++            "coverage_summary": {"kind": "coverage-summary",
++                "upstream_stages_required": list(CANDIDATE_STAGES),
++                "full_stage_candidate_required": True, "measured_in_this_task": False,
++                "inputs": list(CALIBRATION_OUTPUTS)},
++            "advance_condition": "Measure new v2 coverage/citations and obtain independent D/high review; the blocked pilot remains an antecedent NO-GO.",
++            "inputs": inputs}
++
++
++def build_parser() -> argparse.ArgumentParser:
++    """Declare explicit regeneration, objective and calibration subcommands."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    subparsers = parser.add_subparsers(dest="command", required=True)
++    regenerate = subparsers.add_parser("regenerate")
++    regenerate.add_argument("--manifest", required=True, type=Path)
++    for name in ("authorize", "calibrate"):
++        command = subparsers.add_parser(name)
++        command.add_argument("--verdict", required=True, type=Path)
++        command.add_argument("--legacy-suite-log", required=True, type=Path)
++        command.add_argument("--regeneration-manifest", required=True, type=Path)
++        command.add_argument("--output", required=True, type=Path)
++        if name == "calibrate":
++            command.add_argument("--owner-ledger", required=True, type=Path)
++    return parser
++
++
++def main(argv: list[str] | None = None) -> int:
++    """Create fresh evidence; a blocked objective decision returns exit two."""
++    args = build_parser().parse_args(argv)
++    try:
++        if args.command == "regenerate":
++            result = regenerate_scaffold(args.manifest)
++            write_json_new(args.manifest, result)
++        elif args.command == "authorize":
++            result = authorize_production(args.verdict, args.legacy_suite_log,
++                                          args.regeneration_manifest)
++            write_json_new(args.output, result)
++        else:
++            result = authorize_calibration(args.verdict, args.legacy_suite_log,
++                                           args.regeneration_manifest, args.owner_ledger)
++            write_json_new(args.output, result)
++    except (AuthorizationError, OSError) as exc:
++        print(json.dumps({"status": BLOCKED, "reason": str(exc)}, sort_keys=True))
++        return EXIT_BLOCKED
++    print(json.dumps({"status": result["status"],
++                      "A4_allowed": result.get("A4_allowed", False)}, sort_keys=True))
++    return 0 if result["status"] in (PASS, "authorized") else EXIT_BLOCKED
++
++
++if __name__ == "__main__":
++    raise SystemExit(main(sys.argv[1:]))
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_production_authorization.py
+@@ -0,0 +1,153 @@
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++
++import pytest
++
++import production_authorization as authorization
++import run_arm
++
++
++def passing_verdict() -> dict:
++    flags = {f"P{index}": {"old_defect_observed": 5, "new_defect_caught": 5}
++             for index in range(1, 9)}
++    summary = {"scheduled_run_count": 20, "divergent_cases": [], "prediction_flags": flags}
++    return {"status": "pass", "A4_allowed": True, "failures": [],
++            "manual_disagreements": [], "prediction_flags": flags,
++            "objective_summary": summary}
++
++
++def blocked_verdict() -> dict:
++    verdict = passing_verdict()
++    verdict.update({"status": "blocked", "A4_allowed": False,
++                    "failures": [{"code": "coverage-regression"}]})
++    return verdict
++
++
++def passing_manifest() -> dict:
++    return {
++        "status": "pass", "version_label": "v2",
++        "second_run": {"exit_code": 2, "unchanged": True},
++        "common_instruments": [{"path": path, "byte_identical": True}
++                               for path in authorization.COMMON_INSTRUMENTS],
++        "protected_roots": [{"path": "baseline", "unchanged": True}],
++    }
++
++
++def write_json(path: Path, payload: dict) -> Path:
++    path.write_text(json.dumps(payload), encoding="utf-8")
++    return path
++
++
++def write_suite_log(path: Path, status: str = "pass") -> Path:
++    return write_json(path, {"exit_code": 0 if status == "pass" else 2,
++                             "status": status, "tests_passed": 309})
++
++
++def write_owner_ledger(path: Path, covers: list[str]) -> Path:
++    record = {"name": "calibration-production-for-p8", "status": "decided",
++              "blocks": ["candidate-production-for-p8-calibration"],
++              "version": "0.7.2", "summary": "calibration only", "covers": covers}
++    path.write_text(json.dumps(record, separators=(",", ":")) + "\n", encoding="utf-8")
++    return path
++
++
++def test_authorize_production_accepts_only_complete_objective_success(tmp_path: Path) -> None:
++    verdict = write_json(tmp_path / "verdict.json", passing_verdict())
++    suite = write_suite_log(tmp_path / "suite.json")
++    manifest = write_json(tmp_path / "manifest.json", passing_manifest())
++    result = authorization.authorize_production(verdict, suite, manifest)
++    assert result["A4_allowed"] is True
++    assert result["status"] == "pass"
++    assert result["inputs"]["verdict"]["sha256"] == hashlib.sha256(
++        verdict.read_bytes()).hexdigest()
++
++
++@pytest.mark.parametrize("mutation", [
++    {"status": "blocked"}, {"A4_allowed": False},
++    {"failures": [{"code": "escaped-mutant"}]},
++    {"manual_disagreements": [{"flags": ["scope-misclassification"]}]},
++])
++def test_authorize_production_blocks_each_structural_failure(
++        tmp_path: Path, mutation: dict) -> None:
++    verdict_payload = passing_verdict() | mutation
++    verdict = write_json(tmp_path / "verdict.json", verdict_payload)
++    suite = write_suite_log(tmp_path / "suite.json")
++    manifest = write_json(tmp_path / "manifest.json", passing_manifest())
++    result = authorization.authorize_production(verdict, suite, manifest)
++    assert result["A4_allowed"] is False
++    assert result["status"] == "blocked"
++
++
++def test_authorize_production_requires_green_legacy_and_fresh_regeneration(tmp_path: Path) -> None:
++    verdict = write_json(tmp_path / "verdict.json", passing_verdict())
++    suite = write_suite_log(tmp_path / "suite.json", status="fail")
++    manifest = write_json(tmp_path / "manifest.json", passing_manifest())
++    result = authorization.authorize_production(verdict, suite, manifest)
++    assert "legacy-suite-not-green" in result["reasons"]
++    write_suite_log(suite)
++    manifest_payload = passing_manifest()
++    manifest_payload["second_run"]["unchanged"] = False
++    write_json(manifest, manifest_payload)
++    result = authorization.authorize_production(verdict, suite, manifest)
++    assert "regeneration-overwrite-proof-failed" in result["reasons"]
++
++
++def test_common_instrument_records_require_byte_identity(tmp_path: Path) -> None:
++    generated = tmp_path / "generated"
++    reference = tmp_path / "reference"
++    relative = "08-validator/content_identity.py"
++    (generated / relative).parent.mkdir(parents=True)
++    (reference / relative).parent.mkdir(parents=True)
++    (generated / relative).write_bytes(b"same\n")
++    (reference / relative).write_bytes(b"same\n")
++    rows = authorization.common_instrument_records(
++        generated, reference, (relative,))
++    assert rows[0]["byte_identical"] is True
++    (reference / relative).write_bytes(b"different\n")
++    rows = authorization.common_instrument_records(
++        generated, reference, (relative,))
++    assert rows[0]["byte_identical"] is False
++
++
++def test_calibration_authorization_preserves_no_go_and_scopes_outputs(tmp_path: Path) -> None:
++    verdict = write_json(tmp_path / "verdict.json", blocked_verdict())
++    suite = write_suite_log(tmp_path / "suite.json")
++    manifest = write_json(tmp_path / "manifest.json", passing_manifest())
++    ledger = write_owner_ledger(tmp_path / "owner.jsonl", list(authorization.CALIBRATION_OUTPUTS))
++    result = authorization.authorize_calibration(verdict, suite, manifest, ledger)
++    assert result["status"] == "authorized"
++    assert result["candidate_production_allowed"] is True
++    assert result["A4_allowed"] is False
++    assert result["acceptance_allowed"] is False
++    assert result["coverage_summary"]["upstream_stages_required"] == list(
++        authorization.CANDIDATE_STAGES)
++    assert result["inputs"]["owner_decision"]["line"] == 1
++
++
++def test_calibration_authorization_rejects_an_overbroad_owner_scope(tmp_path: Path) -> None:
++    verdict = write_json(tmp_path / "verdict.json", blocked_verdict())
++    suite = write_suite_log(tmp_path / "suite.json")
++    manifest = write_json(tmp_path / "manifest.json", passing_manifest())
++    covers = [*authorization.CALIBRATION_OUTPUTS, "mapeamento/v2/owner/acceptance.json"]
++    ledger = write_owner_ledger(tmp_path / "owner.jsonl", covers)
++    result = authorization.authorize_calibration(verdict, suite, manifest, ledger)
++    assert result["status"] == "blocked"
++    assert result["candidate_production_allowed"] is False
++    assert "owner-decision-scope-mismatch" in result["reasons"]
++
++
++def test_coverage_summary_runner_accepts_full_stage_candidate_results(tmp_path: Path) -> None:
++    coverage = tmp_path / "coverage.json"
++    citations = tmp_path / "citation-resolution.json"
++    inputs = [{"path": f"bibliotecas/library-{index}.map.json", "sha256": "a" * 64}
++              for index in range(10)]
++    write_json(coverage, {"result": "pass", "inputs": inputs})
++    write_json(citations, {"result": "pass", "inputs": []})
++    request = {"arm": "new", "input": {"coverage": str(coverage),
++               "citations": str(citations), "eligible_total": 10}}
++    observed = run_arm.probe_coverage_summary(request)
++    assert observed == {"eligible_covered": 10, "eligible_total": 10,
++                        "unresolved_citations": 0}
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/state/owner-decisions.jsonl
+@@ -0,0 +1 @@
++{"name":"calibration-production-for-p8","status":"decided","blocks":["candidate-production-for-p8-calibration"],"version":"0.7.2","summary":"Owner authorizes v2 production solely as a P8 calibration candidate. This does not waive the gate: the existing blocked verdict remains authoritative, A4_allowed and final acceptance remain unproven, and any advance depends on new v2 coverage and citation evidence plus independent D/high review. Only creation of the two covered check results is authorized by this record; this is not acceptance.","covers":["mapeamento/v2/checks/coverage.json","mapeamento/v2/checks/citation-resolution.json"]}
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json
+@@ -0,0 +1,316 @@
++{
++  "common_instruments": [
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 754,
++        "path": "08-validator/content_identity.py",
++        "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
++      },
++      "path": "08-validator/content_identity.py",
++      "reference": {
++        "bytes": 754,
++        "path": "08-validator/content_identity.py",
++        "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
++      }
++    },
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 8298,
++        "path": "08-validator/domain_results.py",
++        "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
++      },
++      "path": "08-validator/domain_results.py",
++      "reference": {
++        "bytes": 8298,
++        "path": "08-validator/domain_results.py",
++        "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
++      }
++    },
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 6102,
++        "path": "08-validator/path_resolution.py",
++        "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
++      },
++      "path": "08-validator/path_resolution.py",
++      "reference": {
++        "bytes": 6102,
++        "path": "08-validator/path_resolution.py",
++        "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
++      }
++    },
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 5225,
++        "path": "08-validator/finalization.py",
++        "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
++      },
++      "path": "08-validator/finalization.py",
++      "reference": {
++        "bytes": 5225,
++        "path": "08-validator/finalization.py",
++        "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
++      }
++    },
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 18487,
++        "path": "08-validator/domain_sensitivity.py",
++        "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
++      },
++      "path": "08-validator/domain_sensitivity.py",
++      "reference": {
++        "bytes": 18487,
++        "path": "08-validator/domain_sensitivity.py",
++        "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
++      }
++    },
++    {
++      "byte_identical": true,
++      "generated": {
++        "bytes": 4381,
++        "path": "05-contracts/domain-result.schema.json",
++        "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
++      },
++      "path": "05-contracts/domain-result.schema.json",
++      "reference": {
++        "bytes": 4381,
++        "path": "05-contracts/domain-result.schema.json",
++        "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
++      }
++    }
++  ],
++  "contract_version": "1",
++  "first_run": {
++    "exit_code": 0
++  },
++  "generated_cell": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/cell",
++  "generated_files": [
++    {
++      "bytes": 447,
++      "path": "00-brief.md",
++      "sha256": "3babbfcbec2cfdb560cda970edf1c3fda5fc64433fcd4669b615200a396871e6"
++    },
++    {
++      "bytes": 448,
++      "path": "01-sources-of-truth.md",
++      "sha256": "2d2b304d6bacb97991416a413d026a808c8638dc8377040bd2f24610080739ad"
++    },
++    {
++      "bytes": 1453,
++      "path": "02-canon.json",
++      "sha256": "7e328eb0364bb24d3c9c96fea0bb0df59da3a59025bdfb041ea91b3bb027c26f"
++    },
++    {
++      "bytes": 292,
++      "path": "03-artifacts.json",
++      "sha256": "a10ff0881847e54be1dc0b4da8e5dd81f7abf4bf73d44f5522778c820d455370"
++    },
++    {
++      "bytes": 293,
++      "path": "04-roles/evidence-verifier.md",
++      "sha256": "57fbfd2613a3ce2cfc434e6c92c2292b2a6ec91186c62c66868780dce03c9e80"
++    },
++    {
++      "bytes": 2696,
++      "path": "05-contracts/02-canon.schema.json",
++      "sha256": "16f64c92627cfb0c0f28101a9c17b5d34d17ff17688096c0088549899bfa9f3a"
++    },
++    {
++      "bytes": 598,
++      "path": "05-contracts/domain-assertions.json",
++      "sha256": "b4a74ccec13fe415da5fd1ff884644d4f95c7b4b81f254818c295a03a1dba49f"
++    },
++    {
++      "bytes": 1529,
++      "path": "05-contracts/domain-assertions.schema.json",
++      "sha256": "68b046cb0326ef7941c684307db2bc2850276102eba76c67bb2b9bb0876cccdd"
++    },
++    {
++      "bytes": 4381,
++      "path": "05-contracts/domain-result.schema.json",
++      "sha256": "8ac152eae30636bb241a17ef1f43eb2ee0008783aeddd42ea61b7ea91f57ca2c"
++    },
++    {
++      "bytes": 8446,
++      "path": "05-contracts/domain-sensitivity.schema.json",
++      "sha256": "a3ff93400c724c1a67432ebd948f83eddb16b04313dc8c690ef6d52256b9e896"
++    },
++    {
++      "bytes": 4258,
++      "path": "05-contracts/finalization.schema.json",
++      "sha256": "cdca841586cb856b528a2fea3ea15e19498eb3d4f08be1b35a253e2a0afd80dd"
++    },
++    {
++      "bytes": 4092,
++      "path": "05-contracts/notes-status.schema.json",
++      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
++    },
++    {
++      "bytes": 2105,
++      "path": "05-contracts/notes.schema.json",
++      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
++    },
++    {
++      "bytes": 6893,
++      "path": "05-contracts/round-record.schema.json",
++      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
++    },
++    {
++      "bytes": 402,
++      "path": "06-gates.md",
++      "sha256": "0989c18de4a8b8918c7f5bcab264a812a303c5e81e8254e68f86a7f7cb9216cc"
++    },
++    {
++      "bytes": 790,
++      "path": "07-rubric.md",
++      "sha256": "4bf2c7ce02f20d813612cbc89709c973177571c8afcbbc495daddffb04b43930"
++    },
++    {
++      "bytes": 11,
++      "path": "07-rubric.sha256",
++      "sha256": "c39fe9a3cfbccd8233c6d26b56f2e04f15a1f20ff7af11ac298a2b3bac234224"
++    },
++    {
++      "bytes": 754,
++      "path": "08-validator/content_identity.py",
++      "sha256": "6e8eaf63b515f430084d6f93ecf40b67ad5ab5e1416f2e3d3f292e5393ca5dab"
++    },
++    {
++      "bytes": 8298,
++      "path": "08-validator/domain_results.py",
++      "sha256": "cd5182b54e72f54c209badc58c7c266a0dc878530fac306a09d7f163acf442c0"
++    },
++    {
++      "bytes": 18487,
++      "path": "08-validator/domain_sensitivity.py",
++      "sha256": "3bf7265377a64b773d0b25918750cd0966691fb1dca2cdf9ba73803d9cfbb167"
++    },
++    {
++      "bytes": 5225,
++      "path": "08-validator/finalization.py",
++      "sha256": "e7fca7f12ed5c59d04d512fd80be05423b48e7246740679040dcfffc6dc149a9"
++    },
++    {
++      "bytes": 6102,
++      "path": "08-validator/path_resolution.py",
++      "sha256": "f093a7c4b1c5bee34882f773574feb08c24552d3824e46c9d7ea0b0a3507e78f"
++    },
++    {
++      "bytes": 20847,
++      "path": "08-validator/perturbation_set.py",
++      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
++    },
++    {
++      "bytes": 537,
++      "path": "08-validator/perturbations.json",
++      "sha256": "789e1e8154aed445f4688cc32e6ee0fff1823bdbace583e03270e737833c2eeb"
++    },
++    {
++      "bytes": 28891,
++      "path": "08-validator/sensitivity.py",
++      "sha256": "d7873b3dda2a5db859cc10754ff17fef6dae395d4dd5f75858d56bb62b218bac"
++    },
++    {
++      "bytes": 263049,
++      "path": "08-validator/validator.py",
++      "sha256": "88fc2c26cda2936c1d7c3735e505d89556bccb543e068e0649819ce07c035f9f"
++    },
++    {
++      "bytes": 1249,
++      "path": "layout.json",
++      "sha256": "58afdd5cad919276d8784f44e520b5bf97adfe4e9c8ceeff2db32e3c3b56f9c5"
++    },
++    {
++      "bytes": 103,
++      "path": "lessons.md",
++      "sha256": "23b19f89423b4f7780781d34a1c25903cad5eb727b8e40846db99066ad5964c0"
++    },
++    {
++      "bytes": 3,
++      "path": "open-notes.json",
++      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
++    },
++    {
++      "bytes": 22,
++      "path": "priors.json",
++      "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96"
++    },
++    {
++      "bytes": 0,
++      "path": "state/notes-status.jsonl",
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    {
++      "bytes": 0,
++      "path": "state/round-record.jsonl",
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    }
++  ],
++  "manifest_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
++  "protected_roots": [
++    {
++      "after": {
++        "file_count": 12,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
++        "tree_sha256": "0ef2053fff0488cea2c6d9d55de02cd5cf75da237f111c4bb75b3f11d3f5419d"
++      },
++      "before": {
++        "file_count": 12,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
++        "tree_sha256": "0ef2053fff0488cea2c6d9d55de02cd5cf75da237f111c4bb75b3f11d3f5419d"
++      },
++      "label": "evaluation-baseline",
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline",
++      "unchanged": true
++    },
++    {
++      "after": {
++        "file_count": 197,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
++        "tree_sha256": "5fdfa5db308241fb34d646aecae47d592f81c09f0096660e5f67ef541a39801b"
++      },
++      "before": {
++        "file_count": 197,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
++        "tree_sha256": "5fdfa5db308241fb34d646aecae47d592f81c09f0096660e5f67ef541a39801b"
++      },
++      "label": "final-v2-cell",
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
++      "unchanged": true
++    },
++    {
++      "after": {
++        "file_count": 56,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
++        "tree_sha256": "a659702e696a575a0df1e133d541a9fb848b5fa9a77b1acc49f6ea6bf5435538"
++      },
++      "before": {
++        "file_count": 56,
++        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
++        "tree_sha256": "a659702e696a575a0df1e133d541a9fb848b5fa9a77b1acc49f6ea6bf5435538"
++      },
++      "label": "v1-cell",
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
++      "unchanged": true
++    }
++  ],
++  "reasons": [],
++  "scaffold": {
++    "path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py",
++    "sha256": "b021ec932545f0dcde99db60dd36a0b5bf1e082633746f58c5913c78323b9e34"
++  },
++  "second_run": {
++    "exit_code": 2,
++    "stderr": "error: destination /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/cell already exists; refusing to overwrite\n",
++    "stdout": "",
++    "unchanged": true
++  },
++  "status": "pass",
++  "version_label": "v2"
++}
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/production-authorization.json
+@@ -0,0 +1,25 @@
++{
++  "A4_allowed": false,
++  "contract_version": "1",
++  "inputs": {
++    "legacy_suite_log": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-suite.json",
++      "sha256": "a671c301f7b82eb997fe4ab0d4c088204497cffe0faf42d33cc1607b2aea5a9b"
++    },
++    "regeneration_manifest": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
++      "sha256": "68cb754b458ae9a3f00eccadd6fb9b1e5bcc1291d3d918f5c153d779a161d55f"
++    },
++    "verdict": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
++      "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
++    }
++  },
++  "reasons": [
++    "pilot-not-objective-pass",
++    "pilot-structural-failure-present",
++    "pilot-divergent-cases-present",
++    "pilot-prediction-unsupported:P8"
++  ],
++  "status": "blocked"
++}
+--- /dev/null
++++ b//tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-authorization.json
+@@ -0,0 +1,54 @@
++{
++  "A4_allowed": false,
++  "acceptance_allowed": false,
++  "advance_condition": "Measure new v2 coverage/citations and obtain independent D/high review; the blocked pilot remains an antecedent NO-GO.",
++  "authorized_outputs": [
++    "mapeamento/v2/checks/coverage.json",
++    "mapeamento/v2/checks/citation-resolution.json"
++  ],
++  "calibration_only": true,
++  "candidate_production_allowed": true,
++  "contract_version": "1",
++  "coverage_summary": {
++    "full_stage_candidate_required": true,
++    "inputs": [
++      "mapeamento/v2/checks/coverage.json",
++      "mapeamento/v2/checks/citation-resolution.json"
++    ],
++    "kind": "coverage-summary",
++    "measured_in_this_task": false,
++    "upstream_stages_required": [
++      "inventory",
++      "library-maps-guides-catalogs",
++      "dependency-analysis",
++      "integration",
++      "domain-results",
++      "finalization"
++    ]
++  },
++  "improvement_proven": false,
++  "independent_review_complete": false,
++  "inputs": {
++    "legacy_suite_log": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A3-T23-legacy-suite.json",
++      "sha256": "a671c301f7b82eb997fe4ab0d4c088204497cffe0faf42d33cc1607b2aea5a9b"
++    },
++    "owner_decision": {
++      "line": 1,
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/state/owner-decisions.jsonl",
++      "record_sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2",
++      "sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2"
++    },
++    "regeneration_manifest": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scaffold-regeneration/manifest.json",
++      "sha256": "68cb754b458ae9a3f00eccadd6fb9b1e5bcc1291d3d918f5c153d779a161d55f"
++    },
++    "verdict": {
++      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
++      "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
++    }
++  },
++  "kind": "p8-calibration-candidate",
++  "reasons": [],
++  "status": "authorized"
++}

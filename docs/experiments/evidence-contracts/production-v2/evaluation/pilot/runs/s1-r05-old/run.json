@@ -1,0 +1,381 @@
+{
+  "answer_key_sha256": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+  "arm": "old",
+  "code_snapshot": {
+    "dirty_delta": [
+      "?? 00-brief.md",
+      "?? 01-sources-of-truth.md",
+      "?? 02-canon.json",
+      "?? 03-artifacts.json",
+      "?? 04-roles/dependency-analyst.md",
+      "?? 04-roles/evidence-verifier.md",
+      "?? 04-roles/independent-reviewer.md",
+      "?? 04-roles/integrator.md",
+      "?? 04-roles/inventory-cartographer.md",
+      "?? 04-roles/library-mapper.md",
+      "?? 05-contracts/02-canon.schema.json",
+      "?? 05-contracts/acceptance-record.schema.json",
+      "?? 05-contracts/assembly-manifest.schema.json",
+      "?? 05-contracts/contract-examples.json",
+      "?? 05-contracts/dependency-edge.schema.json",
+      "?? 05-contracts/dependency-graph.schema.json",
+      "?? 05-contracts/domain-result.schema.json",
+      "?? 05-contracts/evidence-report.schema.json",
+      "?? 05-contracts/evidence.schema.json",
+      "?? 05-contracts/library-inventory.schema.json",
+      "?? 05-contracts/library-map.schema.json",
+      "?? 05-contracts/notes-status.schema.json",
+      "?? 05-contracts/notes.schema.json",
+      "?? 05-contracts/owner-decisions.schema.json",
+      "?? 05-contracts/public-api-catalog.schema.json",
+      "?? 05-contracts/registry.schema.json",
+      "?? 05-contracts/round-record.schema.json",
+      "?? 05-contracts/state-ownership.schema.json",
+      "?? 06-gates.md",
+      "?? 07-rubric.md",
+      "?? 07-rubric.sha256",
+      "?? 08-validator/__pycache__/check_inventory.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_inventory.cpython-39.pyc",
+      "?? 08-validator/__pycache__/check_mapping.cpython-312.pyc",
+      "?? 08-validator/__pycache__/check_mapping.cpython-39.pyc",
+      "?? 08-validator/__pycache__/sensitivity.cpython-312.pyc",
+      "?? 08-validator/__pycache__/test_check_inventory.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_check_mapping.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_contracts.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/test_sensitivity_notes.cpython-312-pytest-8.4.1.pyc",
+      "?? 08-validator/__pycache__/validator.cpython-312.pyc",
+      "?? 08-validator/check_inventory.py",
+      "?? 08-validator/check_mapping.plan.md",
+      "?? 08-validator/check_mapping.py",
+      "?? 08-validator/perturbation_set.py",
+      "?? 08-validator/perturbations.json",
+      "?? 08-validator/report.md",
+      "?? 08-validator/sensitivity.md",
+      "?? 08-validator/sensitivity.py",
+      "?? 08-validator/test_check_inventory.py",
+      "?? 08-validator/test_check_mapping.py",
+      "?? 08-validator/test_contracts.py",
+      "?? 08-validator/test_sensitivity_notes.py",
+      "?? 08-validator/validator.py",
+      "?? 09-engine/README.md",
+      "?? 09-engine/__pycache__/assembly.cpython-312.pyc",
+      "?? 09-engine/__pycache__/check_diagrams.cpython-312.pyc",
+      "?? 09-engine/__pycache__/test_assembly.cpython-312-pytest-8.4.1.pyc",
+      "?? 09-engine/__pycache__/test_check_diagrams.cpython-312-pytest-8.4.1.pyc",
+      "?? 09-engine/assembly.py",
+      "?? 09-engine/check_diagrams.py",
+      "?? 09-engine/test_assembly.py",
+      "?? 09-engine/test_check_diagrams.py",
+      "?? layout.json",
+      "?? lessons.md",
+      "?? open-notes.json",
+      "?? priors.json",
+      "?? state/notes-status.jsonl",
+      "?? state/owner-decisions.jsonl",
+      "?? state/round-record.jsonl"
+    ],
+    "head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+    "old_skill_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/old-skill-manifest.json",
+    "root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento"
+  },
+  "command_manifest": [
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/structured/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 268,
+      "exit_code": 0,
+      "fixture_id": "structured",
+      "log": "observations/structured/observation.log",
+      "log_sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123",
+      "process_id": 590812,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/digest/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 219,
+      "exit_code": 0,
+      "fixture_id": "digest",
+      "log": "observations/digest/observation.log",
+      "log_sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8",
+      "process_id": 590814,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/globs/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 319,
+      "exit_code": 0,
+      "fixture_id": "globs",
+      "log": "observations/globs/observation.log",
+      "log_sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c",
+      "process_id": 590821,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/domain-mutants/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 269,
+      "exit_code": 0,
+      "fixture_id": "domain-mutants",
+      "log": "observations/domain-mutants/observation.log",
+      "log_sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24",
+      "process_id": 590829,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/imports/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 219,
+      "exit_code": 0,
+      "fixture_id": "imports",
+      "log": "observations/imports/observation.log",
+      "log_sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8",
+      "process_id": 590831,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+        "_observation",
+        "--request",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/replay/request.json"
+      ],
+      "cwd": ".",
+      "duration_ms": 218,
+      "exit_code": 0,
+      "fixture_id": "replay",
+      "log": "observations/replay/observation.log",
+      "log_sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f",
+      "process_id": 590833,
+      "timed_out": false
+    }
+  ],
+  "contract_version": "1",
+  "cost_usd": "unknown",
+  "coverage": {
+    "owner": {}
+  },
+  "digests": {
+    "digest_divergences": 8,
+    "digest_matches_raw": false,
+    "digest_total": 370,
+    "policy_id": "legacy-utf8-text"
+  },
+  "domain_mutants": {
+    "captured": 0,
+    "escaped": 0,
+    "executed": 1
+  },
+  "duration_ms": 1512,
+  "environment": {
+    "executable": "/u/u4w7/.venv/bin/python",
+    "module_roots": [
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento/08-validator",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento/09-engine",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/80-validator"
+    ],
+    "python": "3.12.1"
+  },
+  "exit_code": 0,
+  "external_edges": [],
+  "external_nodes": [],
+  "finalization": {
+    "iterations": "unknown",
+    "oscillation_exit_code": "unknown",
+    "reason": "unknown",
+    "validator_exit": "unknown"
+  },
+  "fixtures": {
+    "digest": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "digest_divergences": 8,
+        "digest_matches_raw": false,
+        "digest_total": 370,
+        "policy_id": "legacy-utf8-text"
+      },
+      "pass": true,
+      "prediction": "P2",
+      "process_exit": 0
+    },
+    "domain-mutants": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "live_facility": "absent",
+        "mutants_captured": 0,
+        "mutants_escaped": 0,
+        "mutants_executed": 1
+      },
+      "pass": true,
+      "prediction": "P4",
+      "process_exit": 0
+    },
+    "globs": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "existing_glob_false_pending": 1,
+        "existing_matches": [],
+        "missing_glob_detected": true
+      },
+      "pass": true,
+      "prediction": "P3",
+      "process_exit": 0
+    },
+    "imports": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "external_edges": [],
+        "external_nodes": [],
+        "false_pyitp_local_edges": 0,
+        "honest_external_edges": 0
+      },
+      "pass": true,
+      "prediction": "P5",
+      "process_exit": 0
+    },
+    "replay": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "external_fallback_detected": false,
+        "live_facility": "absent",
+        "replay_removed_exit": 2,
+        "replay_valid_exit": 2
+      },
+      "pass": true,
+      "prediction": "P6",
+      "process_exit": 0
+    },
+    "structured": {
+      "error": null,
+      "expected": "defect-present",
+      "false_negative": false,
+      "false_positive": false,
+      "flags": [],
+      "observed": {
+        "missing_measurements_rejected": false,
+        "order_dependent": true
+      },
+      "pass": true,
+      "prediction": "P1",
+      "process_exit": 0
+    }
+  },
+  "full_domain_regression": {
+    "domain_sensitivity_sha256": "b13458e639dcd4a56ecc089ffdf6d97d1aeed1f1480eebae056b2b248b899b79",
+    "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json",
+    "sha256": "468df41b6e27eab6c4eabfb2b720959fbaa28cd37bbc5512defbecc2673afe76",
+    "status": "pass"
+  },
+  "input_manifest_sha256": "5ceb423318b3c7a5f9921667e01947f15590cd90558bcc73bcf14038530cff0f",
+  "inputs_unchanged": true,
+  "instrument_errors": [],
+  "legacy_regression": {
+    "status": "pass",
+    "unexpected_changes": [],
+    "versioned_changes": [
+      "canonical-digest-v1",
+      "domain-result-format-2"
+    ]
+  },
+  "locale": "C",
+  "logs": {
+    "observations/digest/observation.log": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8",
+    "observations/domain-mutants/observation.log": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24",
+    "observations/globs/observation.log": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c",
+    "observations/imports/observation.log": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8",
+    "observations/replay/observation.log": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f",
+    "observations/structured/observation.log": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+  },
+  "manual_inspection": "blind-e9f66e5b8425",
+  "order": [
+    "old",
+    "new"
+  ],
+  "parent_snapshot": {
+    "old_skill_sha256": "0db3ddd8ff004ba994d7bc44e3dd2d7f0e92efcfbea481eaf9d8974c9a6ee983",
+    "preflight_sha256": "259f0a0e1e4b83466607072d33a5e795ae1925a357bd92deb96a80d5d2e4ad74"
+  },
+  "prediction_failures": {
+    "P1": [],
+    "P2": [],
+    "P3": [],
+    "P4": [],
+    "P5": [],
+    "P6": []
+  },
+  "repetition": 5,
+  "replay": {
+    "external_fallback_detected": false,
+    "isolated_root": "unknown",
+    "removed_exit": 2,
+    "valid_exit": 2
+  },
+  "run_id": "s1-r05-old",
+  "run_instrument_valid": true,
+  "run_pass": true,
+  "scenario": 1,
+  "skill_content_sha256": "124d62e5c2e4a618f7d7b5139716ab46497006776241805baef88f584fc780e5",
+  "tokens": {
+    "input": "unknown",
+    "output": "unknown",
+    "reasoning": "unknown"
+  }
+}

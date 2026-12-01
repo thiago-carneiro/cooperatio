@@ -1,0 +1,5 @@
+final_verification=pass logs=10 enforcer_files=2 violations=0 diff_files=6
+smoke=2 gates/2 caught; production=6 gates/16 mandatory pending_A2-T18
+D_review_absent=true task_report_present=true
+
+exit_code=0

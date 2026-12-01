@@ -1,0 +1,103 @@
+{
+  "task": "A1-T06",
+  "reviewer_family": "D",
+  "effort": "high",
+  "reviewer_relation": "independent_family",
+  "before_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-before.log",
+  "after_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06-after.log",
+  "diff_log": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A1-T06.diff",
+  "enforcer": [
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/digest_corpus_probe.py",
+      "status": "checked",
+      "violations": 0
+    },
+    {
+      "file": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/test_digest_corpus_probe.py",
+      "status": "checked",
+      "violations": 0
+    }
+  ],
+  "spec_compliance": {
+    "status": "✅",
+    "checks": {
+      "total_sources_370_no_omissions": {
+        "result": "pass",
+        "evidence": "recorded_total=370, read_total=370, read_errors=[]. Nenhuma fonte omitida por erro de leitura. head_read_policy='git-show-only' — 360 fontes via git show, 10 working-tree registradas."
+      },
+      "eight_divergence_only_non_utf8_exact_paths": {
+        "result": "pass",
+        "evidence": "8 non_utf8 fontes produzem 8 divergências old-policy. Caminhos exatos: LibEngine:Fontes/mod_Paralelismo_c.f90, ent_itp:Comum/Makefile, ent_itp:Comum/tgmake_usr_fs_set_ambiente.sh, ent_itp:Comum/tgmake_usr_gera.sh, ent_itp:Websintesi/Fontes/Makefile, itp-external:libuitp_indexer/uitp_indexer.c, sai_itp:Comum/Makefile, sai_itp:Comum/tgmake_usr_gera.sh. Todas marcadas non_utf8=true. Nenhuma divergência em fonte UTF-8."
+      },
+      "canonical_validator_convergence_370_370": {
+        "result": "pass",
+        "evidence": "canonical_validator_divergences=0, canonical_validator_agreements=370. Para cada fonte, canonical_digest == validator_digest. O probe importa content_identity.content_digest_bytes (canonical) e validator.content_digest (adapter), aplica ambos aos mesmos bytes, e compara. Cálculo independente — não compara a função consigo mesma."
+      },
+      "old_frozen_sha_matches": {
+        "result": "pass",
+        "evidence": "stored_source_digest_mismatches=[] — todos os sha256 armazenados em source-snapshots.json batem com old_policy_digest recalculado. sha256 == old_policy_digest para todas as 370 fontes."
+      },
+      "no_false_hash_stability_requirement": {
+        "result": "pass",
+        "evidence": "8 changed_snapshot_identities registradas explicitamente. Para essas 8: sha256 (old stored) != canonical_digest (new policy). O baseline congelado mantém seus hashes originais; as mudanças são documentadas como expected (non-UTF-8 policy change), não como corrupção."
+      },
+      "tests_compute_independent_digests": {
+        "result": "pass",
+        "evidence": "test_real_corpus_has_8_old_divergences_and_370_canonical_agreements lê digest-corpus-a1.json e verifica todas as métricas. test_corpus_summary_separates_old_defect_from_validator_agreement testa corpus_summary() com records mockados. test_head_snapshot_uses_git_show_and_never_working_bytes testa política git-show-only via monkeypatch. Nenhum teste compara content_identity consigo mesma."
+      },
+      "divergence_explanation_policy_not_corruption": {
+        "result": "pass",
+        "evidence": "Os 8 arquivos divergentes são todos non_utf8. A política antiga (old-skill check_mapping.py) usava latin-1 fallback; a nova (content_identity.py) usa raw bytes. A divergência é esperada e documentada em changed_snapshot_identities. As 362 fontes UTF-8 têm digests idênticos entre old e new policy."
+      },
+      "diff_enforcer_zero": {
+        "result": "pass",
+        "evidence": "enforcer: 2 arquivos verificados (digest_corpus_probe.py, test_digest_corpus_probe.py), ambos checked, 0 violations cada. total_violations=0."
+      },
+      "all_suites_green": {
+        "result": "pass",
+        "evidence": "core: 256 passed. evaluation: 18 passed. venv: 6 passed. old-skill: 279 passed 1 deselected. self-test: 185 passed. frozen_baseline: 118 unchanged. old_skill_files: 44 unchanged."
+      }
+    }
+  },
+  "code_quality": {
+    "status": "Approved",
+    "findings": []
+  },
+  "verdict": "approved",
+  "evidence": {
+    "corpus": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a1.json",
+      "recorded_total": 370,
+      "read_total": 370,
+      "non_utf8_total": 8,
+      "old_policy_divergences": 8,
+      "old_policy_agreements": 362,
+      "canonical_validator_divergences": 0,
+      "canonical_validator_agreements": 370,
+      "stored_source_digest_mismatches": [],
+      "read_errors": [],
+      "unexpected_changed_snapshot_identities": []
+    },
+    "independent_review": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/A1-T06-review-verify.py",
+      "result": "ALL CHECKS PASSED — 13/13",
+      "key_findings": [
+        "370/370 sources read without error",
+        "8 non-UTF-8 = 8 old-policy divergences (exact paths match expectation)",
+        "0 canonical↔validator divergences (370/370 convergence)",
+        "All 8 divergences on non_utf8 files only (policy change)",
+        "362 UTF-8 sources: 0 mismatches across all 3 digests",
+        "stored sha256 == old_policy_digest (preserved)",
+        "canonical_digest == validator_digest (convergence confirmed)"
+      ]
+    },
+    "pytest": {
+      "before": "5 failed, 1 passed — FileNotFoundError (probe not run) + 4 ModuleNotFoundError (module absent)",
+      "after": "6 passed in 12.81s",
+      "evaluation": "18 passed",
+      "core": "256 passed",
+      "venv": "6 passed"
+    },
+    "enforcer": "2 files checked, 0 violations total"
+  }
+}

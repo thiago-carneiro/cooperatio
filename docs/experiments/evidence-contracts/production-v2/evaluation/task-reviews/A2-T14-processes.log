@@ -1,0 +1,10 @@
+timestamp=2026-11-29T13:45:37-03:00
+branch=feature/evidence-contracts
+head=31727d106b36345ff19caf517954e5c287938d8c
+matching_test_or_probe_processes:
+diff_headers:
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/owner_coverage.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_owner_coverage.py
+exit_code=0

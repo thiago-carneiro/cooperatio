@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tgdesenv/src/proj0/u4w7/home2/tmp/a1_t06_checks.py", line 7, in <module>
+    import capture_baseline as baseline_checks
+ModuleNotFoundError: No module named 'capture_baseline'
+
+exit_code=1

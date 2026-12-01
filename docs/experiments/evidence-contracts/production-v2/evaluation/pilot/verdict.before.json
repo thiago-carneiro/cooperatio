@@ -1,0 +1,12 @@
+{
+  "A4_allowed": false,
+  "contract_version": "1",
+  "failures": [
+    {
+      "code": "incomplete-run-matrix",
+      "finding": "incomplete-run-matrix"
+    }
+  ],
+  "reason": "incomplete-run-matrix",
+  "status": "blocked"
+}

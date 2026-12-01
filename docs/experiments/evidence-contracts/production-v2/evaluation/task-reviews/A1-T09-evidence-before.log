@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_malformed_checker_output_is_hashed_despite_instrument_failure ______
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/integrity-A1-T09-evidence-before/test_malformed_checker_output_0')
+
+    def test_malformed_checker_output_is_hashed_despite_instrument_failure(tmp_path: Path) -> None:
+        manifest = make_manifest(tmp_path)
+        broken_checker = list(manifest["mutants"][0]["checker_argv"])
+        broken_checker[-1] = "invalid-output"
+        manifest["mutants"][0]["checker_argv"] = broken_checker
+        report = run_one(manifest, tmp_path / "work")
+        observed = report["mutants"][0]["observed"]
+        assert observed["reason"] == "checker-output-invalid"
+>       assert len(observed["outputs"]) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+test_domain_sensitivity.py:233: AssertionError
+____________ test_duplicate_output_paths_fail_before_any_execution _____________
+
+tmp_path = PosixPath('/tgdesenv/src/proj0/u4w7/home2/tmp/integrity-A1-T09-evidence-before/test_duplicate_output_paths_fa0')
+
+    def test_duplicate_output_paths_fail_before_any_execution(tmp_path: Path) -> None:
+        manifest = make_manifest(tmp_path)
+        manifest["mutants"][0]["outputs"] = ["result.json", "./result.json"]
+>       with pytest.raises(ds.SensitivityError, match="duplicate output path"):
+E       Failed: DID NOT RAISE <class 'domain_sensitivity.SensitivityError'>
+
+test_domain_sensitivity.py:241: Failed
+=========================== short test summary info ============================
+FAILED test_domain_sensitivity.py::test_malformed_checker_output_is_hashed_despite_instrument_failure
+FAILED test_domain_sensitivity.py::test_duplicate_output_paths_fail_before_any_execution
+2 failed in 1.11s
+
+exit_code=1

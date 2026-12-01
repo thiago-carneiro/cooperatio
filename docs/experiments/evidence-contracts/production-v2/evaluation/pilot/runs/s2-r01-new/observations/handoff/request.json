@@ -1,0 +1,11 @@
+{
+  "arm": "new",
+  "fixture_id": "handoff",
+  "input": {
+    "graph": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/dependencias/dependency-graph.json",
+    "handoff": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid/mapping/handoffs/pyitp.dependency-evidence.json"
+  },
+  "kind": "handoff",
+  "prediction": "P8",
+  "scenario": 2
+}

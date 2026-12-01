@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "assembly-manifest.schema.json",
+  "contract_version": "2",
+  "title": "Incremental assembly manifest",
+  "description": "Manifest hash da montagem; position_key é única por artefato e status stale/pending nunca pode ser apresentado como current.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "digest_policy", "topological_order", "entries"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["2"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]},
+    "topological_order": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact", "path", "position_key", "inputs", "output_sha256", "status"],
+        "properties": {
+          "artifact": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+          "position_key": {"type": "string", "pattern": "\\S"},
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          },
+          "output_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "status": {"type": "string", "enum": ["current", "stale", "pending"]}
+        }
+      }
+    }
+  }
+}

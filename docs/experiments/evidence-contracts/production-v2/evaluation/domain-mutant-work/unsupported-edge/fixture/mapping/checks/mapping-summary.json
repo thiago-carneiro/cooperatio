@@ -1,0 +1,69 @@
+{
+  "citation_magnitude": "100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 1 unreferenced structural claims; 1 failed claims; 0 missing guides",
+  "schema_magnitude": "0 invalid documents/relationships across 7 schema documents; 0 unknown fields",
+  "coverage_magnitude": "100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses",
+  "citation_by_library": {
+    "pyitp": {
+      "verified": 3,
+      "unreferenced_claims": 1
+    },
+    "tupi": {
+      "verified": 4
+    }
+  },
+  "coverage": {
+    "eligible_total": 1,
+    "mapped_total": 1,
+    "declared_mapped_total": 1,
+    "owner_excluded_total": 0,
+    "valid_owner_excluded_total": 0,
+    "invalid_owner_excluded_total": 0,
+    "not_library_total": 1,
+    "pending_total": 0,
+    "accounted_total": 1,
+    "unexplained_total": 0,
+    "incomplete_package_total": 0,
+    "mapped_ids": [
+      "tupi"
+    ],
+    "pending_ids": [],
+    "mapping_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/domain-mutant-work/unsupported-edge/fixture/mapping"
+  },
+  "manifest": {
+    "current": 0,
+    "stale": 0,
+    "pending": 0,
+    "stale_entries": [],
+    "pending_entries": [],
+    "false_current_mismatches": []
+  },
+  "finding_groups": [
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "dependency-evidence-handoffs",
+      "library_id": "",
+      "count": 1
+    },
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "dependency-graph",
+      "library_id": "pyitp",
+      "count": 1
+    }
+  ],
+  "finding_examples": [
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "dependency-evidence-handoffs",
+      "library_id": "",
+      "message": "record evidence:dependency:pyitp:pyitp.py:2:numpy: graph consumer pyitp->external:numpy:import does not reference it"
+    },
+    {
+      "gate": "d-citation-resolution",
+      "artifact": "dependency-graph",
+      "library_id": "pyitp",
+      "message": "claim 'claim:dependency:edge:pyitp--external:numpy:import' has no evidence"
+    }
+  ],
+  "findings_total": 2
+}

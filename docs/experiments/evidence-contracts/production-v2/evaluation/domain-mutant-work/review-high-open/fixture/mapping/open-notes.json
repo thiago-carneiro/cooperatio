@@ -1,0 +1,10 @@
+[
+  {
+    "target_artifact": "independent-review",
+    "severity": "high",
+    "text": "Live mutation requires repair",
+    "origin": "domain-mutant",
+    "evidence": "review-high-open",
+    "round": "v2"
+  }
+]

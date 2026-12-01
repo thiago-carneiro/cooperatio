@@ -1,0 +1,1059 @@
+--- a/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/api-provenance-reference.json
++++ b/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/api-provenance-reference.json
+@@ -0,0 +1,152 @@
++{
++  "label": "baseline-frozen-reference",
++  "contract_version": "2",
++  "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
++  "inputs": [
++    {
++      "role": "evidence-report",
++      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/evidencias/evidence-report.json",
++      "sha256": "28b3574e18bafe16019a40244c15834cbbcf61d8985ed96b24814bac654ee96f",
++      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    },
++    {
++      "role": "public-api-catalog",
++      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/apis/public-apis.json",
++      "sha256": "5d3cc4f62a368e3d8dc3456a1ee6a60d33fabf0984b01d0b57822ee9265bee14",
++      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    },
++    {
++      "role": "tupi-guide",
++      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/tupi.md",
++      "sha256": "49a7291221b68f124f713a185ad0c3938d77ecd3e12cbd3efd307d008bf7a5c9",
++      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    },
++    {
++      "role": "tupi-map",
++      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/tupi.map.json",
++      "sha256": "218c633726a069f6826c1856338fc0831b79d4daf7d6ccae417193051af040b5",
++      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
++    }
++  ],
++  "working_allowlist": {
++    "checker_evidence_ids": [
++      "evidence:tupi:working-itpheader-minmax"
++    ],
++    "baseline_guide_evidence_ids": [
++      "evidence:tupi:api-python-get_minmax_header_words"
++    ]
++  },
++  "working_records": [
++    {
++      "api_key": "tupi:python-working-get_minmax_header_words",
++      "evidence_id": "evidence:tupi:api-python-get_minmax_header_words",
++      "checkout": "tupi",
++      "path": "Fontes/python/tupi.i",
++      "citation": "Fontes/python/tupi.i:117",
++      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
++      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
++      "mode": "working",
++      "authorization": "baseline-guide-explicit-working-delta"
++    },
++    {
++      "api_key": "tupi:python-working-itpreader-header-minmax",
++      "evidence_id": "evidence:tupi:working-itpheader-minmax",
++      "checkout": "tupi",
++      "path": "Fontes/python/itp/itp.py",
++      "citation": "Fontes/python/itp/itp.py:52",
++      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
++      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
++      "mode": "working",
++      "authorization": "checker-allowlist"
++    }
++  ],
++  "targets": {
++    "ent_geovation_sai_geovation": {
++      "provenance": {
++        "head": 2,
++        "working_delta": 0,
++        "total": 2
++      }
++    },
++    "ent_itp": {
++      "provenance": {
++        "head": 35,
++        "working_delta": 0,
++        "total": 35
++      }
++    },
++    "itp": {
++      "provenance": {
++        "head": 419,
++        "working_delta": 0,
++        "total": 419
++      }
++    },
++    "itp-external": {
++      "provenance": {
++        "head": 505,
++        "working_delta": 0,
++        "total": 505
++      }
++    },
++    "pyitp": {
++      "provenance": {
++        "head": 70,
++        "working_delta": 0,
++        "total": 70
++      }
++    },
++    "sai_itp": {
++      "provenance": {
++        "head": 11,
++        "working_delta": 0,
++        "total": 11
++      }
++    },
++    "templates": {
++      "provenance": {
++        "head": 211,
++        "working_delta": 0,
++        "total": 211
++      }
++    },
++    "tupi": {
++      "provenance": {
++        "head": 258,
++        "working_delta": 2,
++        "total": 260
++      },
++      "base_revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
++      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
++      "working_api_keys": [
++        "tupi:python-working-get_minmax_header_words",
++        "tupi:python-working-itpreader-header-minmax"
++      ]
++    },
++    "uitp_indexer": {
++      "provenance": {
++        "head": 79,
++        "working_delta": 0,
++        "total": 79
++      }
++    },
++    "xtplib_c": {
++      "provenance": {
++        "head": 163,
++        "working_delta": 0,
++        "total": 163
++      }
++    }
++  },
++  "global": {
++    "provenance": {
++      "head": 1753,
++      "working_delta": 2,
++      "total": 1755
++    },
++    "input_combined_total": 1755
++  },
++  "current_v2_totals_required": false,
++  "other_checkout_variations": [],
++  "reconciliation": "total=head+working_delta; HEAD never includes working evidence"
++}
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/contract-examples.json
+@@ -21,7 +21,7 @@
+   },
+   {
+     "schema": "public-api-catalog.schema.json",
+-    "valid": {"contract_version": "1", "version": "v1", "apis": [{"api_key": "itp:itp_data_open", "library_id": "itp", "module_id": "data", "symbol": "itp_data_open", "kind": "function", "signature": "itp_data_t *itp_data_open(...)", "export_surface": "installed-header", "bindings": ["C"], "evidence_refs": ["evidence:itp:data-open"]}]},
++    "valid": {"contract_version": "2", "version": "v2", "provenance": {"head": 1, "working_delta": 0, "total": 1}, "targets": [{"library_id": "itp", "provenance": {"head": 1, "working_delta": 0, "total": 1}}], "apis": [{"api_key": "itp:itp_data_open", "library_id": "itp", "module_id": "data", "symbol": "itp_data_open", "kind": "function", "signature": "itp_data_t *itp_data_open(...)", "export_surface": "installed-header", "bindings": ["C"], "evidence_refs": ["evidence:itp:data-open"]}]},
+     "invalid": {"contract_version": "1", "version": "v1", "apis": [{"api_key": "itp:itp_data_open", "library_id": "itp", "module_id": "data", "symbol": "itp_data_open", "kind": "api", "signature": "", "export_surface": "folder", "bindings": ["C"], "evidence_refs": []}]}
+   },
+   {
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/library-map.schema.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/library-map.schema.json
+@@ -1,14 +1,28 @@
+ {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "library-map.schema.json",
+-  "contract_version": "1",
++  "contract_version": "2",
+   "title": "Architecture map of one library",
+-  "description": "Mapa estruturado de uma library; evidence_refs aponta para ids determinísticos do catálogo global de evidências e nunca substitui a resolução do verificador.",
++  "description": "Mapa estruturado com evidências determinísticas e métricas HEAD/working independentes por target.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["contract_version", "version", "library_id", "root_commit", "layers", "modules", "public_apis", "states", "coupling", "limitations", "evidence_refs"],
++  "oneOf": [
++    {"properties": {"contract_version": {"enum": ["1"]}}},
++    {"properties": {"contract_version": {"enum": ["2"]}}, "required": ["provenance"]}
++  ],
+   "properties": {
+-    "contract_version": {"type": "string", "enum": ["1"]},
++    "contract_version": {"type": "string", "enum": ["1", "2"]},
++    "provenance": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["head", "working_delta", "total"],
++      "properties": {
++        "head": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++        "working_delta": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++        "total": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]}
++      }
++    },
+     "version": {"type": "string", "pattern": "^v[0-9]+$"},
+     "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+     "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/public-api-catalog.schema.json
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/05-contracts/public-api-catalog.schema.json
+@@ -1,15 +1,50 @@
+ {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$id": "public-api-catalog.schema.json",
+-  "contract_version": "1",
++  "contract_version": "2",
+   "title": "Consolidated public API catalog",
+-  "description": "Catálogo deduplicado de public APIs com superfície de exportação, binding e evidências referenciadas.",
++  "description": "Catálogo deduplicado com contagens HEAD/working separadas, reconciliação por target e evidências referenciadas.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["contract_version", "version", "apis"],
++  "oneOf": [
++    {"properties": {"contract_version": {"enum": ["1"]}}},
++    {"properties": {"contract_version": {"enum": ["2"]}}, "required": ["provenance", "targets"]}
++  ],
+   "properties": {
+-    "contract_version": {"type": "string", "enum": ["1"]},
++    "contract_version": {"type": "string", "enum": ["1", "2"]},
+     "version": {"type": "string", "pattern": "^v[0-9]+$"},
++    "provenance": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["head", "working_delta", "total"],
++      "properties": {
++        "head": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++        "working_delta": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++        "total": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]}
++      }
++    },
++    "targets": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["library_id", "provenance"],
++        "properties": {
++          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
++          "provenance": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": ["head", "working_delta", "total"],
++            "properties": {
++              "head": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++              "working_delta": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]},
++              "total": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "string", "enum": ["unknown"]}]}
++            }
++          }
++        }
++      }
++    },
+     "apis": {
+       "type": "array",
+       "items": {
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/api_provenance.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/api_provenance.py
+@@ -0,0 +1,202 @@
++"""Derive API counts from explicit HEAD and allowlisted-working evidence records."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++import re
++from typing import Iterable
++
++HEAD = "head"
++WORKING = "working"
++UNKNOWN = "unknown"
++SUMMARY_FIELDS = ("head", "working_delta", "total")
++REVISION = re.compile(r"^[0-9a-f]{40}$")
++
++
++@dataclass(frozen=True)
++class ProvenanceSummary:
++    """One measured target/global count, retaining unresolved values as unknown."""
++
++    head: int | str
++    working_delta: int | str
++    errors: list[str]
++
++    @property
++    def total(self) -> int | str:
++        """Derive the combined count without ever folding working into HEAD."""
++        if self.head == UNKNOWN or self.working_delta == UNKNOWN:
++            return UNKNOWN
++        return self.head + self.working_delta
++
++    def as_json(self) -> dict:
++        """Return the independently checked contract fields."""
++        return {"head": self.head, "working_delta": self.working_delta, "total": self.total}
++
++
++def _api_identity(item: dict, index: int) -> str:
++    """Name an API in diagnostics without depending on a key naming convention."""
++    return str(item.get("api_key") or item.get("api_id") or f"api[{index}]")
++
++
++def _reference_errors(
++    evidence_id: str, record: object, allowlisted_working: set[str], api_id: str,
++) -> list[str]:
++    """Validate one evidence record's explicit provenance and immutable base."""
++    if not isinstance(record, dict):
++        return [f"{api_id}: evidence {evidence_id} has no explicit record"]
++    errors = []
++    mode = record.get("mode")
++    if mode not in {HEAD, WORKING}:
++        errors.append(f"{api_id}: evidence {evidence_id} has invalid or missing mode {mode!r}")
++    if not REVISION.fullmatch(str(record.get("revision", ""))):
++        errors.append(f"{api_id}: evidence {evidence_id} has invalid or missing base revision")
++    if mode == WORKING and evidence_id not in allowlisted_working:
++        errors.append(f"{api_id}: working evidence {evidence_id} is not allowlisted")
++    return errors
++
++
++def _classify_api(
++    item: dict, index: int, evidence: dict[str, dict], allowlisted_working: set[str],
++) -> tuple[str, list[str]]:
++    """Classify a whole API as HEAD or working from all its explicit references."""
++    api_id = _api_identity(item, index)
++    references = item.get("evidence_refs")
++    if not isinstance(references, list) or not references:
++        return UNKNOWN, [f"{api_id}: evidence_refs must be a nonempty explicit list"]
++    errors = []
++    modes = set()
++    for evidence_id in references:
++        record = evidence.get(evidence_id)
++        if record is None:
++            errors.append(f"{api_id}: unknown evidence {evidence_id}")
++            continue
++        errors.extend(_reference_errors(evidence_id, record, allowlisted_working, api_id))
++        if isinstance(record, dict):
++            modes.add(record.get("mode"))
++    if errors:
++        return UNKNOWN, errors
++    return (WORKING if WORKING in modes else HEAD), errors
++
++
++def measure_api_provenance(
++    apis: list[dict], evidence: dict[str, dict], allowlisted_working: set[str],
++) -> ProvenanceSummary:
++    """Count APIs, with any unresolved item making its aggregate unknown."""
++    counts = {HEAD: 0, WORKING: 0}
++    errors = []
++    for index, item in enumerate(apis):
++        if not isinstance(item, dict):
++            errors.append(f"api[{index}]: row is not an object")
++            continue
++        mode, item_errors = _classify_api(item, index, evidence, allowlisted_working)
++        errors.extend(item_errors)
++        if not item_errors:
++            counts[mode] += 1
++    if errors:
++        return ProvenanceSummary(UNKNOWN, UNKNOWN, errors)
++    return ProvenanceSummary(counts[HEAD], counts[WORKING], errors)
++
++
++def _target_groups(apis: list[dict]) -> dict[str, list[dict]]:
++    """Group catalog rows by their declared library, never by api_key spelling."""
++    groups: dict[str, list[dict]] = {}
++    for item in apis:
++        library_id = str(item.get("library_id", "")) if isinstance(item, dict) else ""
++        groups.setdefault(library_id, []).append(item)
++    return groups
++
++
++def combine_provenance(summaries: Iterable[ProvenanceSummary]) -> ProvenanceSummary:
++    """Compute a global projection strictly as the sum of target summaries."""
++    materialized = list(summaries)
++    errors = [error for summary in materialized for error in summary.errors]
++    if any(summary.head == UNKNOWN or summary.working_delta == UNKNOWN for summary in materialized):
++        return ProvenanceSummary(UNKNOWN, UNKNOWN, errors)
++    return ProvenanceSummary(
++        sum(summary.head for summary in materialized),
++        sum(summary.working_delta for summary in materialized),
++        errors,
++    )
++
++
++def project_api_provenance(
++    apis: list[dict], evidence: dict[str, dict], allowlisted_working: set[str],
++) -> tuple[dict[str, ProvenanceSummary], ProvenanceSummary]:
++    """Recompute every target and its evidence-derived global projection."""
++    groups = _target_groups(apis)
++    targets = {
++        library_id: measure_api_provenance(rows, evidence, allowlisted_working)
++        for library_id, rows in sorted(groups.items())
++    }
++    global_summary = combine_provenance(targets.values())
++    if "" in targets:
++        global_summary.errors.append("catalog API has an empty or invalid library_id")
++        return targets, ProvenanceSummary(UNKNOWN, UNKNOWN, global_summary.errors)
++    return targets, global_summary
++
++
++def _payload_apis(payload: dict) -> list[dict]:
++    """Accept either the consolidated catalog or one target's map schema."""
++    if "apis" in payload:
++        return payload["apis"]
++    library_id = payload.get("library_id", "")
++    return [dict(item, library_id=library_id) for item in payload.get("public_apis", [])]
++
++
++def _summary_errors(declared: object, expected: ProvenanceSummary, scope: str) -> list[str]:
++    """Reject absent, divergent or falsely zero/unknown summary fields."""
++    if not isinstance(declared, dict):
++        return [f"{scope}: provenance is missing or is not an object"]
++    errors = []
++    for field in SUMMARY_FIELDS:
++        if field not in declared:
++            errors.append(f"{scope}: provenance.{field} is required")
++        elif declared[field] != expected.as_json()[field] or isinstance(declared[field], bool):
++            errors.append(
++                f"{scope}: provenance.{field} diverges: declared {declared[field]!r}, "
++                f"recomputed {expected.as_json()[field]!r}"
++            )
++    missing = sorted(set(declared) - set(SUMMARY_FIELDS))
++    errors.extend(f"{scope}: unexpected provenance field {field}" for field in missing)
++    return errors
++
++
++def _target_payload_errors(
++    declared: object, expected: dict[str, ProvenanceSummary],
++) -> list[str]:
++    """Reconcile the complete target set and each target's independent fields."""
++    if not isinstance(declared, list):
++        return ["catalog targets must be an explicit list"]
++    rows = {}
++    errors = []
++    for row in declared:
++        library_id = row.get("library_id") if isinstance(row, dict) else None
++        if not library_id or library_id in rows:
++            errors.append(f"catalog target has missing or duplicate library_id {library_id!r}")
++            continue
++        rows[library_id] = row
++    errors.extend(f"catalog target {library_id} is missing" for library_id in sorted(set(expected) - set(rows)))
++    errors.extend(f"catalog target {library_id} is undeclared by APIs" for library_id in sorted(set(rows) - set(expected)))
++    for library_id, summary in expected.items():
++        if library_id in rows:
++            errors.extend(_summary_errors(rows[library_id].get("provenance"), summary,
++                                          f"target {library_id}"))
++    return errors
++
++
++def validate_api_provenance(
++    payload: dict, evidence: dict[str, dict], allowlisted_working: set[str],
++) -> list[str]:
++    """Recompute target/global metrics and reject every independent divergence."""
++    errors = []
++    if payload.get("contract_version") != "2":
++        errors.append("API provenance requires contract_version '2'")
++    apis = _payload_apis(payload)
++    if not isinstance(apis, list):
++        return errors + ["API collection is not a list"]
++    targets, global_summary = project_api_provenance(apis, evidence, allowlisted_working)
++    errors.extend(global_summary.errors)
++    errors.extend(_summary_errors(payload.get("provenance"), global_summary, "global"))
++    if "apis" in payload:
++        errors.extend(_target_payload_errors(payload.get("targets"), targets))
++    return errors
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py
+@@ -15,6 +15,7 @@
+ import subprocess
+ from typing import Callable, Iterable
+ 
++import api_provenance
+ import check_inventory
+ import domain_results as dr
+ import evidence_handoff
+@@ -88,6 +89,8 @@
+     resolution: str = "pending"
+     origin: str = ""
+     sha256: str | None = None
++    revision: str = ""
++    mode: str = ""
+ 
+     def as_json(self) -> dict:
+         """Return the closed evidence-report representation."""
+@@ -338,6 +341,8 @@
+             symbol=symbol,
+             source_kind=value_by_heading(row, "kind"),
+             origin=origin,
++            revision=value_by_heading(row, "revision"),
++            mode=value_by_heading(row, "mode"),
+         )
+         records.append(record)
+     return records
+@@ -372,6 +377,8 @@
+             symbol=normalized_symbol(item.get("symbol") or ""),
+             source_kind=item["source_kind"],
+             origin=origin,
++            revision=item.get("revision", ""),
++            mode=item.get("mode", ""),
+         ))
+     return records
+ 
+@@ -703,7 +710,7 @@
+             evidence_id=reference, library_id=handoff["library_id"],
+             checkout=origin["checkout"], root_commit=item["revision"], citation=item["citation"],
+             symbol=item["symbol"], source_kind=item["source_kind"], origin="dependency-analyst",
+-            sha256=item["sha256"],
++            sha256=item["sha256"], revision=item["revision"], mode=item["mode"],
+         ))
+ 
+ 
+@@ -918,6 +925,29 @@
+         if (item["library_id"], item["module_id"]) not in known_modules:
+             add_relation_error(report, "public-api-catalog", item["library_id"],
+                                f"API '{item['api_key']}' names unknown module '{item['module_id']}'")
++    if apis.get("contract_version") == "2":
++        check_api_provenance_metrics(report, maps, apis)
++
++
++def report_provenance_index(report: MappingReport) -> dict[str, dict]:
++    """Expose the same declaration revision/mode records consumed by assembly."""
++    return {evidence_id: {"revision": record.revision, "mode": record.mode}
++            for evidence_id, record in report.evidence.items()}
++
++
++def check_api_provenance_metrics(report: MappingReport, maps: dict[str, dict], apis: dict) -> None:
++    """Reject independently edited target/global API count fields."""
++    evidence = report_provenance_index(report)
++    validations = [("public-api-catalog", "", apis)]
++    validations += [("library-maps", library_id, payload) for library_id, payload in maps.items()
++                    if payload.get("contract_version") == "2"]
++    for artifact, library_id, payload in validations:
++        for error in api_provenance.validate_api_provenance(
++            payload, evidence, set(WORKING_EVIDENCE_IDS),
++        ):
++            add_relation_error(report, artifact, library_id, error)
++
++
+ def unmatched_api_entries(
+     left: list[dict],
+     right: list[dict],
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_api_provenance.py
+@@ -0,0 +1,224 @@
++"""Behavioral tests for evidence-backed HEAD and working API counts."""
++
++from __future__ import annotations
++
++from copy import deepcopy
++import json
++from pathlib import Path
++
++import pytest
++
++import api_provenance
++import check_inventory
++
++CELL_ROOT = Path(__file__).resolve().parents[1]
++MAPPING_ROOT = (CELL_ROOT / "../mapeamento").resolve()
++REFERENCE_PATH = MAPPING_ROOT / "v2/evaluation/baseline/api-provenance-reference.json"
++REVISION = "a" * 40
++OTHER_REVISION = "b" * 40
++WORKING_ID = "evidence:lib:working"
++
++
++def api(api_id: str, refs: list[str], library_id: str = "lib") -> dict:
++    """Create one API row with an explicit library and evidence identity."""
++    return {
++        "api_id": api_id,
++        "api_key": f"{library_id}:{api_id}",
++        "library_id": library_id,
++        "evidence_refs": refs,
++    }
++
++
++def evidence_record(evidence_id: str, mode: str = "head", revision: str | None = REVISION) -> tuple[str, dict]:
++    """Create one explicit evidence record for the provenance index."""
++    record = {"mode": mode, "citation": "Include/api.h:1"}
++    if revision is not None:
++        record["revision"] = revision
++    return evidence_id, record
++
++
++def evidence_index(rows: list[tuple[str, dict]]) -> dict[str, dict]:
++    """Materialize evidence fixtures as the shared id-to-record index."""
++    return dict(rows)
++
++
++def test_separate_counts_include_working_only_in_the_delta() -> None:
++    """Two HEAD-backed APIs and one working API yield three independently reconciled fields."""
++    apis = [api("head-one", ["evidence:lib:one"]), api("head-two", ["evidence:lib:two"]),
++            api("working", [WORKING_ID, "evidence:lib:one"])]
++    evidence = evidence_index([
++        evidence_record("evidence:lib:one"), evidence_record("evidence:lib:two"),
++        evidence_record(WORKING_ID, "working"),
++    ])
++
++    result = api_provenance.measure_api_provenance(apis, evidence, {WORKING_ID})
++
++    assert result.head == 2
++    assert result.working_delta == 1
++    assert result.errors == []
++    assert result.as_json() == {"head": 2, "working_delta": 1, "total": 3}
++
++
++def test_zero_working_delta_remains_an_explicit_zero() -> None:
++    """A HEAD-only catalog has a measured zero delta, not an unknown value."""
++    apis = [api("head-one", ["evidence:lib:one"])]
++    evidence = evidence_index([evidence_record("evidence:lib:one")])
++
++    result = api_provenance.measure_api_provenance(apis, evidence, set())
++
++    assert result.as_json() == {"head": 1, "working_delta": 0, "total": 1}
++
++
++def test_unknown_head_is_not_normalized_to_zero() -> None:
++    """Unresolved API evidence makes every dependent count explicitly unknown."""
++    apis = [api("known", ["evidence:lib:one"]), api("unknown", ["evidence:lib:absent"])]
++    evidence = evidence_index([evidence_record("evidence:lib:one")])
++
++    result = api_provenance.measure_api_provenance(apis, evidence, set())
++
++    assert result.head == "unknown"
++    assert result.working_delta == "unknown"
++    assert result.as_json()["total"] == "unknown"
++    assert any("unknown evidence" in error for error in result.errors)
++
++
++def test_working_evidence_outside_the_allowlist_is_rejected() -> None:
++    """A working mode declaration never authorizes its own inclusion."""
++    apis = [api("working", [WORKING_ID])]
++    evidence = evidence_index([evidence_record(WORKING_ID, "working")])
++
++    result = api_provenance.measure_api_provenance(apis, evidence, set())
++
++    assert result.head == "unknown"
++    assert any("not allowlisted" in error for error in result.errors)
++
++
++@pytest.mark.parametrize("field", ["mode", "revision"])
++def test_explicit_mode_and_base_revision_are_mandatory(field: str) -> None:
++    """Mixed provenance cannot be inferred when mode or its base revision is absent."""
++    record = evidence_record(WORKING_ID, "working")[1]
++    del record[field]
++    apis = [api("working", [WORKING_ID])]
++
++    result = api_provenance.measure_api_provenance(apis, {WORKING_ID: record}, {WORKING_ID})
++
++    assert result.head == "unknown"
++    assert any(field in error for error in result.errors)
++
++
++def catalog_payload() -> tuple[list[dict], dict[str, dict], dict]:
++    """Create a valid two-target catalog whose global fields are derived sums."""
++    apis = [api("head", ["evidence:lib:head"]), api("working", [WORKING_ID], "tupi")]
++    evidence = evidence_index([
++        evidence_record("evidence:lib:head"), evidence_record(WORKING_ID, "working"),
++    ])
++    payload = {
++        "contract_version": "2",
++        "version": "v2",
++        "apis": deepcopy(apis),
++        "provenance": {"head": 1, "working_delta": 1, "total": 2},
++        "targets": [
++            {"library_id": "lib", "provenance": {"head": 1, "working_delta": 0, "total": 1}},
++            {"library_id": "tupi", "provenance": {"head": 0, "working_delta": 1, "total": 1}},
++        ],
++    }
++    return apis, evidence, payload
++
++
++def test_validation_recomputes_target_and_global_counts() -> None:
++    """The valid combined projection reconciles every target and the global sum."""
++    _, evidence, payload = catalog_payload()
++
++    errors = api_provenance.validate_api_provenance(payload, evidence, {WORKING_ID})
++
++    assert errors == []
++
++
++@pytest.mark.parametrize(
++    "location,field,value",
++    [
++        ("global", "head", -1),
++        ("global", "total", 3),
++        ("target", "working_delta", 2),
++        ("target", "head", "unknown"),
++    ],
++)
++def test_validation_rejects_negative_unknown_or_divergent_fields(
++    location: str, field: str, value: object,
++) -> None:
++    """Altered counts, negative values and false unknowns fail closed."""
++    _, evidence, payload = catalog_payload()
++    target = payload["provenance"] if location == "global" else payload["targets"][1]["provenance"]
++    target[field] = value
++
++    errors = api_provenance.validate_api_provenance(payload, evidence, {WORKING_ID})
++
++    assert errors
++    assert any(field in error for error in errors)
++
++
++def test_old_combined_total_without_structured_provenance_fails() -> None:
++    """The historical 260/1755 headline cannot impersonate a v2 evidence contract."""
++    _, evidence, payload = catalog_payload()
++    del payload["provenance"]
++    payload["total"] = 1755
++
++    errors = api_provenance.validate_api_provenance(payload, evidence, {WORKING_ID})
++
++    assert any("provenance" in error for error in errors)
++
++
++def test_map_contract_requires_its_own_target_summary() -> None:
++    """A v2 library map is checked independently from the consolidated catalog."""
++    payload = {
++        "contract_version": "2", "version": "v2", "library_id": "lib",
++        "public_apis": [api("head", ["evidence:lib:head"])],
++        "provenance": {"head": 1, "working_delta": 0, "total": 1},
++    }
++    evidence = evidence_index([evidence_record("evidence:lib:head")])
++
++    assert api_provenance.validate_api_provenance(payload, evidence, set()) == []
++    payload["provenance"]["head"] = 0
++    assert api_provenance.validate_api_provenance(payload, evidence, set())
++
++
++def test_v2_schemas_require_closed_three_field_summaries() -> None:
++    """Both schemas reject missing or negative provenance rather than accepting a mixed total."""
++    validator = check_inventory.load_cell_validator()
++    contracts = CELL_ROOT / "05-contracts"
++    map_schema = json.loads((contracts / "library-map.schema.json").read_text(encoding="utf-8"))
++    catalog_schema = json.loads((contracts / "public-api-catalog.schema.json").read_text(encoding="utf-8"))
++    map_payload = {
++        "contract_version": "2", "version": "v2", "library_id": "lib", "root_commit": REVISION,
++        "layers": [], "modules": [], "public_apis": [], "states": [], "coupling": [],
++        "limitations": [], "evidence_refs": [],
++        "provenance": {"head": 0, "working_delta": 0, "total": 0},
++    }
++    catalog_payload = {
++        "contract_version": "2", "version": "v2", "apis": [],
++        "provenance": {"head": 0, "working_delta": 0, "total": 0}, "targets": [],
++    }
++
++    assert validator.validate_data_text(json.dumps(map_payload), map_schema, "map.json") == []
++    assert validator.validate_data_text(json.dumps(catalog_payload), catalog_schema, "apis.json") == []
++    map_payload["provenance"]["head"] = -1
++    assert validator.validate_data_text(json.dumps(map_payload), map_schema, "map.json")
++
++
++def test_frozen_tupi_reference_preserves_counts_identities_and_input_hashes() -> None:
++    """The historical reference is derived evidence, not a target imposed on current v2 revisions."""
++    reference = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
++
++    assert reference["label"] == "baseline-frozen-reference"
++    assert reference["targets"]["tupi"]["provenance"] == {
++        "head": 258, "working_delta": 2, "total": 260,
++    }
++    assert reference["global"]["provenance"] == {
++        "head": 1753, "working_delta": 2, "total": 1755,
++    }
++    assert reference["current_v2_totals_required"] is False
++    assert len(reference["targets"]["tupi"]["working_api_keys"]) == 2
++    assert all(row["sha256"] for row in reference["inputs"])
++    assert all(row["base_revision"] == reference["targets"]["tupi"]["base_revision"]
++               for row in reference["working_records"])
++    assert {row["mode"] for row in reference["working_records"]} == {"working"}
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapping.py
+@@ -264,6 +264,54 @@
+ 
+     assert report.relation_errors == 1
+     assert "1 map public APIs are absent" in report.findings[-1].message
++
++
++def provenance_projection_fixture() -> tuple[check_mapping.MappingReport, dict, dict]:
++    """Create one evidence-backed v2 map/catalog projection pair."""
++    reference = "evidence:itp:run"
++    map_api = {"api_id": "function-run", "symbol": "run", "kind": "function",
++               "signature": "void run(void)", "binding": "C", "evidence_refs": [reference]}
++    maps = {"itp": {
++        "contract_version": "2", "version": "v2", "library_id": "itp",
++        "provenance": {"head": 1, "working_delta": 0, "total": 1},
++        "public_apis": [map_api], "modules": [{"module_id": "core"}],
++    }}
++    catalog = {
++        "contract_version": "2", "version": "v2",
++        "provenance": {"head": 1, "working_delta": 0, "total": 1},
++        "targets": [{"library_id": "itp", "provenance": {"head": 1, "working_delta": 0, "total": 1}}],
++        "apis": [{"api_key": "itp:function-run", "library_id": "itp", "module_id": "core",
++                  "symbol": "run", "kind": "function", "signature": "void run(void)",
++                  "export_surface": "installed-header", "bindings": ["C"], "evidence_refs": [reference]}],
++    }
++    report = check_mapping.MappingReport()
++    record = evidence_record(reference)
++    record.revision = ROOT_COMMIT
++    record.mode = "head"
++    report.evidence[reference] = record
++    return report, maps, catalog
++
++
++def test_checker_recomputes_target_and_global_api_metrics() -> None:
++    """A valid v2 projection has no silhouette-only or evidence-free totals."""
++    report, maps, catalog = provenance_projection_fixture()
++
++    check_mapping.check_api_projection(report, maps, catalog)
++
++    assert report.relation_errors == 0
++
++
++def test_checker_rejects_altered_summary_even_when_rows_are_unchanged() -> None:
++    """Editing only a metric cannot bypass the evidence-backed recomputation."""
++    report, maps, catalog = provenance_projection_fixture()
++    catalog["provenance"]["head"] = -1
++    catalog["targets"][0]["provenance"]["total"] = 2
++    maps["itp"]["provenance"]["head"] = 0
++
++    check_mapping.check_api_projection(report, maps, catalog)
++
++    assert report.relation_errors >= 3
++    assert any("provenance.head diverges" in finding.message for finding in report.findings)
+ 
+ 
+ def test_emitted_result_set_is_exactly_the_three_assigned_gates(tmp_path: Path) -> None:
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/assembly.py
+@@ -19,8 +19,11 @@
+ if str(VALIDATOR_ROOT) not in sys.path:
+     sys.path.insert(0, str(VALIDATOR_ROOT))
+ 
++import api_provenance
+ import check_diagrams
++import check_mapper
+ from check_mapper import REQUIRED_GUIDE_SECTIONS
++from check_mapping import WORKING_EVIDENCE_IDS
+ from content_identity import CONTENT_IDENTITY_POLICY, content_digest
+ 
+ DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
+@@ -309,6 +312,36 @@
+     return matches[0] if matches else None
+ 
+ 
++def provenance_evidence_index(mapping_root: Path, maps: dict[str, dict]) -> dict[str, dict]:
++    """Load the same measured declaration records used by the mapping checker."""
++    index: dict[str, dict] = {}
++    for library_id in sorted(maps):
++        path = mapping_root / "bibliotecas" / f"{library_id}.md"
++        records, errors = check_mapper.guide_declarations(normalized_text(path.read_bytes()))
++        if errors:
++            raise AssemblyError(f"cannot measure API provenance for {library_id}: {errors}")
++        for record in records:
++            evidence_id = record["evidence_id"]
++            if evidence_id in index:
++                raise AssemblyError(f"duplicate provenance evidence id: {evidence_id}")
++            index[evidence_id] = record
++    return index
++
++
++def api_provenance_projection(
++    entries: list[dict], evidence: dict[str, dict],
++) -> tuple[dict, list[dict]]:
++    """Recompute global and per-target fields from one shared evidence index."""
++    targets, global_summary = api_provenance.project_api_provenance(
++        entries, evidence, set(WORKING_EVIDENCE_IDS),
++    )
++    if global_summary.errors:
++        raise AssemblyError(f"invalid API provenance: {global_summary.errors}")
++    target_rows = [{"library_id": library_id, "provenance": summary.as_json()}
++                   for library_id, summary in sorted(targets.items())]
++    return global_summary.as_json(), target_rows
++
++
+ def build_api_catalog(mapping_root: Path, maps: dict[str, dict]) -> dict:
+     """Consolidate every map API without unifying external/internal snapshots."""
+     path = mapping_root / "apis" / "public-apis.json"
+@@ -325,7 +358,11 @@
+     keys = [entry["api_key"] for entry in entries]
+     if len(keys) != len(set(keys)):
+         raise AssemblyError("duplicate api_key in consolidated catalog")
+-    return {"contract_version": "1", "version": "v2", "apis": entries}
++    provenance, targets = api_provenance_projection(
++        entries, provenance_evidence_index(mapping_root, maps),
++    )
++    return {"contract_version": "2", "version": "v2", "provenance": provenance,
++            "targets": targets, "apis": entries}
+ 
+ 
+ def object_slug(value: str) -> str:
+@@ -568,13 +605,16 @@
+ 
+ 
+ def catalog_summary(apis: dict, states: dict) -> list[str]:
+-    """Report the actual consolidated counts per project identity."""
+-    api_counts = Counter(x["library_id"] for x in apis["apis"])
++    """Report HEAD and working counts separately, with totals explicitly derived."""
+     state_counts = Counter(x["library_id"] for x in states["objects"])
+-    lines = ["| Project identity | APIs | States |", "| --- | ---: | ---: |"]
+-    for library_id in sorted(api_counts):
+-        lines.append(f"| `{library_id}` | {api_counts[library_id]} | {state_counts[library_id]} |")
+-    lines.append(f"| **Total** | **{len(apis['apis'])}** | **{len(states['objects'])}** |")
++    targets = {row["library_id"]: row["provenance"] for row in apis.get("targets", [])}
++    lines = ["| Project identity | APIs (HEAD + working = total) | States |", "| --- | ---: | ---: |"]
++    for library_id, metrics in sorted(targets.items()):
++        counts = f"{metrics['head']} + {metrics['working_delta']} = {metrics['total']}"
++        lines.append(f"| `{library_id}` | {counts} | {state_counts[library_id]} |")
++    metrics = apis["provenance"]
++    counts = f"{metrics['head']} + {metrics['working_delta']} = {metrics['total']}"
++    lines.append(f"| **Total** | **{counts}** | **{len(states['objects'])}** |")
+     return lines
+ 
+ 
+--- a/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
++++ b/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_assembly.py
+@@ -15,7 +15,10 @@
+ ROOT_COMMIT = "a" * 40
+ 
+ 
+-def api_entry(api_id: str = "function-run", symbol: str = "run", signature: str = "void run(void)") -> dict:
++def api_entry(
++    api_id: str = "function-run", symbol: str = "run",
++    signature: str = "void run(void)", library_id: str = "lib",
++) -> dict:
+     """Create one map-local public declaration."""
+     return {
+         "api_id": api_id,
+@@ -23,17 +26,18 @@
+         "kind": "function" if api_id.startswith("function") else "type",
+         "signature": signature,
+         "binding": "C",
+-        "evidence_refs": [f"evidence:lib:{api_id}"],
++        "evidence_refs": [f"evidence:{library_id}:{api_id}"],
+     }
+ 
+ 
+ def map_entry(library_id: str = "lib") -> dict:
+     """Create a small complete map with one public module and one state."""
+     return {
+-        "contract_version": "1",
+-        "version": "v1",
++        "contract_version": "2",
++        "version": "v2",
+         "library_id": library_id,
+         "root_commit": ROOT_COMMIT,
++        "provenance": {"head": 1, "working_delta": 0, "total": 1},
+         "layers": [],
+         "modules": [{
+             "module_id": "public-core",
+@@ -43,7 +47,7 @@
+             "source_files": ["Includes/api.h"],
+             "evidence_refs": ["evidence:lib:module"],
+         }],
+-        "public_apis": [api_entry()],
++        "public_apis": [api_entry(library_id=library_id)],
+         "states": [{
+             "object_name": "run_state",
+             "mutable_fields": ["count"],
+@@ -61,7 +65,7 @@
+ 
+ def projected_external() -> dict:
+     """Create a preserved external row whose key differs from the new format."""
+-    api = api_entry()
++    api = api_entry(library_id="itp-external")
+     return {
+         "api_key": "itp-external:core:c-function-run",
+         "library_id": "itp-external",
+@@ -75,13 +79,42 @@
+     }
+ 
+ 
+-def write_mapping(root: Path, maps: dict[str, dict], existing: list[dict] | None = None) -> None:
++def guide_declarations_text(payload: dict, working_refs: set[str]) -> str:
++    """Render full measured declarations for the shared API provenance index."""
++    columns = [
++        "evidence_id", "library_id", "checkout", "root_commit", "citation", "symbol",
++        "source_kind", "revision", "mode", "sha256", "digest_policy", "scope", "consumers",
++    ]
++    records = {}
++    for api in payload["public_apis"]:
++        for reference in api["evidence_refs"]:
++            records[reference] = {
++                "evidence_id": reference, "library_id": payload["library_id"],
++                "checkout": payload["library_id"], "root_commit": payload["root_commit"],
++                "citation": "Includes/api.h:10", "symbol": api["symbol"],
++                "source_kind": "code-header", "revision": payload["root_commit"],
++                "mode": "working" if reference in working_refs else "head", "sha256": "a" * 64,
++                "digest_policy": assembly.CONTENT_IDENTITY_POLICY, "scope": "declared-static-mapping",
++                "consumers": "library-maps",
++            }
++    lines = ["| " + " | ".join(columns) + " |", "| " + " | ".join(["---"] * len(columns)) + " |"]
++    lines.extend("| " + " | ".join(f"`{record[column]}`" for column in columns) + " |"
++                 for record in records.values())
++    return "\n".join(lines) + "\n"
++
++
++def write_mapping(
++    root: Path, maps: dict[str, dict], existing: list[dict] | None = None,
++    working_refs: set[str] | None = None,
++) -> None:
+     """Arrange versioned maps and the evidence index used by projections."""
++    working_refs = working_refs or set()
+     for library_id, payload in maps.items():
+         path = root / "bibliotecas" / f"{library_id}.map.json"
+         path.parent.mkdir(parents=True, exist_ok=True)
+         path.write_text(assembly.json_text(payload), encoding="utf-8")
+-        (path.parent / f"{library_id}.md").write_text("", encoding="utf-8")
++        guide = guide_declarations_text(payload, working_refs)
++        (path.parent / f"{library_id}.md").write_text(guide, encoding="utf-8")
+     rows = []
+     for payload in maps.values():
+         for api in payload["public_apis"]:
+@@ -109,14 +142,20 @@
+     assert external["module_id"] == "snapshot-core"
+     assert external["export_surface"] == "build-export"
+     assert {row["library_id"] for row in result["apis"]} == {"lib", "itp-external"}
++    assert result["contract_version"] == "2"
++    assert result["provenance"] == {"head": 2, "working_delta": 0, "total": 2}
++    assert len(result["targets"]) == 2
+ 
+ 
+ def test_catalog_preserves_forward_declaration_and_definition_as_distinct_types(tmp_path: Path) -> None:
+     """The two XTP_Word source declarations never collapse by symbol name."""
+-    forward = api_entry("type-word-forward", "XTP_Word", "typedef struct XTP_Word XTP_Word;")
+-    definition = api_entry("type-word-definition", "XTP_Word", "struct XTP_Word { int value; };")
++    forward = api_entry("type-word-forward", "XTP_Word", "typedef struct XTP_Word XTP_Word;",
++                        library_id="xtplib_c")
++    definition = api_entry("type-word-definition", "XTP_Word", "struct XTP_Word { int value; };",
++                           library_id="xtplib_c")
+     payload = map_entry("xtplib_c")
+     payload["public_apis"] = [forward, definition]
++    payload["provenance"] = {"head": 2, "working_delta": 0, "total": 2}
+     write_mapping(tmp_path, {"xtplib_c": payload})
+ 
+     result = assembly.build_api_catalog(tmp_path, {"xtplib_c": payload})
+@@ -125,6 +164,28 @@
+         "xtplib_c:type-word-forward", "xtplib_c:type-word-definition",
+     ]
+     assert result["apis"][0]["signature"] != result["apis"][1]["signature"]
++
++
++def test_catalog_projects_head_and_allowlisted_working_independently(tmp_path: Path) -> None:
++    """Assembly computes both metrics from evidence modes rather than API naming."""
++    working_id = "evidence:tupi:working-itpheader-minmax"
++    head_api = api_entry("function-head", library_id="tupi")
++    working_api = api_entry("function-working", symbol="header_minmax",
++                            signature="def header_minmax(self):", library_id="tupi")
++    working_api["evidence_refs"] = [working_id]
++    payload = map_entry("tupi")
++    payload["public_apis"] = [head_api, working_api]
++    payload["provenance"] = {"head": 1, "working_delta": 1, "total": 2}
++    write_mapping(tmp_path, {"tupi": payload}, working_refs={working_id})
++
++    result = assembly.build_api_catalog(tmp_path, {"tupi": payload})
++
++    assert result["provenance"] == {"head": 1, "working_delta": 1, "total": 2}
++    assert result["targets"] == [
++        {"library_id": "tupi", "provenance": {"head": 1, "working_delta": 1, "total": 2}},
++    ]
++    summary = assembly.catalog_summary(result, {"objects": []})
++    assert "1 + 1 = 2" in summary[-1]
+ 
+ 
+ def test_projection_fails_when_no_declared_module_can_be_proven(tmp_path: Path) -> None:

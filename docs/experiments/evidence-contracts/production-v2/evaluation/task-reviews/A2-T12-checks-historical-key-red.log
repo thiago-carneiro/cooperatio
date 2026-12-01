@@ -1,0 +1,8 @@
+baseline=118; cell=78; map=40
+old_skill_files=44; manifest_identity_equal=True
+test_cache_byproducts_removed; frozen_file_digests_unchanged=true
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+KeyError: 'findings'
+Python 3.9.18
+exit_code=1

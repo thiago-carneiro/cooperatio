@@ -1,0 +1,19 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_finalize.py _______________________
+ImportError while importing test module '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/test_finalize.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/tg/dist/produtos_tg/tgpythons/spack/opt/spack/linux-rhel8-zen/gcc-8.5.0/python-3.9.18-f4lltzxx7ivmqhx2wvt4a4ywthlqilb6/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_finalize.py:11: in <module>
+    import finalize
+E   ModuleNotFoundError: No module named 'finalize'
+=========================== short test summary info ============================
+ERROR test_finalize.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.23s
+
+python=Python 3.9.18
+basetemp=/tgdesenv/src/proj0/u4w7/home2/tmp/A2-T17-before-r1
+exit_code=2

@@ -1,0 +1,19 @@
+task=A2-T20
+review=bounded task implementation self-check; no D review and no A3 work
+modified_python=3 (replay.py, audit_bundle.py, check_mapping.py)
+new_test=test_replay.py (13 tests, including missing-summary and digest corruption)
+modified_schema=assembly-manifest.schema.json (relative-input closure)
+resolver=root-only via bundle-roots.json; logical and auxiliary paths closed; absolute/dot-dot/undeclared/symlink paths fail before execution
+manifest_verification=all 97 payload files checked as non-symlink regular files for declared bytes and canonical SHA-256 before checker load
+checker_source_reader=selected only by --source-bundle; original-tree reader is not a fallback
+positive_replay_exit=0; checker_exit=0; findings=0; 7/7 citations; 6 schema documents; 1/1 eligible identity
+negative_source_exit=2; missing=sources/tupi/Include/api.h; commands=[]
+negative_checker_exit=2; missing=cell/08-validator/check_mapping.py; commands=[]
+external_fallback_detected=false in all three records
+coverage_scope=small-fixture; full_corpus_replay=false; full_corpus_status=not-ascertained
+missing_summary_with_zero_process_exit=fail/1 (never pass)
+source_digest_corruption=explicit pre-command failure
+enforcer_all_rules_violations=0
+A3_executed=false
+D_review_executed=false
+commits_push_tags_remote=none

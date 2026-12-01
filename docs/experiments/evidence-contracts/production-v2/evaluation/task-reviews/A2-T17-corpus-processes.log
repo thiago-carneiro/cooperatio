@@ -1,0 +1,12 @@
+recorded_total=370
+read_total=370
+old_policy_divergences=8
+canonical_validator_divergences=0
+mapping_policy_divergences=0
+assembly_policy_divergences=0
+three_consumer_divergences=0
+stored_source_digest_mismatches=[]
+read_errors=[]
+
+processes matching A2-T17:
+3864867 /bin/bash -c export LC_ALL=C; { /tgdesenv/src/proj0/u4w7/home2/tmp/A2-T11B-py39-venv/bin/python -B - <<'PY' import json from pathlib import Path path = Path('/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/baseline/digest-corpus-a2.json') data = json.loads(path.read_text(encoding='utf-8')) keys = ('recorded_total', 'read_total', 'old_policy_divergences',         'canonical_validator_divergences', 'mapping_policy_divergences',         'assembly_policy_divergences', 'three_consumer_divergences',         'stored_source_digest_mismatches', 'read_errors') for key in keys:     print(f'{key}={data[key]}') PY printf '\nprocesses matching A2-T17:\n'; pgrep -af 'A2-T17|pytest.*production-cell-mapeamento-v2' || true; } > /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-corpus-processes.log; cat /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A2-T17-corpus-processes.log

@@ -1,0 +1,226 @@
+{
+  "file_total": 44,
+  "files": [
+    {
+      "bytes": 39138,
+      "path": "01-principle.md",
+      "sha256": "2f1c56e5eaaee1fd56e043805104da8a73e97e3cd3cc42fca5b2e2f567170c65"
+    },
+    {
+      "bytes": 6658,
+      "path": "02-reflexive-application/00-brief.md",
+      "sha256": "d9c45e4ae9917b53e442bfe3db15a4c3a0df91f83ae87c27697d8e956d87d94c"
+    },
+    {
+      "bytes": 24757,
+      "path": "02-reflexive-application/01-canon.md",
+      "sha256": "503b3651d6e6bd9a4425b616d0f40c05e0b8d2c4e44b07d708db8d9ea64a7f1e"
+    },
+    {
+      "bytes": 13272,
+      "path": "02-reflexive-application/02-artifacts.md",
+      "sha256": "d1f93f9c3aa238348fdb6c70686b1b20493fe831d34d5edac3bc86a751c20bfc"
+    },
+    {
+      "bytes": 2887,
+      "path": "02-reflexive-application/03-roles/reviewer.md",
+      "sha256": "4a7dfc615996e10f4a8fc28c15848e2cfe2946cb00c156297ff9e4b1eb970153"
+    },
+    {
+      "bytes": 3397,
+      "path": "02-reflexive-application/03-roles/runner.md",
+      "sha256": "a6d337fd001a9faf1707e100e781d343c53d90365720d5b773dd42126fa5717c"
+    },
+    {
+      "bytes": 3500,
+      "path": "02-reflexive-application/03-roles/verifier.md",
+      "sha256": "8a434389b0e0dc443333cd77d46c4b7f8c8ee56bd663306d468c99864d604bf1"
+    },
+    {
+      "bytes": 3393,
+      "path": "02-reflexive-application/03-roles/writer.md",
+      "sha256": "cb125019a71e2074d021ec545b337f2c290bd73429b8a5306a65ad56ba107192"
+    },
+    {
+      "bytes": 21131,
+      "path": "02-reflexive-application/04-gates-and-rubric.md",
+      "sha256": "9411a9e7de97f19e42eacf0bf5f4375c5de8e7a122cbac2e00555635720bf630"
+    },
+    {
+      "bytes": 1648,
+      "path": "02-reflexive-application/05-contracts/domain-result.schema.json",
+      "sha256": "a0a6866a9a5e60c9a80b7ed735ef6e80c3b4bcae62a1444b3cbcf732e3aae42f"
+    },
+    {
+      "bytes": 4092,
+      "path": "02-reflexive-application/05-contracts/notes-status.schema.json",
+      "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd"
+    },
+    {
+      "bytes": 2105,
+      "path": "02-reflexive-application/05-contracts/notes.schema.json",
+      "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18"
+    },
+    {
+      "bytes": 1611,
+      "path": "02-reflexive-application/05-contracts/owner-decisions.schema.json",
+      "sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065"
+    },
+    {
+      "bytes": 3900,
+      "path": "02-reflexive-application/05-contracts/registry.schema.json",
+      "sha256": "eae02e1446fd32db521c65c760cac370e361c58e312ba1005ab4e020f8dc7973"
+    },
+    {
+      "bytes": 6893,
+      "path": "02-reflexive-application/05-contracts/round-record.schema.json",
+      "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8"
+    },
+    {
+      "bytes": 54041,
+      "path": "02-reflexive-application/06-gate-semantics.md",
+      "sha256": "08bb3201c5cf355aeda3766282a0fcd2a032b267da6bda14ba8adc3b17fb5075"
+    },
+    {
+      "bytes": 31366,
+      "path": "02-reflexive-application/10-generic-recipe.md",
+      "sha256": "331b6a155952434e2f957d500b42206bdaeca7b2015be56e173a2b4dc4f6fbb8"
+    },
+    {
+      "bytes": 35431,
+      "path": "02-reflexive-application/20-instance-car.md",
+      "sha256": "84c92223a9577c28a9be8567c9b2955702e2e888b4bcd6e40ef231d721238b7b"
+    },
+    {
+      "bytes": 29873,
+      "path": "02-reflexive-application/21-instance-text-2027.md",
+      "sha256": "b11c524f86f767ed291201798e1031c193ccec68d249cf68294a055b94cf4c1e"
+    },
+    {
+      "bytes": 29427,
+      "path": "02-reflexive-application/22-instance-hpc.md",
+      "sha256": "91fca09e302a57bd80bcfcf854ba50b6385876c055199dd50a5206d9d6530d6f"
+    },
+    {
+      "bytes": 67729,
+      "path": "02-reflexive-application/60-experiments.md",
+      "sha256": "7962e265be29445e6eb750c4d35e584f50c5adeee995c41920a21cd0f5edab81"
+    },
+    {
+      "bytes": 20847,
+      "path": "02-reflexive-application/80-validator/perturbation_set.py",
+      "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f"
+    },
+    {
+      "bytes": 16197,
+      "path": "02-reflexive-application/80-validator/report.md",
+      "sha256": "6e258af93e7bea3b670c9b4e12839684418e7b56c85cdc7e721a66b2633fb22f"
+    },
+    {
+      "bytes": 9571,
+      "path": "02-reflexive-application/80-validator/sensitivity.md",
+      "sha256": "f8394248e9c36b71c49af56d426eefcabd6c392cc182ab5b5e3dd3baa2f37005"
+    },
+    {
+      "bytes": 28891,
+      "path": "02-reflexive-application/80-validator/sensitivity.py",
+      "sha256": "d7873b3dda2a5db859cc10754ff17fef6dae395d4dd5f75858d56bb62b218bac"
+    },
+    {
+      "bytes": 194332,
+      "path": "02-reflexive-application/80-validator/test_validator.py",
+      "sha256": "ec554ff2db8ced3093ec35149e32aa9707515320584949646cc420f1212c7366"
+    },
+    {
+      "bytes": 254288,
+      "path": "02-reflexive-application/80-validator/validator.py",
+      "sha256": "30ec719ed250cd70922f6e99284add165f715e1d106f73410c1ab0f4b46cb32f"
+    },
+    {
+      "bytes": 21013,
+      "path": "02-reflexive-application/90-review/auditor-notes.json",
+      "sha256": "d2b4946348d3e54fdd53101dc5da7d8622be37b0f5d9f86a6fb5dd374465a044"
+    },
+    {
+      "bytes": 40360,
+      "path": "02-reflexive-application/90-review/auditor-report.md",
+      "sha256": "bf7c5f131cce1f0cd64d329aa59c8b1d170f4017d41099d6e5b760581adafaf0"
+    },
+    {
+      "bytes": 16934,
+      "path": "02-reflexive-application/90-review/notes.json",
+      "sha256": "80b3eddf121bfd77c7df88860c6d58d905a9da7cf46bed1c833edf3201b04842"
+    },
+    {
+      "bytes": 4048,
+      "path": "02-reflexive-application/90-review/replies.md",
+      "sha256": "a9da78519ae6b1bc4cc8f462b3416abf34c49d151915f7c7a8281efa9ba113f3"
+    },
+    {
+      "bytes": 65,
+      "path": "02-reflexive-application/90-review/rubric.sha256",
+      "sha256": "99ace405d569251017cc6b545c23b6fad76860c2305342fe2e3fe156238b8f1f"
+    },
+    {
+      "bytes": 23840,
+      "path": "02-reflexive-application/99-lessons.md",
+      "sha256": "42e2d1d3af2945887bb1a10b68e8fe2fcc4dc308082bfae4feda7dd21b315a24"
+    },
+    {
+      "bytes": 12309,
+      "path": "02-reflexive-application/README.md",
+      "sha256": "1be75bdff2fabc43220181499e431b492cfbcbbd54d104e0532b1c8f6447fec5"
+    },
+    {
+      "bytes": 48369,
+      "path": "02-reflexive-application/state/notes-status.jsonl",
+      "sha256": "f64addea3a543b19d0135cf8f3599988cac4f7986e37a00419768766ac314ab7"
+    },
+    {
+      "bytes": 3953,
+      "path": "02-reflexive-application/state/owner-decisions.jsonl",
+      "sha256": "33331af500c63f7b8228f76885ce992eb9338eb31705cc57113a81dde7614107"
+    },
+    {
+      "bytes": 17943,
+      "path": "02-reflexive-application/state/round-record.jsonl",
+      "sha256": "de64b22a0116cd0a7fd620444250be1c063cef759c38c22fab6881ec1e2a38c8"
+    },
+    {
+      "bytes": 22847,
+      "path": "skills/cooperatio-teamwork/SKILL.md",
+      "sha256": "66b667d4c9953fd0b818229c2666043bf7c17c9f011587c6f48de451a9a8b143"
+    },
+    {
+      "bytes": 3965,
+      "path": "skills/cooperatio-teamwork/references/review-checklist.md",
+      "sha256": "dc61bc8f1b03982f3d45113e2aa2bc4cd62bbebc2df2cb153deacb946a4ab784"
+    },
+    {
+      "bytes": 13214,
+      "path": "skills/cooperatio-teamwork/references/templates.md",
+      "sha256": "1c31ec8f395b2456d07ec47a6e2d995d8d39841b8c27ff882224b52d93489c0e"
+    },
+    {
+      "bytes": 11587,
+      "path": "skills/cooperatio-teamwork/scripts/install.py",
+      "sha256": "01d7e5bd178f311098e28d3a25d34dd28bc8b8eec573ae78a4fcbae141b23c93"
+    },
+    {
+      "bytes": 19608,
+      "path": "skills/cooperatio-teamwork/scripts/scaffold.py",
+      "sha256": "e8b1db7d05531bb394de87896713bf585389e6147c142b1eb4025b75303a6ac8"
+    },
+    {
+      "bytes": 6143,
+      "path": "skills/cooperatio-teamwork/scripts/test_install.py",
+      "sha256": "928d41628d04eb2ca51651073820b06dee2f987b10cb0b2ea9bc2b4f69929e60"
+    },
+    {
+      "bytes": 20039,
+      "path": "skills/cooperatio-teamwork/scripts/test_scaffold.py",
+      "sha256": "77ec27e01f2142032eb4e8af335309727d24aa797892f25ca99c2601ae1bfde8"
+    }
+  ],
+  "root": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio"
+}

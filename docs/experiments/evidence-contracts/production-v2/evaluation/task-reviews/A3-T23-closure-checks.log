@@ -1,0 +1,33 @@
+Prior A3-T23-checks.log stopped because A3-T22-artifact-manifest.json does not inventory runner/grader sources; this log uses the actual run-record identities instead.
+owner-schema: PASS — one scoped decision, no extra metadata fields
+owner-genesis-chain: PASS — first ledger record is the sole genesis; later records must chain from its bytes
+owner-name-status: PASS — calibration-production-for-p8
+owner-covers: PASS — ["mapeamento/v2/checks/coverage.json", "mapeamento/v2/checks/citation-resolution.json"]
+owner-open-decisions-not-restated: PASS — neither open decision closed nor modified
+unchanged-pilot-verdict: PASS — fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76
+predates-task:evaluate.py: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+predates-task:run_arm.py: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+predates-task:pilot_gate.py: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+predates-task:answer-key.json: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+predates-task:scenario-1.fixtures.json: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+predates-task:scenario-2.fixtures.json: PASS — source mtime predates A3-T23-before.log and no A3-T23 edit touched it
+answer-key-frozen-by-run: PASS — 842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122
+scenario-input-frozen-by-run: PASS — 82780dcfbff4c120722ce9d67d8d118e785caf88223dddcf13f94d83ec299363
+pilot-no-go: PASS — existing verdict remains blocked
+objective-a4-blocked: PASS — pilot-not-objective-pass,pilot-structural-failure-present,pilot-divergent-cases-present,pilot-prediction-unsupported:P8
+calibration-is-not-acceptance: PASS — candidate only; no improvement, acceptance or independent review claim
+calibration-stages: PASS — full candidate stages required before coverage-summary measurement
+no-production-executed: PASS — authorized outputs remain absent; no A4-T24 or full map ran
+no-rogue-review: PASS — D/high review not produced here
+regeneration-status: PASS — v2, 6/6 byte-identical, second exit 2 and protected roots unchanged
+protected-current:evaluation-baseline: PASS — 0ef2053fff0488cea2c6d9d55de02cd5cf75da237f111c4bb75b3f11d3f5419d
+protected-current:final-v2-cell: PASS — 5fdfa5db308241fb34d646aecae47d592f81c09f0096660e5f67ef541a39801b
+protected-current:v1-cell: PASS — a659702e696a575a0df1e133d541a9fb848b5fa9a77b1acc49f6ea6bf5435538
+no-staging-residual: PASS — []
+missing-evidence-blocked: PASS — {"reason": "unreadable JSON evidence: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/absent-verdict.json: [Errno 2] No such file or directory: '/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/absent-verdict.json'", "status": "blocked"}
+verdict_sha256=fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76
+owner_decision_sha256=f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2
+regeneration_manifest_sha256=68cb754b458ae9a3f00eccadd6fb9b1e5bcc1291d3d918f5c153d779a161d55f
+production_authorization_sha256=7406fc0ae99a04df1230ed373b88f4438980c5ad0f1a436f0bfd9920bf44720c
+calibration_authorization_sha256=f3087d263eac6df58d293dbc6436347c37035dfe0130cbe55ccb72c5bf3dc4eb
+ALL_CHECKS=PASS

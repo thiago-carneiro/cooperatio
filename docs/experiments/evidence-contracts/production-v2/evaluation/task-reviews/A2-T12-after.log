@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.18, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator
+collected 32 items
+
+test_check_mapper.py ................................                    [100%]
+
+============================== 32 passed in 2.34s ==============================
+Python 3.9.18
+exit_code=0
