@@ -1,0 +1,75 @@
+{
+  "scenario_registration_differences": {
+    "scenario_1_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scenario-1.fixtures.json",
+    "scenario_1_observation_kinds": [
+      "structured",
+      "digest",
+      "globs",
+      "domain-mutants",
+      "imports",
+      "replay"
+    ],
+    "scenario_1_predictions": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "scenario_1_has_coverage_summary": false,
+    "scenario_2_path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scenario-2.fixtures.json",
+    "scenario_2_observation_kinds": [
+      "domain-mutants",
+      "owner",
+      "mapper",
+      "handoff",
+      "nonhead",
+      "provenance",
+      "finalization",
+      "coverage-summary"
+    ],
+    "scenario_2_predictions": ["P4", "P7", "P8"],
+    "scenario_2_has_separate_citation_fixture": false,
+    "both_arms_use_the_same_scenario_file": true
+  },
+  "arm_loader_differences": {
+    "loader": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py",
+    "coverage_selection_expression": "request['input'].get(f'coverage_{arm}') or request['input']['coverage']",
+    "citations_selection_expression": "request['input'].get(f'citations_{arm}') or request['input']['citations']",
+    "old_selected_inputs": {
+      "coverage_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/coverage.json",
+      "citations_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/citation-resolution.json",
+      "both_exist": true
+    },
+    "new_selected_inputs": {
+      "coverage": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+      "citations": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+      "both_exist": false,
+      "actual_checks_directory_contents": ["domain-sensitivity.json"]
+    },
+    "arm_specific_override_present": {
+      "coverage_new": false,
+      "citations_new": false,
+      "coverage_old": true,
+      "citations_old": true
+    },
+    "unknown_branch": "run_arm.py:520-522 returns three unknown values if either selected result file is absent"
+  },
+  "citation_production_path": {
+    "observation_kind_registered_as_citation": false,
+    "registered_combined_kind": "coverage-summary",
+    "reader_function": "run_arm.probe_coverage_summary",
+    "old_is_measured_from_the_same_kind": true,
+    "generic_source_hook_used_by_scenario_2": false,
+    "finalization_hook_behavior": "run_arm.probe_finalization calls finalization.run_finalization with synthetic alternating fingerprints A/B; it does not call finalize_mapping or emit citation/coverage files",
+    "actual_v2_emitters": [
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/check_mapping.py:1561-1569",
+      "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/09-engine/finalize.py:66-87"
+    ]
+  },
+  "scope_conclusion": {
+    "small_fixture_rules": [
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md:541",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md:573-580"
+    ],
+    "pilot_gate_requires_no_lost_target_or_citation_coverage": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md:596-609",
+    "full_ten_target_production_rule": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/specs/2026-11-28-evidence-contracts-design.md:611-618",
+    "frozen_p8_text_requires_ten": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py:23-24",
+    "manifest_declared_eligible_total": 10,
+    "conclusion": "Small local probes establish the other scenario-2 behaviors, but P8's frozen coverage comparison cannot be satisfied by changing N to the small fixture's local count. The declared comparison remains the same ten eligible baseline targets; producing their full v2 results is production evidence, not a missing citation hook."
+  }
+}

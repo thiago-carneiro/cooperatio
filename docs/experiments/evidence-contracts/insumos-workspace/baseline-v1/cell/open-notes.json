@@ -1,0 +1,154 @@
+[
+  {
+    "target_artifact": "library-map-guides",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 1 falha(s) para `ent_geovation_sai_geovation`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-map-guides",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 1 falha(s) para `itp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-map-guides",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 1 falha(s) para `tupi`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-map-guides",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 1 falha(s) para `uitp_indexer`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-map-guides",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 1 falha(s) para `xtplib_c`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-maps",
+    "severity": "high",
+    "text": "d-citation-resolution mediu 29 falha(s) para `itp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-citation-resolution; 29 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `ent_geovation_sai_geovation`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `ent_itp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `itp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `itp-external`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `pyitp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `sai_itp`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `templates`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `tupi`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `uitp_indexer`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-inventory",
+    "severity": "high",
+    "text": "d-coverage mediu 2 falha(s) para `xtplib_c`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-coverage; 2 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "library-maps",
+    "severity": "high",
+    "text": "d-schema-validation mediu 1 falha(s) para `xtplib_c`. Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-schema-validation; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "public-api-catalog",
+    "severity": "high",
+    "text": "d-schema-validation mediu 1 falha(s). Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-schema-validation; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  },
+  {
+    "target_artifact": "state-ownership-analysis",
+    "severity": "high",
+    "text": "d-schema-validation mediu 1 falha(s). Reabrir as evidências e corrigir o artefato de origem; não alterar o resultado para obter verde.",
+    "origin": "evidence-verifier/check_mapping.py",
+    "evidence": "d-schema-validation; 1 occurrence(s); detalhes integrais no evidence-report e no relatório externo da execução",
+    "round": "v1"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "recorded_total": 370,
+  "read_total": 370,
+  "non_utf8_total": 8,
+  "stored_source_digest_mismatches": [],
+  "validator_policy_divergences": [
+    {
+      "checkout": "LibEngine",
+      "revision": "b8b77cf3071e930c7cde524c0f60de9c089428d2",
+      "mode": "head",
+      "path": "Fontes/mod_Paralelismo_c.f90",
+      "mapping_source_digest": "444b426135ca4a0dfbd72a08ce97bb490ce8fff1cdb03ac651544985f9a1c318",
+      "validator_policy_digest": "6fe0b4c1d42d368902ab4b0d07738abee01cd89bd1ee22a314d97d4171b390f5",
+      "stored_sha256": "444b426135ca4a0dfbd72a08ce97bb490ce8fff1cdb03ac651544985f9a1c318"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "mapping_source_digest": "8242d2b2d9d29c2bc6cc72f350d9a821275f3f83c9bfd46e4480d2e33aae2942",
+      "validator_policy_digest": "736fce8f26f717b47077d8d9a25f3078861a26be064b2ae6b175dd2f72ef94dc",
+      "stored_sha256": "8242d2b2d9d29c2bc6cc72f350d9a821275f3f83c9bfd46e4480d2e33aae2942"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_fs_set_ambiente.sh",
+      "mapping_source_digest": "d8157d2002db2bb07105f1968a0928e05ee14b2fa2e563c5296811720e4a147c",
+      "validator_policy_digest": "c38e8327a0855f274fddf6ce3677ed150c59ff36199d3954f850177266134c7c",
+      "stored_sha256": "d8157d2002db2bb07105f1968a0928e05ee14b2fa2e563c5296811720e4a147c"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_gera.sh",
+      "mapping_source_digest": "daed70329a8687f14acbf3f07a5e7da7daf3c7303feca23919ed8ddc055beda6",
+      "validator_policy_digest": "ec892185a1963190b8c9f2812e3eb0b6877a52f3bac0e9e03db93ee1c834a47e",
+      "stored_sha256": "daed70329a8687f14acbf3f07a5e7da7daf3c7303feca23919ed8ddc055beda6"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/Makefile",
+      "mapping_source_digest": "31346371bfdec53ee4798268828e19f9baf8b54797e7075fdfa2f643d188a82e",
+      "validator_policy_digest": "e147de8ac4689b9e9e2ef6dff4d09f3ae24cd7b47bdd462bf77c820f5125ed57",
+      "stored_sha256": "31346371bfdec53ee4798268828e19f9baf8b54797e7075fdfa2f643d188a82e"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexer.c",
+      "mapping_source_digest": "f4b233395bfc8f9fb7b4b6a03433de3737a8aafef4518dd52e0d7f6903438503",
+      "validator_policy_digest": "329d91c0742f4e1608fe4ec7ad7315fe2be1142b2904d2c606f99e401e73db23",
+      "stored_sha256": "f4b233395bfc8f9fb7b4b6a03433de3737a8aafef4518dd52e0d7f6903438503"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "mapping_source_digest": "0339a5ba383eb13ac87003fb968200b6a532515ce6f0ada566d62e35c65c4c2f",
+      "validator_policy_digest": "ec03a4de37032f94e8e18aa143256666ded1be21a709f9a062d3e42fd59d8264",
+      "stored_sha256": "0339a5ba383eb13ac87003fb968200b6a532515ce6f0ada566d62e35c65c4c2f"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_gera.sh",
+      "mapping_source_digest": "956ce0f723866fd6303aaff5ac75f07f87a8d6912a1ffdaee66cbe0ddf94cdba",
+      "validator_policy_digest": "c84fba327b266502b7446c81ace48609ea97967264cf81edbbaa490345fbc57e",
+      "stored_sha256": "956ce0f723866fd6303aaff5ac75f07f87a8d6912a1ffdaee66cbe0ddf94cdba"
+    }
+  ],
+  "read_errors": [],
+  "cell": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell"
+}

@@ -1,0 +1,4 @@
+source=/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria
+destination=/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/insumos-workspace
+exit_code=0
+result=no_differences

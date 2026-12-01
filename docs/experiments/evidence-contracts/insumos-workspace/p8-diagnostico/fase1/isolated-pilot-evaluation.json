@@ -1,0 +1,22 @@
+{
+  "arm": "new",
+  "failures": [
+    {
+      "code": "coverage-regression",
+      "finding": "P8 coverage regression",
+      "prediction": "P8",
+      "run_id": "scenario2-new"
+    },
+    {
+      "code": "citation-regression",
+      "finding": "P8 citation regression",
+      "prediction": "P8",
+      "run_id": "scenario2-new"
+    }
+  ],
+  "passes": false,
+  "repetition": 0,
+  "replacement_of": null,
+  "run_id": "scenario2-new",
+  "scenario": 2
+}

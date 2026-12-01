@@ -1,0 +1,97 @@
+{
+  "evaluate_boundary": {
+    "merged_p8_fields": {
+      "eligible_covered": "unknown",
+      "eligible_total": "unknown",
+      "unresolved_citations": "unknown"
+    },
+    "p8_flags": [
+      "P8 coverage regression",
+      "P8 citation regression"
+    ]
+  },
+  "frozen_metadata": {
+    "answer_key": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/answer-key.json",
+    "answer_key_sha256": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+    "manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/scenario-2.fixtures.json",
+    "manifest_sha256": "82780dcfbff4c120722ce9d67d8d118e785caf88223dddcf13f94d83ec299363",
+    "prediction_id": "integrity-pack-v2-2026-11-28"
+  },
+  "input_boundary": {
+    "citation_fixture_key_present": false,
+    "coverage_fixture_input": {
+      "citations": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+      "citations_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/citation-resolution.json",
+      "coverage": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+      "coverage_old": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/coverage.json",
+      "eligible_total": 10
+    },
+    "fixture_keys": [
+      "coverage",
+      "domain-mutants",
+      "finalization",
+      "handoff",
+      "mapper",
+      "nonhead",
+      "owner",
+      "provenance"
+    ],
+    "new_selected_paths": {
+      "citations": {
+        "is_file": false,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json"
+      },
+      "coverage": {
+        "is_file": false,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json"
+      }
+    },
+    "old_selected_paths": {
+      "citations": {
+        "is_file": true,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/citation-resolution.json"
+      },
+      "coverage": {
+        "is_file": true,
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1/checks/coverage.json"
+      }
+    }
+  },
+  "observation_boundary": {
+    "eligible_covered": "unknown",
+    "eligible_total": "unknown",
+    "unresolved_citations": "unknown"
+  },
+  "pilot_gate_boundary": {
+    "failure_codes": [
+      "coverage-regression",
+      "citation-regression"
+    ],
+    "isolated_p8_new_defect_caught": 0,
+    "original_matrix_p8_counts": {
+      "new_defect_caught": 0,
+      "old_defect_observed": 5
+    },
+    "passes": false
+  },
+  "projection_boundary": {
+    "eligible_covered": "unknown",
+    "eligible_total": "unknown",
+    "unresolved_citations": "unknown"
+  },
+  "reproduction": {
+    "arm": "new",
+    "coverage_log_sha256_matches_original": true,
+    "inputs_unchanged": true,
+    "instrument_errors": [],
+    "run_id": "scenario2-new",
+    "run_instrument_valid": true,
+    "scenario": 2
+  },
+  "source_locations": {
+    "input_selection": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py:516-519",
+    "new_capture_counting": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot_gate.py:242-258",
+    "p8_comparison": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/evaluate.py:224-232",
+    "unknown_emission": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/run_arm.py:520-522"
+  }
+}

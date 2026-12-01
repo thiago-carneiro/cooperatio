@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "library-map.schema.json",
+  "contract_version": "1",
+  "title": "Architecture map of one library",
+  "description": "Mapa estruturado de uma library; evidence_refs aponta para ids determinísticos do catálogo global de evidências e nunca substitui a resolução do verificador.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "library_id", "root_commit", "layers", "modules", "public_apis", "states", "coupling", "limitations", "evidence_refs"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+    "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer_id", "responsibility", "module_ids", "evidence_refs"],
+        "properties": {
+          "layer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "responsibility": {"type": "string", "pattern": "\\S"},
+          "module_ids": {"type": "array", "items": {"type": "string"}},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module_id", "name", "responsibility", "visibility", "source_files", "evidence_refs"],
+        "properties": {
+          "module_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "name": {"type": "string", "pattern": "\\S"},
+          "responsibility": {"type": "string", "pattern": "\\S"},
+          "visibility": {"type": "string", "enum": ["public", "internal"]},
+          "source_files": {"type": "array", "items": {"type": "string", "pattern": "^(?!/)\\S+$"}},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "public_apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_id", "symbol", "kind", "signature", "binding", "evidence_refs"],
+        "properties": {
+          "api_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "symbol": {"type": "string", "pattern": "\\S"},
+          "kind": {"type": "string", "enum": ["function", "type", "constant", "binding"]},
+          "signature": {"type": "string", "pattern": "\\S"},
+          "binding": {"type": "string", "enum": ["C", "C++", "Fortran", "Python", "other"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_name", "mutable_fields", "owner", "create_operation", "destroy_operation", "lifetime", "evidence_refs"],
+        "properties": {
+          "object_name": {"type": "string", "pattern": "\\S"},
+          "mutable_fields": {"type": "array", "items": {"type": "string"}},
+          "owner": {"type": "string", "pattern": "\\S"},
+          "create_operation": {"type": ["string", "null"]},
+          "destroy_operation": {"type": ["string", "null"]},
+          "lifetime": {"type": "string", "pattern": "\\S"},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "coupling": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["coupling_id", "topic", "claim", "evidence_refs"],
+        "properties": {
+          "coupling_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "topic": {"type": "string", "enum": ["public-type", "shared-state", "format", "build", "threading", "io", "other"]},
+          "claim": {"type": "string", "pattern": "\\S"},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string", "pattern": "\\S"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+  }
+}

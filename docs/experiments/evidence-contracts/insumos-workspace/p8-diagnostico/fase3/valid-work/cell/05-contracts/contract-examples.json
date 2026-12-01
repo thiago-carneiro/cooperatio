@@ -1,0 +1,92 @@
+[
+  {
+    "schema": "02-canon.schema.json",
+    "valid": {"version": "v1", "terms to avoid": [], "instantiation table rows": [], "mandatory sections": [], "role card fields": [], "origin labels": [], "method components": [], "prior-statement triggers": [], "recorded facts": [], "efficacy triggers": [], "documents outside the artifact list": []},
+    "invalid": {"version": 1, "terms to avoid": [], "instantiation table rows": [], "mandatory sections": [], "role card fields": [], "origin labels": [], "method components": [], "prior-statement triggers": [], "recorded facts": [], "efficacy triggers": [], "documents outside the artifact list": []}
+  },
+  {
+    "schema": "evidence.schema.json",
+    "valid": {"citation": "itp/Includes/itp/data.h:10", "symbol": "itp_data_open", "source_kind": "code-header", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    "invalid": {"citation": "/absolute/itp/data.h:0", "symbol": "itp_data_open", "source_kind": "prose", "root_commit": "short"}
+  },
+  {
+    "schema": "library-inventory.schema.json",
+    "valid": {"contract_version": "1", "version": "v1", "projects": [{"library_id": "itp", "canonical_name": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "checkouts": [{"path": "itp", "worktree": false, "selected": true}], "eligibility": "eligible", "coverage_status": "mapped", "map_path": "bibliotecas/itp.map.json", "exclusion_kind": "none", "owner_decision": null, "evidence": []}]},
+    "invalid": {"contract_version": "1", "version": "v1", "projects": [{"library_id": "itp", "canonical_name": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "checkouts": [{"path": "/itp", "worktree": "no", "selected": true}], "eligibility": " library ", "coverage_status": "unknown", "map_path": null, "exclusion_kind": "none", "owner_decision": null, "evidence": []}]}
+  },
+  {
+    "schema": "library-map.schema.json",
+    "valid": {"contract_version": "1", "version": "v1", "library_id": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "layers": [], "modules": [], "public_apis": [], "states": [], "coupling": [], "limitations": [], "evidence_refs": []},
+    "invalid": {"contract_version": "1", "version": "v1", "library_id": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "layers": [], "modules": [{"module_id": "data", "name": "data", "responsibility": "data API", "visibility": "exported", "source_files": [], "evidence_refs": []}], "public_apis": [], "states": [], "coupling": [], "limitations": [], "evidence_refs": []}
+  },
+  {
+    "schema": "public-api-catalog.schema.json",
+    "valid": {"contract_version": "2", "version": "v2", "provenance": {"head": 1, "working_delta": 0, "total": 1}, "targets": [{"library_id": "itp", "provenance": {"head": 1, "working_delta": 0, "total": 1}}], "apis": [{"api_key": "itp:itp_data_open", "library_id": "itp", "module_id": "data", "symbol": "itp_data_open", "kind": "function", "signature": "itp_data_t *itp_data_open(...)", "export_surface": "installed-header", "bindings": ["C"], "evidence_refs": ["evidence:itp:data-open"]}]},
+    "invalid": {"contract_version": "1", "version": "v1", "apis": [{"api_key": "itp:itp_data_open", "library_id": "itp", "module_id": "data", "symbol": "itp_data_open", "kind": "api", "signature": "", "export_surface": "folder", "bindings": ["C"], "evidence_refs": []}]}
+  },
+  {
+    "schema": "state-ownership.schema.json",
+    "valid": {"contract_version": "1", "version": "v1", "objects": [{"object_key": "itp:itp_data_t", "library_id": "itp", "object_name": "itp_data_t", "opaque": true, "mutable_fields": [], "owner": "caller", "create_operation": "itp_data_open", "destroy_operation": "itp_data_close", "borrowed_references": [], "thread_safety": "not-established", "evidence_refs": ["evidence:itp:data-type"]}]},
+    "invalid": {"contract_version": "1", "version": "v1", "objects": [{"object_key": "itp:itp_data_t", "library_id": "itp", "object_name": "itp_data_t", "opaque": "true", "mutable_fields": [], "owner": "caller", "create_operation": "itp_data_open", "destroy_operation": "itp_data_close", "borrowed_references": [], "thread_safety": "safe", "evidence_refs": []}]}
+  },
+  {
+    "schema": "dependency-edge.schema.json",
+    "valid": {"edge_id": "tupi->itp:include:1", "consumer": "tupi", "provider": "itp", "kind": "include", "scope": "internal", "evidence_refs": ["evidence:tupi:include-itp"]},
+    "invalid": {"edge_id": "tupi-itp", "consumer": "itp", "provider": "tupi", "kind": "folder", "scope": "local", "evidence_refs": []}
+  },
+  {
+    "schema": "dependency-graph.schema.json",
+    "valid": {"contract_version": "2", "version": "v2", "analysis_scope": {"roots": ["pyitp"], "artifacts": ["pyitp.py"], "import_classes": ["import"], "dynamic_complete": false, "consumer_census": "not-run"}, "nodes": [{"node_id": "pyitp", "identity": {"kind": "project", "project_id": "pyitp", "library_id": "pyitp", "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"}, "fan_in": 0, "fan_out": 2, "evidence_refs": []}, {"node_id": "external:itp-bindings", "identity": {"kind": "external_package", "package_id": "itp-bindings", "package_version": "unknown", "version_evidence": "unknown"}, "fan_in": 1, "fan_out": 0, "evidence_refs": []}, {"node_id": "external:numpy", "identity": {"kind": "external_package", "package_id": "numpy", "package_version": "unknown", "version_evidence": "unknown"}, "fan_in": 1, "fan_out": 0, "evidence_refs": []}], "edges": [{"edge_id": "pyitp->external:itp-bindings:import", "consumer": "pyitp", "provider": "external:itp-bindings", "kind": "import", "scope": "external", "evidence_refs": ["evidence:dependency:pyitp:pyitp.py:30:itp"]}, {"edge_id": "pyitp->external:numpy:import", "consumer": "pyitp", "provider": "external:numpy", "kind": "import", "scope": "external", "evidence_refs": ["evidence:dependency:pyitp:pyitp.py:28:numpy"]}], "layers": [["pyitp"], ["external:itp-bindings", "external:numpy"]], "cycles": []},
+    "invalid": {"contract_version": "2", "version": "v2", "analysis_scope": {"roots": ["pyitp"], "artifacts": ["pyitp.py"], "import_classes": ["import"], "dynamic_complete": false, "consumer_census": "not-run"}, "nodes": [{"node_id": "external:numpy", "identity": {"kind": "external_package", "package_id": "numpy", "package_version": "1.2.3", "version_evidence": "unknown", "root_commit": "0000000000000000000000000000000000000000"}, "fan_in": 0, "fan_out": 0, "evidence_refs": []}], "edges": [{"edge_id": "pyitp->itp:import", "consumer": "pyitp", "provider": "itp", "kind": "import", "scope": "external", "evidence_refs": []}], "layers": [], "cycles": []}
+  },
+  {
+    "schema": "evidence-handoff.schema.json",
+    "valid": {"contract_version": "2", "version": "v2", "handoff_id": "pyitp-dependency-evidence", "producer": "dependency-analyst", "owner": "dependency-analyst", "library_id": "pyitp", "mapper_catalog": "evidencias/catalogs/pyitp.mapper-evidence-catalog.json", "origin": {"kind": "checkout", "library_id": "pyitp", "checkout": "pyitp", "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6"}, "records": [{"evidence_id": "evidence:dependency:pyitp:pyitp.py:28:numpy", "consumer": "pyitp", "provider": "external:numpy", "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6", "mode": "head", "citation": "pyitp.py:28", "line": 28, "symbol": "import numpy as np", "source_kind": "code-source", "imported_module": "numpy", "import_root": "numpy", "kind": "import", "scope": "external", "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1", "classification": "extra", "classification_reason": "Measured static import outside the mapper declarations.", "consumers": ["pyitp->external:numpy:import"], "unused_reason": null}, {"evidence_id": "evidence:dependency:pyitp:pyitp.py:30:itp", "consumer": "pyitp", "provider": "external:itp-bindings", "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6", "mode": "head", "citation": "pyitp.py:30", "line": 30, "symbol": "import itp as _itp  # modulo de extensao C via nanobind", "source_kind": "code-source", "imported_module": "itp", "import_root": "itp", "kind": "import", "scope": "external", "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1", "classification": "extra", "classification_reason": "Measured static import outside the mapper declarations.", "consumers": ["pyitp->external:itp-bindings:import"], "unused_reason": null}]},
+    "invalid": {"contract_version": "1", "version": "v2", "handoff_id": "pyitp-dependency-evidence", "producer": "dependency-analyst", "owner": "dependency-analyst", "library_id": "pyitp", "mapper_catalog": "/evidencias/catalogs/pyitp.mapper-evidence-catalog.json", "origin": {"kind": "checkout", "library_id": "pyitp", "checkout": "pyitp", "root_commit": "0000000000000000000000000000000000000000"}, "records": [{"evidence_id": "evidence:dependency:pyitp:pyitp.py:30:itp", "consumer": "external:itp-bindings", "provider": "pyitp", "revision": "0000000000000000000000000000000000000000", "mode": "head", "citation": "pyitp.py:0", "line": 0, "symbol": "", "source_kind": "agent", "imported_module": "itp", "import_root": "numpy", "kind": "include", "scope": "internal", "sha256": "short", "digest_policy": "unknown", "classification": "invented", "classification_reason": null, "consumers": [], "unused_reason": null}]}
+  },
+  {
+    "schema": "evidence-report.schema.json",
+    "valid": {"contract_version": "1", "version": "v1", "evidence": [{"evidence_id": "evidence:itp:data-open", "checkout": "itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "citation": "Includes/itp/data.h:10", "symbol": "itp_data_open", "source_kind": "code-header", "resolution": "verified"}], "claims": [{"claim_id": "claim:itp:data-open", "artifact": "library-maps", "evidence_refs": ["evidence:itp:data-open"], "resolution": "verified"}], "summary": {"evidence_total": 1, "claims_total": 1, "verified": 1, "failed": 0, "pending": 0}},
+    "invalid": {"contract_version": "1", "version": "v1", "evidence": [{"evidence_id": "evidence:itp:data-open", "checkout": "/itp", "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "citation": "Includes/itp/data.h:0", "symbol": "itp_data_open", "source_kind": "agent", "resolution": "green"}], "claims": [], "summary": {"evidence_total": 1, "claims_total": 1, "verified": 1, "failed": 0, "pending": 0}}
+  },
+  {
+    "schema": "acceptance-record.schema.json",
+    "valid": {"contract_version": "1", "version": "v1", "decision": "accepted with conditions", "accepted_pending_notes": ["notes:1"], "accepted_pending_gates": [], "decision_ledger": "state/owner-decisions.jsonl"},
+    "invalid": {"contract_version": "1", "version": "v1", "decision": "looks complete", "accepted_pending_notes": ["one"], "accepted_pending_gates": [], "decision_ledger": "/state/owner-decisions.jsonl"}
+  },
+  {
+    "schema": "notes.schema.json",
+    "valid": [{"target_artifact": "library-maps", "severity": "high", "text": "A citation does not resolve; replace it with the defining header.", "origin": "independent-reviewer", "evidence": "evidence-report.json: missing definition", "round": "v1"}],
+    "invalid": [{"target_artifact": "library-maps", "severity": "green", "text": "Looks complete.", "origin": "writer", "round": "v1"}]
+  },
+  {
+    "schema": "notes-status.schema.json",
+    "valid": {"ref": "notes:1", "status": "open", "summary": "Awaiting correction in the next production round."},
+    "invalid": {"ref": "one", "status": "closed", "summary": "Unclear state."}
+  },
+  {
+    "schema": "domain-result.schema.json",
+    "valid": {"contract_version": "1", "gate": "d-citation-resolution", "magnitude": "0 unresolved of 1 structural citation", "limit": "0 unresolved", "result": "pass", "inputs": [{"path": "05-contracts/contract-examples.json", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]},
+    "invalid": {"contract_version": "1", "gate": "citation", "magnitude": "none", "limit": "zero", "result": "green", "inputs": []}
+  },
+  {
+    "schema": "round-record.schema.json",
+    "valid": {"method_version": "0.7.2", "round": "v1", "models": [{"role": "library-mapper", "model": "family S/high"}, {"role": "independent-reviewer", "model": "reviewer, same family S/high, separate session"}], "summary": "Production and independent review of the mapping."},
+    "invalid": {"method_version": "0.7.2", "round": "v1", "summary": "Missing role executors."}
+  },
+  {
+    "schema": "owner-decisions.schema.json",
+    "valid": {"name": "reviewer-family", "status": "open", "blocks": ["independent-review"], "version": "0.7.2", "summary": "Select the reviewer family without presuming strong separation."},
+    "invalid": {"name": "", "status": "decided-later", "blocks": [], "version": "v1", "summary": "Ambiguous decision."}
+  },
+  {
+    "schema": "registry.schema.json",
+    "valid": {"instances": []},
+    "invalid": {"instances": [{"id": "example", "status": "done", "document": null, "sha256": null}]}
+  },
+  {
+    "schema": "assembly-manifest.schema.json",
+    "valid": {"contract_version": "2", "version": "v1", "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1", "topological_order": ["library-inventory", "assembly-manifest"], "entries": [{"artifact": "assembly-manifest", "path": "assembly-manifest.json", "position_key": "v1:assembly-manifest", "inputs": [{"path": "consolidado/index.md", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}], "output_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "status": "current"}]},
+    "invalid": {"contract_version": "1", "version": "v1", "topological_order": ["assembly-manifest", "assembly-manifest"], "entries": [{"artifact": "assembly manifest", "path": "/assembly-manifest.json", "position_key": "", "inputs": [], "output_sha256": "short", "status": "green"}]}
+  }
+]

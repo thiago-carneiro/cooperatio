@@ -1,0 +1,2775 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "xtplib_c",
+  "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+  "layers": [
+    {
+      "layer_id": "public-contract",
+      "responsibility": "Contratos C exportados para leitura, escrita, tipos, erros e constantes do formato XTP.",
+      "module_ids": [
+        "public-core",
+        "public-read",
+        "public-write",
+        "public-openmp"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:api-openmp"
+      ]
+    },
+    {
+      "layer_id": "read-paths",
+      "responsibility": "Readers legacy e compacto, consultas simples/ordenadas/filtradas, ranges, caches e iteração mapeada.",
+      "module_ids": [
+        "legacy-reader",
+        "legacy-part-reader",
+        "word-tree",
+        "read-loader",
+        "read-common",
+        "read-words",
+        "read-query",
+        "read-range",
+        "read-wordmap"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-query",
+        "evidence:xtplib_c:read-range",
+        "evidence:xtplib_c:read-wordmap"
+      ]
+    },
+    {
+      "layer_id": "write-paths",
+      "responsibility": "Criação de XTP por árvore in-RAM ou external sort, planejamento de recursos e paralelismo pelo chamador.",
+      "module_ids": [
+        "writer-core",
+        "writer-planning",
+        "writer-openmp"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:writer-plan",
+        "evidence:xtplib_c:writer-openmp"
+      ]
+    },
+    {
+      "layer_id": "format-io",
+      "responsibility": "Formato nativo, I/O de descriptors/values/indexes, XTP_Zones, emissão por blocos e utilitários compartilhados.",
+      "module_ids": [
+        "format-codec",
+        "io-utils",
+        "zones",
+        "block-size",
+        "properties",
+        "runtime-utils"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:format-constants",
+        "evidence:xtplib_c:format-bytes",
+        "evidence:xtplib_c:format-descriptor",
+        "evidence:xtplib_c:zones-types",
+        "evidence:xtplib_c:io-utils"
+      ]
+    },
+    {
+      "layer_id": "build-export",
+      "responsibility": "Integração estática, exportação de public headers e dependências de build/runtime.",
+      "module_ids": [
+        "build-static"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:build-root",
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:build-make"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "public-core",
+      "name": "Public core and legacy C API",
+      "responsibility": "Declara os tipos públicos legacy, o writer in-RAM, os legacy readers, os helpers de planejamento, os códigos de erro e as constantes do formato XTP.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP.h",
+        "Includes/xtp_const.h",
+        "Includes/xtp_ret_codes.h",
+        "Includes/xtp_types.h",
+        "Includes/xtp_word.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:api-types",
+        "evidence:xtplib_c:api-word",
+        "evidence:xtplib_c:api-retcodes",
+        "evidence:xtplib_c:format-constants",
+        "evidence:xtplib_c:build"
+      ]
+    },
+    {
+      "module_id": "public-read",
+      "name": "Preferred Read API",
+      "responsibility": "Declara handles opacos de leitura agregada e por partition, filtros, consultas ordenadas, ranges, formas lineares e SoA.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP_read.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:build"
+      ]
+    },
+    {
+      "module_id": "public-write",
+      "name": "External-sort Writer API",
+      "responsibility": "Declara o writer opaco com buffer limitado, resolução de words por id, parallel feed e hook XTP_Parallel_For.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP_write.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:build"
+      ]
+    },
+    {
+      "module_id": "public-openmp",
+      "name": "Optional OpenMP hook API",
+      "responsibility": "Declara o hook OpenMP pronto, a escolha de workers e o relatório opaco da equipe que o runtime concedeu.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP_write_omp.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:api-openmp",
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:writer-openmp"
+      ]
+    },
+    {
+      "module_id": "legacy-reader",
+      "name": "Legacy aggregate reader",
+      "responsibility": "Abre XTP_Data com SGLIB, adota uma partition ou faz dois passes de contagem e concatenação das partitions.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_reader.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:word-lifecycle"
+      ]
+    },
+    {
+      "module_id": "legacy-part-reader",
+      "name": "Legacy partition reader",
+      "responsibility": "Lê Descritor, pares value/offset e trace indexes de uma partition para a árvore legacy.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_part_reader.c",
+        "Fontes/xtp_part_reader.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-part",
+        "evidence:xtplib_c:format-descriptor",
+        "evidence:xtplib_c:io-utils"
+      ]
+    },
+    {
+      "module_id": "word-tree",
+      "name": "Legacy words, buckets and balanced tree",
+      "responsibility": "Implementa words ordenadas por nome e red-black tree de buckets por value com SGLIB, min/max e destruição recursiva.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_word.c",
+        "Fontes/xtp_find.c",
+        "Fontes/xtp_find.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:word-lifecycle",
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:sglib"
+      ]
+    },
+    {
+      "module_id": "read-loader",
+      "name": "Compact Read loader and lazy cache",
+      "responsibility": "Abre metadados, funde bucket counts, adia índices por word, mantém cache LRU materializado ou mapeado e libera os handles.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_loader.c",
+        "Fontes/xtp_read_internal.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-merge",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-global"
+      ]
+    },
+    {
+      "module_id": "read-common",
+      "name": "Read conversions and binary search",
+      "responsibility": "Converte entre XTP_Index e posições lineares, localiza values por lower/upper bound e materializa saídas AoS ou SoA.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_common.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:api-read"
+      ]
+    },
+    {
+      "module_id": "read-words",
+      "name": "Read metadata and simple queries",
+      "responsibility": "Implementa getters de metadata, lookup por value, listagem, ordenação simples e ranges nas três formas de saída.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_words.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:read-range"
+      ]
+    },
+    {
+      "module_id": "read-query",
+      "name": "Filtered lexicographic query engine",
+      "responsibility": "Planeja filtros do mais seletivo, intersecta candidatos e aplica LSD radix sort estável por bucket ids.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_query.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-query",
+        "evidence:xtplib_c:read-radix",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "module_id": "read-range",
+      "name": "Direct range I/O",
+      "responsibility": "Poda partitions por XTP_Zones, localiza a faixa por busca binária em .valores, lê apenas .indices necessário e refaz a fusão por bucket sem popular o cache inteiro.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_range.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-range",
+        "evidence:xtplib_c:zones-read",
+        "evidence:xtplib_c:io-mmap"
+      ]
+    },
+    {
+      "module_id": "read-wordmap",
+      "name": "Mapped multi-partition word traversal",
+      "responsibility": "Mapeia .valores e .indices por partition e emite XTP_Bucket_Run na mesma ordem da fusão materializada.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_read_wordmap.c",
+        "Fontes/xtp_read_wordmap.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-wordmap",
+        "evidence:xtplib_c:read-wordmap-types",
+        "evidence:xtplib_c:io-mmap"
+      ]
+    },
+    {
+      "module_id": "writer-core",
+      "name": "In-RAM and external-sort writers",
+      "responsibility": "Acumula a árvore in-RAM ou records em buffer, ordena runs, faz k-way merge por word, usa parallel feed/hook e emite o formato compartilhado.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_writer.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:writer-parallel",
+        "evidence:xtplib_c:writer-async",
+        "evidence:xtplib_c:writer-commit",
+        "evidence:xtplib_c:format-writer"
+      ]
+    },
+    {
+      "module_id": "writer-planning",
+      "name": "Write memory and node planning",
+      "responsibility": "Estima memória in-RAM/spill, lê MemTotal, conta processos do launcher e produz o plano opaco de escrita.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_writer.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-plan",
+        "evidence:xtplib_c:api-core"
+      ]
+    },
+    {
+      "module_id": "writer-openmp",
+      "name": "OpenMP hook implementation",
+      "responsibility": "Executa todas as units com omp for, instrumenta equipe/afinidade e conecta o hook ao writer sem criar threads no núcleo de sort/merge.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_writer_omp.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-openmp",
+        "evidence:xtplib_c:api-openmp",
+        "evidence:xtplib_c:build"
+      ]
+    },
+    {
+      "module_id": "format-codec",
+      "name": "Native binary codec",
+      "responsibility": "Serializa double e long long em oito bytes com conversão nativa, a base dos arquivos .valores, .indices, runs e XTP_Zones.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/byte_ops.c",
+        "Fontes/byte_ops.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:format-bytes",
+        "evidence:xtplib_c:format-constants"
+      ]
+    },
+    {
+      "module_id": "io-utils",
+      "name": "Descriptor, path, chunk and mmap I/O",
+      "responsibility": "Centraliza paths sem truncamento, parse de Descritor, leitura de pares, decodificação em lotes e mapeamento read-only.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_io_utils.c",
+        "Fontes/xtp_io_utils.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:format-descriptor",
+        "evidence:xtplib_c:io-utils",
+        "evidence:xtplib_c:io-mmap"
+      ]
+    },
+    {
+      "module_id": "zones",
+      "name": "Additive XTP_Zones summary",
+      "responsibility": "Constrói folhas [vmin,vmax] por bloco de .indices, grava o arquivo aditivo por partition e oferece super-aproximação para ranges.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_zones.c",
+        "Fontes/xtp_zones.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:zones-types",
+        "evidence:xtplib_c:zones-write",
+        "evidence:xtplib_c:zones-read"
+      ]
+    },
+    {
+      "module_id": "block-size",
+      "name": "Index I/O block sizing",
+      "responsibility": "Escolhe blocos de emissão por valor explícito, statfs e limites, sem ramificar o formato pelo filesystem.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/xtp_block_size.c",
+        "Fontes/xtp_block_size.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:block-size"
+      ]
+    },
+    {
+      "module_id": "properties",
+      "name": "Descriptor properties",
+      "responsibility": "Mantém pares key=value com storage dinâmico, leitura e escrita de Descritor.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/properties.c",
+        "Fontes/properties.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:properties",
+        "evidence:xtplib_c:format-descriptor"
+      ]
+    },
+    {
+      "module_id": "runtime-utils",
+      "name": "Vendored utilities and diagnostics",
+      "responsibility": "Fornece arrays dinâmicos, logging e SGLIB red-black tree/list usados pelos caminhos legacy e writer in-RAM.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/dyn_array.c",
+        "Fontes/dyn_array.h",
+        "Fontes/dbg.h",
+        "Fontes/sglib.h"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:dyn-array",
+        "evidence:xtplib_c:logging",
+        "evidence:xtplib_c:sglib"
+      ]
+    },
+    {
+      "module_id": "build-static",
+      "name": "Static library build and export",
+      "responsibility": "Produz libxtplib_c.a em C11, exporta os oito headers, compila apenas o hook com OpenMP e liga Threads::Threads publicamente; SRCS_F90 está vazio.",
+      "visibility": "internal",
+      "source_files": [
+        "CMakeLists.txt",
+        "Makefile",
+        "Fontes/CMakeLists.txt",
+        "Fontes/Makefile.mk"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:build-root",
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:build-make"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "api-xtp-open",
+      "symbol": "xtp_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_open(const char *itp_path, size_t num_parts, XTP_Data *xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-open"
+      ]
+    },
+    {
+      "api_id": "api-xtp-destroy",
+      "symbol": "xtp_destroy",
+      "kind": "function",
+      "signature": "void xtp_destroy(XTP_Data *xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-trace-indexes",
+      "symbol": "xtp_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_trace_indexes(const XTP_Data *xtp_data, const char *word_name, double word_value, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-num-word-values",
+      "symbol": "xtp_get_num_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_num_word_values(const XTP_Data *xtp_data, const char *word_name, size_t *n);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-num-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-word-values",
+      "symbol": "xtp_get_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_word_values(const XTP_Data *xtp_data, const char *word_name, size_t *n, double **word_values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-words",
+      "symbol": "xtp_get_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_words(const XTP_Data *xtp_data, size_t *n, char ***word_names);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-has-word",
+      "symbol": "xtp_has_word",
+      "kind": "function",
+      "signature": "bool xtp_has_word(const XTP_Data *xtp_data, const char *word_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-has-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-partition-offset",
+      "symbol": "xtp_partition_offset",
+      "kind": "function",
+      "signature": "size_t xtp_partition_offset(const XTP_Data *xtp_data, size_t partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-partition-offset"
+      ]
+    },
+    {
+      "api_id": "api-xtp-traces-len",
+      "symbol": "xtp_traces_len",
+      "kind": "function",
+      "signature": "size_t xtp_traces_len(const XTP_Data *xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-traces-len"
+      ]
+    },
+    {
+      "api_id": "api-xtp-traces-len-part",
+      "symbol": "xtp_traces_len_part",
+      "kind": "function",
+      "signature": "size_t xtp_traces_len_part(const XTP_Data *xtp_data, size_t partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-traces-len-part"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-min-max",
+      "symbol": "xtp_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_min_max(const XTP_Data *xtp_data, const char *word_name, double *min, double *max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-open",
+      "symbol": "xtp_part_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_open(const char *itp_path, int part_no, XTP_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-open"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-destroy",
+      "symbol": "xtp_part_destroy",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_destroy(XTP_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-get-trace-indexes",
+      "symbol": "xtp_part_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_get_trace_indexes(const XTP_Part *xtp_part, const char *word_name, double word_value, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-get-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-get-word-values",
+      "symbol": "xtp_part_get_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_get_word_values(const XTP_Part *xtp_part, const char *word_name, size_t *n, double **word_values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-get-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-get-words",
+      "symbol": "xtp_part_get_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_get_words(const XTP_Part *xtp_part, size_t *n, char ***word_names);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-get-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-has-word",
+      "symbol": "xtp_part_has_word",
+      "kind": "function",
+      "signature": "bool xtp_part_has_word(const XTP_Part *xtp_part, const char *word_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-has-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-get-min-max",
+      "symbol": "xtp_part_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_get_min_max(const XTP_Part *xtp_part, const char *word_name, double *min, double *max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-get-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-create",
+      "symbol": "xtp_part_create",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_create(const char *itp_path, int part_no, XTP_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-create"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-set-min-max",
+      "symbol": "xtp_part_set_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_set_min_max(XTP_Part *xtp_part, const char *word_name, double min, double max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-set-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-set-index",
+      "symbol": "xtp_part_set_index",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_set_index(XTP_Part *xtp_part, const char *word_name, double word_value, size_t n, size_t *traceIndexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-set-index"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-set-path",
+      "symbol": "xtp_part_set_path",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_set_path(XTP_Part *xtp_part, const char *itp_path);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-set-path"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-write",
+      "symbol": "xtp_part_write",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_write(XTP_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-write"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-set-index-single",
+      "symbol": "xtp_part_set_index_single",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_set_index_single(XTP_Part *xtp_part, const char *word_name, double word_value, size_t traceIndex);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-set-index-single"
+      ]
+    },
+    {
+      "api_id": "api-xtp-index-cmp",
+      "symbol": "xtp_index_cmp",
+      "kind": "function",
+      "signature": "int xtp_index_cmp(const XTP_Index* a, const XTP_Index* b);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-index-cmp"
+      ]
+    },
+    {
+      "api_id": "api-xtp-get-word-values-map",
+      "symbol": "xtp_get_word_values_map",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_get_word_values_map(const XTP_Data *xtp_data, const char *word_name, size_t* n, double **word_map);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-get-word-values-map"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-estimate-mem",
+      "symbol": "xtp_write_estimate_mem",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_write_estimate_mem(size_t traces, size_t words, size_t spill_buffer_bytes, bool async_runs, size_t *bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-estimate-mem"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan",
+      "symbol": "xtp_write_plan",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_write_plan(size_t traces, size_t words, size_t node_processes, bool async_runs, XTP_Write_Plan **out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-destroy",
+      "symbol": "xtp_write_plan_destroy",
+      "kind": "function",
+      "signature": "void xtp_write_plan_destroy(XTP_Write_Plan **plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-inram-peak-bytes",
+      "symbol": "xtp_write_plan_inram_peak_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_inram_peak_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-inram-peak-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-node-ram-bytes",
+      "symbol": "xtp_write_plan_node_ram_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_node_ram_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-node-ram-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-usable-bytes",
+      "symbol": "xtp_write_plan_usable_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_usable_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-usable-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-recommended-spill-bytes",
+      "symbol": "xtp_write_plan_recommended_spill_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_recommended_spill_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-recommended-spill-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-spill-peak-bytes",
+      "symbol": "xtp_write_plan_spill_peak_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_spill_peak_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-spill-peak-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-inram-fits",
+      "symbol": "xtp_write_plan_inram_fits",
+      "kind": "function",
+      "signature": "bool xtp_write_plan_inram_fits(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-inram-fits"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-node-processes",
+      "symbol": "xtp_write_plan_node_processes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_node_processes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-node-processes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-usable-per-process-bytes",
+      "symbol": "xtp_write_plan_usable_per_process_bytes",
+      "kind": "function",
+      "signature": "size_t xtp_write_plan_usable_per_process_bytes(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-usable-per-process-bytes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-plan-async-runs",
+      "symbol": "xtp_write_plan_async_runs",
+      "kind": "function",
+      "signature": "bool xtp_write_plan_async_runs(const XTP_Write_Plan *plan);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-plan-async-runs"
+      ]
+    },
+    {
+      "api_id": "api-xtp-write-max-spill-buffer",
+      "symbol": "xtp_write_max_spill_buffer",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_write_max_spill_buffer(size_t node_processes, bool async_runs, size_t *buffer_bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-write-max-spill-buffer"
+      ]
+    },
+    {
+      "api_id": "api-xtp-node-process-count",
+      "symbol": "xtp_node_process_count",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_node_process_count(size_t *count);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-node-process-count"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-open",
+      "symbol": "xtp_read_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_open(const char *itp_path, size_t num_parts, XTP_Read_Data **xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-open"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-open-words",
+      "symbol": "xtp_read_open_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_open_words(const char *itp_path, size_t num_parts, size_t num_words, const char *const *word_names, XTP_Read_Data **xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-open-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-estimate-open-mem",
+      "symbol": "xtp_read_estimate_open_mem",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_estimate_open_mem(const char *path, size_t num_parts, size_t *bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-estimate-open-mem"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-estimate-query-mem",
+      "symbol": "xtp_read_estimate_query_mem",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_estimate_query_mem(const XTP_Read_Data *xtp_data, size_t *bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-estimate-query-mem"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-destroy",
+      "symbol": "xtp_read_destroy",
+      "kind": "function",
+      "signature": "void xtp_read_destroy(XTP_Read_Data *xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-trace-indexes",
+      "symbol": "xtp_read_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_trace_indexes(const XTP_Read_Data *xtp_data, const char *word_name, double word_value, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-num-word-values",
+      "symbol": "xtp_read_get_num_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_num_word_values(const XTP_Read_Data *xtp_data, const char *word_name, size_t *n);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-num-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-word-values",
+      "symbol": "xtp_read_get_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_word_values(const XTP_Read_Data *xtp_data, const char *word_name, size_t *n, double **word_values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-words",
+      "symbol": "xtp_read_get_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_words(const XTP_Read_Data *xtp_data, size_t *n, char ***word_names);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-has-word",
+      "symbol": "xtp_read_has_word",
+      "kind": "function",
+      "signature": "bool xtp_read_has_word(const XTP_Read_Data *xtp_data, const char *word_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-has-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-min-max",
+      "symbol": "xtp_read_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_min_max(const XTP_Read_Data *xtp_data, const char *word_name, double *min, double *max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-ordered-trace-indexes",
+      "symbol": "xtp_read_get_ordered_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_ordered_trace_indexes(const XTP_Read_Data *xtp_data, const char *word_name, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-ordered-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-ordered-linear-indexes",
+      "symbol": "xtp_read_get_ordered_linear_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_ordered_linear_indexes(const XTP_Read_Data *xtp_data, const char *word_name, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-ordered-linear-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-range-trace-indexes",
+      "symbol": "xtp_read_get_range_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_range_trace_indexes(const XTP_Read_Data *xtp_data, const char *word_name, double min, double max, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-range-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-range-linear-indexes",
+      "symbol": "xtp_read_get_range_linear_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_range_linear_indexes(const XTP_Read_Data *xtp_data, const char *word_name, double min, double max, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-range-linear-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-query-trace-indexes",
+      "symbol": "xtp_read_query_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_query_trace_indexes(const XTP_Read_Data *xtp_data, size_t num_sort_words, const char *const *word_names, size_t num_filters, const XTP_Read_Filter *filters, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-query-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-query-linear-indexes",
+      "symbol": "xtp_read_query_linear_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_query_linear_indexes(const XTP_Read_Data *xtp_data, size_t num_sort_words, const char *const *word_names, size_t num_filters, const XTP_Read_Filter *filters, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-query-linear-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-partition-offset",
+      "symbol": "xtp_read_partition_offset",
+      "kind": "function",
+      "signature": "size_t xtp_read_partition_offset(const XTP_Read_Data *xtp_data, size_t partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-partition-offset"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-traces-len",
+      "symbol": "xtp_read_traces_len",
+      "kind": "function",
+      "signature": "size_t xtp_read_traces_len(const XTP_Read_Data *xtp_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-traces-len"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-traces-len-part",
+      "symbol": "xtp_read_traces_len_part",
+      "kind": "function",
+      "signature": "size_t xtp_read_traces_len_part(const XTP_Read_Data *xtp_data, size_t partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-traces-len-part"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-open",
+      "symbol": "xtp_part_read_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_open(const char *itp_path, int part_no, XTP_Read_Part **xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-open"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-destroy",
+      "symbol": "xtp_part_read_destroy",
+      "kind": "function",
+      "signature": "void xtp_part_read_destroy(XTP_Read_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-trace-indexes",
+      "symbol": "xtp_part_read_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_trace_indexes(const XTP_Read_Part *xtp_part, const char *word_name, double word_value, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-num-word-values",
+      "symbol": "xtp_part_read_get_num_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_num_word_values(const XTP_Read_Part *xtp_part, const char *word_name, size_t *n);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-num-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-word-values",
+      "symbol": "xtp_part_read_get_word_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_word_values(const XTP_Read_Part *xtp_part, const char *word_name, size_t *n, double **word_values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-word-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-words",
+      "symbol": "xtp_part_read_get_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_words(const XTP_Read_Part *xtp_part, size_t *n, char ***word_names);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-has-word",
+      "symbol": "xtp_part_read_has_word",
+      "kind": "function",
+      "signature": "bool xtp_part_read_has_word(const XTP_Read_Part *xtp_part, const char *word_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-has-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-min-max",
+      "symbol": "xtp_part_read_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_min_max(const XTP_Read_Part *xtp_part, const char *word_name, double *min, double *max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-ordered-trace-indexes",
+      "symbol": "xtp_part_read_get_ordered_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_ordered_trace_indexes(const XTP_Read_Part *xtp_part, const char *word_name, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-ordered-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-get-range-trace-indexes",
+      "symbol": "xtp_part_read_get_range_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_get_range_trace_indexes(const XTP_Read_Part *xtp_part, const char *word_name, double min, double max, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-get-range-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-query-trace-indexes",
+      "symbol": "xtp_part_read_query_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_read_query_trace_indexes(const XTP_Read_Part *xtp_part, size_t num_sort_words, const char *const *word_names, size_t num_filters, const XTP_Read_Filter *filters, size_t *n, size_t **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-query-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-read-traces-len",
+      "symbol": "xtp_part_read_traces_len",
+      "kind": "function",
+      "signature": "size_t xtp_part_read_traces_len(const XTP_Read_Part *xtp_part);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-read-traces-len"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-free-soa",
+      "symbol": "xtp_read_free_soa",
+      "kind": "function",
+      "signature": "void xtp_read_free_soa(uint64_t *traces, int32_t *partitions);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-free-soa"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-trace-indexes-soa",
+      "symbol": "xtp_read_get_trace_indexes_soa",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_trace_indexes_soa(const XTP_Read_Data *xtp_data, const char *word_name, double word_value, size_t *n, uint64_t **traces, int32_t **partitions, int32_t *const_partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-trace-indexes-soa"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-ordered-trace-indexes-soa",
+      "symbol": "xtp_read_get_ordered_trace_indexes_soa",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_ordered_trace_indexes_soa(const XTP_Read_Data *xtp_data, const char *word_name, size_t *n, uint64_t **traces, int32_t **partitions, int32_t *const_partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-ordered-trace-indexes-soa"
+      ]
+    },
+    {
+      "api_id": "api-xtp-read-get-range-trace-indexes-soa",
+      "symbol": "xtp_read_get_range_trace_indexes_soa",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_range_trace_indexes_soa(const XTP_Read_Data *xtp_data, const char *word_name, double min, double max, size_t *n, uint64_t **traces, int32_t **partitions, int32_t *const_partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-read-get-range-trace-indexes-soa"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-create",
+      "symbol": "xtp_part_writer_create",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_create(const char *itp_path, int part_no, size_t buffer_bytes, XTP_Part_Writer **out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-create"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-destroy",
+      "symbol": "xtp_part_writer_destroy",
+      "kind": "function",
+      "signature": "void xtp_part_writer_destroy(XTP_Part_Writer **writer);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-set-parallel-for",
+      "symbol": "xtp_part_writer_set_parallel_for",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_set_parallel_for(XTP_Part_Writer *writer, XTP_Parallel_For parallel_for, void *ctx, int n_workers);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-set-parallel-for"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-set-async-runs",
+      "symbol": "xtp_part_writer_set_async_runs",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_set_async_runs(XTP_Part_Writer *writer, bool enabled);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-set-async-runs"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-declare-word",
+      "symbol": "xtp_part_writer_declare_word",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_declare_word(XTP_Part_Writer *writer, const char *word_name, int *word_id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-declare-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-declare-word-unchecked",
+      "symbol": "xtp_part_writer_declare_word_unchecked",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_declare_word_unchecked(XTP_Part_Writer *writer, const char *word_name, int *word_id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-declare-word-unchecked"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-set-index-by-id",
+      "symbol": "xtp_part_writer_set_index_by_id",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_set_index_by_id(XTP_Part_Writer *writer, int word_id, double word_value, size_t trace_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-set-index-by-id"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-set-index-single",
+      "symbol": "xtp_part_writer_set_index_single",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_set_index_single(XTP_Part_Writer *writer, const char *word_name, double word_value, size_t trace_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-set-index-single"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-set-min-max",
+      "symbol": "xtp_part_writer_set_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_set_min_max(XTP_Part_Writer *writer, const char *word_name, double min, double max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-set-min-max"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-feed-begin",
+      "symbol": "xtp_part_writer_feed_begin",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_begin(XTP_Part_Writer *writer, int n_threads, size_t words_per_trace, size_t max_traces_per_round, size_t *traces_per_round);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-feed-begin"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-feed-put",
+      "symbol": "xtp_part_writer_feed_put",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_put(XTP_Part_Writer *writer, int thread_id, size_t slot, int word_id, double word_value, size_t trace_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-feed-put"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-feed-round-end",
+      "symbol": "xtp_part_writer_feed_round_end",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_round_end(XTP_Part_Writer *writer, size_t n_traces);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-feed-round-end"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-feed-end",
+      "symbol": "xtp_part_writer_feed_end",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_end(XTP_Part_Writer *writer);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-feed-end"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-write",
+      "symbol": "xtp_part_writer_write",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_write(XTP_Part_Writer *writer);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-write"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-create",
+      "symbol": "xtp_openmp_team_report_create",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_openmp_team_report_create(XTP_OpenMP_Team_Report **out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-create"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-destroy",
+      "symbol": "xtp_openmp_team_report_destroy",
+      "kind": "function",
+      "signature": "void xtp_openmp_team_report_destroy(XTP_OpenMP_Team_Report **report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-destroy"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-regions",
+      "symbol": "xtp_openmp_team_report_regions",
+      "kind": "function",
+      "signature": "size_t xtp_openmp_team_report_regions(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-regions"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-short-regions",
+      "symbol": "xtp_openmp_team_report_short_regions",
+      "kind": "function",
+      "signature": "size_t xtp_openmp_team_report_short_regions(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-short-regions"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-smallest-team",
+      "symbol": "xtp_openmp_team_report_smallest_team",
+      "kind": "function",
+      "signature": "int xtp_openmp_team_report_smallest_team(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-smallest-team"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-largest-team",
+      "symbol": "xtp_openmp_team_report_largest_team",
+      "kind": "function",
+      "signature": "int xtp_openmp_team_report_largest_team(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-largest-team"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-smallest-cpu-count",
+      "symbol": "xtp_openmp_team_report_smallest_cpu_count",
+      "kind": "function",
+      "signature": "int xtp_openmp_team_report_smallest_cpu_count(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-smallest-cpu-count"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-team-report-oversubscribed-regions",
+      "symbol": "xtp_openmp_team_report_oversubscribed_regions",
+      "kind": "function",
+      "signature": "size_t xtp_openmp_team_report_oversubscribed_regions(const XTP_OpenMP_Team_Report *report);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-team-report-oversubscribed-regions"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-parallel-for",
+      "symbol": "xtp_openmp_parallel_for",
+      "kind": "function",
+      "signature": "void xtp_openmp_parallel_for(void *ctx, size_t n_units, int n_workers, XTP_Parallel_Body body, void *body_ctx);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-parallel-for"
+      ]
+    },
+    {
+      "api_id": "api-xtp-openmp-default-workers",
+      "symbol": "xtp_openmp_default_workers",
+      "kind": "function",
+      "signature": "int xtp_openmp_default_workers(void);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-openmp-default-workers"
+      ]
+    },
+    {
+      "api_id": "api-xtp-part-writer-use-openmp",
+      "symbol": "xtp_part_writer_use_openmp",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_use_openmp(XTP_Part_Writer *writer, int n_workers);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-part-writer-use-openmp"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-new",
+      "symbol": "xtp_word_new",
+      "kind": "function",
+      "signature": "XTP_Word* xtp_word_new(const char* word_name, double min, double max, XTP_Word_List* word_list);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-new"
+      ]
+    },
+    {
+      "api_id": "api-xtp-bucket-new",
+      "symbol": "xtp_bucket_new",
+      "kind": "function",
+      "signature": "XTP_Bucket* xtp_bucket_new(double word_value, XTP_Word* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-bucket-new"
+      ]
+    },
+    {
+      "api_id": "api-xtp-find-or-add-word-value",
+      "symbol": "xtp_find_or_add_word_value",
+      "kind": "function",
+      "signature": "XTP_Bucket* xtp_find_or_add_word_value(const char* word_name, double word_value, XTP_Word_List* word_list);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-find-or-add-word-value"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-get-words",
+      "symbol": "xtp_word_get_words",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_word_get_words(const XTP_Word_List *word_list, size_t *n, char ***word_names);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-get-words"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-get-num-values",
+      "symbol": "xtp_word_get_num_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_word_get_num_values(const XTP_Word_List *word_list, const char *word_name, size_t *n);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-get-num-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-get-values",
+      "symbol": "xtp_word_get_values",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_word_get_values(const XTP_Word_List *word_list, const char *word_name, size_t *n, double **word_values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-get-values"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-get-trace-indexes",
+      "symbol": "xtp_word_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_word_get_trace_indexes(const XTP_Word_List *word_list, const char *word_name, double word_value, size_t *n, XTP_Index **indexes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-get-trace-indexes"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-has-word",
+      "symbol": "xtp_word_has_word",
+      "kind": "function",
+      "signature": "bool xtp_word_has_word(const XTP_Word_List *word_list, const char *word_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-has-word"
+      ]
+    },
+    {
+      "api_id": "api-xtp-word-list-destroy",
+      "symbol": "xtp_word_list_destroy",
+      "kind": "function",
+      "signature": "void xtp_word_list_destroy(XTP_Word_List* word_list);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-xtp-word-list-destroy"
+      ]
+    },
+    {
+      "api_id": "type-xtp-word-forward-declaration",
+      "symbol": "XTP_Word",
+      "kind": "type",
+      "signature": "typedef struct XTP_Word XTP_Word;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-word-forward-declaration"
+      ]
+    },
+    {
+      "api_id": "type-xtp-word-list",
+      "symbol": "XTP_Word_List",
+      "kind": "type",
+      "signature": "typedef struct XTP_Word_List { size_t words_len; XTP_Word *words; } XTP_Word_List;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-word-list"
+      ]
+    },
+    {
+      "api_id": "type-xtp-part",
+      "symbol": "XTP_Part",
+      "kind": "type",
+      "signature": "typedef struct XTP_Part { char itp_path[XTP_MAX_PATH_LENGTH]; int version; int part_no; size_t traces_len; XTP_Word_List word_list; } XTP_Part;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-part"
+      ]
+    },
+    {
+      "api_id": "type-xtp-data",
+      "symbol": "XTP_Data",
+      "kind": "type",
+      "signature": "typedef struct XTP_Data { char itp_path[XTP_MAX_PATH_LENGTH]; size_t num_parts; size_t *part_traces_acc; size_t traces_len; XTP_Word_List word_list; } XTP_Data;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-data"
+      ]
+    },
+    {
+      "api_id": "type-xtp-index",
+      "symbol": "XTP_Index",
+      "kind": "type",
+      "signature": "typedef struct XTP_Index { int partition; size_t trace; } XTP_Index;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-index"
+      ]
+    },
+    {
+      "api_id": "type-xtp-write-plan",
+      "symbol": "XTP_Write_Plan",
+      "kind": "type",
+      "signature": "typedef struct XTP_Write_Plan XTP_Write_Plan;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-write-plan"
+      ]
+    },
+    {
+      "api_id": "type-xtp-read-data",
+      "symbol": "XTP_Read_Data",
+      "kind": "type",
+      "signature": "typedef struct XTP_Read_Data XTP_Read_Data;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-read-data"
+      ]
+    },
+    {
+      "api_id": "type-xtp-read-part",
+      "symbol": "XTP_Read_Part",
+      "kind": "type",
+      "signature": "typedef struct XTP_Read_Part XTP_Read_Part;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-read-part"
+      ]
+    },
+    {
+      "api_id": "type-xtp-read-filter",
+      "symbol": "XTP_Read_Filter",
+      "kind": "type",
+      "signature": "typedef struct XTP_Read_Filter { const char *word_name; double min_value; double max_value; } XTP_Read_Filter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-read-filter"
+      ]
+    },
+    {
+      "api_id": "type-xtp-part-writer",
+      "symbol": "XTP_Part_Writer",
+      "kind": "type",
+      "signature": "typedef struct XTP_Part_Writer XTP_Part_Writer;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-part-writer"
+      ]
+    },
+    {
+      "api_id": "type-xtp-parallel-body",
+      "symbol": "XTP_Parallel_Body",
+      "kind": "type",
+      "signature": "typedef void (*XTP_Parallel_Body)(void *body_ctx, size_t unit, int worker);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-parallel-body"
+      ]
+    },
+    {
+      "api_id": "type-xtp-parallel-for",
+      "symbol": "XTP_Parallel_For",
+      "kind": "type",
+      "signature": "typedef void (*XTP_Parallel_For)(void *ctx, size_t n_units, int n_workers, XTP_Parallel_Body body, void *body_ctx);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-parallel-for"
+      ]
+    },
+    {
+      "api_id": "type-xtp-openmp-team-report",
+      "symbol": "XTP_OpenMP_Team_Report",
+      "kind": "type",
+      "signature": "typedef struct XTP_OpenMP_Team_Report XTP_OpenMP_Team_Report;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-openmp-team-report"
+      ]
+    },
+    {
+      "api_id": "type-xtp-ret-code",
+      "symbol": "XTP_RET_CODE",
+      "kind": "type",
+      "signature": "typedef enum XTP_RET_CODE { XTP_SUCCESS = 0, ... } XTP_RET_CODE;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-ret-code"
+      ]
+    },
+    {
+      "api_id": "type-xtp-bucket",
+      "symbol": "XTP_Bucket",
+      "kind": "type",
+      "signature": "typedef struct XTP_Bucket { size_t len; size_t allocated_len; XTP_Index *indexes; } XTP_Bucket;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-bucket"
+      ]
+    },
+    {
+      "api_id": "type-bucket-node",
+      "symbol": "Bucket_Node",
+      "kind": "type",
+      "signature": "typedef struct Bucket_Node { double value; XTP_Bucket *bucket; char color_field; struct Bucket_Node *left; struct Bucket_Node *right; } Bucket_Node;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-bucket-node"
+      ]
+    },
+    {
+      "api_id": "type-xtp-raw-data",
+      "symbol": "XTP_Raw_Data",
+      "kind": "type",
+      "signature": "typedef struct XTP_Raw_Data { size_t len; long long *data; } XTP_Raw_Data;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-raw-data"
+      ]
+    },
+    {
+      "api_id": "type-xtp-word-definition",
+      "symbol": "XTP_Word",
+      "kind": "type",
+      "signature": "struct XTP_Word { char word_name[XTP_MAX_WORD_DESC_SIZE]; double min; double max; XTP_Raw_Data trace_index; size_t tree_len; Bucket_Node *tree; struct XTP_Word *next; };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:type-xtp-word-definition"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-version",
+      "symbol": "XTP_VERSION",
+      "kind": "constant",
+      "signature": "#define XTP_VERSION 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-version"
+      ]
+    },
+    {
+      "api_id": "constant-index-directory-prefix",
+      "symbol": "INDEX_DIRECTORY_PREFIX",
+      "kind": "constant",
+      "signature": "#define INDEX_DIRECTORY_PREFIX \"Indice\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-index-directory-prefix"
+      ]
+    },
+    {
+      "api_id": "constant-index-directory-format",
+      "symbol": "INDEX_DIRECTORY_FORMAT",
+      "kind": "constant",
+      "signature": "#define INDEX_DIRECTORY_FORMAT INDEX_DIRECTORY_PREFIX \".%06d\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-index-directory-format"
+      ]
+    },
+    {
+      "api_id": "constant-index-directory-path-format",
+      "symbol": "INDEX_DIRECTORY_PATH_FORMAT",
+      "kind": "constant",
+      "signature": "#define INDEX_DIRECTORY_PATH_FORMAT \"%s/\" INDEX_DIRECTORY_FORMAT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-index-directory-path-format"
+      ]
+    },
+    {
+      "api_id": "constant-descriptor-file-name",
+      "symbol": "DESCRIPTOR_FILE_NAME",
+      "kind": "constant",
+      "signature": "#define DESCRIPTOR_FILE_NAME \"Descritor\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-descriptor-file-name"
+      ]
+    },
+    {
+      "api_id": "constant-descriptor-file-path-format",
+      "symbol": "DESCRIPTOR_FILE_PATH_FORMAT",
+      "kind": "constant",
+      "signature": "#define DESCRIPTOR_FILE_PATH_FORMAT \"%s/\" INDEX_DIRECTORY_FORMAT \"/\" DESCRIPTOR_FILE_NAME",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-descriptor-file-path-format"
+      ]
+    },
+    {
+      "api_id": "constant-values-file-name",
+      "symbol": "VALUES_FILE_NAME",
+      "kind": "constant",
+      "signature": "#define VALUES_FILE_NAME \"valores\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-values-file-name"
+      ]
+    },
+    {
+      "api_id": "constant-indexes-file-name",
+      "symbol": "INDEXES_FILE_NAME",
+      "kind": "constant",
+      "signature": "#define INDEXES_FILE_NAME \"indices\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-indexes-file-name"
+      ]
+    },
+    {
+      "api_id": "constant-values-file-path-format",
+      "symbol": "VALUES_FILE_PATH_FORMAT",
+      "kind": "constant",
+      "signature": "#define VALUES_FILE_PATH_FORMAT \"%s/\" INDEX_DIRECTORY_FORMAT \"/%s.\" VALUES_FILE_NAME",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-values-file-path-format"
+      ]
+    },
+    {
+      "api_id": "constant-indexes-file-path-format",
+      "symbol": "INDEXES_FILE_PATH_FORMAT",
+      "kind": "constant",
+      "signature": "#define INDEXES_FILE_PATH_FORMAT \"%s/\" INDEX_DIRECTORY_FORMAT \"/%s.\" INDEXES_FILE_NAME",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-indexes-file-path-format"
+      ]
+    },
+    {
+      "api_id": "constant-version-prop",
+      "symbol": "VERSION_PROP",
+      "kind": "constant",
+      "signature": "#define VERSION_PROP \"versao\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-version-prop"
+      ]
+    },
+    {
+      "api_id": "constant-number-of-words-prop",
+      "symbol": "NUMBER_OF_WORDS_PROP",
+      "kind": "constant",
+      "signature": "#define NUMBER_OF_WORDS_PROP \"totalPalavras\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-number-of-words-prop"
+      ]
+    },
+    {
+      "api_id": "constant-number-of-traces-prop",
+      "symbol": "NUMBER_OF_TRACES_PROP",
+      "kind": "constant",
+      "signature": "#define NUMBER_OF_TRACES_PROP \"totalTracos\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-number-of-traces-prop"
+      ]
+    },
+    {
+      "api_id": "constant-word-name-prop",
+      "symbol": "WORD_NAME_PROP",
+      "kind": "constant",
+      "signature": "#define WORD_NAME_PROP \"palavra\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-word-name-prop"
+      ]
+    },
+    {
+      "api_id": "constant-partition-name-prop",
+      "symbol": "PARTITION_NAME_PROP",
+      "kind": "constant",
+      "signature": "#define PARTITION_NAME_PROP \"particao\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-partition-name-prop"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-max-path-length",
+      "symbol": "XTP_MAX_PATH_LENGTH",
+      "kind": "constant",
+      "signature": "#define XTP_MAX_PATH_LENGTH 1024",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-max-path-length"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-max-word-desc-size",
+      "symbol": "XTP_MAX_WORD_DESC_SIZE",
+      "kind": "constant",
+      "signature": "#define XTP_MAX_WORD_DESC_SIZE 256",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-max-word-desc-size"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-success",
+      "symbol": "XTP_SUCCESS",
+      "kind": "constant",
+      "signature": "XTP_SUCCESS (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-success"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-malloc",
+      "symbol": "XTP_ERR_MALLOC",
+      "kind": "constant",
+      "signature": "XTP_ERR_MALLOC (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-malloc"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-value-not-found",
+      "symbol": "XTP_ERR_VALUE_NOT_FOUND",
+      "kind": "constant",
+      "signature": "XTP_ERR_VALUE_NOT_FOUND (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-value-not-found"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-word-not-found",
+      "symbol": "XTP_ERR_WORD_NOT_FOUND",
+      "kind": "constant",
+      "signature": "XTP_ERR_WORD_NOT_FOUND (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-word-not-found"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-io",
+      "symbol": "XTP_ERR_IO",
+      "kind": "constant",
+      "signature": "XTP_ERR_IO (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-io"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-cannot-create-dir",
+      "symbol": "XTP_ERR_CANNOT_CREATE_DIR",
+      "kind": "constant",
+      "signature": "XTP_ERR_CANNOT_CREATE_DIR (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-cannot-create-dir"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-word-count",
+      "symbol": "XTP_ERR_WORD_COUNT",
+      "kind": "constant",
+      "signature": "XTP_ERR_WORD_COUNT (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-word-count"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-trace-count",
+      "symbol": "XTP_ERR_TRACE_COUNT",
+      "kind": "constant",
+      "signature": "XTP_ERR_TRACE_COUNT (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-trace-count"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-unsup-version",
+      "symbol": "XTP_ERR_UNSUP_VERSION",
+      "kind": "constant",
+      "signature": "XTP_ERR_UNSUP_VERSION (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-unsup-version"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-invalid-descriptor",
+      "symbol": "XTP_ERR_INVALID_DESCRIPTOR",
+      "kind": "constant",
+      "signature": "XTP_ERR_INVALID_DESCRIPTOR (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-invalid-descriptor"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-invalid-argument",
+      "symbol": "XTP_ERR_INVALID_ARGUMENT",
+      "kind": "constant",
+      "signature": "XTP_ERR_INVALID_ARGUMENT (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-invalid-argument"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-dir",
+      "symbol": "XTP_ERR_SPILL_DIR",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_DIR (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-dir"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-io",
+      "symbol": "XTP_ERR_SPILL_IO",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_IO (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-io"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-corrupt",
+      "symbol": "XTP_ERR_SPILL_CORRUPT",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_CORRUPT (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-corrupt"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-p1-violation",
+      "symbol": "XTP_ERR_SPILL_P1_VIOLATION",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_P1_VIOLATION (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-p1-violation"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-unsupported",
+      "symbol": "XTP_ERR_SPILL_UNSUPPORTED",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_UNSUPPORTED (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-unsupported"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-spill-fd-limit",
+      "symbol": "XTP_ERR_SPILL_FD_LIMIT",
+      "kind": "constant",
+      "signature": "XTP_ERR_SPILL_FD_LIMIT (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-spill-fd-limit"
+      ]
+    },
+    {
+      "api_id": "constant-xtp-err-parallel-for",
+      "symbol": "XTP_ERR_PARALLEL_FOR",
+      "kind": "constant",
+      "signature": "XTP_ERR_PARALLEL_FOR (enumerator of XTP_RET_CODE)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:constant-xtp-err-parallel-for"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "XTP_Data (legacy)",
+      "mutable_fields": [
+        "itp_path",
+        "num_parts",
+        "part_traces_acc",
+        "traces_len",
+        "word_list"
+      ],
+      "owner": "O chamador possui o struct externo; a biblioteca possui part_traces_acc e o grafo de words/buckets/indexes até xtp_destroy.",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "lifetime": "O conteúdo vive entre open e destroy; xtp_destroy não libera o ponteiro externo e aceita desfazer estado parcialmente construído.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:word-lifecycle"
+      ]
+    },
+    {
+      "object_name": "XTP_Part (legacy reader ou in-RAM writer)",
+      "mutable_fields": [
+        "itp_path",
+        "version",
+        "part_no",
+        "traces_len",
+        "word_list.words",
+        "word_list.words_len",
+        "tree/buckets por word"
+      ],
+      "owner": "O chamador possui o struct externo e o layout público; a biblioteca aloca/libera o grafo interno.",
+      "create_operation": "xtp_part_open ou xtp_part_create",
+      "destroy_operation": "xtp_part_destroy",
+      "lifetime": "O grafo interno acompanha o struct até destroy; read e write usam o mesmo tipo público e a mesma destruição recursiva.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:legacy-part",
+        "evidence:xtplib_c:word-lifecycle",
+        "evidence:xtplib_c:writer-lifecycle"
+      ]
+    },
+    {
+      "object_name": "XTP_Word_List/XTP_Word/Bucket_Node/XTP_Bucket",
+      "mutable_fields": [
+        "words",
+        "words_len",
+        "next",
+        "tree",
+        "tree_len",
+        "min/max",
+        "bucket.indexes",
+        "bucket.len",
+        "bucket.allocated_len"
+      ],
+      "owner": "A estrutura proprietária XTP_Data/XTP_Part; nós e payloads são alocados pela biblioteca, embora seus layouts sejam exportados.",
+      "create_operation": "xtp_word_new/xtp_bucket_new",
+      "destroy_operation": "xtp_word_list_destroy",
+      "lifetime": "Words vivem na lista SGLIB, buckets na red-black tree da word e indexes no bucket; não sobrevivem ao destroy do handle pai.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-types",
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:word-lifecycle"
+      ]
+    },
+    {
+      "object_name": "XTP_Read_Data",
+      "mutable_fields": [
+        "part_traces_acc",
+        "words",
+        "cache_clock",
+        "word.values/bucket_offsets/bucket_lens",
+        "word.traces/partitions/map",
+        "word.cached_bytes/last_use"
+      ],
+      "owner": "A biblioteca aloca o handle e todos os arrays/cache; o chamador possui apenas o ponteiro e deve destruí-lo.",
+      "create_operation": "xtp_read_open ou xtp_read_open_words",
+      "destroy_operation": "xtp_read_destroy",
+      "lifetime": "Metadados vivem do open ao destroy; índices entram por primeira consulta e podem sair por LRU; conteúdo retornado por cópia tem ownership separado do chamador.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "object_name": "XTP_Read_Part",
+      "mutable_fields": [
+        "version",
+        "part_no",
+        "words",
+        "cache_clock",
+        "word.values/bucket_offsets/bucket_lens",
+        "word.traces/partitions/map",
+        "word.cached_bytes/last_use"
+      ],
+      "owner": "A biblioteca aloca o handle e seus dados; o chamador possui apenas o ponteiro.",
+      "create_operation": "xtp_part_read_open",
+      "destroy_operation": "xtp_part_read_destroy",
+      "lifetime": "Mesma fronteira de metadata e cache lazy de XTP_Read_Data, restrita a uma partition; destroy aceita NULL.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "object_name": "XTP_Read_Word cache entries",
+      "mutable_fields": [
+        "traces",
+        "partitions",
+        "const_partition",
+        "map",
+        "traces_map_len",
+        "cached_bytes",
+        "last_use",
+        "bucket_offsets"
+      ],
+      "owner": "XTP_Read_Data/XTP_Read_Part pai; ponteiros são estado da entrada e desalocação segue free, munmap ou xtp_word_map_free conforme o caminho.",
+      "create_operation": "xtp_read_ensure_word_loaded",
+      "destroy_operation": "xtp_read_word_unload ou destroy do handle pai",
+      "lifetime": "Pointers NULL marcam não carregado; cache hit atualiza last_use, LRU pode descarregar outras words e nunca a word sendo carregada; XTP_Bucket_Run empresta estes ponteiros só durante a iteração.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-wordmap-types",
+        "evidence:xtplib_c:read-wordmap"
+      ]
+    },
+    {
+      "object_name": "XTP_Part_Writer/XTP_Spill_State",
+      "mutable_fields": [
+        "part",
+        "buffer",
+        "buffer_spare",
+        "buffered",
+        "total_records",
+        "run_dir",
+        "n_runs",
+        "words_by_id",
+        "parallel_for/parallel_ctx/n_workers",
+        "run_writer/run_job",
+        "async_runs",
+        "failed_rc/run_failed",
+        "feed_minmax/feed_count"
+      ],
+      "owner": "A biblioteca possui o writer, state, words e runs; o chamador fornece ctx do hook e buffers de entrada sem transferir ownership.",
+      "create_operation": "xtp_part_writer_create",
+      "destroy_operation": "xtp_part_writer_destroy",
+      "lifetime": "Do create ao write/destroy; destroy faz join da thread antes de liberar buffers/words e apaga runs também após falha ou ausência de write.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:writer-async",
+        "evidence:xtplib_c:writer-lifecycle"
+      ]
+    },
+    {
+      "object_name": "XTP_Write_Plan",
+      "mutable_fields": [
+        "inram_peak_bytes",
+        "node_ram_bytes",
+        "usable_bytes",
+        "recommended_spill_bytes",
+        "spill_peak_bytes",
+        "inram_fits",
+        "node_processes",
+        "usable_per_process_bytes",
+        "async_runs"
+      ],
+      "owner": "A biblioteca aloca e escreve; o chamador lê somente por accessors e destrói.",
+      "create_operation": "xtp_write_plan",
+      "destroy_operation": "xtp_write_plan_destroy",
+      "lifetime": "Snapshot dos inputs e de MemTotal no create; destroy zera o ponteiro e tolera NULL.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:writer-plan"
+      ]
+    },
+    {
+      "object_name": "XTP_OpenMP_Team_Report",
+      "mutable_fields": [
+        "regions",
+        "short_regions",
+        "smallest_team",
+        "largest_team",
+        "smallest_cpu_count",
+        "oversubscribed_regions"
+      ],
+      "owner": "A biblioteca aloca e escreve; quem passa o relatório como ctx garante sua vida durante as chamadas do writer.",
+      "create_operation": "xtp_openmp_team_report_create",
+      "destroy_operation": "xtp_openmp_team_report_destroy",
+      "lifetime": "Acumula métricas após cada região; a thread mestre atualiza após a barreira e o chamador lê por accessors antes de destroy.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-openmp",
+        "evidence:xtplib_c:writer-openmp"
+      ]
+    },
+    {
+      "object_name": "Query output arrays e SoA",
+      "mutable_fields": [
+        "indexes",
+        "word_values",
+        "word_names e strings",
+        "traces",
+        "partitions",
+        "const_partition",
+        "n"
+      ],
+      "owner": "O chamador após retorno; handle e cache permanecem na biblioteca.",
+      "create_operation": "funções xtp_read_get_*, xtp_read_query_* e legacy correspondentes",
+      "destroy_operation": "free; xtp_read_free_soa para o par SoA",
+      "lifetime": "Independentemente do handle após a cópia; partitions pode ser NULL com const_partition, e ambos os buffers SoA devem ser liberados.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:api-core"
+      ]
+    },
+    {
+      "object_name": "XTP_Zone_Builder e XTP_Zones",
+      "mutable_fields": [
+        "leaves",
+        "count/capacity",
+        "block_sz",
+        "open_value/open_offset/has_open",
+        "words/words_len"
+      ],
+      "owner": "O chamador possui o builder externo e libera suas leaves; a biblioteca aloca XTP_Zones aberto e o chamador o destrói.",
+      "create_operation": "xtp_zone_builder_init; xtp_zones_open",
+      "destroy_operation": "xtp_zone_builder_free; xtp_zones_destroy",
+      "lifetime": "O builder acumula durante a escrita; o reader existe só durante uma consulta direct range e seu arquivo pode estar ausente sem erro.",
+      "evidence_refs": [
+        "evidence:xtplib_c:zones-types",
+        "evidence:xtplib_c:zones-read",
+        "evidence:xtplib_c:read-range"
+      ]
+    },
+    {
+      "object_name": "XTP_Word_Map e XTP_Bucket_Iter",
+      "mutable_fields": [
+        "parts",
+        "mapped_bytes",
+        "cursor",
+        "bucket/next_part/bucket_done"
+      ],
+      "owner": "A word pai possui o map; o consumidor possui o iterador, cujos runs são referências emprestadas à word.",
+      "create_operation": "xtp_word_map_load; xtp_bucket_iter_init",
+      "destroy_operation": "xtp_word_map_free; xtp_bucket_iter_free",
+      "lifetime": "O map vive enquanto a entrada estiver carregada; o iterador/cursores vivem até iter_free e não podem ultrapassar unload/destroy da word.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-wordmap-types",
+        "evidence:xtplib_c:read-wordmap",
+        "evidence:xtplib_c:read-cache"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "format-layout",
+      "topic": "format",
+      "claim": "Evidência: dataset XTP usa Indice.NNNNNN/Descritor, <WORD>.valores com pares (double value, long long offset) e <WORD>.indices com long longs contíguos; bucket length vem da diferença de offsets e o último fecha em totalTracos * 8.",
+      "evidence_refs": [
+        "evidence:xtplib_c:format-constants",
+        "evidence:xtplib_c:format-descriptor",
+        "evidence:xtplib_c:read-merge",
+        "evidence:xtplib_c:legacy-part"
+      ]
+    },
+    {
+      "coupling_id": "format-native-endian",
+      "topic": "format",
+      "claim": "Evidência: a codec copia a representação nativa de double/long long sem byte swap; o mesmo pressuposto permite tratar .indices mapeado como uint64_t[] e acopla portabilidade à endianness/arquitetura nativa.",
+      "evidence_refs": [
+        "evidence:xtplib_c:format-bytes",
+        "evidence:xtplib_c:io-mmap",
+        "evidence:xtplib_c:read-wordmap"
+      ]
+    },
+    {
+      "coupling_id": "format-index-bases",
+      "topic": "public-type",
+      "claim": "Evidência: partition e trace em XTP_Index são base 1; posições linearizadas são base 0 e convertidas por part_traces_acc; descriptor words são palavra.N começando em 1.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:format-descriptor",
+        "evidence:xtplib_c:read-range"
+      ]
+    },
+    {
+      "coupling_id": "legacy-balanced-tree",
+      "topic": "format",
+      "claim": "Evidência: lookup legacy usa lista SGLIB de words e red-black tree de Bucket_Node; comparator de values trata diferença < DBL_EPSILON como igualdade, enquanto o novo reader usa arrays ordenados e binary search.",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:read-merge"
+      ]
+    },
+    {
+      "coupling_id": "spill-epsilon-precondition",
+      "topic": "format",
+      "claim": "Evidência: external sort não reproduz comparator epsilon-tolerante potencialmente intransitivo; exige P1 e aborta com XTP_ERR_SPILL_P1_VIOLATION para valores distintos dentro de DBL_EPSILON ou zero de sinais opostos.",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:api-retcodes"
+      ]
+    },
+    {
+      "coupling_id": "legacy-public-abi",
+      "topic": "public-type",
+      "claim": "Evidência: XTP_Part/XTP_Data/XTP_Word e nós têm layout concreto em headers instalados e ficam compilados no consumidor; XTP_Part_Writer, XTP_Write_Plan, XTP_Read_Data e XTP_OpenMP_Team_Report são opacos e ocultam evolução de layout.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:api-types",
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:api-openmp"
+      ]
+    },
+    {
+      "coupling_id": "read-lazy-threading",
+      "topic": "threading",
+      "claim": "Evidência: handles Read são const na API mas mutam cache e cache_clock; handles separados podem operar em paralelo e um handle compartilhado precisa warm-up serial por word ou sincronização externa; metadata não força índices.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-types"
+      ]
+    },
+    {
+      "coupling_id": "read-cache-global",
+      "topic": "shared-state",
+      "claim": "Evidência: g_cache_limit_memo é process-global e memoiza XTP_READ_CACHE_MAX_BYTES sem lock; o reset existe para testes, portanto mudanças de ambiente dentro do processo não têm efeito até invalidação.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-global",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "coupling_id": "read-cache-eviction",
+      "topic": "shared-state",
+      "claim": "Evidência: cache limita acúmulo e não o working set da consulta atual; nunca despeja a word entrando, paths mmap contam zero contra o teto e entradas podem viver até destroy ou unload por LRU.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-types"
+      ]
+    },
+    {
+      "coupling_id": "writer-parallel-contract",
+      "topic": "threading",
+      "claim": "Evidência: sort and merge não criam threads; XTP_Parallel_For deve executar toda unit uma única vez, terminá-las antes de retornar e usar workers distintos simultaneamente; unidades omitidas/repetidas/bad worker viram XTP_ERR_PARALLEL_FOR.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:writer-parallel",
+        "evidence:xtplib_c:api-retcodes"
+      ]
+    },
+    {
+      "coupling_id": "writer-async-thread",
+      "topic": "threading",
+      "claim": "Evidência: a única thread criada pela biblioteca escreve runs; job isola o trabalho, join estabelece happens-before, trip-wire atômico interrompe feed e async muda pico de 2x para 3x buffer sem mudar bytes.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:writer-async",
+        "evidence:xtplib_c:writer-spill"
+      ]
+    },
+    {
+      "coupling_id": "writer-feed",
+      "topic": "threading",
+      "claim": "Evidência: parallel feed usa posições pré-calculadas e thread_id por produtor, não append concorrente; round_end recusa buracos e exige words declaradas, preservando ordem e identidade de bytes.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:writer-spill"
+      ]
+    },
+    {
+      "coupling_id": "writer-partition-exclusion",
+      "topic": "threading",
+      "claim": "Evidência: processos distintos podem escrever partitions distintas, mas não a mesma partition porque nomes temporários por word colidiriam; XTP_Zones permanece um arquivo por partition.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:zones-types"
+      ]
+    },
+    {
+      "coupling_id": "writer-commit",
+      "topic": "io",
+      "claim": "Evidência: Descritor é commit marker: é removido antes de reescrever, word files e novo Descritor usam partial+rename; falha não deixa índice abrível e uma reindexação interrompida não restaura o descriptor antigo.",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-commit",
+        "evidence:xtplib_c:format-writer",
+        "evidence:xtplib_c:format-descriptor"
+      ]
+    },
+    {
+      "coupling_id": "direct-range-zones",
+      "topic": "io",
+      "claim": "Evidência: XTP_Zones é opcional/aditivo e só super-aproxima; ausência/truncated/version desconhecida seguem sem poda, e direct range filtra novamente por value e não popula cache inteiro.",
+      "evidence_refs": [
+        "evidence:xtplib_c:zones-types",
+        "evidence:xtplib_c:zones-read",
+        "evidence:xtplib_c:read-range"
+      ]
+    },
+    {
+      "coupling_id": "io-batching",
+      "topic": "io",
+      "claim": "Evidência: leitura de índices decodifica 65536 itens por lote; runs e word emitter usam blocos para evitar I/O por record; merge exige orçamento de descritores em vez de reduzir o pool do chamador.",
+      "evidence_refs": [
+        "evidence:xtplib_c:io-utils",
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:writer-parallel"
+      ]
+    },
+    {
+      "coupling_id": "external-threads",
+      "topic": "build",
+      "claim": "Evidência: a static library C11 produz libxtplib_c.a e declara Threads::Threads PUBLIC; apenas xtp_writer_omp.c recebe flags OpenMP e o runtime OpenMP não é propagado pelo target da biblioteca.",
+      "evidence_refs": [
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:writer-openmp",
+        "evidence:xtplib_c:build-tests"
+      ]
+    },
+    {
+      "coupling_id": "optional-openmp-link",
+      "topic": "build",
+      "claim": "Evidência: consumidores do hook OpenMP precisam ligar o runtime; a suíte liga OpenMP diretamente e check_core_without_openmp diferencia núcleo sem runtime do objeto opcional.",
+      "evidence_refs": [
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:build-tests",
+        "evidence:xtplib_c:api-openmp"
+      ]
+    },
+    {
+      "coupling_id": "fortran-surface",
+      "topic": "build",
+      "claim": "Evidência: o projeto declara Fortran entre linguagens CMake, mas SRCS_F90 está vazio e não há módulo/bindings Fortran no source/build principal; C é a public binding evidenciada e headers principais usam extern C quando apropriado.",
+      "evidence_refs": [
+        "evidence:xtplib_c:build-root",
+        "evidence:xtplib_c:build-make",
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:api-read"
+      ]
+    },
+    {
+      "coupling_id": "itp-tupi-independence",
+      "topic": "other",
+      "claim": "Evidência delimitada: as listas de fontes/includes e regras de link da biblioteca não declaram include ou link com itp/tupi; itp_path é identificador de path, não uma aresta de dependência. Nenhuma dependência interna a itp/tupi foi evidenciada neste escopo.",
+      "evidence_refs": [
+        "evidence:xtplib_c:build",
+        "evidence:xtplib_c:build-make",
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:io-utils"
+      ]
+    },
+    {
+      "coupling_id": "vendored-sglib",
+      "topic": "build",
+      "claim": "Evidência: SGLIB é vendored e instancia red-black tree/list para o caminho legacy e in-RAM; os novos readers compactos não dependem dessa árvore para lookup.",
+      "evidence_refs": [
+        "evidence:xtplib_c:sglib",
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:read-types"
+      ]
+    },
+    {
+      "coupling_id": "typed-errors",
+      "topic": "other",
+      "claim": "Evidência: APIs não triviais retornam XTP_RET_CODE com sucesso 0 e erros de allocation, metadata, I/O, argumentos, spill e parallel_for; dbg.h provê diagnóstico, e paths de fallback mmap/XTP_Zones são exceções explícitas a falhar por indisponibilidade.",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-retcodes",
+        "evidence:xtplib_c:logging",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:zones-read"
+      ]
+    }
+  ],
+  "limitations": [
+    "Evidência de checkout: branch master; HEAD 8be9a2b1b959f5a1857d015f1e84fed976d425c3; dirty status clean (git status --porcelain=v1 vazio). root_commit é a project identity 80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad, não o HEAD.",
+    "Cobertura: leitura focalizada dos oito public headers, 18 fontes C e utilitários internos, regras CMake/Make e testes de build; nenhum teste executado, benchmark reproduzido ou consumer census realizado nesta tarefa.",
+    "Inferência de modelagem: layers e module_ids são agrupamentos arquiteturais do mapper sobre unidades reais de compilação; não representam targets separados nem namespaces formais do projeto.",
+    "Questão aberta: os IDs evidence:xtplib_c:* serão resolvidos no catálogo global pelo evidence-verifier; este artefato não cria esse catálogo nem altera resultados compartilhados de outras fases.",
+    "Questão aberta: não houve validação dinâmica de concorrência; em particular, a interação entre handles paralelos e a memoização global do cache foi estabelecida apenas por leitura do código.",
+    "Questão aberta: a pesquisa de dependências está restrita às fontes/public headers/build de xtplib_c; não mede consumidores externos nem arestas na direção inversa.",
+    "Questão aberta: inclusão de macros públicas limita-se ao formato/limites/enum; include guards e a macro de deprecation não foram promovidos a itens independentes de public API.",
+    "Evidência de escopo Fortran: o único arquivo Fortran localizado é probe de compiler-id em build-review e não entra nos source lists; não havia bindings Fortran a mapear."
+  ],
+  "evidence_refs": [
+    "evidence:xtplib_c:api-core",
+    "evidence:xtplib_c:api-openmp",
+    "evidence:xtplib_c:api-read",
+    "evidence:xtplib_c:api-retcodes",
+    "evidence:xtplib_c:api-types",
+    "evidence:xtplib_c:api-word",
+    "evidence:xtplib_c:api-write",
+    "evidence:xtplib_c:api-xtp-bucket-new",
+    "evidence:xtplib_c:api-xtp-destroy",
+    "evidence:xtplib_c:api-xtp-find-or-add-word-value",
+    "evidence:xtplib_c:api-xtp-get-min-max",
+    "evidence:xtplib_c:api-xtp-get-num-word-values",
+    "evidence:xtplib_c:api-xtp-get-trace-indexes",
+    "evidence:xtplib_c:api-xtp-get-word-values",
+    "evidence:xtplib_c:api-xtp-get-word-values-map",
+    "evidence:xtplib_c:api-xtp-get-words",
+    "evidence:xtplib_c:api-xtp-has-word",
+    "evidence:xtplib_c:api-xtp-index-cmp",
+    "evidence:xtplib_c:api-xtp-node-process-count",
+    "evidence:xtplib_c:api-xtp-open",
+    "evidence:xtplib_c:api-xtp-openmp-default-workers",
+    "evidence:xtplib_c:api-xtp-openmp-parallel-for",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-create",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-destroy",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-largest-team",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-oversubscribed-regions",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-regions",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-short-regions",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-smallest-cpu-count",
+    "evidence:xtplib_c:api-xtp-openmp-team-report-smallest-team",
+    "evidence:xtplib_c:api-xtp-part-create",
+    "evidence:xtplib_c:api-xtp-part-destroy",
+    "evidence:xtplib_c:api-xtp-part-get-min-max",
+    "evidence:xtplib_c:api-xtp-part-get-trace-indexes",
+    "evidence:xtplib_c:api-xtp-part-get-word-values",
+    "evidence:xtplib_c:api-xtp-part-get-words",
+    "evidence:xtplib_c:api-xtp-part-has-word",
+    "evidence:xtplib_c:api-xtp-part-open",
+    "evidence:xtplib_c:api-xtp-part-read-destroy",
+    "evidence:xtplib_c:api-xtp-part-read-get-min-max",
+    "evidence:xtplib_c:api-xtp-part-read-get-num-word-values",
+    "evidence:xtplib_c:api-xtp-part-read-get-ordered-trace-indexes",
+    "evidence:xtplib_c:api-xtp-part-read-get-range-trace-indexes",
+    "evidence:xtplib_c:api-xtp-part-read-get-trace-indexes",
+    "evidence:xtplib_c:api-xtp-part-read-get-word-values",
+    "evidence:xtplib_c:api-xtp-part-read-get-words",
+    "evidence:xtplib_c:api-xtp-part-read-has-word",
+    "evidence:xtplib_c:api-xtp-part-read-open",
+    "evidence:xtplib_c:api-xtp-part-read-query-trace-indexes",
+    "evidence:xtplib_c:api-xtp-part-read-traces-len",
+    "evidence:xtplib_c:api-xtp-part-set-index",
+    "evidence:xtplib_c:api-xtp-part-set-index-single",
+    "evidence:xtplib_c:api-xtp-part-set-min-max",
+    "evidence:xtplib_c:api-xtp-part-set-path",
+    "evidence:xtplib_c:api-xtp-part-write",
+    "evidence:xtplib_c:api-xtp-part-writer-create",
+    "evidence:xtplib_c:api-xtp-part-writer-declare-word",
+    "evidence:xtplib_c:api-xtp-part-writer-declare-word-unchecked",
+    "evidence:xtplib_c:api-xtp-part-writer-destroy",
+    "evidence:xtplib_c:api-xtp-part-writer-feed-begin",
+    "evidence:xtplib_c:api-xtp-part-writer-feed-end",
+    "evidence:xtplib_c:api-xtp-part-writer-feed-put",
+    "evidence:xtplib_c:api-xtp-part-writer-feed-round-end",
+    "evidence:xtplib_c:api-xtp-part-writer-set-async-runs",
+    "evidence:xtplib_c:api-xtp-part-writer-set-index-by-id",
+    "evidence:xtplib_c:api-xtp-part-writer-set-index-single",
+    "evidence:xtplib_c:api-xtp-part-writer-set-min-max",
+    "evidence:xtplib_c:api-xtp-part-writer-set-parallel-for",
+    "evidence:xtplib_c:api-xtp-part-writer-use-openmp",
+    "evidence:xtplib_c:api-xtp-part-writer-write",
+    "evidence:xtplib_c:api-xtp-partition-offset",
+    "evidence:xtplib_c:api-xtp-read-destroy",
+    "evidence:xtplib_c:api-xtp-read-estimate-open-mem",
+    "evidence:xtplib_c:api-xtp-read-estimate-query-mem",
+    "evidence:xtplib_c:api-xtp-read-free-soa",
+    "evidence:xtplib_c:api-xtp-read-get-min-max",
+    "evidence:xtplib_c:api-xtp-read-get-num-word-values",
+    "evidence:xtplib_c:api-xtp-read-get-ordered-linear-indexes",
+    "evidence:xtplib_c:api-xtp-read-get-ordered-trace-indexes",
+    "evidence:xtplib_c:api-xtp-read-get-ordered-trace-indexes-soa",
+    "evidence:xtplib_c:api-xtp-read-get-range-linear-indexes",
+    "evidence:xtplib_c:api-xtp-read-get-range-trace-indexes",
+    "evidence:xtplib_c:api-xtp-read-get-range-trace-indexes-soa",
+    "evidence:xtplib_c:api-xtp-read-get-trace-indexes",
+    "evidence:xtplib_c:api-xtp-read-get-trace-indexes-soa",
+    "evidence:xtplib_c:api-xtp-read-get-word-values",
+    "evidence:xtplib_c:api-xtp-read-get-words",
+    "evidence:xtplib_c:api-xtp-read-has-word",
+    "evidence:xtplib_c:api-xtp-read-open",
+    "evidence:xtplib_c:api-xtp-read-open-words",
+    "evidence:xtplib_c:api-xtp-read-partition-offset",
+    "evidence:xtplib_c:api-xtp-read-query-linear-indexes",
+    "evidence:xtplib_c:api-xtp-read-query-trace-indexes",
+    "evidence:xtplib_c:api-xtp-read-traces-len",
+    "evidence:xtplib_c:api-xtp-read-traces-len-part",
+    "evidence:xtplib_c:api-xtp-traces-len",
+    "evidence:xtplib_c:api-xtp-traces-len-part",
+    "evidence:xtplib_c:api-xtp-word-get-num-values",
+    "evidence:xtplib_c:api-xtp-word-get-trace-indexes",
+    "evidence:xtplib_c:api-xtp-word-get-values",
+    "evidence:xtplib_c:api-xtp-word-get-words",
+    "evidence:xtplib_c:api-xtp-word-has-word",
+    "evidence:xtplib_c:api-xtp-word-list-destroy",
+    "evidence:xtplib_c:api-xtp-word-new",
+    "evidence:xtplib_c:api-xtp-write-estimate-mem",
+    "evidence:xtplib_c:api-xtp-write-max-spill-buffer",
+    "evidence:xtplib_c:api-xtp-write-plan",
+    "evidence:xtplib_c:api-xtp-write-plan-async-runs",
+    "evidence:xtplib_c:api-xtp-write-plan-destroy",
+    "evidence:xtplib_c:api-xtp-write-plan-inram-fits",
+    "evidence:xtplib_c:api-xtp-write-plan-inram-peak-bytes",
+    "evidence:xtplib_c:api-xtp-write-plan-node-processes",
+    "evidence:xtplib_c:api-xtp-write-plan-node-ram-bytes",
+    "evidence:xtplib_c:api-xtp-write-plan-recommended-spill-bytes",
+    "evidence:xtplib_c:api-xtp-write-plan-spill-peak-bytes",
+    "evidence:xtplib_c:api-xtp-write-plan-usable-bytes",
+    "evidence:xtplib_c:api-xtp-write-plan-usable-per-process-bytes",
+    "evidence:xtplib_c:block-size",
+    "evidence:xtplib_c:build",
+    "evidence:xtplib_c:build-make",
+    "evidence:xtplib_c:build-root",
+    "evidence:xtplib_c:build-tests",
+    "evidence:xtplib_c:constant-descriptor-file-name",
+    "evidence:xtplib_c:constant-descriptor-file-path-format",
+    "evidence:xtplib_c:constant-index-directory-format",
+    "evidence:xtplib_c:constant-index-directory-path-format",
+    "evidence:xtplib_c:constant-index-directory-prefix",
+    "evidence:xtplib_c:constant-indexes-file-name",
+    "evidence:xtplib_c:constant-indexes-file-path-format",
+    "evidence:xtplib_c:constant-number-of-traces-prop",
+    "evidence:xtplib_c:constant-number-of-words-prop",
+    "evidence:xtplib_c:constant-partition-name-prop",
+    "evidence:xtplib_c:constant-values-file-name",
+    "evidence:xtplib_c:constant-values-file-path-format",
+    "evidence:xtplib_c:constant-version-prop",
+    "evidence:xtplib_c:constant-word-name-prop",
+    "evidence:xtplib_c:constant-xtp-err-cannot-create-dir",
+    "evidence:xtplib_c:constant-xtp-err-invalid-argument",
+    "evidence:xtplib_c:constant-xtp-err-invalid-descriptor",
+    "evidence:xtplib_c:constant-xtp-err-io",
+    "evidence:xtplib_c:constant-xtp-err-malloc",
+    "evidence:xtplib_c:constant-xtp-err-parallel-for",
+    "evidence:xtplib_c:constant-xtp-err-spill-corrupt",
+    "evidence:xtplib_c:constant-xtp-err-spill-dir",
+    "evidence:xtplib_c:constant-xtp-err-spill-fd-limit",
+    "evidence:xtplib_c:constant-xtp-err-spill-io",
+    "evidence:xtplib_c:constant-xtp-err-spill-p1-violation",
+    "evidence:xtplib_c:constant-xtp-err-spill-unsupported",
+    "evidence:xtplib_c:constant-xtp-err-trace-count",
+    "evidence:xtplib_c:constant-xtp-err-unsup-version",
+    "evidence:xtplib_c:constant-xtp-err-value-not-found",
+    "evidence:xtplib_c:constant-xtp-err-word-count",
+    "evidence:xtplib_c:constant-xtp-err-word-not-found",
+    "evidence:xtplib_c:constant-xtp-max-path-length",
+    "evidence:xtplib_c:constant-xtp-max-word-desc-size",
+    "evidence:xtplib_c:constant-xtp-success",
+    "evidence:xtplib_c:constant-xtp-version",
+    "evidence:xtplib_c:dyn-array",
+    "evidence:xtplib_c:format-bytes",
+    "evidence:xtplib_c:format-constants",
+    "evidence:xtplib_c:format-descriptor",
+    "evidence:xtplib_c:format-writer",
+    "evidence:xtplib_c:io-mmap",
+    "evidence:xtplib_c:io-utils",
+    "evidence:xtplib_c:legacy-open",
+    "evidence:xtplib_c:legacy-part",
+    "evidence:xtplib_c:legacy-tree",
+    "evidence:xtplib_c:logging",
+    "evidence:xtplib_c:properties",
+    "evidence:xtplib_c:read-cache",
+    "evidence:xtplib_c:read-common",
+    "evidence:xtplib_c:read-global",
+    "evidence:xtplib_c:read-merge",
+    "evidence:xtplib_c:read-open",
+    "evidence:xtplib_c:read-query",
+    "evidence:xtplib_c:read-radix",
+    "evidence:xtplib_c:read-range",
+    "evidence:xtplib_c:read-types",
+    "evidence:xtplib_c:read-wordmap",
+    "evidence:xtplib_c:read-wordmap-types",
+    "evidence:xtplib_c:sglib",
+    "evidence:xtplib_c:type-bucket-node",
+    "evidence:xtplib_c:type-xtp-bucket",
+    "evidence:xtplib_c:type-xtp-data",
+    "evidence:xtplib_c:type-xtp-index",
+    "evidence:xtplib_c:type-xtp-openmp-team-report",
+    "evidence:xtplib_c:type-xtp-parallel-body",
+    "evidence:xtplib_c:type-xtp-parallel-for",
+    "evidence:xtplib_c:type-xtp-part",
+    "evidence:xtplib_c:type-xtp-part-writer",
+    "evidence:xtplib_c:type-xtp-raw-data",
+    "evidence:xtplib_c:type-xtp-read-data",
+    "evidence:xtplib_c:type-xtp-read-filter",
+    "evidence:xtplib_c:type-xtp-read-part",
+    "evidence:xtplib_c:type-xtp-ret-code",
+    "evidence:xtplib_c:type-xtp-word-definition",
+    "evidence:xtplib_c:type-xtp-word-forward-declaration",
+    "evidence:xtplib_c:type-xtp-word-list",
+    "evidence:xtplib_c:type-xtp-write-plan",
+    "evidence:xtplib_c:word-lifecycle",
+    "evidence:xtplib_c:writer-async",
+    "evidence:xtplib_c:writer-commit",
+    "evidence:xtplib_c:writer-lifecycle",
+    "evidence:xtplib_c:writer-openmp",
+    "evidence:xtplib_c:writer-parallel",
+    "evidence:xtplib_c:writer-plan",
+    "evidence:xtplib_c:writer-spill",
+    "evidence:xtplib_c:zones-read",
+    "evidence:xtplib_c:zones-types",
+    "evidence:xtplib_c:zones-write"
+  ]
+}

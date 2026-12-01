@@ -1,0 +1,5479 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "itp",
+  "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+  "layers": [
+    {
+      "layer_id": "public-contract",
+      "responsibility": "[fato observado] Modelo de valores, resultados, descriptor e hierarquia data/partition/segment exposta pelos headers FILE_SET.",
+      "module_ids": [
+        "result",
+        "configuration",
+        "word",
+        "default-words",
+        "descriptor",
+        "data",
+        "partition",
+        "segment"
+      ],
+      "evidence_refs": [
+        "evidence:itp:build:headers"
+      ]
+    },
+    {
+      "layer_id": "public-traversal",
+      "responsibility": "[fato observado] Composição de iterators reader/writer e posições globais, sem embasar paralelismo compartilhado.",
+      "module_ids": [
+        "partition-iterator",
+        "segment-iterator",
+        "segment-trace-iterator",
+        "partition-trace-iterator",
+        "data-trace-iterator"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:new"
+      ]
+    },
+    {
+      "layer_id": "physical-io",
+      "responsibility": "[fato observado] Persistência de Descritor e segment files, filesystem, CRC, tolerância e syscalls.",
+      "module_ids": [
+        "descriptor-file",
+        "segment-file",
+        "tolerant-io",
+        "filesystem",
+        "checksum"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-file:open",
+        "evidence:itp:tolerant-io:open"
+      ]
+    },
+    {
+      "layer_id": "language-binding",
+      "responsibility": "[fato observado] Adaptação SWIG da superfície selecionada para Fortran e instalação dos módulos gerados.",
+      "module_ids": [
+        "fortran-binding"
+      ],
+      "evidence_refs": [
+        "evidence:itp:build:fortran",
+        "evidence:itp:build:fortran-install"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "result",
+      "name": "Result and diagnostics",
+      "responsibility": "[fato observado] Códigos e mensagens de erro e logging condicionado ao resultado.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/result.h",
+        "Fontes/result.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:result:type",
+        "evidence:itp:errors:macros"
+      ]
+    },
+    {
+      "module_id": "configuration",
+      "name": "Configuration",
+      "responsibility": "[fato observado] Modos de abertura/acesso, tolerância e marcadores finais como valores de configuração.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/configuration.h",
+        "Fontes/config.h",
+        "Fontes/data.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:configuration:build"
+      ]
+    },
+    {
+      "module_id": "word",
+      "name": "Words and scalar values",
+      "responsibility": "[fato observado] Tipos escalares, words sísmicas, cópia e acesso aos campos de um record.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/word.h",
+        "Fontes/word.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:word:type"
+      ]
+    },
+    {
+      "module_id": "default-words",
+      "name": "Default words",
+      "responsibility": "[fato observado] Constantes de domínio e objetos word globais/default imutáveis.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/default_words.h",
+        "Fontes/word_lists.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:default:words"
+      ]
+    },
+    {
+      "module_id": "descriptor",
+      "name": "Descriptor model and word lists",
+      "responsibility": "[fato observado] Metadados do dado, word lists, tamanhos lógicos de records e agregação min/max.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/descriptor.h",
+        "Fontes/descriptor.c",
+        "Fontes/descriptor_words.c",
+        "Fontes/descriptor_priv.h",
+        "Fontes/word_lists.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:descriptor:new"
+      ]
+    },
+    {
+      "module_id": "descriptor-file",
+      "name": "Descriptor persistence",
+      "responsibility": "[fato observado] Parsing, formatação, CRC e escrita atômica do arquivo Descritor.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/descriptor_file.c",
+        "Fontes/descriptor_file.h",
+        "Fontes/khash.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:descriptor:file-write"
+      ]
+    },
+    {
+      "module_id": "data",
+      "name": "Dataset lifecycle and facade",
+      "responsibility": "[fato observado] Criação/abertura do dado, configuração capturada, descriptor embutido e protocolo pipe; delega consultas ao descriptor.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/data.h",
+        "Fontes/data.c",
+        "Fontes/itp_data_descriptor.c",
+        "Fontes/private_types.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data:open"
+      ]
+    },
+    {
+      "module_id": "partition",
+      "name": "Partition lifecycle and aggregates",
+      "responsibility": "[fato observado] Diretórios Particao, contagens, agregações min/max, remoção e completude.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/partition.h",
+        "Fontes/partition.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition:open"
+      ]
+    },
+    {
+      "module_id": "segment",
+      "name": "Segment logical model",
+      "responsibility": "[fato observado] Agrupa arquivos de samples/header/sort, mantém min/max/sort e oferece leitura unitária, posicional e batch.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/segment.h",
+        "Fontes/segment.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment:open"
+      ]
+    },
+    {
+      "module_id": "partition-iterator",
+      "name": "Partition iterators",
+      "responsibility": "[fato observado] Iterators de leitura/escrita sobre partitions com fechamento automático e detach.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/partition_iterator.h",
+        "Fontes/partition_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-iterator:new"
+      ]
+    },
+    {
+      "module_id": "segment-iterator",
+      "name": "Segment iterators",
+      "responsibility": "[fato observado] Iterators de leitura/escrita sobre segments com rotação e marcadores finais.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/segment_iterator.h",
+        "Fontes/segment_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-iterator:new"
+      ]
+    },
+    {
+      "module_id": "partition-trace-iterator",
+      "name": "Partition trace iterators",
+      "responsibility": "[fato observado] Achata uma partition em traces e rotaciona segments conforme limites.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/partition_trace_iterator.h",
+        "Fontes/partition_trace_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-trace-iterator:new"
+      ]
+    },
+    {
+      "module_id": "segment-trace-iterator",
+      "name": "Segment trace iterators",
+      "responsibility": "[fato observado] Posiciona e lê/grava traces completos dentro de um segment.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/segment_trace_iterator.h",
+        "Fontes/segment_trace_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-trace-iterator:new"
+      ]
+    },
+    {
+      "module_id": "data-trace-iterator",
+      "name": "Dataset trace iterators",
+      "responsibility": "[fato observado] Achata todo o dado em traces e cria partitions/segments sob demanda.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/data_trace_iterator.h",
+        "Fontes/data_trace_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:new"
+      ]
+    },
+    {
+      "module_id": "segment-file",
+      "name": "Physical segment files",
+      "responsibility": "[fato observado] Preambles, nomes/extensões, offsets, CRC e I/O bufferizado ou vetorizado; não interpreta records.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/segment_file.c",
+        "Fontes/segment_file.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-file:open"
+      ]
+    },
+    {
+      "module_id": "tolerant-io",
+      "name": "Tolerant I/O",
+      "responsibility": "[fato observado] State de stream/fd, disciplina BUFFERED/POSITIONAL, buffers e retentativas.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/tolerant_io.c",
+        "Fontes/tolerant_io.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:tolerant-io:open"
+      ]
+    },
+    {
+      "module_id": "filesystem",
+      "name": "Filesystem helpers",
+      "responsibility": "[fato observado] Canonicalização, listagem com retry, refresh NFS, remoção e rename.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/filesystem.c",
+        "Fontes/filesystem.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:filesystem:items"
+      ]
+    },
+    {
+      "module_id": "checksum",
+      "name": "Checksum",
+      "responsibility": "[fato observado] CRC de linhas e records, com vetorização SIMD no caminho por record.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/checksum.c",
+        "Fontes/checksum.h"
+      ],
+      "evidence_refs": [
+        "evidence:itp:checksum:record"
+      ]
+    },
+    {
+      "module_id": "fortran-binding",
+      "name": "SWIG Fortran binding",
+      "responsibility": "[fato observado] Sete módulos Fortran gerados por SWIG, accessors tipados e constantes renomeadas/legadas.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/CMakeLists.txt",
+        "Fontes/fortran_bindc_extra.swg",
+        "Fontes/itp_result.i",
+        "Fontes/itp_word.i",
+        "Fontes/itp_configuration.i",
+        "Fontes/itp_descriptor.i",
+        "Fontes/itp_data.i",
+        "Fontes/itp_partition.i",
+        "Fontes/itp_segment.i"
+      ],
+      "evidence_refs": [
+        "evidence:itp:build:fortran"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "constant-aaxfilt-word",
+      "symbol": "AAXFILT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t AAXFILT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-aaxfilt-word"
+      ]
+    },
+    {
+      "api_id": "constant-aaxslop-word",
+      "symbol": "AAXSLOP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t AAXSLOP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-aaxslop-word"
+      ]
+    },
+    {
+      "api_id": "constant-access-random",
+      "symbol": "ACCESS_RANDOM",
+      "kind": "constant",
+      "signature": "enum value ACCESS_RANDOM",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-access-random"
+      ]
+    },
+    {
+      "api_id": "constant-access-sequential",
+      "symbol": "ACCESS_SEQUENTIAL",
+      "kind": "constant",
+      "signature": "enum value ACCESS_SEQUENTIAL",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-access-sequential"
+      ]
+    },
+    {
+      "api_id": "constant-access-stream",
+      "symbol": "ACCESS_STREAM",
+      "kind": "constant",
+      "signature": "enum value ACCESS_STREAM",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-access-stream"
+      ]
+    },
+    {
+      "api_id": "constant-access-unknown",
+      "symbol": "ACCESS_UNKNOWN",
+      "kind": "constant",
+      "signature": "enum value ACCESS_UNKNOWN = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-access-unknown"
+      ]
+    },
+    {
+      "api_id": "constant-amp-norm-word",
+      "symbol": "AMP_NORM_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t AMP_NORM_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-amp-norm-word"
+      ]
+    },
+    {
+      "api_id": "constant-aoffset-word",
+      "symbol": "AOFFSET_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t AOFFSET_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-aoffset-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-elev-word",
+      "symbol": "CDP_ELEV_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_ELEV_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-elev-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-nfld-word",
+      "symbol": "CDP_NFLD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_NFLD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-nfld-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-sloc-word",
+      "symbol": "CDP_SLOC_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_SLOC_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-sloc-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-word",
+      "symbol": "CDP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-xd-word",
+      "symbol": "CDP_XD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_XD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-xd-word"
+      ]
+    },
+    {
+      "api_id": "constant-cdp-yd-word",
+      "symbol": "CDP_YD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CDP_YD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-cdp-yd-word"
+      ]
+    },
+    {
+      "api_id": "constant-chan-word",
+      "symbol": "CHAN_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t CHAN_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-chan-word"
+      ]
+    },
+    {
+      "api_id": "constant-datrec-word",
+      "symbol": "DATREC_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t DATREC_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-datrec-word"
+      ]
+    },
+    {
+      "api_id": "constant-depth-word",
+      "symbol": "DEPTH_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t DEPTH_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-depth-word"
+      ]
+    },
+    {
+      "api_id": "constant-dim-word",
+      "symbol": "DIM_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t DIM_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-dim-word"
+      ]
+    },
+    {
+      "api_id": "constant-domain-word",
+      "symbol": "DOMAIN_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t DOMAIN_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-domain-word"
+      ]
+    },
+    {
+      "api_id": "constant-double",
+      "symbol": "DOUBLE",
+      "kind": "constant",
+      "signature": "enum value DOUBLE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-double"
+      ]
+    },
+    {
+      "api_id": "constant-earlyg-word",
+      "symbol": "EARLYG_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t EARLYG_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-earlyg-word"
+      ]
+    },
+    {
+      "api_id": "constant-end-ens-word",
+      "symbol": "END_ENS_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t END_ENS_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-end-ens-word"
+      ]
+    },
+    {
+      "api_id": "constant-error-existing",
+      "symbol": "ERROR_EXISTING",
+      "kind": "constant",
+      "signature": "enum value ERROR_EXISTING",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-error-existing"
+      ]
+    },
+    {
+      "api_id": "constant-fb-pick-word",
+      "symbol": "FB_PICK_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FB_PICK_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-fb-pick-word"
+      ]
+    },
+    {
+      "api_id": "constant-ffid-word",
+      "symbol": "FFID_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FFID_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-ffid-word"
+      ]
+    },
+    {
+      "api_id": "constant-float",
+      "symbol": "FLOAT",
+      "kind": "constant",
+      "signature": "enum value FLOAT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-float"
+      ]
+    },
+    {
+      "api_id": "constant-fnl-stat-word",
+      "symbol": "FNL_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FNL_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-fnl-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-freqxh-word",
+      "symbol": "FREQXH_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FREQXH_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-freqxh-word"
+      ]
+    },
+    {
+      "api_id": "constant-freqxl-word",
+      "symbol": "FREQXL_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FREQXL_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-freqxl-word"
+      ]
+    },
+    {
+      "api_id": "constant-freqxn-word",
+      "symbol": "FREQXN_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FREQXN_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-freqxn-word"
+      ]
+    },
+    {
+      "api_id": "constant-fxhslop-word",
+      "symbol": "FXHSLOP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FXHSLOP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-fxhslop-word"
+      ]
+    },
+    {
+      "api_id": "constant-fxlslop-word",
+      "symbol": "FXLSLOP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FXLSLOP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-fxlslop-word"
+      ]
+    },
+    {
+      "api_id": "constant-fxnslop-word",
+      "symbol": "FXNSLOP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t FXNSLOP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-fxnslop-word"
+      ]
+    },
+    {
+      "api_id": "constant-gainx-word",
+      "symbol": "GAINX_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t GAINX_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-gainx-word"
+      ]
+    },
+    {
+      "api_id": "constant-ignore-existing",
+      "symbol": "IGNORE_EXISTING",
+      "kind": "constant",
+      "signature": "enum value IGNORE_EXISTING",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-ignore-existing"
+      ]
+    },
+    {
+      "api_id": "constant-iline-no-word",
+      "symbol": "ILINE_NO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t ILINE_NO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-iline-no-word"
+      ]
+    },
+    {
+      "api_id": "constant-integer",
+      "symbol": "INTEGER",
+      "kind": "constant",
+      "signature": "enum value INTEGER",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-integer"
+      ]
+    },
+    {
+      "api_id": "constant-itp-dim-2d",
+      "symbol": "ITP_DIM_2D",
+      "kind": "constant",
+      "signature": "enum value ITP_DIM_2D = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-dim-2d"
+      ]
+    },
+    {
+      "api_id": "constant-itp-dim-3d",
+      "symbol": "ITP_DIM_3D",
+      "kind": "constant",
+      "signature": "enum value ITP_DIM_3D = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-dim-3d"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-depth",
+      "symbol": "ITP_DOMAIN_DEPTH",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_DEPTH = 7",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-depth"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-fk",
+      "symbol": "ITP_DOMAIN_FK",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_FK = 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-fk"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-flexed",
+      "symbol": "ITP_DOMAIN_FLEXED",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_FLEXED = 9",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-flexed"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-ft",
+      "symbol": "ITP_DOMAIN_FT",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_FT = 2",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-ft"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-fx",
+      "symbol": "ITP_DOMAIN_FX",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_FX = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-fx"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-mbt",
+      "symbol": "ITP_DOMAIN_MBT",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_MBT = 6",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-mbt"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-semb",
+      "symbol": "ITP_DOMAIN_SEMB",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_SEMB = 5",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-semb"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-taup",
+      "symbol": "ITP_DOMAIN_TAUP",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_TAUP = 4",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-taup"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-tslice",
+      "symbol": "ITP_DOMAIN_TSLICE",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_TSLICE = 8",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-tslice"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-tx",
+      "symbol": "ITP_DOMAIN_TX",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_TX = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-tx"
+      ]
+    },
+    {
+      "api_id": "constant-itp-domain-unknown",
+      "symbol": "ITP_DOMAIN_UNKNOWN",
+      "kind": "constant",
+      "signature": "enum value ITP_DOMAIN_UNKNOWN = -1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-domain-unknown"
+      ]
+    },
+    {
+      "api_id": "constant-itp-last-segment-marker-data",
+      "symbol": "ITP_LAST_SEGMENT_MARKER_DATA",
+      "kind": "constant",
+      "signature": "enum value ITP_LAST_SEGMENT_MARKER_DATA = 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-last-segment-marker-data"
+      ]
+    },
+    {
+      "api_id": "constant-itp-last-segment-marker-none",
+      "symbol": "ITP_LAST_SEGMENT_MARKER_NONE",
+      "kind": "constant",
+      "signature": "enum value ITP_LAST_SEGMENT_MARKER_NONE = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-last-segment-marker-none"
+      ]
+    },
+    {
+      "api_id": "constant-itp-last-segment-marker-part",
+      "symbol": "ITP_LAST_SEGMENT_MARKER_PART",
+      "kind": "constant",
+      "signature": "enum value ITP_LAST_SEGMENT_MARKER_PART = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-last-segment-marker-part"
+      ]
+    },
+    {
+      "api_id": "constant-itp-max-sort",
+      "symbol": "ITP_MAX_SORT",
+      "kind": "constant",
+      "signature": "#define ITP_MAX_SORT 5",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-max-sort"
+      ]
+    },
+    {
+      "api_id": "constant-itp-max-word-desc-size",
+      "symbol": "ITP_MAX_WORD_DESC_SIZE",
+      "kind": "constant",
+      "signature": "#define ITP_MAX_WORD_DESC_SIZE       257",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-max-word-desc-size"
+      ]
+    },
+    {
+      "api_id": "constant-itp-max-word-key-size",
+      "symbol": "ITP_MAX_WORD_KEY_SIZE",
+      "kind": "constant",
+      "signature": "#define ITP_MAX_WORD_KEY_SIZE        17",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-max-word-key-size"
+      ]
+    },
+    {
+      "api_id": "constant-itp-record-header",
+      "symbol": "ITP_RECORD_HEADER",
+      "kind": "constant",
+      "signature": "enum value ITP_RECORD_HEADER",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-record-header"
+      ]
+    },
+    {
+      "api_id": "constant-itp-record-samples",
+      "symbol": "ITP_RECORD_SAMPLES",
+      "kind": "constant",
+      "signature": "enum value ITP_RECORD_SAMPLES",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-record-samples"
+      ]
+    },
+    {
+      "api_id": "constant-itp-record-sort",
+      "symbol": "ITP_RECORD_SORT",
+      "kind": "constant",
+      "signature": "enum value ITP_RECORD_SORT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-record-sort"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-data-mkdir-error",
+      "symbol": "ITP_RESULT_DATA_MKDIR_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_DATA_MKDIR_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-data-mkdir-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-data-rmdir-error",
+      "symbol": "ITP_RESULT_DATA_RMDIR_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_DATA_RMDIR_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-data-rmdir-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-dir-error",
+      "symbol": "ITP_RESULT_DIR_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_DIR_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-dir-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-empty-data",
+      "symbol": "ITP_RESULT_EMPTY_DATA",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_EMPTY_DATA",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-empty-data"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-empty-partition",
+      "symbol": "ITP_RESULT_EMPTY_PARTITION",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_EMPTY_PARTITION",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-empty-partition"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-empty-segment",
+      "symbol": "ITP_RESULT_EMPTY_SEGMENT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_EMPTY_SEGMENT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-empty-segment"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-error",
+      "symbol": "ITP_RESULT_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-error-crc",
+      "symbol": "ITP_RESULT_ERROR_CRC",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_ERROR_CRC",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-error-crc"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-file-open-error",
+      "symbol": "ITP_RESULT_FILE_OPEN_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_FILE_OPEN_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-file-open-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-file-read-error",
+      "symbol": "ITP_RESULT_FILE_READ_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_FILE_READ_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-file-read-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-file-write-error",
+      "symbol": "ITP_RESULT_FILE_WRITE_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_FILE_WRITE_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-file-write-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-invalid-operation",
+      "symbol": "ITP_RESULT_INVALID_OPERATION",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_INVALID_OPERATION",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-invalid-operation"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-invalid-pos",
+      "symbol": "ITP_RESULT_INVALID_POS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_INVALID_POS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-invalid-pos"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-last-value",
+      "symbol": "ITP_RESULT_LAST_VALUE",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_LAST_VALUE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-last-value"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-missing-segment-file",
+      "symbol": "ITP_RESULT_MISSING_SEGMENT_FILE",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_MISSING_SEGMENT_FILE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-missing-segment-file"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-msg",
+      "symbol": "ITP_RESULT_MSG",
+      "kind": "constant",
+      "signature": "extern const char* ITP_RESULT_MSG[];",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-msg"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-no-header",
+      "symbol": "ITP_RESULT_NO_HEADER",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_NO_HEADER",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-no-header"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-no-memory",
+      "symbol": "ITP_RESULT_NO_MEMORY",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_NO_MEMORY",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-no-memory"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-no-sort",
+      "symbol": "ITP_RESULT_NO_SORT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_NO_SORT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-no-sort"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-ok",
+      "symbol": "ITP_RESULT_OK",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_OK = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-ok"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-partition-mkdir-error",
+      "symbol": "ITP_RESULT_PARTITION_MKDIR_ERROR",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PARTITION_MKDIR_ERROR",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-partition-mkdir-error"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-path-not-found",
+      "symbol": "ITP_RESULT_PATH_NOT_FOUND",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PATH_NOT_FOUND",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-path-not-found"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-path-too-long",
+      "symbol": "ITP_RESULT_PATH_TOO_LONG",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PATH_TOO_LONG",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-path-too-long"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-pipe-eot",
+      "symbol": "ITP_RESULT_PIPE_EOT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PIPE_EOT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-pipe-eot"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-pipe-unexpected-bytes-read",
+      "symbol": "ITP_RESULT_PIPE_UNEXPECTED_BYTES_READ",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PIPE_UNEXPECTED_BYTES_READ",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-pipe-unexpected-bytes-read"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-pipe-unexpected-first-signal",
+      "symbol": "ITP_RESULT_PIPE_UNEXPECTED_FIRST_SIGNAL",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PIPE_UNEXPECTED_FIRST_SIGNAL",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-pipe-unexpected-first-signal"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-premature-eof",
+      "symbol": "ITP_RESULT_PREMATURE_EOF",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_PREMATURE_EOF",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-premature-eof"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-section-not-found",
+      "symbol": "ITP_RESULT_SECTION_NOT_FOUND",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_SECTION_NOT_FOUND",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-section-not-found"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-change-nskeys",
+      "symbol": "ITP_RESULT_WORD_CHANGE_NSKEYS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_CHANGE_NSKEYS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-change-nskeys"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-del-man",
+      "symbol": "ITP_RESULT_WORD_DEL_MAN",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_DEL_MAN",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-del-man"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-del-sort",
+      "symbol": "ITP_RESULT_WORD_DEL_SORT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_DEL_SORT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-del-sort"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-exists",
+      "symbol": "ITP_RESULT_WORD_EXISTS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_EXISTS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-exists"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-incomplete",
+      "symbol": "ITP_RESULT_WORD_INCOMPLETE",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_INCOMPLETE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-incomplete"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-invalid-index",
+      "symbol": "ITP_RESULT_WORD_INVALID_INDEX",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_INVALID_INDEX",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-invalid-index"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-invalid-type",
+      "symbol": "ITP_RESULT_WORD_INVALID_TYPE",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_INVALID_TYPE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-invalid-type"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-isnot-std",
+      "symbol": "ITP_RESULT_WORD_ISNOT_STD",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_ISNOT_STD",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-isnot-std"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-is-std",
+      "symbol": "ITP_RESULT_WORD_IS_STD",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_IS_STD",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-is-std"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-max-words",
+      "symbol": "ITP_RESULT_WORD_MAX_WORDS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_MAX_WORDS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-max-words"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-not-found",
+      "symbol": "ITP_RESULT_WORD_NOT_FOUND",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_NOT_FOUND",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-not-found"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-no-words",
+      "symbol": "ITP_RESULT_WORD_NO_WORDS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_NO_WORDS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-no-words"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-word-wrong-chars",
+      "symbol": "ITP_RESULT_WORD_WRONG_CHARS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WORD_WRONG_CHARS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-word-wrong-chars"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-close",
+      "symbol": "ITP_RESULT_WRONG_CLOSE",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_CLOSE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-close"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-format",
+      "symbol": "ITP_RESULT_WRONG_FORMAT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_FORMAT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-format"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-narqs",
+      "symbol": "ITP_RESULT_WRONG_NARQS",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_NARQS",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-narqs"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-partition",
+      "symbol": "ITP_RESULT_WRONG_PARTITION",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_PARTITION",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-partition"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-revision",
+      "symbol": "ITP_RESULT_WRONG_REVISION",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_REVISION",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-revision"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-segment",
+      "symbol": "ITP_RESULT_WRONG_SEGMENT",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_SEGMENT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-segment"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-tamreg",
+      "symbol": "ITP_RESULT_WRONG_TAMREG",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_TAMREG",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-tamreg"
+      ]
+    },
+    {
+      "api_id": "constant-itp-result-wrong-version",
+      "symbol": "ITP_RESULT_WRONG_VERSION",
+      "kind": "constant",
+      "signature": "enum value ITP_RESULT_WRONG_VERSION",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-result-wrong-version"
+      ]
+    },
+    {
+      "api_id": "constant-itp-sealand-land",
+      "symbol": "ITP_SEALAND_LAND",
+      "kind": "constant",
+      "signature": "enum value ITP_SEALAND_LAND = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-sealand-land"
+      ]
+    },
+    {
+      "api_id": "constant-itp-sealand-sea",
+      "symbol": "ITP_SEALAND_SEA",
+      "kind": "constant",
+      "signature": "enum value ITP_SEALAND_SEA = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-sealand-sea"
+      ]
+    },
+    {
+      "api_id": "constant-itp-stack-pos",
+      "symbol": "ITP_STACK_POS",
+      "kind": "constant",
+      "signature": "enum value ITP_STACK_POS = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-stack-pos"
+      ]
+    },
+    {
+      "api_id": "constant-itp-stack-pre",
+      "symbol": "ITP_STACK_PRE",
+      "kind": "constant",
+      "signature": "enum value ITP_STACK_PRE = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-stack-pre"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-dead",
+      "symbol": "ITP_TRC_TYPE_DEAD",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_DEAD = 2",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-dead"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-dummy",
+      "symbol": "ITP_TRC_TYPE_DUMMY",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_DUMMY = 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-dummy"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-live",
+      "symbol": "ITP_TRC_TYPE_LIVE",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_LIVE = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-live"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-sweep",
+      "symbol": "ITP_TRC_TYPE_SWEEP",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_SWEEP = 6",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-sweep"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-tbreak",
+      "symbol": "ITP_TRC_TYPE_TBREAK",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_TBREAK = 4",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-tbreak"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-timing",
+      "symbol": "ITP_TRC_TYPE_TIMING",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_TIMING = 7",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-timing"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-uphole",
+      "symbol": "ITP_TRC_TYPE_UPHOLE",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_UPHOLE = 5",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-uphole"
+      ]
+    },
+    {
+      "api_id": "constant-itp-trc-type-wbreak",
+      "symbol": "ITP_TRC_TYPE_WBREAK",
+      "kind": "constant",
+      "signature": "enum value ITP_TRC_TYPE_WBREAK = 8",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-trc-type-wbreak"
+      ]
+    },
+    {
+      "api_id": "constant-itp-unit-ft",
+      "symbol": "ITP_UNIT_FT",
+      "kind": "constant",
+      "signature": "enum value ITP_UNIT_FT = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-unit-ft"
+      ]
+    },
+    {
+      "api_id": "constant-itp-unit-met",
+      "symbol": "ITP_UNIT_MET",
+      "kind": "constant",
+      "signature": "enum value ITP_UNIT_MET = 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-unit-met"
+      ]
+    },
+    {
+      "api_id": "constant-itp-unit-secarc",
+      "symbol": "ITP_UNIT_SECARC",
+      "kind": "constant",
+      "signature": "enum value ITP_UNIT_SECARC = 2",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-itp-unit-secarc"
+      ]
+    },
+    {
+      "api_id": "constant-len-surg-word",
+      "symbol": "LEN_SURG_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t LEN_SURG_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-len-surg-word"
+      ]
+    },
+    {
+      "api_id": "constant-line-no-word",
+      "symbol": "LINE_NO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t LINE_NO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-line-no-word"
+      ]
+    },
+    {
+      "api_id": "constant-long",
+      "symbol": "LONG",
+      "kind": "constant",
+      "signature": "enum value LONG",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-long"
+      ]
+    },
+    {
+      "api_id": "constant-maxdtr-word",
+      "symbol": "MAXDTR_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t MAXDTR_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-maxdtr-word"
+      ]
+    },
+    {
+      "api_id": "constant-mode-read",
+      "symbol": "MODE_READ",
+      "kind": "constant",
+      "signature": "enum value MODE_READ",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-mode-read"
+      ]
+    },
+    {
+      "api_id": "constant-mode-unknown",
+      "symbol": "MODE_UNKNOWN",
+      "kind": "constant",
+      "signature": "enum value MODE_UNKNOWN = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-mode-unknown"
+      ]
+    },
+    {
+      "api_id": "constant-mode-write",
+      "symbol": "MODE_WRITE",
+      "kind": "constant",
+      "signature": "enum value MODE_WRITE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-mode-write"
+      ]
+    },
+    {
+      "api_id": "constant-na-stat-word",
+      "symbol": "NA_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t NA_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-na-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-nchans-word",
+      "symbol": "NCHANS_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t NCHANS_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-nchans-word"
+      ]
+    },
+    {
+      "api_id": "constant-nmo-stat-word",
+      "symbol": "NMO_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t NMO_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-nmo-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-nskeys-word",
+      "symbol": "NSKEYS_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t NSKEYS_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-nskeys-word"
+      ]
+    },
+    {
+      "api_id": "constant-numsmp-word",
+      "symbol": "NUMSMP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t NUMSMP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-numsmp-word"
+      ]
+    },
+    {
+      "api_id": "constant-n-datum-word",
+      "symbol": "N_DATUM_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t N_DATUM_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-n-datum-word"
+      ]
+    },
+    {
+      "api_id": "constant-ofb-cntr-word",
+      "symbol": "OFB_CNTR_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t OFB_CNTR_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-ofb-cntr-word"
+      ]
+    },
+    {
+      "api_id": "constant-ofb-no-word",
+      "symbol": "OFB_NO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t OFB_NO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-ofb-no-word"
+      ]
+    },
+    {
+      "api_id": "constant-offset-word",
+      "symbol": "OFFSET_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t OFFSET_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-offset-word"
+      ]
+    },
+    {
+      "api_id": "constant-overwrite-existing",
+      "symbol": "OVERWRITE_EXISTING",
+      "kind": "constant",
+      "signature": "enum value OVERWRITE_EXISTING",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-overwrite-existing"
+      ]
+    },
+    {
+      "api_id": "constant-prexamp-word",
+      "symbol": "PREXAMP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t PREXAMP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-prexamp-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-dep-word",
+      "symbol": "REC_DEP_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_DEP_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-dep-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-elev-word",
+      "symbol": "REC_ELEV_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_ELEV_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-elev-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-h2od-word",
+      "symbol": "REC_H2OD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_H2OD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-h2od-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-nfld-word",
+      "symbol": "REC_NFLD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_NFLD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-nfld-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-sloc-word",
+      "symbol": "REC_SLOC_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_SLOC_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-sloc-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-stat-word",
+      "symbol": "REC_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-xd-word",
+      "symbol": "REC_XD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_XD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-xd-word"
+      ]
+    },
+    {
+      "api_id": "constant-rec-yd-word",
+      "symbol": "REC_YD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t REC_YD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-rec-yd-word"
+      ]
+    },
+    {
+      "api_id": "constant-r-line-word",
+      "symbol": "R_LINE_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t R_LINE_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-r-line-word"
+      ]
+    },
+    {
+      "api_id": "constant-samprat-word",
+      "symbol": "SAMPRAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SAMPRAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-samprat-word"
+      ]
+    },
+    {
+      "api_id": "constant-sealand-word",
+      "symbol": "SEALAND_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SEALAND_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sealand-word"
+      ]
+    },
+    {
+      "api_id": "constant-seqno-word",
+      "symbol": "SEQNO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SEQNO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-seqno-word"
+      ]
+    },
+    {
+      "api_id": "constant-skewstat-word",
+      "symbol": "SKEWSTAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SKEWSTAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-skewstat-word"
+      ]
+    },
+    {
+      "api_id": "constant-source-word",
+      "symbol": "SOURCE_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOURCE_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-source-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-elev-word",
+      "symbol": "SOU_ELEV_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_ELEV_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-elev-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-h2od-word",
+      "symbol": "SOU_H2OD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_H2OD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-h2od-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-sloc-word",
+      "symbol": "SOU_SLOC_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_SLOC_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-sloc-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-stat-word",
+      "symbol": "SOU_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-xd-word",
+      "symbol": "SOU_XD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_XD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-xd-word"
+      ]
+    },
+    {
+      "api_id": "constant-sou-yd-word",
+      "symbol": "SOU_YD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SOU_YD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sou-yd-word"
+      ]
+    },
+    {
+      "api_id": "constant-srf-sloc-word",
+      "symbol": "SRF_SLOC_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SRF_SLOC_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-srf-sloc-word"
+      ]
+    },
+    {
+      "api_id": "constant-sr-azim-word",
+      "symbol": "SR_AZIM_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t SR_AZIM_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-sr-azim-word"
+      ]
+    },
+    {
+      "api_id": "constant-stack-word",
+      "symbol": "STACK_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t STACK_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-stack-word"
+      ]
+    },
+    {
+      "api_id": "constant-s-line-word",
+      "symbol": "S_LINE_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t S_LINE_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-s-line-word"
+      ]
+    },
+    {
+      "api_id": "constant-tape-t0-word",
+      "symbol": "TAPE_T0_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TAPE_T0_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tape-t0-word"
+      ]
+    },
+    {
+      "api_id": "constant-tfull-e-word",
+      "symbol": "TFULL_E_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TFULL_E_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tfull-e-word"
+      ]
+    },
+    {
+      "api_id": "constant-tfull-s-word",
+      "symbol": "TFULL_S_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TFULL_S_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tfull-s-word"
+      ]
+    },
+    {
+      "api_id": "constant-tlive-e-word",
+      "symbol": "TLIVE_E_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TLIVE_E_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tlive-e-word"
+      ]
+    },
+    {
+      "api_id": "constant-tlive-s-word",
+      "symbol": "TLIVE_S_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TLIVE_S_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tlive-s-word"
+      ]
+    },
+    {
+      "api_id": "constant-tot-stat-word",
+      "symbol": "TOT_STAT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TOT_STAT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tot-stat-word"
+      ]
+    },
+    {
+      "api_id": "constant-traceno-word",
+      "symbol": "TRACENO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TRACENO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-traceno-word"
+      ]
+    },
+    {
+      "api_id": "constant-trc-type-word",
+      "symbol": "TRC_TYPE_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TRC_TYPE_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-trc-type-word"
+      ]
+    },
+    {
+      "api_id": "constant-tr-fold-word",
+      "symbol": "TR_FOLD_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t TR_FOLD_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-tr-fold-word"
+      ]
+    },
+    {
+      "api_id": "constant-unit-word",
+      "symbol": "UNIT_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t UNIT_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-unit-word"
+      ]
+    },
+    {
+      "api_id": "constant-uphole-word",
+      "symbol": "UPHOLE_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t UPHOLE_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-uphole-word"
+      ]
+    },
+    {
+      "api_id": "constant-wb-time-word",
+      "symbol": "WB_TIME_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t WB_TIME_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-wb-time-word"
+      ]
+    },
+    {
+      "api_id": "constant-word-type-unknown",
+      "symbol": "WORD_TYPE_UNKNOWN",
+      "kind": "constant",
+      "signature": "enum value WORD_TYPE_UNKNOWN = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-word-type-unknown"
+      ]
+    },
+    {
+      "api_id": "constant-xline-no-word",
+      "symbol": "XLINE_NO_WORD",
+      "kind": "constant",
+      "signature": "extern const itp_word_t XLINE_NO_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:constant-xline-no-word"
+      ]
+    },
+    {
+      "api_id": "type-itp-config-access-mode-t",
+      "symbol": "itp_config_access_mode_t",
+      "kind": "type",
+      "signature": "typedef enum _itp_config_access_mode itp_config_access_mode_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-config-access-mode-t"
+      ]
+    },
+    {
+      "api_id": "c-itp-config-build",
+      "symbol": "itp_config_build",
+      "kind": "function",
+      "signature": "itp_configuration_t itp_config_build(itp_config_open_mode_t open_mode, itp_config_access_mode_t access_mode, bool offline);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-config-build"
+      ]
+    },
+    {
+      "api_id": "type-itp-config-open-mode-t",
+      "symbol": "itp_config_open_mode_t",
+      "kind": "type",
+      "signature": "typedef enum _itp_config_open_mode itp_config_open_mode_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-config-open-mode-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-config-tolerancy-t",
+      "symbol": "itp_config_tolerancy_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_tolerant_policy itp_config_tolerancy_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-config-tolerancy-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-configuration-t",
+      "symbol": "itp_configuration_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_configuration itp_configuration_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-configuration-t"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-close",
+      "symbol": "itp_data_close",
+      "kind": "function",
+      "signature": "void itp_data_close(itp_data_t* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-close"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-create",
+      "symbol": "itp_data_create",
+      "kind": "function",
+      "signature": "itp_result_t itp_data_create(const char path[], const itp_descriptor_t* desc, enum itp_data_create_behavior behavior);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-create"
+      ]
+    },
+    {
+      "api_id": "type-itp-data-create-behavior",
+      "symbol": "enum itp_data_create_behavior",
+      "kind": "type",
+      "signature": "enum itp_data_create_behavior { ERROR_EXISTING, OVERWRITE_EXISTING, IGNORE_EXISTING };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-data-create-behavior"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-find-global-word",
+      "symbol": "itp_data_find_global_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_find_global_word(const itp_data_t* self, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-find-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-find-header-word",
+      "symbol": "itp_data_find_header_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_find_header_word(const itp_data_t* self, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-find-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-find-sort-word",
+      "symbol": "itp_data_find_sort_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_find_sort_word(const itp_data_t* self, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-find-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-configuration",
+      "symbol": "itp_data_get_configuration",
+      "kind": "function",
+      "signature": "itp_configuration_t itp_data_get_configuration(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-configuration"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-descriptor",
+      "symbol": "itp_data_get_descriptor",
+      "kind": "function",
+      "signature": "const itp_descriptor_t* itp_data_get_descriptor(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-descriptor"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-global-word",
+      "symbol": "itp_data_get_global_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_get_global_word(const itp_data_t* self, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-global-word-value",
+      "symbol": "itp_data_get_global_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_data_get_global_word_value(const itp_data_t* self, const itp_word_t *word, itp_value_t* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-global-word-value"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-header-word",
+      "symbol": "itp_data_get_header_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_get_header_word(const itp_data_t* self, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-max-regs",
+      "symbol": "itp_data_get_max_regs",
+      "kind": "function",
+      "signature": "uint64_t itp_data_get_max_regs(const itp_data_t* self, uint64_t max_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-max-regs"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-partition-count",
+      "symbol": "itp_data_get_partition_count",
+      "kind": "function",
+      "signature": "int32_t itp_data_get_partition_count(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-partition-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-record-size",
+      "symbol": "itp_data_get_record_size",
+      "kind": "function",
+      "signature": "uint64_t itp_data_get_record_size(const itp_data_t* self, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-record-size"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-revision",
+      "symbol": "itp_data_get_revision",
+      "kind": "function",
+      "signature": "int64_t itp_data_get_revision(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-revision"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-sort-word",
+      "symbol": "itp_data_get_sort_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_data_get_sort_word(const itp_data_t* self, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-sort-words",
+      "symbol": "itp_data_get_sort_words",
+      "kind": "function",
+      "signature": "int itp_data_get_sort_words(const itp_data_t* self, itp_word_t sort[ITP_MAX_SORT]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-sort-words"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-get-version",
+      "symbol": "itp_data_get_version",
+      "kind": "function",
+      "signature": "int64_t itp_data_get_version(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-get-version"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-has-record-kind",
+      "symbol": "itp_data_has_record_kind",
+      "kind": "function",
+      "signature": "bool itp_data_has_record_kind(const itp_data_t* self, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-has-record-kind"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-is-complete",
+      "symbol": "itp_data_is_complete",
+      "kind": "function",
+      "signature": "bool itp_data_is_complete(itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-is-complete"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-is-empty",
+      "symbol": "itp_data_is_empty",
+      "kind": "function",
+      "signature": "bool itp_data_is_empty(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-is-empty"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-is-pipe",
+      "symbol": "itp_data_is_pipe",
+      "kind": "function",
+      "signature": "bool itp_data_is_pipe(const itp_data_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-is-pipe"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-open",
+      "symbol": "itp_data_open",
+      "kind": "function",
+      "signature": "itp_data_t* itp_data_open(const char path[], const itp_configuration_t config, const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-open"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-read-pipe",
+      "symbol": "itp_data_read_pipe",
+      "kind": "function",
+      "signature": "itp_result_t itp_data_read_pipe(itp_data_t* self, char header[], size_t header_size, float samples[], size_t samples_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-read-pipe"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-record-new",
+      "symbol": "itp_data_record_new",
+      "kind": "function",
+      "signature": "void* itp_data_record_new(const itp_data_t* self, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-record-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-set-global-word-value",
+      "symbol": "itp_data_set_global_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_data_set_global_word_value(itp_data_t* self, const itp_word_t *word, itp_value_t value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-set-global-word-value"
+      ]
+    },
+    {
+      "api_id": "type-itp-data-t",
+      "symbol": "itp_data_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_data_t itp_data_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-data-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-data-trace-reader-iter",
+      "symbol": "itp_data_trace_reader_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_data_trace_reader_iter itp_data_trace_reader_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-data-trace-reader-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-free",
+      "symbol": "itp_data_trace_reader_iter_free",
+      "kind": "function",
+      "signature": "void itp_data_trace_reader_iter_free(itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-get",
+      "symbol": "itp_data_trace_reader_iter_get",
+      "kind": "function",
+      "signature": "itp_seg_trace_reader_iter* itp_data_trace_reader_iter_get(const itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-get-partition",
+      "symbol": "itp_data_trace_reader_iter_get_partition",
+      "kind": "function",
+      "signature": "itp_part_reader_iter* itp_data_trace_reader_iter_get_partition(const itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-get-partition"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-get-partition-trace",
+      "symbol": "itp_data_trace_reader_iter_get_partition_trace",
+      "kind": "function",
+      "signature": "itp_part_trace_reader_iter* itp_data_trace_reader_iter_get_partition_trace(const itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-get-partition-trace"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-new",
+      "symbol": "itp_data_trace_reader_iter_new",
+      "kind": "function",
+      "signature": "itp_data_trace_reader_iter* itp_data_trace_reader_iter_new(const itp_data_t* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-next",
+      "symbol": "itp_data_trace_reader_iter_next",
+      "kind": "function",
+      "signature": "itp_seg_trace_reader_iter* itp_data_trace_reader_iter_next(itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-position",
+      "symbol": "itp_data_trace_reader_iter_position",
+      "kind": "function",
+      "signature": "uint64_t itp_data_trace_reader_iter_position(const itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-reader-iter-reset",
+      "symbol": "itp_data_trace_reader_iter_reset",
+      "kind": "function",
+      "signature": "void itp_data_trace_reader_iter_reset(itp_data_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-reader-iter-reset"
+      ]
+    },
+    {
+      "api_id": "type-itp-data-trace-writer-iter",
+      "symbol": "itp_data_trace_writer_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_data_trace_writer_iter itp_data_trace_writer_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-data-trace-writer-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-free",
+      "symbol": "itp_data_trace_writer_iter_free",
+      "kind": "function",
+      "signature": "void itp_data_trace_writer_iter_free(itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-get",
+      "symbol": "itp_data_trace_writer_iter_get",
+      "kind": "function",
+      "signature": "itp_seg_trace_writer_iter* itp_data_trace_writer_iter_get(const itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-get-partition",
+      "symbol": "itp_data_trace_writer_iter_get_partition",
+      "kind": "function",
+      "signature": "itp_part_writer_iter* itp_data_trace_writer_iter_get_partition(const itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-get-partition"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-get-partition-trace",
+      "symbol": "itp_data_trace_writer_iter_get_partition_trace",
+      "kind": "function",
+      "signature": "itp_part_trace_writer_iter* itp_data_trace_writer_iter_get_partition_trace(const itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-get-partition-trace"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-new",
+      "symbol": "itp_data_trace_writer_iter_new",
+      "kind": "function",
+      "signature": "itp_data_trace_writer_iter* itp_data_trace_writer_iter_new( const itp_data_t* data, uint64_t max_segments_per_partition, uint64_t max_traces_per_segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-next",
+      "symbol": "itp_data_trace_writer_iter_next",
+      "kind": "function",
+      "signature": "itp_seg_trace_writer_iter* itp_data_trace_writer_iter_next(itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-trace-writer-iter-position",
+      "symbol": "itp_data_trace_writer_iter_position",
+      "kind": "function",
+      "signature": "uint64_t itp_data_trace_writer_iter_position(const itp_data_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-trace-writer-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-data-write-pipe",
+      "symbol": "itp_data_write_pipe",
+      "kind": "function",
+      "signature": "itp_result_t itp_data_write_pipe(itp_data_t* self, const char header[], size_t header_size, const float samples[], size_t samples_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-data-write-pipe"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-add-global-word",
+      "symbol": "itp_descriptor_add_global_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_add_global_word(itp_descriptor_t* self, itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-add-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-add-global-word-std",
+      "symbol": "itp_descriptor_add_global_word_std",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_add_global_word_std(itp_descriptor_t* self, itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-add-global-word-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-add-header-word",
+      "symbol": "itp_descriptor_add_header_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_add_header_word(itp_descriptor_t* self, itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-add-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-add-header-word-std",
+      "symbol": "itp_descriptor_add_header_word_std",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_add_header_word_std(itp_descriptor_t* self, itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-add-header-word-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-add-sort-word",
+      "symbol": "itp_descriptor_add_sort_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_add_sort_word(itp_descriptor_t* self, itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-add-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-calculate-min-max",
+      "symbol": "itp_descriptor_calculate_min_max",
+      "kind": "function",
+      "signature": "void itp_descriptor_calculate_min_max(const itp_descriptor_t* descriptor, enum itp_record_kind kind, const void* restrict record, void* restrict min, void* restrict max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-calculate-min-max"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-copy",
+      "symbol": "itp_descriptor_copy",
+      "kind": "function",
+      "signature": "itp_descriptor_t* itp_descriptor_copy(const itp_descriptor_t* other);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-copy"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-del-global-word",
+      "symbol": "itp_descriptor_del_global_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_del_global_word(itp_descriptor_t* desc, const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-del-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-del-header-word",
+      "symbol": "itp_descriptor_del_header_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_del_header_word(itp_descriptor_t* desc, const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-del-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-del-sort-word",
+      "symbol": "itp_descriptor_del_sort_word",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_del_sort_word(itp_descriptor_t* desc, const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-del-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-find-global-word",
+      "symbol": "itp_descriptor_find_global_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_find_global_word(const itp_descriptor_t* descriptor, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-find-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-find-header-word",
+      "symbol": "itp_descriptor_find_header_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_find_header_word(const itp_descriptor_t* descriptor, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-find-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-find-sort-word",
+      "symbol": "itp_descriptor_find_sort_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_find_sort_word(const itp_descriptor_t* descriptor, const char name[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-find-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-free",
+      "symbol": "itp_descriptor_free",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_free(itp_descriptor_t* descriptor);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-global-word",
+      "symbol": "itp_descriptor_get_global_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_get_global_word(const itp_descriptor_t* descriptor, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-global-word-count",
+      "symbol": "itp_descriptor_get_global_word_count",
+      "kind": "function",
+      "signature": "size_t itp_descriptor_get_global_word_count(const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-global-word-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-global-word-value",
+      "symbol": "itp_descriptor_get_global_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_get_global_word_value(const itp_descriptor_t* desc, const itp_word_t* word, itp_value_t* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-global-word-value"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-header-word",
+      "symbol": "itp_descriptor_get_header_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_get_header_word(const itp_descriptor_t* descriptor, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-header-word-count",
+      "symbol": "itp_descriptor_get_header_word_count",
+      "kind": "function",
+      "signature": "size_t itp_descriptor_get_header_word_count(const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-header-word-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-max-regs",
+      "symbol": "itp_descriptor_get_max_regs",
+      "kind": "function",
+      "signature": "uint64_t itp_descriptor_get_max_regs(const itp_descriptor_t* desc, uint64_t max_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-max-regs"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-record-size",
+      "symbol": "itp_descriptor_get_record_size",
+      "kind": "function",
+      "signature": "uint64_t itp_descriptor_get_record_size(const itp_descriptor_t* descriptor, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-record-size"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-revision",
+      "symbol": "itp_descriptor_get_revision",
+      "kind": "function",
+      "signature": "int64_t itp_descriptor_get_revision(const itp_descriptor_t* descriptor);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-revision"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-sort-word",
+      "symbol": "itp_descriptor_get_sort_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_get_sort_word(const itp_descriptor_t* descriptor, long id);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-sort-word-count",
+      "symbol": "itp_descriptor_get_sort_word_count",
+      "kind": "function",
+      "signature": "size_t itp_descriptor_get_sort_word_count(const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-sort-word-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-sort-words",
+      "symbol": "itp_descriptor_get_sort_words",
+      "kind": "function",
+      "signature": "int itp_descriptor_get_sort_words(const itp_descriptor_t* descriptor, itp_word_t sort[ITP_MAX_SORT]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-sort-words"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-get-version",
+      "symbol": "itp_descriptor_get_version",
+      "kind": "function",
+      "signature": "int64_t itp_descriptor_get_version(const itp_descriptor_t* descriptor);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-get-version"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-has-record-kind",
+      "symbol": "itp_descriptor_has_record_kind",
+      "kind": "function",
+      "signature": "bool itp_descriptor_has_record_kind(const itp_descriptor_t* descriptor, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-has-record-kind"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-is-global-man",
+      "symbol": "itp_descriptor_is_global_man",
+      "kind": "function",
+      "signature": "bool itp_descriptor_is_global_man(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-is-global-man"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-is-global-std",
+      "symbol": "itp_descriptor_is_global_std",
+      "kind": "function",
+      "signature": "bool itp_descriptor_is_global_std(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-is-global-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-is-header-man",
+      "symbol": "itp_descriptor_is_header_man",
+      "kind": "function",
+      "signature": "bool itp_descriptor_is_header_man(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-is-header-man"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-is-header-std",
+      "symbol": "itp_descriptor_is_header_std",
+      "kind": "function",
+      "signature": "bool itp_descriptor_is_header_std(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-is-header-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-is-pipe",
+      "symbol": "itp_descriptor_is_pipe",
+      "kind": "function",
+      "signature": "bool itp_descriptor_is_pipe(const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-is-pipe"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-iter-global-word",
+      "symbol": "itp_descriptor_iter_global_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_iter_global_word(const itp_descriptor_t* desc, size_t iter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-iter-global-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-iter-header-word",
+      "symbol": "itp_descriptor_iter_header_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_iter_header_word(const itp_descriptor_t* desc, size_t iter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-iter-header-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-iter-sort-word",
+      "symbol": "itp_descriptor_iter_sort_word",
+      "kind": "function",
+      "signature": "itp_word_t itp_descriptor_iter_sort_word(const itp_descriptor_t* desc, size_t iter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-iter-sort-word"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-load",
+      "symbol": "itp_descriptor_load",
+      "kind": "function",
+      "signature": "itp_descriptor_t* itp_descriptor_load(const char path[], const itp_config_tolerancy_t* tolerancy);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-load"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-new",
+      "symbol": "itp_descriptor_new",
+      "kind": "function",
+      "signature": "itp_descriptor_t* itp_descriptor_new(void);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-record-new",
+      "symbol": "itp_descriptor_record_new",
+      "kind": "function",
+      "signature": "void* itp_descriptor_record_new(const itp_descriptor_t* descriptor, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-record-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-save",
+      "symbol": "itp_descriptor_save",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_save(const itp_descriptor_t* descriptor, const char path[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-save"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-set-global-word-value",
+      "symbol": "itp_descriptor_set_global_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_set_global_word_value(itp_descriptor_t* desc, const itp_word_t* word, const itp_value_t value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-set-global-word-value"
+      ]
+    },
+    {
+      "api_id": "c-itp-descriptor-set-pipe",
+      "symbol": "itp_descriptor_set_pipe",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_set_pipe(itp_descriptor_t* desc, bool is_pipe);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-descriptor-set-pipe"
+      ]
+    },
+    {
+      "api_id": "type-itp-descriptor-t",
+      "symbol": "itp_descriptor_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_descriptor_t itp_descriptor_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-descriptor-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-last-segment-marker",
+      "symbol": "enum itp_last_segment_marker",
+      "kind": "type",
+      "signature": "enum itp_last_segment_marker { ITP_LAST_SEGMENT_MARKER_NONE = 0, //!< Não é último segmento. ITP_LAST_SEGMENT_MARKER_PART = 1, //!< Último segmento da partição ITP_LAST_SEGMENT_MARKER_DATA = 3, //!< Último segmento da última partição (ultimo segmento do dado). };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-last-segment-marker"
+      ]
+    },
+    {
+      "api_id": "c-itp-log-result",
+      "symbol": "itp_log_result",
+      "kind": "function",
+      "signature": "void itp_log_result(itp_result_t result, const char* file, int line, const char* func, const char* msg, ...);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-log-result"
+      ]
+    },
+    {
+      "api_id": "type-itp-part-reader-iter",
+      "symbol": "itp_part_reader_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_part_iter itp_part_reader_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-part-reader-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-detach",
+      "symbol": "itp_part_reader_iter_detach",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_reader_iter_detach(itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-detach"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-free",
+      "symbol": "itp_part_reader_iter_free",
+      "kind": "function",
+      "signature": "void itp_part_reader_iter_free(itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-get",
+      "symbol": "itp_part_reader_iter_get",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_reader_iter_get(itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-new",
+      "symbol": "itp_part_reader_iter_new",
+      "kind": "function",
+      "signature": "itp_part_reader_iter* itp_part_reader_iter_new(const itp_data_t* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-next",
+      "symbol": "itp_part_reader_iter_next",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_reader_iter_next(itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-position",
+      "symbol": "itp_part_reader_iter_position",
+      "kind": "function",
+      "signature": "int32_t itp_part_reader_iter_position(const itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-reader-iter-reset",
+      "symbol": "itp_part_reader_iter_reset",
+      "kind": "function",
+      "signature": "void itp_part_reader_iter_reset(itp_part_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-reader-iter-reset"
+      ]
+    },
+    {
+      "api_id": "type-itp-part-trace-reader-iter",
+      "symbol": "itp_part_trace_reader_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_part_trace_reader_iter_t itp_part_trace_reader_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-part-trace-reader-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-free",
+      "symbol": "itp_part_trace_reader_iter_free",
+      "kind": "function",
+      "signature": "void itp_part_trace_reader_iter_free(itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-get",
+      "symbol": "itp_part_trace_reader_iter_get",
+      "kind": "function",
+      "signature": "itp_seg_trace_reader_iter* itp_part_trace_reader_iter_get(const itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-get-segment",
+      "symbol": "itp_part_trace_reader_iter_get_segment",
+      "kind": "function",
+      "signature": "itp_seg_reader_iter* itp_part_trace_reader_iter_get_segment(const itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-get-segment"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-new",
+      "symbol": "itp_part_trace_reader_iter_new",
+      "kind": "function",
+      "signature": "itp_part_trace_reader_iter* itp_part_trace_reader_iter_new(const itp_partition_t* partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-next",
+      "symbol": "itp_part_trace_reader_iter_next",
+      "kind": "function",
+      "signature": "itp_seg_trace_reader_iter* itp_part_trace_reader_iter_next(itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-position",
+      "symbol": "itp_part_trace_reader_iter_position",
+      "kind": "function",
+      "signature": "uint64_t itp_part_trace_reader_iter_position(const itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-reader-iter-reset",
+      "symbol": "itp_part_trace_reader_iter_reset",
+      "kind": "function",
+      "signature": "void itp_part_trace_reader_iter_reset(itp_part_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-reader-iter-reset"
+      ]
+    },
+    {
+      "api_id": "type-itp-part-trace-writer-iter",
+      "symbol": "itp_part_trace_writer_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_part_trace_writer_iter_t itp_part_trace_writer_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-part-trace-writer-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-free",
+      "symbol": "itp_part_trace_writer_iter_free",
+      "kind": "function",
+      "signature": "void itp_part_trace_writer_iter_free(itp_part_trace_writer_iter* it, enum itp_last_segment_marker marker);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-get",
+      "symbol": "itp_part_trace_writer_iter_get",
+      "kind": "function",
+      "signature": "itp_seg_trace_writer_iter* itp_part_trace_writer_iter_get(const itp_part_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-get-segment",
+      "symbol": "itp_part_trace_writer_iter_get_segment",
+      "kind": "function",
+      "signature": "itp_seg_writer_iter* itp_part_trace_writer_iter_get_segment(const itp_part_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-get-segment"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-is-full",
+      "symbol": "itp_part_trace_writer_iter_is_full",
+      "kind": "function",
+      "signature": "bool itp_part_trace_writer_iter_is_full(const itp_part_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-is-full"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-new",
+      "symbol": "itp_part_trace_writer_iter_new",
+      "kind": "function",
+      "signature": "itp_part_trace_writer_iter* itp_part_trace_writer_iter_new(const itp_partition_t* partition, uint64_t max_traces_per_segment, uint64_t max_segments_per_partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-next",
+      "symbol": "itp_part_trace_writer_iter_next",
+      "kind": "function",
+      "signature": "itp_seg_trace_writer_iter* itp_part_trace_writer_iter_next(itp_part_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-trace-writer-iter-position",
+      "symbol": "itp_part_trace_writer_iter_position",
+      "kind": "function",
+      "signature": "uint64_t itp_part_trace_writer_iter_position(const itp_part_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-trace-writer-iter-position"
+      ]
+    },
+    {
+      "api_id": "type-itp-part-writer-iter",
+      "symbol": "itp_part_writer_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_part_iter itp_part_writer_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-part-writer-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-detach",
+      "symbol": "itp_part_writer_iter_detach",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_writer_iter_detach(itp_part_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-detach"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-free",
+      "symbol": "itp_part_writer_iter_free",
+      "kind": "function",
+      "signature": "void itp_part_writer_iter_free(itp_part_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-get",
+      "symbol": "itp_part_writer_iter_get",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_writer_iter_get(itp_part_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-new",
+      "symbol": "itp_part_writer_iter_new",
+      "kind": "function",
+      "signature": "itp_part_writer_iter* itp_part_writer_iter_new(const itp_data_t* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-next",
+      "symbol": "itp_part_writer_iter_next",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_part_writer_iter_next(itp_part_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-part-writer-iter-position",
+      "symbol": "itp_part_writer_iter_position",
+      "kind": "function",
+      "signature": "int32_t itp_part_writer_iter_position(const itp_part_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-part-writer-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-close",
+      "symbol": "itp_partition_close",
+      "kind": "function",
+      "signature": "void itp_partition_close(itp_partition_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-close"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-get-min-max-record",
+      "symbol": "itp_partition_get_min_max_record",
+      "kind": "function",
+      "signature": "itp_result_t itp_partition_get_min_max_record(const itp_partition_t* self, enum itp_record_kind kind, void* restrict min, void* restrict max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-get-min-max-record"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-get-record-count",
+      "symbol": "itp_partition_get_record_count",
+      "kind": "function",
+      "signature": "uint64_t itp_partition_get_record_count(const itp_partition_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-get-record-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-get-record-counts",
+      "symbol": "itp_partition_get_record_counts",
+      "kind": "function",
+      "signature": "itp_result_t itp_partition_get_record_counts(const itp_partition_t* self, uint64_t* seg_counts[], size_t *seg_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-get-record-counts"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-is-complete",
+      "symbol": "itp_partition_is_complete",
+      "kind": "function",
+      "signature": "bool itp_partition_is_complete(const itp_partition_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-is-complete"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-is-last",
+      "symbol": "itp_partition_is_last",
+      "kind": "function",
+      "signature": "bool itp_partition_is_last(const itp_partition_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-is-last"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-open",
+      "symbol": "itp_partition_open",
+      "kind": "function",
+      "signature": "itp_partition_t* itp_partition_open(const itp_data_t* data, int32_t part_num);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-open"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-remove",
+      "symbol": "itp_partition_remove",
+      "kind": "function",
+      "signature": "itp_result_t itp_partition_remove(const char data_path[], int part_num);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-remove"
+      ]
+    },
+    {
+      "api_id": "c-itp-partition-segment-count",
+      "symbol": "itp_partition_segment_count",
+      "kind": "function",
+      "signature": "int32_t itp_partition_segment_count(const itp_partition_t* self);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-partition-segment-count"
+      ]
+    },
+    {
+      "api_id": "type-itp-partition-t",
+      "symbol": "itp_partition_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_partition_t itp_partition_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-partition-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-record-kind",
+      "symbol": "enum itp_record_kind",
+      "kind": "type",
+      "signature": "enum itp_record_kind { ITP_RECORD_SAMPLES, //!< Registro de dados ITP_RECORD_HEADER, //!< Registro de cabecalho ITP_RECORD_SORT, //!< Registro de ordenacao };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-record-kind"
+      ]
+    },
+    {
+      "api_id": "type-itp-result-t",
+      "symbol": "itp_result_t",
+      "kind": "type",
+      "signature": "typedef enum _itp_result_t itp_result_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-result-t"
+      ]
+    },
+    {
+      "api_id": "type-itp-seg-reader-iter",
+      "symbol": "itp_seg_reader_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_seg_iter itp_seg_reader_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-seg-reader-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-detach",
+      "symbol": "itp_seg_reader_iter_detach",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_reader_iter_detach(itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-detach"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-free",
+      "symbol": "itp_seg_reader_iter_free",
+      "kind": "function",
+      "signature": "void itp_seg_reader_iter_free(itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-get",
+      "symbol": "itp_seg_reader_iter_get",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_reader_iter_get(itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-new",
+      "symbol": "itp_seg_reader_iter_new",
+      "kind": "function",
+      "signature": "itp_seg_reader_iter* itp_seg_reader_iter_new(const itp_partition_t* partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-next",
+      "symbol": "itp_seg_reader_iter_next",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_reader_iter_next(itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-position",
+      "symbol": "itp_seg_reader_iter_position",
+      "kind": "function",
+      "signature": "int32_t itp_seg_reader_iter_position(const itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-reader-iter-reset",
+      "symbol": "itp_seg_reader_iter_reset",
+      "kind": "function",
+      "signature": "void itp_seg_reader_iter_reset(itp_seg_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-reader-iter-reset"
+      ]
+    },
+    {
+      "api_id": "type-itp-seg-trace-reader-iter",
+      "symbol": "itp_seg_trace_reader_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_seg_trace_reader_iter itp_seg_trace_reader_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-seg-trace-reader-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-free",
+      "symbol": "itp_seg_trace_reader_iter_free",
+      "kind": "function",
+      "signature": "void itp_seg_trace_reader_iter_free(itp_seg_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-get",
+      "symbol": "itp_seg_trace_reader_iter_get",
+      "kind": "function",
+      "signature": "uint64_t itp_seg_trace_reader_iter_get(const itp_seg_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-get-trace",
+      "symbol": "itp_seg_trace_reader_iter_get_trace",
+      "kind": "function",
+      "signature": "itp_result_t itp_seg_trace_reader_iter_get_trace(const itp_seg_trace_reader_iter* it, float* samples_out, int8_t* header_out, int8_t* sort_out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-get-trace"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-new",
+      "symbol": "itp_seg_trace_reader_iter_new",
+      "kind": "function",
+      "signature": "itp_seg_trace_reader_iter* itp_seg_trace_reader_iter_new(itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-next",
+      "symbol": "itp_seg_trace_reader_iter_next",
+      "kind": "function",
+      "signature": "uint64_t itp_seg_trace_reader_iter_next(itp_seg_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-reader-iter-reset",
+      "symbol": "itp_seg_trace_reader_iter_reset",
+      "kind": "function",
+      "signature": "void itp_seg_trace_reader_iter_reset(itp_seg_trace_reader_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-reader-iter-reset"
+      ]
+    },
+    {
+      "api_id": "type-itp-seg-trace-writer-iter",
+      "symbol": "itp_seg_trace_writer_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_seg_trace_writer_iter itp_seg_trace_writer_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-seg-trace-writer-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-free",
+      "symbol": "itp_seg_trace_writer_iter_free",
+      "kind": "function",
+      "signature": "void itp_seg_trace_writer_iter_free(itp_seg_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-get",
+      "symbol": "itp_seg_trace_writer_iter_get",
+      "kind": "function",
+      "signature": "uint64_t itp_seg_trace_writer_iter_get(const itp_seg_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-is-full",
+      "symbol": "itp_seg_trace_writer_iter_is_full",
+      "kind": "function",
+      "signature": "bool itp_seg_trace_writer_iter_is_full(const itp_seg_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-is-full"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-new",
+      "symbol": "itp_seg_trace_writer_iter_new",
+      "kind": "function",
+      "signature": "itp_seg_trace_writer_iter* itp_seg_trace_writer_iter_new(itp_segment_t* segment, uint64_t max_traces_per_segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-next",
+      "symbol": "itp_seg_trace_writer_iter_next",
+      "kind": "function",
+      "signature": "uint64_t itp_seg_trace_writer_iter_next(itp_seg_trace_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-trace-writer-iter-set-trace",
+      "symbol": "itp_seg_trace_writer_iter_set_trace",
+      "kind": "function",
+      "signature": "itp_result_t itp_seg_trace_writer_iter_set_trace(const itp_seg_trace_writer_iter* it, const float* samples, const int8_t* header);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-trace-writer-iter-set-trace"
+      ]
+    },
+    {
+      "api_id": "type-itp-seg-writer-iter",
+      "symbol": "itp_seg_writer_iter",
+      "kind": "type",
+      "signature": "typedef struct _itp_seg_iter itp_seg_writer_iter;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-seg-writer-iter"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-detach",
+      "symbol": "itp_seg_writer_iter_detach",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_writer_iter_detach(itp_seg_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-detach"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-free",
+      "symbol": "itp_seg_writer_iter_free",
+      "kind": "function",
+      "signature": "void itp_seg_writer_iter_free(itp_seg_writer_iter* it, enum itp_last_segment_marker marker);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-free"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-get",
+      "symbol": "itp_seg_writer_iter_get",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_writer_iter_get(itp_seg_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-get"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-new",
+      "symbol": "itp_seg_writer_iter_new",
+      "kind": "function",
+      "signature": "itp_seg_writer_iter* itp_seg_writer_iter_new(const itp_partition_t* partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-new"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-next",
+      "symbol": "itp_seg_writer_iter_next",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_seg_writer_iter_next(itp_seg_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-next"
+      ]
+    },
+    {
+      "api_id": "c-itp-seg-writer-iter-position",
+      "symbol": "itp_seg_writer_iter_position",
+      "kind": "function",
+      "signature": "int32_t itp_seg_writer_iter_position(const itp_seg_writer_iter* it);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-seg-writer-iter-position"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-close-read",
+      "symbol": "itp_segment_close_read",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_close_read(itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-close-read"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-close-write",
+      "symbol": "itp_segment_close_write",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_close_write(itp_segment_t* segment, enum itp_last_segment_marker is_last);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-close-write"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-last-marker",
+      "symbol": "itp_segment_get_last_marker",
+      "kind": "function",
+      "signature": "enum itp_last_segment_marker itp_segment_get_last_marker(const itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-last-marker"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-max-record",
+      "symbol": "itp_segment_get_max_record",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_get_max_record(const itp_segment_t* segment, enum itp_record_kind kind, void* restrict max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-max-record"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-min-record",
+      "symbol": "itp_segment_get_min_record",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_get_min_record(const itp_segment_t* segment, enum itp_record_kind kind, void* restrict min);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-min-record"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-record",
+      "symbol": "itp_segment_get_record",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_get_record(const itp_segment_t* segment, enum itp_record_kind kind, uint64_t pos, void* restrict record);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-record"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-record-count",
+      "symbol": "itp_segment_get_record_count",
+      "kind": "function",
+      "signature": "uint64_t itp_segment_get_record_count(const itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-record-count"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-records",
+      "symbol": "itp_segment_get_records",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_get_records(const itp_segment_t* segment, enum itp_record_kind kind, uint64_t first_pos, uint64_t count, void* restrict slab, uint64_t* out_read);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-records"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-get-size",
+      "symbol": "itp_segment_get_size",
+      "kind": "function",
+      "signature": "uint64_t itp_segment_get_size(const itp_segment_t* segment, enum itp_record_kind kind);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-get-size"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-is-full",
+      "symbol": "itp_segment_is_full",
+      "kind": "function",
+      "signature": "bool itp_segment_is_full(const itp_segment_t* segment, uint64_t max_size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-is-full"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-is-last",
+      "symbol": "itp_segment_is_last",
+      "kind": "function",
+      "signature": "bool itp_segment_is_last(const itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-is-last"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-is-last-partition",
+      "symbol": "itp_segment_is_last_partition",
+      "kind": "function",
+      "signature": "bool itp_segment_is_last_partition(const itp_segment_t* segment);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-is-last-partition"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-open",
+      "symbol": "itp_segment_open",
+      "kind": "function",
+      "signature": "itp_segment_t* itp_segment_open(const itp_partition_t* part, uint32_t segment_number);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-open"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-pread-record",
+      "symbol": "itp_segment_pread_record",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_pread_record(const itp_segment_t* segment, enum itp_record_kind kind, uint64_t pos, void* restrict record);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-pread-record"
+      ]
+    },
+    {
+      "api_id": "type-itp-segment-t",
+      "symbol": "itp_segment_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_segment_t itp_segment_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-segment-t"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-write-trace",
+      "symbol": "itp_segment_write_trace",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_write_trace(itp_segment_t* segment, int64_t position, const float samples[], const int8_t header[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-write-trace"
+      ]
+    },
+    {
+      "api_id": "c-itp-segment-write-traces",
+      "symbol": "itp_segment_write_traces",
+      "kind": "function",
+      "signature": "itp_result_t itp_segment_write_traces(itp_segment_t* segment, int64_t first_position, uint64_t count, const float samples[], const int8_t headers[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-segment-write-traces"
+      ]
+    },
+    {
+      "api_id": "type-itp-types",
+      "symbol": "itp_types",
+      "kind": "type",
+      "signature": "typedef enum _itp_types itp_types;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-types"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-cmp",
+      "symbol": "itp_value_cmp",
+      "kind": "function",
+      "signature": "int itp_value_cmp(itp_value_t a, itp_value_t b);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-cmp"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-from-double",
+      "symbol": "itp_value_from_double",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_from_double(double b){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-from-double"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-from-float",
+      "symbol": "itp_value_from_float",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_from_float(float b){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-from-float"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-from-int",
+      "symbol": "itp_value_from_int",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_from_int(int b){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-from-int"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-from-long",
+      "symbol": "itp_value_from_long",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_from_long(long b){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-from-long"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-from-type",
+      "symbol": "itp_value_from_type",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_from_type(const void* b, itp_types type){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-from-type"
+      ]
+    },
+    {
+      "api_id": "type-itp-value-t",
+      "symbol": "itp_value_t",
+      "kind": "type",
+      "signature": "typedef struct itp_value_t itp_value_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-value-t"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-to-double",
+      "symbol": "itp_value_to_double",
+      "kind": "function",
+      "signature": "static inline double itp_value_to_double(itp_value_t a){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-to-double"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-to-float",
+      "symbol": "itp_value_to_float",
+      "kind": "function",
+      "signature": "static inline float itp_value_to_float(itp_value_t a){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-to-float"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-to-int",
+      "symbol": "itp_value_to_int",
+      "kind": "function",
+      "signature": "static inline int itp_value_to_int(itp_value_t a){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-to-int"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-to-long",
+      "symbol": "itp_value_to_long",
+      "kind": "function",
+      "signature": "static inline long itp_value_to_long(itp_value_t a){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-to-long"
+      ]
+    },
+    {
+      "api_id": "c-itp-value-to-type",
+      "symbol": "itp_value_to_type",
+      "kind": "function",
+      "signature": "static inline itp_value_t itp_value_to_type(itp_value_t val, itp_types type){",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-value-to-type"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-copy",
+      "symbol": "itp_word_copy",
+      "kind": "function",
+      "signature": "itp_result_t itp_word_copy(itp_word_t* restrict src, itp_word_t* restrict dest);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-copy"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-get-header-word-value",
+      "symbol": "itp_word_get_header_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_word_get_header_word_value(const itp_word_t* word, const int8_t header[], itp_value_t* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-get-header-word-value"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-is-global-man",
+      "symbol": "itp_word_is_global_man",
+      "kind": "function",
+      "signature": "bool itp_word_is_global_man(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-is-global-man"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-is-global-std",
+      "symbol": "itp_word_is_global_std",
+      "kind": "function",
+      "signature": "bool itp_word_is_global_std(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-is-global-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-is-header-man",
+      "symbol": "itp_word_is_header_man",
+      "kind": "function",
+      "signature": "bool itp_word_is_header_man(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-is-header-man"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-is-header-std",
+      "symbol": "itp_word_is_header_std",
+      "kind": "function",
+      "signature": "bool itp_word_is_header_std(const itp_word_t* word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-is-header-std"
+      ]
+    },
+    {
+      "api_id": "c-itp-word-set-header-word-value",
+      "symbol": "itp_word_set_header_word_value",
+      "kind": "function",
+      "signature": "itp_result_t itp_word_set_header_word_value(const itp_word_t* word, int8_t header[], const itp_value_t value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:c-itp-word-set-header-word-value"
+      ]
+    },
+    {
+      "api_id": "type-itp-word-t",
+      "symbol": "itp_word_t",
+      "kind": "type",
+      "signature": "typedef struct _itp_word_t itp_word_t;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:api:type-itp-word-t"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-result",
+      "symbol": "itp_result",
+      "kind": "binding",
+      "signature": "%module itp_result → Fortran module itp_result",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-result"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-word",
+      "symbol": "itp_word",
+      "kind": "binding",
+      "signature": "%module itp_word → Fortran module itp_word",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-word"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-configuration",
+      "symbol": "itp_configuration",
+      "kind": "binding",
+      "signature": "%module itp_configuration → Fortran module itp_configuration",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-configuration"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-descriptor",
+      "symbol": "itp_descriptor",
+      "kind": "binding",
+      "signature": "%module itp_descriptor → Fortran module itp_descriptor",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-descriptor"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-data",
+      "symbol": "itp_data",
+      "kind": "binding",
+      "signature": "%module itp_data → Fortran module itp_data",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-data"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-partition",
+      "symbol": "itp_partition",
+      "kind": "binding",
+      "signature": "%module itp_partition → Fortran module itp_partition",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-partition"
+      ]
+    },
+    {
+      "api_id": "binding-module-itp-segment",
+      "symbol": "itp_segment",
+      "kind": "binding",
+      "signature": "%module itp_segment → Fortran module itp_segment",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-module-itp-segment"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-get-header-value-int",
+      "symbol": "itp_word_get_header_value_int",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_word.i for int",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-get-header-value-int"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-get-header-value-long",
+      "symbol": "itp_word_get_header_value_long",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_word.i for long",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-get-header-value-long"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-get-header-value-float",
+      "symbol": "itp_word_get_header_value_float",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_word.i for float",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-get-header-value-float"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-get-header-value-double",
+      "symbol": "itp_word_get_header_value_double",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_word.i for double",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-get-header-value-double"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-set-header-value-int",
+      "symbol": "itp_word_set_header_value_int",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_word.i for int",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-set-header-value-int"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-set-header-value-long",
+      "symbol": "itp_word_set_header_value_long",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_word.i for long",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-set-header-value-long"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-set-header-value-float",
+      "symbol": "itp_word_set_header_value_float",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_word.i for float",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-set-header-value-float"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-set-header-value-double",
+      "symbol": "itp_word_set_header_value_double",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_word.i for double",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-set-header-value-double"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-get-global-word-value-int",
+      "symbol": "itp_descriptor_get_global_word_value_int",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_descriptor.i for int",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-get-global-word-value-int"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-get-global-word-value-long",
+      "symbol": "itp_descriptor_get_global_word_value_long",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_descriptor.i for long",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-get-global-word-value-long"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-get-global-word-value-float",
+      "symbol": "itp_descriptor_get_global_word_value_float",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_descriptor.i for float",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-get-global-word-value-float"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-get-global-word-value-double",
+      "symbol": "itp_descriptor_get_global_word_value_double",
+      "kind": "binding",
+      "signature": "Fortran get accessor generated from itp_descriptor.i for double",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-get-global-word-value-double"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-set-global-word-value-int",
+      "symbol": "itp_descriptor_set_global_word_value_int",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_descriptor.i for int",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-set-global-word-value-int"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-set-global-word-value-long",
+      "symbol": "itp_descriptor_set_global_word_value_long",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_descriptor.i for long",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-set-global-word-value-long"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-set-global-word-value-float",
+      "symbol": "itp_descriptor_set_global_word_value_float",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_descriptor.i for float",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-set-global-word-value-float"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-set-global-word-value-double",
+      "symbol": "itp_descriptor_set_global_word_value_double",
+      "kind": "binding",
+      "signature": "Fortran set accessor generated from itp_descriptor.i for double",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-set-global-word-value-double"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-get-header-value",
+      "symbol": "itp_word_get_header_value",
+      "kind": "binding",
+      "signature": "generic Fortran interface itp_word_get_header_value",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-get-header-value"
+      ]
+    },
+    {
+      "api_id": "binding-itp-word-set-header-value",
+      "symbol": "itp_word_set_header_value",
+      "kind": "binding",
+      "signature": "generic Fortran interface itp_word_set_header_value",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-word-set-header-value"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-get-global-word-value",
+      "symbol": "itp_descriptor_get_global_word_value",
+      "kind": "binding",
+      "signature": "generic Fortran interface itp_descriptor_get_global_word_value",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-get-global-word-value"
+      ]
+    },
+    {
+      "api_id": "binding-itp-descriptor-set-global-word-value",
+      "symbol": "itp_descriptor_set_global_word_value",
+      "kind": "binding",
+      "signature": "generic Fortran interface itp_descriptor_set_global_word_value",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-descriptor-set-global-word-value"
+      ]
+    },
+    {
+      "api_id": "binding-itp-unknown",
+      "symbol": "ITP_UNKNOWN",
+      "kind": "binding",
+      "signature": "legacy enum constant ITP_UNKNOWN",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-unknown"
+      ]
+    },
+    {
+      "api_id": "binding-itp-int32",
+      "symbol": "ITP_INT32",
+      "kind": "binding",
+      "signature": "legacy enum constant ITP_INT32",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-int32"
+      ]
+    },
+    {
+      "api_id": "binding-itp-fp32",
+      "symbol": "ITP_FP32",
+      "kind": "binding",
+      "signature": "legacy enum constant ITP_FP32",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-fp32"
+      ]
+    },
+    {
+      "api_id": "binding-itp-int64",
+      "symbol": "ITP_INT64",
+      "kind": "binding",
+      "signature": "legacy enum constant ITP_INT64",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-int64"
+      ]
+    },
+    {
+      "api_id": "binding-itp-fp64",
+      "symbol": "ITP_FP64",
+      "kind": "binding",
+      "signature": "legacy enum constant ITP_FP64",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-itp-fp64"
+      ]
+    },
+    {
+      "api_id": "binding-word-type-integer",
+      "symbol": "WORD_TYPE_INTEGER",
+      "kind": "binding",
+      "signature": "renamed public enum constant WORD_TYPE_INTEGER",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-word-type-integer"
+      ]
+    },
+    {
+      "api_id": "binding-word-type-float",
+      "symbol": "WORD_TYPE_FLOAT",
+      "kind": "binding",
+      "signature": "renamed public enum constant WORD_TYPE_FLOAT",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-word-type-float"
+      ]
+    },
+    {
+      "api_id": "binding-word-type-long",
+      "symbol": "WORD_TYPE_LONG",
+      "kind": "binding",
+      "signature": "renamed public enum constant WORD_TYPE_LONG",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-word-type-long"
+      ]
+    },
+    {
+      "api_id": "binding-word-type-double",
+      "symbol": "WORD_TYPE_DOUBLE",
+      "kind": "binding",
+      "signature": "renamed public enum constant WORD_TYPE_DOUBLE",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:itp:api:binding-word-type-double"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "itp_configuration_t",
+      "mutable_fields": [
+        "open",
+        "access",
+        "tolerancy",
+        "offline"
+      ],
+      "owner": "caller; valor por cópia",
+      "create_operation": "itp_config_build",
+      "destroy_operation": null,
+      "lifetime": "Valor copiado para itp_data_t na abertura; alterações posteriores no valor do caller não retornam ao dado.",
+      "evidence_refs": [
+        "evidence:itp:configuration:types",
+        "evidence:itp:data:config-copy"
+      ]
+    },
+    {
+      "object_name": "itp_word_t",
+      "mutable_fields": [
+        "index",
+        "key",
+        "desc",
+        "type",
+        "multiplicity"
+      ],
+      "owner": "caller; objeto por valor",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Copiado por valor nas APIs; os objetos default são const e residem na biblioteca.",
+      "evidence_refs": [
+        "evidence:itp:word:type",
+        "evidence:itp:default:words"
+      ]
+    },
+    {
+      "object_name": "itp_value_t",
+      "mutable_fields": [
+        "value",
+        "type"
+      ],
+      "owner": "caller; objeto por valor",
+      "create_operation": "itp_value_from_int / long / float / double / type",
+      "destroy_operation": null,
+      "lifetime": "Valor escalar com tagged union; os conversores retornam por cópia.",
+      "evidence_refs": [
+        "evidence:itp:word:value-type"
+      ]
+    },
+    {
+      "object_name": "itp_descriptor_t",
+      "mutable_fields": [
+        "version",
+        "revision",
+        "numsmp_id",
+        "global",
+        "values",
+        "global_len",
+        "header",
+        "header_len",
+        "sort",
+        "sort_len",
+        "sort_to_header"
+      ],
+      "owner": "caller após new/load/copy; itp_data_t possui uma cópia embutida",
+      "create_operation": "itp_descriptor_new / load / copy",
+      "destroy_operation": "itp_descriptor_free",
+      "lifetime": "Estrutura opaca com arrays inline; free finaliza e desaloca. Ponteiro de itp_data_get_descriptor é emprestado pelo dado.",
+      "evidence_refs": [
+        "evidence:itp:descriptor:fields",
+        "evidence:itp:descriptor:new",
+        "evidence:itp:descriptor:load",
+        "evidence:itp:descriptor:copy",
+        "evidence:itp:data:get-descriptor"
+      ]
+    },
+    {
+      "object_name": "itp_data_t",
+      "mutable_fields": [
+        "path",
+        "desc",
+        "partition_count",
+        "config",
+        "pipe",
+        "is_pipe_empty"
+      ],
+      "owner": "caller após open",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "lifetime": "Possui desc/config por valor e o fd de pipe quando aplicável; partitions/segments retêm referências ao dado e não podem sobreviver a ele.",
+      "evidence_refs": [
+        "evidence:itp:data:fields",
+        "evidence:itp:data:open",
+        "evidence:itp:data:close"
+      ]
+    },
+    {
+      "object_name": "itp_partition_t",
+      "mutable_fields": [
+        "segment_count",
+        "data",
+        "part_num",
+        "partition_path"
+      ],
+      "owner": "caller após open, ou iterator até detach",
+      "create_operation": "itp_partition_open",
+      "destroy_operation": "itp_partition_close",
+      "lifetime": "Retém data como referência emprestada; detached passa ao caller, caso contrário os iterators fecham o objeto atual.",
+      "evidence_refs": [
+        "evidence:itp:partition:fields",
+        "evidence:itp:partition:open",
+        "evidence:itp:partition-iterator:detach"
+      ]
+    },
+    {
+      "object_name": "itp_segment_t",
+      "mutable_fields": [
+        "segment_number",
+        "narqs",
+        "segment_files",
+        "part",
+        "desc",
+        "config",
+        "sort",
+        "tamreg",
+        "min_record",
+        "max_record"
+      ],
+      "owner": "caller após open, ou iterator até detach",
+      "create_operation": "itp_segment_open",
+      "destroy_operation": "itp_segment_close_read / close_write",
+      "lifetime": "Possui arquivos e buffers próprios; part/desc/config são referências emprestadas; close_write acrescenta trailers min/max antes de liberar.",
+      "evidence_refs": [
+        "evidence:itp:segment:fields",
+        "evidence:itp:segment:open",
+        "evidence:itp:segment:close-write"
+      ]
+    },
+    {
+      "object_name": "itp_segment_file_t (internal)",
+      "mutable_fields": [
+        "file",
+        "preamble",
+        "file_path",
+        "config"
+      ],
+      "owner": "itp_segment_t",
+      "create_operation": "itp_segment_file_open",
+      "destroy_operation": "itp_segment_file_close_read / close_write",
+      "lifetime": "Agrega um tolerant_file e o preamble; a config é emprestada do dado e não é liberada aqui.",
+      "evidence_refs": [
+        "evidence:itp:segment-file:fields",
+        "evidence:itp:segment-file:open"
+      ]
+    },
+    {
+      "object_name": "tolerant_file (internal)",
+      "mutable_fields": [
+        "max_tries",
+        "seconds",
+        "error_count",
+        "buff_mode",
+        "buff_size",
+        "buff_ptr",
+        "path",
+        "mode",
+        "stream",
+        "access"
+      ],
+      "owner": "camada de arquivo que o abriu",
+      "create_operation": "tolerant_open / tolerant_open_access",
+      "destroy_operation": "tolerant_close",
+      "lifetime": "Possui path, buffer e stream/fd; no modo posicional fclose fecha o único fd. error_count muda nas retentativas.",
+      "evidence_refs": [
+        "evidence:itp:tolerant-io:fields",
+        "evidence:itp:tolerant-io:close"
+      ]
+    },
+    {
+      "object_name": "itp_part_reader_iter / itp_part_writer_iter",
+      "mutable_fields": [
+        "data",
+        "total",
+        "current_index",
+        "current_partition",
+        "detached"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_reader_iter_new / itp_part_writer_iter_new",
+      "destroy_operation": "itp_part_reader_iter_free / itp_part_writer_iter_free",
+      "lifetime": "Retém data emprestado; fecha a partition atual anexada em next/reset/free; detach transfere ownership.",
+      "evidence_refs": [
+        "evidence:itp:partition-iterator:fields",
+        "evidence:itp:partition-iterator:detach"
+      ]
+    },
+    {
+      "object_name": "itp_seg_reader_iter / itp_seg_writer_iter",
+      "mutable_fields": [
+        "partition",
+        "total",
+        "current_index",
+        "current_segment",
+        "detached"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_reader_iter_new / itp_seg_writer_iter_new",
+      "destroy_operation": "itp_seg_reader_iter_free / itp_seg_writer_iter_free",
+      "lifetime": "Retém partition emprestada; aplica close_read ou close_write com marcador ao avançar/liberar; detach transfere ownership.",
+      "evidence_refs": [
+        "evidence:itp:segment-iterator:fields",
+        "evidence:itp:segment-iterator:detach"
+      ]
+    },
+    {
+      "object_name": "itp_seg_trace_reader_iter",
+      "mutable_fields": [
+        "segment",
+        "curr_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_trace_reader_iter_new",
+      "destroy_operation": "itp_seg_trace_reader_iter_free",
+      "lifetime": "Segment emprestado; free libera apenas o cursor e não fecha o segment.",
+      "evidence_refs": [
+        "evidence:itp:segment-trace-iterator:fields",
+        "evidence:itp:segment-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_name": "itp_seg_trace_writer_iter",
+      "mutable_fields": [
+        "segment",
+        "curr_pos",
+        "max_traces",
+        "full"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_trace_writer_iter_new",
+      "destroy_operation": "itp_seg_trace_writer_iter_free",
+      "lifetime": "Segment emprestado; curr_pos avança antes de set_trace; free não fecha o segment.",
+      "evidence_refs": [
+        "evidence:itp:segment-trace-iterator:writer-fields",
+        "evidence:itp:segment-trace-iterator:set-trace"
+      ]
+    },
+    {
+      "object_name": "itp_part_trace_reader_iter",
+      "mutable_fields": [
+        "seg_it",
+        "trace_it",
+        "global_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_trace_reader_iter_new",
+      "destroy_operation": "itp_part_trace_reader_iter_free",
+      "lifetime": "Possui os iterators internos e a posição global; free os destrói em composição, propagando fechamento do segment anexado.",
+      "evidence_refs": [
+        "evidence:itp:partition-trace-iterator:reader-fields",
+        "evidence:itp:partition-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_name": "itp_part_trace_writer_iter",
+      "mutable_fields": [
+        "seg_it",
+        "trace_it",
+        "global_pos",
+        "max_traces_per_segment",
+        "max_segments_per_partition",
+        "current_segment_index",
+        "partition_full"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_trace_writer_iter_new",
+      "destroy_operation": "itp_part_trace_writer_iter_free",
+      "lifetime": "Possui os iterators internos; rotação cria segments; free fecha o último com o marker recebido.",
+      "evidence_refs": [
+        "evidence:itp:partition-trace-iterator:writer-fields",
+        "evidence:itp:partition-trace-iterator:writer-free"
+      ]
+    },
+    {
+      "object_name": "itp_data_trace_reader_iter",
+      "mutable_fields": [
+        "data",
+        "part_it",
+        "part_trace_it",
+        "global_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_data_trace_reader_iter_new",
+      "destroy_operation": "itp_data_trace_reader_iter_free",
+      "lifetime": "Data emprestado e iterators internos possuídos; reset destrói/recria o iterator da partition atual.",
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:reader-fields",
+        "evidence:itp:data-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_name": "itp_data_trace_writer_iter",
+      "mutable_fields": [
+        "data",
+        "part_it",
+        "part_trace_it",
+        "global_pos",
+        "max_segments_per_partition",
+        "max_traces_per_segment"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_data_trace_writer_iter_new",
+      "destroy_operation": "itp_data_trace_writer_iter_free",
+      "lifetime": "Data emprestado; criação lazy de partitions/segments; free fecha o último segment como DATA e encerra a partition anexada.",
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:writer-fields",
+        "evidence:itp:data-trace-iterator:writer-free"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "public-object-graph",
+      "topic": "public-type",
+      "claim": "[fato observado] data → partition → segment forma a cadeia pública; as duas últimas estruturas guardam referências emprestadas ao objeto anterior e ao descriptor/config do dado.",
+      "evidence_refs": [
+        "evidence:itp:data:fields",
+        "evidence:itp:partition:fields",
+        "evidence:itp:segment:fields"
+      ]
+    },
+    {
+      "coupling_id": "disk-layout",
+      "topic": "format",
+      "claim": "[fato observado] Particao.%06d e três nomes Segmento por record kind, preamble com NREG/TAMREG/FLAG e offset record+CRC fixam o acoplamento ao formato físico; min/max são trailers lógicos.",
+      "evidence_refs": [
+        "evidence:itp:segment-file:format",
+        "evidence:itp:segment-file:offset",
+        "evidence:itp:segment:close-write"
+      ]
+    },
+    {
+      "coupling_id": "positional-io",
+      "topic": "io",
+      "claim": "[fato observado] ACCESS_RANDOM seleciona abertura posicional; leitura unitária despacha para preadv sem alterar o cursor; demais modos usam stdio bufferizado.",
+      "evidence_refs": [
+        "evidence:itp:segment-file:read",
+        "evidence:itp:tolerant-io:preadv",
+        "evidence:itp:segment:pread"
+      ]
+    },
+    {
+      "coupling_id": "bulk-io",
+      "topic": "io",
+      "claim": "[fato observado] Batch usa chunks de até ITP_BULK_CHUNK_RECORDS com preadv/pwritev, CRC por record e NREG alterado somente após sucesso; o limite lógico de leitura exclui trailers min/max.",
+      "evidence_refs": [
+        "evidence:itp:segment:bulk-read",
+        "evidence:itp:segment-file:bulk-read",
+        "evidence:itp:segment-file:bulk-write",
+        "evidence:itp:segment:bulk-write"
+      ]
+    },
+    {
+      "coupling_id": "index-base",
+      "topic": "other",
+      "claim": "[fato observado] Records, partitions, segments, traces e word ids são 1-based; posição 0 marca antes-do-primeiro nos iterators e é rejeitada como record físico; descriptor word iterators são índices 0-based distintos.",
+      "evidence_refs": [
+        "evidence:itp:segment:read",
+        "evidence:itp:partition-iterator:new",
+        "evidence:itp:descriptor:word-iter-index",
+        "evidence:itp:partition:open-segment"
+      ]
+    },
+    {
+      "coupling_id": "global-retry-knobs",
+      "topic": "shared-state",
+      "claim": "[fato observado] Três globais mutáveis fora de headers controlam retentativas CRC/descriptor para teste/diagnóstico; são compartilhadas pelo processo e sua escrita concorrente não tem contrato de sincronização estabelecido.",
+      "evidence_refs": [
+        "evidence:itp:tolerant-io:globals",
+        "evidence:itp:descriptor:wait-global"
+      ]
+    },
+    {
+      "coupling_id": "iterator-runtime-state",
+      "topic": "threading",
+      "claim": "[fato observado] Os headers marcam iterators como not thread-safe; eles ainda carregam cursor, total e objetos anexados/detached.",
+      "evidence_refs": [
+        "evidence:itp:partition-iterator:thread",
+        "evidence:itp:segment-iterator:thread",
+        "evidence:itp:segment-trace-iterator:thread",
+        "evidence:itp:partition-trace-iterator:thread",
+        "evidence:itp:data-trace-iterator:thread"
+      ]
+    },
+    {
+      "coupling_id": "online-counts",
+      "topic": "shared-state",
+      "claim": "[fato observado] Em dados offline, contagens são snapshots na abertura; online, consultas reavaliam diretórios, enquanto iterators atualizam o total ao avançar.",
+      "evidence_refs": [
+        "evidence:itp:data:counts",
+        "evidence:itp:partition-iterator:new"
+      ]
+    },
+    {
+      "coupling_id": "result-and-assertions",
+      "topic": "other",
+      "claim": "[fato observado] Erros operacionais usam itp_result_t, tabela de mensagens e macros públicas-internas de retorno/logging; pré-condições de vários pontos usam assert, logo não equivalem a validação garantida em NDEBUG.",
+      "evidence_refs": [
+        "evidence:itp:result:type",
+        "evidence:itp:errors:macros",
+        "evidence:itp:segment:read"
+      ]
+    },
+    {
+      "coupling_id": "fortran-link",
+      "topic": "build",
+      "claim": "[fato observado] O target itp é STATIC e declara link PUBLIC contra itp_fortran quando o binding está habilitado; sete interfaces são geradas por SWIG e módulos .mod são instalados junto aos headers FILE_SET.",
+      "evidence_refs": [
+        "evidence:itp:build:target",
+        "evidence:itp:build:fortran",
+        "evidence:itp:build:headers",
+        "evidence:itp:build:fortran-install"
+      ]
+    },
+    {
+      "coupling_id": "simd-only",
+      "topic": "threading",
+      "claim": "[fato observado] O build habilita somente diretivas OpenMP SIMD no checksum e o comentário explicita ausência de runtime/threading.",
+      "evidence_refs": [
+        "evidence:itp:build:openmp",
+        "evidence:itp:checksum:record"
+      ]
+    },
+    {
+      "coupling_id": "posix-platform",
+      "topic": "io",
+      "claim": "[fato observado] O I/O interno chama diretamente interfaces POSIX/Linux como preadv/pwritev, fileno, fdopen, nftw e scandir; portabilidade depende dessa plataforma.",
+      "evidence_refs": [
+        "evidence:itp:segment-file:bulk-write",
+        "evidence:itp:tolerant-io:open",
+        "evidence:itp:filesystem:items"
+      ]
+    }
+  ],
+  "limitations": [
+    "[fato observado] O mapa usa o checkout feat/leitura-posicional em HEAD 595fc12e; não houve diff tracked, havendo untracked de build, e worktrees/PRs alternativos não foram misturados.",
+    "[fato observado] Os .f90 em Includes/itp são saídas geradas ignoradas e ausentes do HEAD; as evidências das APIs Fortran citam os .i geradores e as regras de build, não a presença dessas saídas no HEAD.",
+    "[fato observado] Símbolos globais no arquivo sem declaração nos headers instalados não foram promovidos a public API; include guards e a macro de compatibilidade restrict também ficaram fora das constantes de domínio.",
+    "[fato observado] Iterators podem sinalizar tanto término quanto erro por NULL ou posição 0; o writer de data documenta explicitamente que NULL não distingue os dois casos.",
+    "[inferência] A hierarquia emprestada exige que data e os objetos-pai permaneçam vivos enquanto partitions, segments e iterators aninhados são usados; decorre dos ponteiros internos, não de contagem de referências.",
+    "[questão aberta] Não foi estabelecido contrato de segurança para uso concorrente do mesmo data/segment/tolerant_file, nem para alterar as globais de retry; somente a exclusão por iterator está documentada.",
+    "[questão aberta] Não foi confirmado se leituras posicionais independentes em objetos distintos são seguras em todos os caminhos, especialmente por error_count e configurações compartilhadas no processo.",
+    "[questão aberta] A menção a BaseGeof em README não foi promovida a dependency edge: o código/CMake atuais lidos não apresentaram include ou link correspondente; cabe ao dependency-analyst procurar outros artefatos de build válidos.",
+    "[questão aberta] Não se executou build nem testes neste mapeamento; exportações foram deduzidas de FILE_SET, install e fontes de binding, sem afirmar resultado de runtime."
+  ],
+  "evidence_refs": [
+    "evidence:itp:build:target",
+    "evidence:itp:build:headers",
+    "evidence:itp:build:openmp",
+    "evidence:itp:build:fortran",
+    "evidence:itp:build:generated-f90-ignore",
+    "evidence:itp:build:fortran-install",
+    "evidence:itp:result:type",
+    "evidence:itp:configuration:types",
+    "evidence:itp:configuration:build",
+    "evidence:itp:word:type",
+    "evidence:itp:word:value-type",
+    "evidence:itp:default:words",
+    "evidence:itp:descriptor:fields",
+    "evidence:itp:descriptor:new",
+    "evidence:itp:descriptor:load",
+    "evidence:itp:descriptor:copy",
+    "evidence:itp:descriptor:file-write",
+    "evidence:itp:descriptor:file-read",
+    "evidence:itp:descriptor:word-iter-index",
+    "evidence:itp:data:open",
+    "evidence:itp:data:config-copy",
+    "evidence:itp:data:close",
+    "evidence:itp:data:fields",
+    "evidence:itp:data:get-descriptor",
+    "evidence:itp:data:pipe-read",
+    "evidence:itp:data:counts",
+    "evidence:itp:partition:fields",
+    "evidence:itp:partition:open",
+    "evidence:itp:partition:open-segment",
+    "evidence:itp:segment:fields",
+    "evidence:itp:segment:open",
+    "evidence:itp:segment:close-write",
+    "evidence:itp:segment:read",
+    "evidence:itp:segment:pread",
+    "evidence:itp:segment:bulk-read",
+    "evidence:itp:segment:write-trace",
+    "evidence:itp:segment:bulk-write",
+    "evidence:itp:segment-file:fields",
+    "evidence:itp:segment-file:open",
+    "evidence:itp:segment-file:format",
+    "evidence:itp:segment-file:offset",
+    "evidence:itp:segment-file:read",
+    "evidence:itp:segment-file:bulk-read",
+    "evidence:itp:segment-file:bulk-write",
+    "evidence:itp:tolerant-io:fields",
+    "evidence:itp:tolerant-io:open",
+    "evidence:itp:tolerant-io:close",
+    "evidence:itp:tolerant-io:read-crc",
+    "evidence:itp:tolerant-io:preadv",
+    "evidence:itp:tolerant-io:globals",
+    "evidence:itp:descriptor:wait-global",
+    "evidence:itp:filesystem:items",
+    "evidence:itp:checksum:record",
+    "evidence:itp:partition-iterator:new",
+    "evidence:itp:partition-iterator:fields",
+    "evidence:itp:partition-iterator:detach",
+    "evidence:itp:partition-iterator:thread",
+    "evidence:itp:segment-iterator:new",
+    "evidence:itp:segment-iterator:fields",
+    "evidence:itp:segment-iterator:detach",
+    "evidence:itp:segment-iterator:thread",
+    "evidence:itp:segment-trace-iterator:new",
+    "evidence:itp:segment-trace-iterator:fields",
+    "evidence:itp:segment-trace-iterator:writer-fields",
+    "evidence:itp:segment-trace-iterator:reader-free",
+    "evidence:itp:segment-trace-iterator:set-trace",
+    "evidence:itp:segment-trace-iterator:thread",
+    "evidence:itp:partition-trace-iterator:new",
+    "evidence:itp:partition-trace-iterator:reader-fields",
+    "evidence:itp:partition-trace-iterator:writer-fields",
+    "evidence:itp:partition-trace-iterator:reader-free",
+    "evidence:itp:partition-trace-iterator:writer-free",
+    "evidence:itp:partition-trace-iterator:thread",
+    "evidence:itp:data-trace-iterator:new",
+    "evidence:itp:data-trace-iterator:reader-fields",
+    "evidence:itp:data-trace-iterator:writer-fields",
+    "evidence:itp:data-trace-iterator:reader-free",
+    "evidence:itp:data-trace-iterator:writer-free",
+    "evidence:itp:data-trace-iterator:next",
+    "evidence:itp:data-trace-iterator:null-error",
+    "evidence:itp:data-trace-iterator:thread",
+    "evidence:itp:errors:macros",
+    "evidence:itp:api:constant-aaxfilt-word",
+    "evidence:itp:api:constant-aaxslop-word",
+    "evidence:itp:api:constant-access-random",
+    "evidence:itp:api:constant-access-sequential",
+    "evidence:itp:api:constant-access-stream",
+    "evidence:itp:api:constant-access-unknown",
+    "evidence:itp:api:constant-amp-norm-word",
+    "evidence:itp:api:constant-aoffset-word",
+    "evidence:itp:api:constant-cdp-elev-word",
+    "evidence:itp:api:constant-cdp-nfld-word",
+    "evidence:itp:api:constant-cdp-sloc-word",
+    "evidence:itp:api:constant-cdp-word",
+    "evidence:itp:api:constant-cdp-xd-word",
+    "evidence:itp:api:constant-cdp-yd-word",
+    "evidence:itp:api:constant-chan-word",
+    "evidence:itp:api:constant-datrec-word",
+    "evidence:itp:api:constant-depth-word",
+    "evidence:itp:api:constant-dim-word",
+    "evidence:itp:api:constant-domain-word",
+    "evidence:itp:api:constant-double",
+    "evidence:itp:api:constant-earlyg-word",
+    "evidence:itp:api:constant-end-ens-word",
+    "evidence:itp:api:constant-error-existing",
+    "evidence:itp:api:constant-fb-pick-word",
+    "evidence:itp:api:constant-ffid-word",
+    "evidence:itp:api:constant-float",
+    "evidence:itp:api:constant-fnl-stat-word",
+    "evidence:itp:api:constant-freqxh-word",
+    "evidence:itp:api:constant-freqxl-word",
+    "evidence:itp:api:constant-freqxn-word",
+    "evidence:itp:api:constant-fxhslop-word",
+    "evidence:itp:api:constant-fxlslop-word",
+    "evidence:itp:api:constant-fxnslop-word",
+    "evidence:itp:api:constant-gainx-word",
+    "evidence:itp:api:constant-ignore-existing",
+    "evidence:itp:api:constant-iline-no-word",
+    "evidence:itp:api:constant-integer",
+    "evidence:itp:api:constant-itp-dim-2d",
+    "evidence:itp:api:constant-itp-dim-3d",
+    "evidence:itp:api:constant-itp-domain-depth",
+    "evidence:itp:api:constant-itp-domain-fk",
+    "evidence:itp:api:constant-itp-domain-flexed",
+    "evidence:itp:api:constant-itp-domain-ft",
+    "evidence:itp:api:constant-itp-domain-fx",
+    "evidence:itp:api:constant-itp-domain-mbt",
+    "evidence:itp:api:constant-itp-domain-semb",
+    "evidence:itp:api:constant-itp-domain-taup",
+    "evidence:itp:api:constant-itp-domain-tslice",
+    "evidence:itp:api:constant-itp-domain-tx",
+    "evidence:itp:api:constant-itp-domain-unknown",
+    "evidence:itp:api:constant-itp-last-segment-marker-data",
+    "evidence:itp:api:constant-itp-last-segment-marker-none",
+    "evidence:itp:api:constant-itp-last-segment-marker-part",
+    "evidence:itp:api:constant-itp-max-sort",
+    "evidence:itp:api:constant-itp-max-word-desc-size",
+    "evidence:itp:api:constant-itp-max-word-key-size",
+    "evidence:itp:api:constant-itp-record-header",
+    "evidence:itp:api:constant-itp-record-samples",
+    "evidence:itp:api:constant-itp-record-sort",
+    "evidence:itp:api:constant-itp-result-data-mkdir-error",
+    "evidence:itp:api:constant-itp-result-data-rmdir-error",
+    "evidence:itp:api:constant-itp-result-dir-error",
+    "evidence:itp:api:constant-itp-result-empty-data",
+    "evidence:itp:api:constant-itp-result-empty-partition",
+    "evidence:itp:api:constant-itp-result-empty-segment",
+    "evidence:itp:api:constant-itp-result-error",
+    "evidence:itp:api:constant-itp-result-error-crc",
+    "evidence:itp:api:constant-itp-result-file-open-error",
+    "evidence:itp:api:constant-itp-result-file-read-error",
+    "evidence:itp:api:constant-itp-result-file-write-error",
+    "evidence:itp:api:constant-itp-result-invalid-operation",
+    "evidence:itp:api:constant-itp-result-invalid-pos",
+    "evidence:itp:api:constant-itp-result-last-value",
+    "evidence:itp:api:constant-itp-result-missing-segment-file",
+    "evidence:itp:api:constant-itp-result-msg",
+    "evidence:itp:api:constant-itp-result-no-header",
+    "evidence:itp:api:constant-itp-result-no-memory",
+    "evidence:itp:api:constant-itp-result-no-sort",
+    "evidence:itp:api:constant-itp-result-ok",
+    "evidence:itp:api:constant-itp-result-partition-mkdir-error",
+    "evidence:itp:api:constant-itp-result-path-not-found",
+    "evidence:itp:api:constant-itp-result-path-too-long",
+    "evidence:itp:api:constant-itp-result-pipe-eot",
+    "evidence:itp:api:constant-itp-result-pipe-unexpected-bytes-read",
+    "evidence:itp:api:constant-itp-result-pipe-unexpected-first-signal",
+    "evidence:itp:api:constant-itp-result-premature-eof",
+    "evidence:itp:api:constant-itp-result-section-not-found",
+    "evidence:itp:api:constant-itp-result-word-change-nskeys",
+    "evidence:itp:api:constant-itp-result-word-del-man",
+    "evidence:itp:api:constant-itp-result-word-del-sort",
+    "evidence:itp:api:constant-itp-result-word-exists",
+    "evidence:itp:api:constant-itp-result-word-incomplete",
+    "evidence:itp:api:constant-itp-result-word-invalid-index",
+    "evidence:itp:api:constant-itp-result-word-invalid-type",
+    "evidence:itp:api:constant-itp-result-word-isnot-std",
+    "evidence:itp:api:constant-itp-result-word-is-std",
+    "evidence:itp:api:constant-itp-result-word-max-words",
+    "evidence:itp:api:constant-itp-result-word-not-found",
+    "evidence:itp:api:constant-itp-result-word-no-words",
+    "evidence:itp:api:constant-itp-result-word-wrong-chars",
+    "evidence:itp:api:constant-itp-result-wrong-close",
+    "evidence:itp:api:constant-itp-result-wrong-format",
+    "evidence:itp:api:constant-itp-result-wrong-narqs",
+    "evidence:itp:api:constant-itp-result-wrong-partition",
+    "evidence:itp:api:constant-itp-result-wrong-revision",
+    "evidence:itp:api:constant-itp-result-wrong-segment",
+    "evidence:itp:api:constant-itp-result-wrong-tamreg",
+    "evidence:itp:api:constant-itp-result-wrong-version",
+    "evidence:itp:api:constant-itp-sealand-land",
+    "evidence:itp:api:constant-itp-sealand-sea",
+    "evidence:itp:api:constant-itp-stack-pos",
+    "evidence:itp:api:constant-itp-stack-pre",
+    "evidence:itp:api:constant-itp-trc-type-dead",
+    "evidence:itp:api:constant-itp-trc-type-dummy",
+    "evidence:itp:api:constant-itp-trc-type-live",
+    "evidence:itp:api:constant-itp-trc-type-sweep",
+    "evidence:itp:api:constant-itp-trc-type-tbreak",
+    "evidence:itp:api:constant-itp-trc-type-timing",
+    "evidence:itp:api:constant-itp-trc-type-uphole",
+    "evidence:itp:api:constant-itp-trc-type-wbreak",
+    "evidence:itp:api:constant-itp-unit-ft",
+    "evidence:itp:api:constant-itp-unit-met",
+    "evidence:itp:api:constant-itp-unit-secarc",
+    "evidence:itp:api:constant-len-surg-word",
+    "evidence:itp:api:constant-line-no-word",
+    "evidence:itp:api:constant-long",
+    "evidence:itp:api:constant-maxdtr-word",
+    "evidence:itp:api:constant-mode-read",
+    "evidence:itp:api:constant-mode-unknown",
+    "evidence:itp:api:constant-mode-write",
+    "evidence:itp:api:constant-na-stat-word",
+    "evidence:itp:api:constant-nchans-word",
+    "evidence:itp:api:constant-nmo-stat-word",
+    "evidence:itp:api:constant-nskeys-word",
+    "evidence:itp:api:constant-numsmp-word",
+    "evidence:itp:api:constant-n-datum-word",
+    "evidence:itp:api:constant-ofb-cntr-word",
+    "evidence:itp:api:constant-ofb-no-word",
+    "evidence:itp:api:constant-offset-word",
+    "evidence:itp:api:constant-overwrite-existing",
+    "evidence:itp:api:constant-prexamp-word",
+    "evidence:itp:api:constant-rec-dep-word",
+    "evidence:itp:api:constant-rec-elev-word",
+    "evidence:itp:api:constant-rec-h2od-word",
+    "evidence:itp:api:constant-rec-nfld-word",
+    "evidence:itp:api:constant-rec-sloc-word",
+    "evidence:itp:api:constant-rec-stat-word",
+    "evidence:itp:api:constant-rec-xd-word",
+    "evidence:itp:api:constant-rec-yd-word",
+    "evidence:itp:api:constant-r-line-word",
+    "evidence:itp:api:constant-samprat-word",
+    "evidence:itp:api:constant-sealand-word",
+    "evidence:itp:api:constant-seqno-word",
+    "evidence:itp:api:constant-skewstat-word",
+    "evidence:itp:api:constant-source-word",
+    "evidence:itp:api:constant-sou-elev-word",
+    "evidence:itp:api:constant-sou-h2od-word",
+    "evidence:itp:api:constant-sou-sloc-word",
+    "evidence:itp:api:constant-sou-stat-word",
+    "evidence:itp:api:constant-sou-xd-word",
+    "evidence:itp:api:constant-sou-yd-word",
+    "evidence:itp:api:constant-srf-sloc-word",
+    "evidence:itp:api:constant-sr-azim-word",
+    "evidence:itp:api:constant-stack-word",
+    "evidence:itp:api:constant-s-line-word",
+    "evidence:itp:api:constant-tape-t0-word",
+    "evidence:itp:api:constant-tfull-e-word",
+    "evidence:itp:api:constant-tfull-s-word",
+    "evidence:itp:api:constant-tlive-e-word",
+    "evidence:itp:api:constant-tlive-s-word",
+    "evidence:itp:api:constant-tot-stat-word",
+    "evidence:itp:api:constant-traceno-word",
+    "evidence:itp:api:constant-trc-type-word",
+    "evidence:itp:api:constant-tr-fold-word",
+    "evidence:itp:api:constant-unit-word",
+    "evidence:itp:api:constant-uphole-word",
+    "evidence:itp:api:constant-wb-time-word",
+    "evidence:itp:api:constant-word-type-unknown",
+    "evidence:itp:api:constant-xline-no-word",
+    "evidence:itp:api:type-itp-config-access-mode-t",
+    "evidence:itp:api:c-itp-config-build",
+    "evidence:itp:api:type-itp-config-open-mode-t",
+    "evidence:itp:api:type-itp-config-tolerancy-t",
+    "evidence:itp:api:type-itp-configuration-t",
+    "evidence:itp:api:c-itp-data-close",
+    "evidence:itp:api:c-itp-data-create",
+    "evidence:itp:api:type-itp-data-create-behavior",
+    "evidence:itp:api:c-itp-data-find-global-word",
+    "evidence:itp:api:c-itp-data-find-header-word",
+    "evidence:itp:api:c-itp-data-find-sort-word",
+    "evidence:itp:api:c-itp-data-get-configuration",
+    "evidence:itp:api:c-itp-data-get-descriptor",
+    "evidence:itp:api:c-itp-data-get-global-word",
+    "evidence:itp:api:c-itp-data-get-global-word-value",
+    "evidence:itp:api:c-itp-data-get-header-word",
+    "evidence:itp:api:c-itp-data-get-max-regs",
+    "evidence:itp:api:c-itp-data-get-partition-count",
+    "evidence:itp:api:c-itp-data-get-record-size",
+    "evidence:itp:api:c-itp-data-get-revision",
+    "evidence:itp:api:c-itp-data-get-sort-word",
+    "evidence:itp:api:c-itp-data-get-sort-words",
+    "evidence:itp:api:c-itp-data-get-version",
+    "evidence:itp:api:c-itp-data-has-record-kind",
+    "evidence:itp:api:c-itp-data-is-complete",
+    "evidence:itp:api:c-itp-data-is-empty",
+    "evidence:itp:api:c-itp-data-is-pipe",
+    "evidence:itp:api:c-itp-data-open",
+    "evidence:itp:api:c-itp-data-read-pipe",
+    "evidence:itp:api:c-itp-data-record-new",
+    "evidence:itp:api:c-itp-data-set-global-word-value",
+    "evidence:itp:api:type-itp-data-t",
+    "evidence:itp:api:type-itp-data-trace-reader-iter",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-free",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-get",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-get-partition",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-get-partition-trace",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-new",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-next",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-position",
+    "evidence:itp:api:c-itp-data-trace-reader-iter-reset",
+    "evidence:itp:api:type-itp-data-trace-writer-iter",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-free",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-get",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-get-partition",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-get-partition-trace",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-new",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-next",
+    "evidence:itp:api:c-itp-data-trace-writer-iter-position",
+    "evidence:itp:api:c-itp-data-write-pipe",
+    "evidence:itp:api:c-itp-descriptor-add-global-word",
+    "evidence:itp:api:c-itp-descriptor-add-global-word-std",
+    "evidence:itp:api:c-itp-descriptor-add-header-word",
+    "evidence:itp:api:c-itp-descriptor-add-header-word-std",
+    "evidence:itp:api:c-itp-descriptor-add-sort-word",
+    "evidence:itp:api:c-itp-descriptor-calculate-min-max",
+    "evidence:itp:api:c-itp-descriptor-copy",
+    "evidence:itp:api:c-itp-descriptor-del-global-word",
+    "evidence:itp:api:c-itp-descriptor-del-header-word",
+    "evidence:itp:api:c-itp-descriptor-del-sort-word",
+    "evidence:itp:api:c-itp-descriptor-find-global-word",
+    "evidence:itp:api:c-itp-descriptor-find-header-word",
+    "evidence:itp:api:c-itp-descriptor-find-sort-word",
+    "evidence:itp:api:c-itp-descriptor-free",
+    "evidence:itp:api:c-itp-descriptor-get-global-word",
+    "evidence:itp:api:c-itp-descriptor-get-global-word-count",
+    "evidence:itp:api:c-itp-descriptor-get-global-word-value",
+    "evidence:itp:api:c-itp-descriptor-get-header-word",
+    "evidence:itp:api:c-itp-descriptor-get-header-word-count",
+    "evidence:itp:api:c-itp-descriptor-get-max-regs",
+    "evidence:itp:api:c-itp-descriptor-get-record-size",
+    "evidence:itp:api:c-itp-descriptor-get-revision",
+    "evidence:itp:api:c-itp-descriptor-get-sort-word",
+    "evidence:itp:api:c-itp-descriptor-get-sort-word-count",
+    "evidence:itp:api:c-itp-descriptor-get-sort-words",
+    "evidence:itp:api:c-itp-descriptor-get-version",
+    "evidence:itp:api:c-itp-descriptor-has-record-kind",
+    "evidence:itp:api:c-itp-descriptor-is-global-man",
+    "evidence:itp:api:c-itp-descriptor-is-global-std",
+    "evidence:itp:api:c-itp-descriptor-is-header-man",
+    "evidence:itp:api:c-itp-descriptor-is-header-std",
+    "evidence:itp:api:c-itp-descriptor-is-pipe",
+    "evidence:itp:api:c-itp-descriptor-iter-global-word",
+    "evidence:itp:api:c-itp-descriptor-iter-header-word",
+    "evidence:itp:api:c-itp-descriptor-iter-sort-word",
+    "evidence:itp:api:c-itp-descriptor-load",
+    "evidence:itp:api:c-itp-descriptor-new",
+    "evidence:itp:api:c-itp-descriptor-record-new",
+    "evidence:itp:api:c-itp-descriptor-save",
+    "evidence:itp:api:c-itp-descriptor-set-global-word-value",
+    "evidence:itp:api:c-itp-descriptor-set-pipe",
+    "evidence:itp:api:type-itp-descriptor-t",
+    "evidence:itp:api:type-itp-last-segment-marker",
+    "evidence:itp:api:c-itp-log-result",
+    "evidence:itp:api:type-itp-part-reader-iter",
+    "evidence:itp:api:c-itp-part-reader-iter-detach",
+    "evidence:itp:api:c-itp-part-reader-iter-free",
+    "evidence:itp:api:c-itp-part-reader-iter-get",
+    "evidence:itp:api:c-itp-part-reader-iter-new",
+    "evidence:itp:api:c-itp-part-reader-iter-next",
+    "evidence:itp:api:c-itp-part-reader-iter-position",
+    "evidence:itp:api:c-itp-part-reader-iter-reset",
+    "evidence:itp:api:type-itp-part-trace-reader-iter",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-free",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-get",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-get-segment",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-new",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-next",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-position",
+    "evidence:itp:api:c-itp-part-trace-reader-iter-reset",
+    "evidence:itp:api:type-itp-part-trace-writer-iter",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-free",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-get",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-get-segment",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-is-full",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-new",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-next",
+    "evidence:itp:api:c-itp-part-trace-writer-iter-position",
+    "evidence:itp:api:type-itp-part-writer-iter",
+    "evidence:itp:api:c-itp-part-writer-iter-detach",
+    "evidence:itp:api:c-itp-part-writer-iter-free",
+    "evidence:itp:api:c-itp-part-writer-iter-get",
+    "evidence:itp:api:c-itp-part-writer-iter-new",
+    "evidence:itp:api:c-itp-part-writer-iter-next",
+    "evidence:itp:api:c-itp-part-writer-iter-position",
+    "evidence:itp:api:c-itp-partition-close",
+    "evidence:itp:api:c-itp-partition-get-min-max-record",
+    "evidence:itp:api:c-itp-partition-get-record-count",
+    "evidence:itp:api:c-itp-partition-get-record-counts",
+    "evidence:itp:api:c-itp-partition-is-complete",
+    "evidence:itp:api:c-itp-partition-is-last",
+    "evidence:itp:api:c-itp-partition-open",
+    "evidence:itp:api:c-itp-partition-remove",
+    "evidence:itp:api:c-itp-partition-segment-count",
+    "evidence:itp:api:type-itp-partition-t",
+    "evidence:itp:api:type-itp-record-kind",
+    "evidence:itp:api:type-itp-result-t",
+    "evidence:itp:api:type-itp-seg-reader-iter",
+    "evidence:itp:api:c-itp-seg-reader-iter-detach",
+    "evidence:itp:api:c-itp-seg-reader-iter-free",
+    "evidence:itp:api:c-itp-seg-reader-iter-get",
+    "evidence:itp:api:c-itp-seg-reader-iter-new",
+    "evidence:itp:api:c-itp-seg-reader-iter-next",
+    "evidence:itp:api:c-itp-seg-reader-iter-position",
+    "evidence:itp:api:c-itp-seg-reader-iter-reset",
+    "evidence:itp:api:type-itp-seg-trace-reader-iter",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-free",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-get",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-get-trace",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-new",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-next",
+    "evidence:itp:api:c-itp-seg-trace-reader-iter-reset",
+    "evidence:itp:api:type-itp-seg-trace-writer-iter",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-free",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-get",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-is-full",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-new",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-next",
+    "evidence:itp:api:c-itp-seg-trace-writer-iter-set-trace",
+    "evidence:itp:api:type-itp-seg-writer-iter",
+    "evidence:itp:api:c-itp-seg-writer-iter-detach",
+    "evidence:itp:api:c-itp-seg-writer-iter-free",
+    "evidence:itp:api:c-itp-seg-writer-iter-get",
+    "evidence:itp:api:c-itp-seg-writer-iter-new",
+    "evidence:itp:api:c-itp-seg-writer-iter-next",
+    "evidence:itp:api:c-itp-seg-writer-iter-position",
+    "evidence:itp:api:c-itp-segment-close-read",
+    "evidence:itp:api:c-itp-segment-close-write",
+    "evidence:itp:api:c-itp-segment-get-last-marker",
+    "evidence:itp:api:c-itp-segment-get-max-record",
+    "evidence:itp:api:c-itp-segment-get-min-record",
+    "evidence:itp:api:c-itp-segment-get-record",
+    "evidence:itp:api:c-itp-segment-get-record-count",
+    "evidence:itp:api:c-itp-segment-get-records",
+    "evidence:itp:api:c-itp-segment-get-size",
+    "evidence:itp:api:c-itp-segment-is-full",
+    "evidence:itp:api:c-itp-segment-is-last",
+    "evidence:itp:api:c-itp-segment-is-last-partition",
+    "evidence:itp:api:c-itp-segment-open",
+    "evidence:itp:api:c-itp-segment-pread-record",
+    "evidence:itp:api:type-itp-segment-t",
+    "evidence:itp:api:c-itp-segment-write-trace",
+    "evidence:itp:api:c-itp-segment-write-traces",
+    "evidence:itp:api:type-itp-types",
+    "evidence:itp:api:c-itp-value-cmp",
+    "evidence:itp:api:c-itp-value-from-double",
+    "evidence:itp:api:c-itp-value-from-float",
+    "evidence:itp:api:c-itp-value-from-int",
+    "evidence:itp:api:c-itp-value-from-long",
+    "evidence:itp:api:c-itp-value-from-type",
+    "evidence:itp:api:type-itp-value-t",
+    "evidence:itp:api:c-itp-value-to-double",
+    "evidence:itp:api:c-itp-value-to-float",
+    "evidence:itp:api:c-itp-value-to-int",
+    "evidence:itp:api:c-itp-value-to-long",
+    "evidence:itp:api:c-itp-value-to-type",
+    "evidence:itp:api:c-itp-word-copy",
+    "evidence:itp:api:c-itp-word-get-header-word-value",
+    "evidence:itp:api:c-itp-word-is-global-man",
+    "evidence:itp:api:c-itp-word-is-global-std",
+    "evidence:itp:api:c-itp-word-is-header-man",
+    "evidence:itp:api:c-itp-word-is-header-std",
+    "evidence:itp:api:c-itp-word-set-header-word-value",
+    "evidence:itp:api:type-itp-word-t",
+    "evidence:itp:api:binding-module-itp-result",
+    "evidence:itp:api:binding-module-itp-word",
+    "evidence:itp:api:binding-module-itp-configuration",
+    "evidence:itp:api:binding-module-itp-descriptor",
+    "evidence:itp:api:binding-module-itp-data",
+    "evidence:itp:api:binding-module-itp-partition",
+    "evidence:itp:api:binding-module-itp-segment",
+    "evidence:itp:api:binding-itp-word-get-header-value-int",
+    "evidence:itp:api:binding-itp-word-get-header-value-long",
+    "evidence:itp:api:binding-itp-word-get-header-value-float",
+    "evidence:itp:api:binding-itp-word-get-header-value-double",
+    "evidence:itp:api:binding-itp-word-set-header-value-int",
+    "evidence:itp:api:binding-itp-word-set-header-value-long",
+    "evidence:itp:api:binding-itp-word-set-header-value-float",
+    "evidence:itp:api:binding-itp-word-set-header-value-double",
+    "evidence:itp:api:binding-itp-descriptor-get-global-word-value-int",
+    "evidence:itp:api:binding-itp-descriptor-get-global-word-value-long",
+    "evidence:itp:api:binding-itp-descriptor-get-global-word-value-float",
+    "evidence:itp:api:binding-itp-descriptor-get-global-word-value-double",
+    "evidence:itp:api:binding-itp-descriptor-set-global-word-value-int",
+    "evidence:itp:api:binding-itp-descriptor-set-global-word-value-long",
+    "evidence:itp:api:binding-itp-descriptor-set-global-word-value-float",
+    "evidence:itp:api:binding-itp-descriptor-set-global-word-value-double",
+    "evidence:itp:api:binding-itp-word-get-header-value",
+    "evidence:itp:api:binding-itp-word-set-header-value",
+    "evidence:itp:api:binding-itp-descriptor-get-global-word-value",
+    "evidence:itp:api:binding-itp-descriptor-set-global-word-value",
+    "evidence:itp:api:binding-itp-unknown",
+    "evidence:itp:api:binding-itp-int32",
+    "evidence:itp:api:binding-itp-fp32",
+    "evidence:itp:api:binding-itp-int64",
+    "evidence:itp:api:binding-itp-fp64",
+    "evidence:itp:api:binding-word-type-integer",
+    "evidence:itp:api:binding-word-type-float",
+    "evidence:itp:api:binding-word-type-long",
+    "evidence:itp:api:binding-word-type-double"
+  ]
+}

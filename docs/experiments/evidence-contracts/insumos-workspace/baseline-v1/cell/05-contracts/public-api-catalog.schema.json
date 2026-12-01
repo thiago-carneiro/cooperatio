@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "public-api-catalog.schema.json",
+  "contract_version": "1",
+  "title": "Consolidated public API catalog",
+  "description": "Catálogo deduplicado de public APIs com superfície de exportação, binding e evidências referenciadas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "apis"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["api_key", "library_id", "module_id", "symbol", "kind", "signature", "export_surface", "bindings", "evidence_refs"],
+        "properties": {
+          "api_key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+          "module_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "symbol": {"type": "string", "pattern": "\\S"},
+          "kind": {"type": "string", "enum": ["function", "type", "constant", "binding"]},
+          "signature": {"type": "string", "pattern": "\\S"},
+          "export_surface": {"type": "string", "enum": ["installed-header", "binding-interface", "build-export", "generated-binding"]},
+          "bindings": {"type": "array", "items": {"type": "string", "enum": ["C", "C++", "Fortran", "Python", "other"]}},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    }
+  }
+}

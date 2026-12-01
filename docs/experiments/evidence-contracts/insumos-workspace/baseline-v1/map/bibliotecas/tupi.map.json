@@ -1,0 +1,3618 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "tupi",
+  "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+  "layers": [
+    {
+      "layer_id": "c-public-api",
+      "responsibility": "Oferece a public API C/C++ instalada para lifetime do dado, I/O sequencial e random, iteradores, metadata, words, traces e errors; tipos concretos conectam a camada diretamente à ITP.",
+      "module_ids": [
+        "types",
+        "io",
+        "iterator",
+        "word",
+        "trace",
+        "metadata",
+        "error",
+        "cleanup"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:build-file-set",
+        "evidence:tupi:types-data",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:word-direct-forward"
+      ]
+    },
+    {
+      "layer_id": "binding-api",
+      "responsibility": "Expõe a C API e adaptadores Fortran/Python; os bindings acrescentam conversão de valores e regras próprias de ownership, enquanto pyitp oferece reader/writer e views de metadata.",
+      "module_ids": [
+        "fortran-binding",
+        "python-binding"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:build-fortran-target",
+        "evidence:tupi:build-python-setup",
+        "evidence:tupi:build-python-package",
+        "evidence:tupi:fortran-data-lifetime"
+      ]
+    },
+    {
+      "layer_id": "positioning-internal",
+      "responsibility": "Mantém por tupi_data o mapa de contagens de records por partition/segment usado em random access e consultas de posição; não implementa segment cache nem batch API.",
+      "module_ids": [
+        "data-map"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:map-public-layout",
+        "evidence:tupi:map-calc",
+        "evidence:tupi:io-random-kind"
+      ]
+    },
+    {
+      "layer_id": "support-internal",
+      "responsibility": "Agrupa logging com efeito em errno e especificações SWIG legadas fora da rota principal de build atual.",
+      "module_ids": [
+        "logging",
+        "legacy-swig"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:logging-errno",
+        "evidence:tupi:legacy-old-binding",
+        "evidence:tupi:tgmake-python-generation"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "types",
+      "name": "tupi types",
+      "responsibility": "Aliases de tipos ITP, structs públicas de dataset/trace/layout, estados e constantes de layout e metadata.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_types.h",
+        "Fontes/tupi_types.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:types-data",
+        "evidence:tupi:error-global-table"
+      ]
+    },
+    {
+      "module_id": "io",
+      "name": "tupi I/O",
+      "responsibility": "Cria/abre/fecha/destrói estruturas tupi_data, coordena partitions e segments, realiza leitura/escrita sequencial, random, online e pipe, layout e sorting ids.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_io.h",
+        "Fontes/tupi_io.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:io-new-data",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:io-random-kind",
+        "evidence:tupi:io-read-pipe"
+      ]
+    },
+    {
+      "module_id": "iterator",
+      "name": "tupi iterators",
+      "responsibility": "Itera dataset/partition/segment/trace por flags compartilhadas no próprio tupi_data e troca os handles correntes nas transições.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_iterator.h",
+        "Fontes/tupi_iterator.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:iterator-comments",
+        "evidence:tupi:iterator-next-part",
+        "evidence:tupi:iterator-next-segment"
+      ]
+    },
+    {
+      "module_id": "word",
+      "name": "tupi words",
+      "responsibility": "Encaminha consultas triviais ao descriptor ITP e compõe edição/leitura de words com agregações globais de min/max por partitions.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_word.h",
+        "Fontes/tupi_word.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:word-direct-forward",
+        "evidence:tupi:word-global-minmax"
+      ]
+    },
+    {
+      "module_id": "trace",
+      "name": "tupi trace",
+      "responsibility": "Aloca, copia e libera buffers de header/samples conforme os tamanhos do descriptor aberto; o chamador mantém o struct externo.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_trace.h",
+        "Fontes/tupi_trace.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:trace-new",
+        "evidence:tupi:trace-delete"
+      ]
+    },
+    {
+      "module_id": "metadata",
+      "name": "tupi metadata",
+      "responsibility": "Localiza, aguarda, copia e cria links de Grid/Indice e metadata arbitrário por filesystem e comandos POSIX shell.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_metadata.h",
+        "Fontes/tupi_metadata.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:metadata-exec",
+        "evidence:tupi:metadata-check",
+        "evidence:tupi:metadata-internal-comment"
+      ]
+    },
+    {
+      "module_id": "error",
+      "name": "tupi errors",
+      "responsibility": "Define códigos e mensagens de erro, logging e finalização opcional do processo com cleanup.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_error.h",
+        "Fontes/tupi_error.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:error-enum",
+        "evidence:tupi:error-global-table",
+        "evidence:tupi:error-halt"
+      ]
+    },
+    {
+      "module_id": "cleanup",
+      "name": "tupi cleanup",
+      "responsibility": "Libera tupi_data após erro sem abortar diretamente; seu comentário de intenção privada diverge da instalação pública do header.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_cleanup.h",
+        "Fontes/tupi_cleanup.c"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:cleanup-impl",
+        "evidence:tupi:cleanup-private-comment",
+        "evidence:tupi:build-file-set"
+      ]
+    },
+    {
+      "module_id": "data-map",
+      "name": "record position map",
+      "responsibility": "Aloca e atualiza um array por partition com contagens do primeiro/último segment e número de segments, com reuse offline e recálculo online.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/tupi_data_map.h",
+        "Fontes/tupi_data_map.c",
+        "Includes/tupi/tupi_types.h"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:map-init",
+        "evidence:tupi:map-calc",
+        "evidence:tupi:map-clear"
+      ]
+    },
+    {
+      "module_id": "fortran-binding",
+      "name": "Fortran SWIG",
+      "responsibility": "Gera módulos Fortran e adapta unions C, arrays, genéricos, traces e ownership de tupi_data alocado pelo wrapper.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/tupi_io.i",
+        "Fontes/tupi_word.i",
+        "Fontes/tupi_traco.i",
+        "Fontes/tupi_iterator.i",
+        "Fontes/tupi_metadata.i",
+        "Fontes/tupi_error.i"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:build-fortran-target",
+        "evidence:tupi:fortran-data-lifetime",
+        "evidence:tupi:fortran-data-free"
+      ]
+    },
+    {
+      "module_id": "python-binding",
+      "name": "Python SWIG and pyitp",
+      "responsibility": "Empacota o módulo SWIG tupi e o pacote itp, com leitura sequencial por generator, escrita simples, dictionaries de words e NumPy views sobre buffers do trace.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/python/tupi.i",
+        "Fontes/python/itp/itp.py",
+        "Fontes/python/itp/itp_core.py",
+        "Fontes/python/setup.py",
+        "Fontes/python/pyproject.toml"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:build-python-setup",
+        "evidence:tupi:build-python-package",
+        "evidence:tupi:python-reader-traces",
+        "evidence:tupi:python-trace-buffer"
+      ]
+    },
+    {
+      "module_id": "legacy-swig",
+      "name": "legacy SWIG specifications",
+      "responsibility": "Conserva tupi.i/tupi_swig.h e swigpy/pytupi.i fora da rota CMake principal e da geração Python tgmake atual.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/tupi.i",
+        "Fontes/tupi_swig.h",
+        "Fontes/swigpy/pytupi.i"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:legacy-old-binding",
+        "evidence:tupi:tgmake-python-generation"
+      ]
+    },
+    {
+      "module_id": "logging",
+      "name": "tupi debug logging",
+      "responsibility": "Emite logs em stderr e zera errno no macro log_err; não estabelece sincronização entre chamadas.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/dbg.h"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:logging-errno"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "c-const-data_closed",
+      "symbol": "DATA_CLOSED",
+      "kind": "constant",
+      "signature": "DATA_CLOSED //!< DATA_CLOSED",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-data_closed"
+      ]
+    },
+    {
+      "api_id": "c-const-data_error",
+      "symbol": "DATA_ERROR",
+      "kind": "constant",
+      "signature": "DATA_ERROR = -1,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-data_error"
+      ]
+    },
+    {
+      "api_id": "c-const-data_init",
+      "symbol": "DATA_INIT",
+      "kind": "constant",
+      "signature": "DATA_INIT, //!< DATA_INIT",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-data_init"
+      ]
+    },
+    {
+      "api_id": "c-const-data_open",
+      "symbol": "DATA_OPEN",
+      "kind": "constant",
+      "signature": "DATA_OPEN, //!< DATA_OPEN",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-data_open"
+      ]
+    },
+    {
+      "api_id": "c-const-data_unknown",
+      "symbol": "DATA_UNKNOWN",
+      "kind": "constant",
+      "signature": "DATA_UNKNOWN = 0, //!< DATA_UNKNOWN",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-data_unknown"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_error_messages_count",
+      "symbol": "TUPI_ERROR_MESSAGES_COUNT",
+      "kind": "constant",
+      "signature": "#define TUPI_ERROR_MESSAGES_COUNT (sizeof(TUPI_ERROR_MESSAGES) / sizeof(TUPI_ERROR_MESSAGES[0]))",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_error_messages_count"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_argument",
+      "symbol": "TUPI_ERR_INVALID_ARGUMENT",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_ARGUMENT = 1,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_argument"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_data_access_mode",
+      "symbol": "TUPI_ERR_INVALID_DATA_ACCESS_MODE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_DATA_ACCESS_MODE = 2003,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_data_access_mode"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_data_position",
+      "symbol": "TUPI_ERR_INVALID_DATA_POSITION",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_DATA_POSITION = 2004,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_data_position"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_data_properties_copy",
+      "symbol": "TUPI_ERR_INVALID_DATA_PROPERTIES_COPY",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_DATA_PROPERTIES_COPY = 2002,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_data_properties_copy"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_data_properties_init",
+      "symbol": "TUPI_ERR_INVALID_DATA_PROPERTIES_INIT",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_DATA_PROPERTIES_INIT = 2001,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_data_properties_init"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_invalid_data_state",
+      "symbol": "TUPI_ERR_INVALID_DATA_STATE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_INVALID_DATA_STATE = 2000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_invalid_data_state"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_data_not_ready",
+      "symbol": "TUPI_ERR_IO_ERROR_DATA_NOT_READY",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_DATA_NOT_READY = 3004,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_data_not_ready"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_invalid_numsmp",
+      "symbol": "TUPI_ERR_IO_ERROR_INVALID_NUMSMP",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_INVALID_NUMSMP = 3005,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_invalid_numsmp"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_on_close",
+      "symbol": "TUPI_ERR_IO_ERROR_ON_CLOSE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_ON_CLOSE = 3001,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_on_close"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_on_open",
+      "symbol": "TUPI_ERR_IO_ERROR_ON_OPEN",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_ON_OPEN = 3000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_on_open"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_on_read",
+      "symbol": "TUPI_ERR_IO_ERROR_ON_READ",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_ON_READ = 3003,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_on_read"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_io_error_on_write",
+      "symbol": "TUPI_ERR_IO_ERROR_ON_WRITE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_IO_ERROR_ON_WRITE = 3002,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_io_error_on_write"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_iterator",
+      "symbol": "TUPI_ERR_ITERATOR",
+      "kind": "constant",
+      "signature": "TUPI_ERR_ITERATOR = 4000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_iterator"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_iterator_is_over",
+      "symbol": "TUPI_ERR_ITERATOR_IS_OVER",
+      "kind": "constant",
+      "signature": "TUPI_ERR_ITERATOR_IS_OVER = 4004,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_iterator_is_over"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_iterator_partition",
+      "symbol": "TUPI_ERR_ITERATOR_PARTITION",
+      "kind": "constant",
+      "signature": "TUPI_ERR_ITERATOR_PARTITION = 4002,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_iterator_partition"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_iterator_segment",
+      "symbol": "TUPI_ERR_ITERATOR_SEGMENT",
+      "kind": "constant",
+      "signature": "TUPI_ERR_ITERATOR_SEGMENT = 4001,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_iterator_segment"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_iterator_trace",
+      "symbol": "TUPI_ERR_ITERATOR_TRACE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_ITERATOR_TRACE = 4003,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_iterator_trace"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_layout_read",
+      "symbol": "TUPI_ERR_LAYOUT_READ",
+      "kind": "constant",
+      "signature": "TUPI_ERR_LAYOUT_READ = 8002",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_layout_read"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_layout_write",
+      "symbol": "TUPI_ERR_LAYOUT_WRITE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_LAYOUT_WRITE = 8001,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_layout_write"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_metadata_copy",
+      "symbol": "TUPI_ERR_METADATA_COPY",
+      "kind": "constant",
+      "signature": "TUPI_ERR_METADATA_COPY = 6000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_metadata_copy"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_metadata_link",
+      "symbol": "TUPI_ERR_METADATA_LINK",
+      "kind": "constant",
+      "signature": "TUPI_ERR_METADATA_LINK = 7000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_metadata_link"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_err_number",
+      "symbol": "TUPI_ERR_NUMBER",
+      "kind": "type",
+      "signature": "typedef enum TUPI_ERR_NUMBER { ... } TUPI_ERR_NUMBER;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_number"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_unable_to_malloc",
+      "symbol": "TUPI_ERR_UNABLE_TO_MALLOC",
+      "kind": "constant",
+      "signature": "TUPI_ERR_UNABLE_TO_MALLOC = 3,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_unable_to_malloc"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_unsupported_operation",
+      "symbol": "TUPI_ERR_UNSUPPORTED_OPERATION",
+      "kind": "constant",
+      "signature": "TUPI_ERR_UNSUPPORTED_OPERATION = 2,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_unsupported_operation"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word",
+      "symbol": "TUPI_ERR_WORD",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD = 5000,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_invalid_type",
+      "symbol": "TUPI_ERR_WORD_INVALID_TYPE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_INVALID_TYPE = 5004,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_invalid_type"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_read",
+      "symbol": "TUPI_ERR_WORD_READ",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_READ = 5002,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_read"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_unavailable_key",
+      "symbol": "TUPI_ERR_WORD_UNAVAILABLE_KEY",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_UNAVAILABLE_KEY = 5003,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_unavailable_key"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_unavailable_word",
+      "symbol": "TUPI_ERR_WORD_UNAVAILABLE_WORD",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_UNAVAILABLE_WORD = 5005, ",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_unavailable_word"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_write",
+      "symbol": "TUPI_ERR_WORD_WRITE",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_WRITE = 5001,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_write"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_err_word_write_invalid_character",
+      "symbol": "TUPI_ERR_WORD_WRITE_INVALID_CHARACTER",
+      "kind": "constant",
+      "signature": "TUPI_ERR_WORD_WRITE_INVALID_CHARACTER = 5005,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_word_write_invalid_character"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_max_path_length",
+      "symbol": "TUPI_MAX_PATH_LENGTH",
+      "kind": "constant",
+      "signature": "#define TUPI_MAX_PATH_LENGTH 1024",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_max_path_length"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_max_sorting_keys",
+      "symbol": "TUPI_MAX_SORTING_KEYS",
+      "kind": "constant",
+      "signature": "#define TUPI_MAX_SORTING_KEYS 5",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_max_sorting_keys"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_max_word_desc_size",
+      "symbol": "TUPI_MAX_WORD_DESC_SIZE",
+      "kind": "constant",
+      "signature": "#define TUPI_MAX_WORD_DESC_SIZE ITP_MAX_WORD_DESC_SIZE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_max_word_desc_size"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_max_word_key_size",
+      "symbol": "TUPI_MAX_WORD_KEY_SIZE",
+      "kind": "constant",
+      "signature": "#define TUPI_MAX_WORD_KEY_SIZE ITP_MAX_WORD_KEY_SIZE",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_max_word_key_size"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_descriptor",
+      "symbol": "TUPI_METADATA_DESCRIPTOR",
+      "kind": "constant",
+      "signature": "TUPI_METADATA_DESCRIPTOR = 0,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_descriptor"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_descriptor_name",
+      "symbol": "TUPI_METADATA_DESCRIPTOR_NAME",
+      "kind": "constant",
+      "signature": "#define TUPI_METADATA_DESCRIPTOR_NAME \"Descritor\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_descriptor_name"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_grid",
+      "symbol": "TUPI_METADATA_GRID",
+      "kind": "constant",
+      "signature": "TUPI_METADATA_GRID,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_grid"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_grid_name",
+      "symbol": "TUPI_METADATA_GRID_NAME",
+      "kind": "constant",
+      "signature": "#define TUPI_METADATA_GRID_NAME \"Grid\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_grid_name"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_history",
+      "symbol": "TUPI_METADATA_HISTORY",
+      "kind": "constant",
+      "signature": "TUPI_METADATA_HISTORY,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_history"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_history_name",
+      "symbol": "TUPI_METADATA_HISTORY_NAME",
+      "kind": "constant",
+      "signature": "#define TUPI_METADATA_HISTORY_NAME \"Historico\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_history_name"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_index",
+      "symbol": "TUPI_METADATA_INDEX",
+      "kind": "constant",
+      "signature": "TUPI_METADATA_INDEX",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_index"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_index_name",
+      "symbol": "TUPI_METADATA_INDEX_NAME",
+      "kind": "constant",
+      "signature": "#define TUPI_METADATA_INDEX_NAME \"Indice\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_index_name"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_size",
+      "symbol": "TUPI_METADATA_SIZE",
+      "kind": "constant",
+      "signature": "#define TUPI_METADATA_SIZE 4",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_size"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_success",
+      "symbol": "TUPI_SUCCESS",
+      "kind": "constant",
+      "signature": "TUPI_SUCCESS = 0,",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_success"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_test_data_max_attempts",
+      "symbol": "TUPI_TEST_DATA_MAX_ATTEMPTS",
+      "kind": "constant",
+      "signature": "#define TUPI_TEST_DATA_MAX_ATTEMPTS 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_test_data_max_attempts"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_test_data_ready_sleep_time",
+      "symbol": "TUPI_TEST_DATA_READY_SLEEP_TIME",
+      "kind": "constant",
+      "signature": "#define TUPI_TEST_DATA_READY_SLEEP_TIME 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_test_data_ready_sleep_time"
+      ]
+    },
+    {
+      "api_id": "c-tupi_add_global_word",
+      "symbol": "tupi_add_global_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_add_global_word(tupi_data *data, tupi_global_word *global_word, tupi_attr_val value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_add_global_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_add_header_word_new",
+      "symbol": "tupi_add_header_word_new",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_add_header_word_new(tupi_data *data, tupi_header_word *header_word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_add_header_word_new"
+      ]
+    },
+    {
+      "api_id": "c-tupi_add_header_word_std",
+      "symbol": "tupi_add_header_word_std",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_add_header_word_std(tupi_data *data, tupi_header_word *header_word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_add_header_word_std"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_attr_val",
+      "symbol": "tupi_attr_val",
+      "kind": "type",
+      "signature": "typedef struct itp_value_t tupi_attr_val;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_attr_val"
+      ]
+    },
+    {
+      "api_id": "c-tupi_check_grid",
+      "symbol": "tupi_check_grid",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_check_grid(const tupi_data *data, int wait_times, int wait_sec);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_check_grid"
+      ]
+    },
+    {
+      "api_id": "c-tupi_check_index",
+      "symbol": "tupi_check_index",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_check_index(const tupi_data *data, int wait_times, int wait_sec);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_check_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_check_metadata",
+      "symbol": "tupi_check_metadata",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_check_metadata(const tupi_data *data, const char *metadata_name, int wait_times, int wait_sec);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_check_metadata"
+      ]
+    },
+    {
+      "api_id": "c-tupi_cleanup_data",
+      "symbol": "tupi_cleanup_data",
+      "kind": "function",
+      "signature": "void tupi_cleanup_data(tupi_data *data, TUPI_ERR_NUMBER err_number);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_cleanup_data"
+      ]
+    },
+    {
+      "api_id": "c-tupi_close",
+      "symbol": "tupi_close",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_close(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_close"
+      ]
+    },
+    {
+      "api_id": "c-tupi_close_last_partition",
+      "symbol": "tupi_close_last_partition",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_close_last_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_close_last_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_compare_word",
+      "symbol": "tupi_compare_word",
+      "kind": "function",
+      "signature": "int tupi_compare_word(tupi_word_type type, const tupi_attr_val* const a, const tupi_attr_val* const b);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_compare_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_grid",
+      "symbol": "tupi_copy_grid",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_grid(const tupi_data *data_in, tupi_data *data_out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_grid"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_index",
+      "symbol": "tupi_copy_index",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_index(const tupi_data *data_in, tupi_data *data_out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_metadata",
+      "symbol": "tupi_copy_metadata",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_metadata(const tupi_data *data_in, tupi_data *data_out, const char *metadata_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_metadata"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_trace",
+      "symbol": "tupi_copy_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_trace(tupi_trace *dest, const tupi_trace* const source);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_trace_header",
+      "symbol": "tupi_copy_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_trace_header(tupi_trace_header *dest, const tupi_trace_header* const source);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_trace_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_trace_samples",
+      "symbol": "tupi_copy_trace_samples",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_copy_trace_samples(tupi_trace_samples *dest, const tupi_trace_samples * const source);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_trace_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_copy_word",
+      "symbol": "tupi_copy_word",
+      "kind": "function",
+      "signature": "void tupi_copy_word(tupi_word *dest, tupi_word *source);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_copy_word"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_data",
+      "symbol": "tupi_data",
+      "kind": "type",
+      "signature": "typedef struct tupi_data { ... } tupi_data;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_data"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_data_access_mode",
+      "symbol": "tupi_data_access_mode",
+      "kind": "type",
+      "signature": "typedef enum _itp_config_access_mode tupi_data_access_mode;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_data_access_mode"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_data_map",
+      "symbol": "tupi_data_map",
+      "kind": "type",
+      "signature": "typedef struct tupi_data_map { ... } tupi_data_map;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_data_map"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_data_mode",
+      "symbol": "tupi_data_mode",
+      "kind": "type",
+      "signature": "typedef enum _itp_config_open_mode tupi_data_mode;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_data_mode"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_data_state",
+      "symbol": "tupi_data_state",
+      "kind": "type",
+      "signature": "typedef enum tupi_data_state { ... } tupi_data_state;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_data_state"
+      ]
+    },
+    {
+      "api_id": "c-tupi_del_global_word",
+      "symbol": "tupi_del_global_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_del_global_word(tupi_data *data, int word_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_del_global_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_del_header_word",
+      "symbol": "tupi_del_header_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_del_header_word(tupi_data *data, int word_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_del_header_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_delete_data",
+      "symbol": "tupi_delete_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_data(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_delete_data"
+      ]
+    },
+    {
+      "api_id": "c-tupi_delete_trace",
+      "symbol": "tupi_delete_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace(tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_delete_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_delete_trace_header",
+      "symbol": "tupi_delete_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace_header(tupi_trace_header *trace_header);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_delete_trace_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_dump_layout",
+      "symbol": "tupi_dump_layout",
+      "kind": "function",
+      "signature": "void tupi_dump_layout(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_dump_layout"
+      ]
+    },
+    {
+      "api_id": "c-tupi_dump_word",
+      "symbol": "tupi_dump_word",
+      "kind": "function",
+      "signature": "void tupi_dump_word(const tupi_word *word, const tupi_attr_val* val, FILE * stream);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_dump_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_err_msg",
+      "symbol": "tupi_err_msg",
+      "kind": "function",
+      "signature": "const char* tupi_err_msg(TUPI_ERR_NUMBER err, const char* file, int line, const char* function);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_err_msg"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_descriptor",
+      "symbol": "tupi_get_descriptor",
+      "kind": "function",
+      "signature": "const itp_descriptor_t* tupi_get_descriptor(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_descriptor"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_global_word",
+      "symbol": "tupi_get_global_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word(const tupi_data *data, tupi_global_word *global_word, tupi_attr_val* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_global_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_global_word_count",
+      "symbol": "tupi_get_global_word_count",
+      "kind": "function",
+      "signature": "size_t tupi_get_global_word_count(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_global_word_count"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_global_word_index",
+      "symbol": "tupi_get_global_word_index",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_index(const tupi_data *itp_data, const char key[], int *index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_global_word_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_global_word_info",
+      "symbol": "tupi_get_global_word_info",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_info(const tupi_data *data, tupi_global_word *global_word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_global_word_info"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_header_word",
+      "symbol": "tupi_get_header_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word(tupi_data *data, const tupi_trace_header *header, tupi_header_word *header_word, tupi_attr_val* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_header_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_header_word_count",
+      "symbol": "tupi_get_header_word_count",
+      "kind": "function",
+      "signature": "size_t tupi_get_header_word_count(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_header_word_count"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_header_word_index",
+      "symbol": "tupi_get_header_word_index",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_index(const tupi_data *itp_data, const char key[], int *index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_header_word_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_header_word_info",
+      "symbol": "tupi_get_header_word_info",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_info(const tupi_data *data, tupi_header_word *header_word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_header_word_info"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_header_word_value",
+      "symbol": "tupi_get_header_word_value",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_value(tupi_data *data, const tupi_trace_header *header, tupi_header_word *header_word, tupi_attr_val* value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_header_word_value"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_metadata_path",
+      "symbol": "tupi_get_metadata_path",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_metadata_path(const tupi_data *data, const tupi_metadata_type metadata_type, char *metadata_path);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_metadata_path"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_minmax_header_words",
+      "symbol": "tupi_get_minmax_header_words",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_header_words(tupi_data *data, int num_words, tupi_header_word words[], tupi_attr_val min[], tupi_attr_val max[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_minmax_header_words"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_minmax_samples",
+      "symbol": "tupi_get_minmax_samples",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_samples(tupi_data* data, float* min, float* max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_minmax_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_minmax_sort_words",
+      "symbol": "tupi_get_minmax_sort_words",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_sort_words(tupi_data* data, tupi_header_word words[TUPI_MAX_SORTING_KEYS], tupi_attr_val min[TUPI_MAX_SORTING_KEYS], tupi_attr_val max[TUPI_MAX_SORTING_KEYS]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_minmax_sort_words"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_minmax_time",
+      "symbol": "tupi_get_minmax_time",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_time(tupi_data* data, float* min, float* max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_minmax_time"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_partition",
+      "symbol": "tupi_get_num_partition",
+      "kind": "function",
+      "signature": "int tupi_get_num_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_record",
+      "symbol": "tupi_get_num_record",
+      "kind": "function",
+      "signature": "unsigned long tupi_get_num_record(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_record"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_reg_part",
+      "symbol": "tupi_get_num_reg_part",
+      "kind": "function",
+      "signature": "unsigned long tupi_get_num_reg_part(tupi_data* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_reg_part"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_reg_seg",
+      "symbol": "tupi_get_num_reg_seg",
+      "kind": "function",
+      "signature": "unsigned long tupi_get_num_reg_seg(tupi_data* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_reg_seg"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_segment",
+      "symbol": "tupi_get_num_segment",
+      "kind": "function",
+      "signature": "int tupi_get_num_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_num_traces",
+      "symbol": "tupi_get_num_traces",
+      "kind": "function",
+      "signature": "long tupi_get_num_traces(tupi_data* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_num_traces"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_segment_minmax_headers",
+      "symbol": "tupi_get_segment_minmax_headers",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_segment_minmax_headers(tupi_data *data, const tupi_trace_header *header_min, const tupi_trace_header *header_max);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_segment_minmax_headers"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_segments_count",
+      "symbol": "tupi_get_segments_count",
+      "kind": "function",
+      "signature": "int tupi_get_segments_count(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_segments_count"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_sort_word_count",
+      "symbol": "tupi_get_sort_word_count",
+      "kind": "function",
+      "signature": "size_t tupi_get_sort_word_count(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_sort_word_count"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_sorting_ids",
+      "symbol": "tupi_get_sorting_ids",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_sorting_ids(tupi_data *data, int *word_ids[], int *size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_sorting_ids"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_sorting_words",
+      "symbol": "tupi_get_sorting_words",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_get_sorting_words(tupi_data *data, const tupi_trace_header *trace_header, tupi_sorting_keys *sort, tupi_attr_val* values);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_sorting_words"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_total_partitions",
+      "symbol": "tupi_get_total_partitions",
+      "kind": "function",
+      "signature": "int tupi_get_total_partitions(const tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_total_partitions"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_desc",
+      "symbol": "tupi_get_word_desc",
+      "kind": "function",
+      "signature": "char * tupi_get_word_desc(tupi_word *word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_desc"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_index",
+      "symbol": "tupi_get_word_index",
+      "kind": "function",
+      "signature": "int tupi_get_word_index(tupi_word *word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_key",
+      "symbol": "tupi_get_word_key",
+      "kind": "function",
+      "signature": "char * tupi_get_word_key(tupi_word *word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_key"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_layout",
+      "symbol": "tupi_get_word_layout",
+      "kind": "function",
+      "signature": "int tupi_get_word_layout(const tupi_data *data, tupi_word_layout *word_layout);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_layout"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_multiplicity",
+      "symbol": "tupi_get_word_multiplicity",
+      "kind": "function",
+      "signature": "int tupi_get_word_multiplicity(tupi_word *word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_multiplicity"
+      ]
+    },
+    {
+      "api_id": "c-tupi_get_word_type",
+      "symbol": "tupi_get_word_type",
+      "kind": "function",
+      "signature": "tupi_word_type tupi_get_word_type(tupi_word *word);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_get_word_type"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_global_word",
+      "symbol": "tupi_global_word",
+      "kind": "type",
+      "signature": "typedef struct _itp_word_t tupi_global_word;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_global_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_halt_on_err",
+      "symbol": "tupi_halt_on_err",
+      "kind": "function",
+      "signature": "void tupi_halt_on_err(TUPI_ERR_NUMBER err_number, tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_halt_on_err"
+      ]
+    },
+    {
+      "api_id": "c-tupi_has_metadata",
+      "symbol": "tupi_has_metadata",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_has_metadata(const tupi_data *data, const tupi_metadata_type metadata_type, bool *has_metadata);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_has_metadata"
+      ]
+    },
+    {
+      "api_id": "c-tupi_has_next_partition",
+      "symbol": "tupi_has_next_partition",
+      "kind": "function",
+      "signature": "bool tupi_has_next_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_has_next_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_has_next_segment",
+      "symbol": "tupi_has_next_segment",
+      "kind": "function",
+      "signature": "bool tupi_has_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_has_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_has_next_trace",
+      "symbol": "tupi_has_next_trace",
+      "kind": "function",
+      "signature": "bool tupi_has_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_has_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_header_word",
+      "symbol": "tupi_header_word",
+      "kind": "type",
+      "signature": "typedef struct _itp_word_t tupi_header_word;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_header_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_hoe",
+      "symbol": "tupi_hoe",
+      "kind": "function",
+      "signature": "void tupi_hoe(TUPI_ERR_NUMBER err_number, tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_hoe"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_complete",
+      "symbol": "tupi_is_complete",
+      "kind": "function",
+      "signature": "bool tupi_is_complete(const tupi_data* data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_complete"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_global_word_std",
+      "symbol": "tupi_is_global_word_std",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_is_global_word_std(const tupi_data *data, const char nome[], int *is_std);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_global_word_std"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_header_word_std",
+      "symbol": "tupi_is_header_word_std",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_is_header_word_std(const tupi_data *data, const char nome[], int *is_std);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_header_word_std"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_last_trace",
+      "symbol": "tupi_is_last_trace",
+      "kind": "function",
+      "signature": "static inline bool tupi_is_last_trace(const tupi_data *data)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_last_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_online",
+      "symbol": "tupi_is_online",
+      "kind": "function",
+      "signature": "bool tupi_is_online(const tupi_data* tupi_data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_online"
+      ]
+    },
+    {
+      "api_id": "c-tupi_is_pipe",
+      "symbol": "tupi_is_pipe",
+      "kind": "function",
+      "signature": "bool tupi_is_pipe(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_is_pipe"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_has_next_partition",
+      "symbol": "tupi_itdata_has_next_partition",
+      "kind": "function",
+      "signature": "bool tupi_itdata_has_next_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_has_next_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_has_next_segment",
+      "symbol": "tupi_itdata_has_next_segment",
+      "kind": "function",
+      "signature": "bool tupi_itdata_has_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_has_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_has_next_trace",
+      "symbol": "tupi_itdata_has_next_trace",
+      "kind": "function",
+      "signature": "bool tupi_itdata_has_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_has_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_next_partition",
+      "symbol": "tupi_itdata_next_partition",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itdata_next_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_next_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_next_segment",
+      "symbol": "tupi_itdata_next_segment",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itdata_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itdata_next_trace",
+      "symbol": "tupi_itdata_next_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itdata_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itdata_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itpart_has_next_segment",
+      "symbol": "tupi_itpart_has_next_segment",
+      "kind": "function",
+      "signature": "bool tupi_itpart_has_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itpart_has_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itpart_has_next_trace",
+      "symbol": "tupi_itpart_has_next_trace",
+      "kind": "function",
+      "signature": "bool tupi_itpart_has_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itpart_has_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itpart_next_segment",
+      "symbol": "tupi_itpart_next_segment",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itpart_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itpart_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itpart_next_trace",
+      "symbol": "tupi_itpart_next_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itpart_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itpart_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itseg_has_next_trace",
+      "symbol": "tupi_itseg_has_next_trace",
+      "kind": "function",
+      "signature": "bool tupi_itseg_has_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itseg_has_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_itseg_next_trace",
+      "symbol": "tupi_itseg_next_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_itseg_next_trace(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_itseg_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_layout",
+      "symbol": "tupi_layout",
+      "kind": "type",
+      "signature": "typedef struct tupi_layout { ... } tupi_layout;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_layout"
+      ]
+    },
+    {
+      "api_id": "c-tupi_link_index",
+      "symbol": "tupi_link_index",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_link_index(const tupi_data *data_in, tupi_data *data_out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_link_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_link_metadata",
+      "symbol": "tupi_link_metadata",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_link_metadata(const tupi_data *data_in, tupi_data *data_out, const char *metadata_name);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_link_metadata"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_metadata_type",
+      "symbol": "tupi_metadata_type",
+      "kind": "type",
+      "signature": "typedef enum tupi_metadata_type { ... } tupi_metadata_type;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_type"
+      ]
+    },
+    {
+      "api_id": "c-tupi_new_data",
+      "symbol": "tupi_new_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_data(tupi_data *data, const char *itp_path, const tupi_data *ref);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_new_data"
+      ]
+    },
+    {
+      "api_id": "c-tupi_new_trace",
+      "symbol": "tupi_new_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace(tupi_trace *trace, tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_new_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_new_trace_header",
+      "symbol": "tupi_new_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace_header(tupi_trace_header *header, tupi_data *data) ;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_new_trace_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_new_trace_samples",
+      "symbol": "tupi_new_trace_samples",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace_samples(tupi_trace_samples *samples, tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_new_trace_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_new_word",
+      "symbol": "tupi_new_word",
+      "kind": "function",
+      "signature": "void tupi_new_word(tupi_word *word, int index, const char key[TUPI_MAX_WORD_KEY_SIZE], const char desc[TUPI_MAX_WORD_DESC_SIZE], tupi_word_type type, int multiplicity);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_new_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_next_header",
+      "symbol": "tupi_next_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_next_header(tupi_data *data, tupi_trace_header *trace_header);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_next_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_next_partition",
+      "symbol": "tupi_next_partition",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_next_partition(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_next_partition"
+      ]
+    },
+    {
+      "api_id": "c-tupi_next_segment",
+      "symbol": "tupi_next_segment",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_next_segment(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_next_segment"
+      ]
+    },
+    {
+      "api_id": "c-tupi_next_trace",
+      "symbol": "tupi_next_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_next_trace(tupi_data *data, tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_next_trace"
+      ]
+    },
+    {
+      "api_id": "c-tupi_open_read",
+      "symbol": "tupi_open_read",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_read(tupi_data *data, int partition, bool is_online);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_open_read"
+      ]
+    },
+    {
+      "api_id": "c-tupi_open_read_pipe",
+      "symbol": "tupi_open_read_pipe",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_read_pipe(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_open_read_pipe"
+      ]
+    },
+    {
+      "api_id": "c-tupi_open_read_random",
+      "symbol": "tupi_open_read_random",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_read_random(tupi_data *data, int partition, bool is_online);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_open_read_random"
+      ]
+    },
+    {
+      "api_id": "c-tupi_open_write",
+      "symbol": "tupi_open_write",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_write(tupi_data *data, int partition, bool is_last_partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_open_write"
+      ]
+    },
+    {
+      "api_id": "c-tupi_open_write_pipe",
+      "symbol": "tupi_open_write_pipe",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_write_pipe(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_open_write_pipe"
+      ]
+    },
+    {
+      "api_id": "c-tupi_partition_read_direct",
+      "symbol": "tupi_partition_read_direct",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_partition_read_direct(tupi_data *data, long long int num_reg_part, tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_partition_read_direct"
+      ]
+    },
+    {
+      "api_id": "c-tupi_partition_read_direct_header",
+      "symbol": "tupi_partition_read_direct_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_partition_read_direct_header(tupi_data *data, long long int num_reg_part, char values[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_partition_read_direct_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_partition_read_direct_samples",
+      "symbol": "tupi_partition_read_direct_samples",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_partition_read_direct_samples(tupi_data *data, long long int num_reg_part, float values[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_partition_read_direct_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read",
+      "symbol": "tupi_read",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read(tupi_data *data, tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_current",
+      "symbol": "tupi_read_current",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_current(tupi_data *data, tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_current"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_current_header",
+      "symbol": "tupi_read_current_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_current_header(tupi_data *data, tupi_trace_header *trace_header);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_current_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_direct",
+      "symbol": "tupi_read_direct",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_direct(tupi_data *data, long long int num_reg_data, tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_direct"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_direct_header",
+      "symbol": "tupi_read_direct_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_direct_header(tupi_data *data, long long int num_reg_data, char values[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_direct_header"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_direct_samples",
+      "symbol": "tupi_read_direct_samples",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_direct_samples(tupi_data *data, long long int num_reg_data, float values[]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_direct_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_read_layout",
+      "symbol": "tupi_read_layout",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_read_layout(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_read_layout"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_data_max_attempts",
+      "symbol": "tupi_set_data_max_attempts",
+      "kind": "function",
+      "signature": "void tupi_set_data_max_attempts(tupi_data *data, int max_attempts);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_data_max_attempts"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_descriptor",
+      "symbol": "tupi_set_descriptor",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_set_descriptor(tupi_data *data, const itp_descriptor_t* desc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_descriptor"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_global_word",
+      "symbol": "tupi_set_global_word",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_set_global_word(tupi_data *data, tupi_global_word *global_word, tupi_attr_val value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_global_word"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_header_word_value",
+      "symbol": "tupi_set_header_word_value",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_set_header_word_value(tupi_data *data, tupi_trace_header *header, tupi_header_word *header_word, tupi_attr_val value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_header_word_value"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_pipe",
+      "symbol": "tupi_set_pipe",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_set_pipe(tupi_data *data, bool is_pipe);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_pipe"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_sorting_ids",
+      "symbol": "tupi_set_sorting_ids",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_set_sorting_ids(tupi_data *data, const int word_ids[], int size);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_sorting_ids"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_word_desc",
+      "symbol": "tupi_set_word_desc",
+      "kind": "function",
+      "signature": "void tupi_set_word_desc(tupi_word *word, const char key[TUPI_MAX_WORD_DESC_SIZE]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_word_desc"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_word_index",
+      "symbol": "tupi_set_word_index",
+      "kind": "function",
+      "signature": "void tupi_set_word_index(tupi_word *word, int index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_word_index"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_word_key",
+      "symbol": "tupi_set_word_key",
+      "kind": "function",
+      "signature": "void tupi_set_word_key(tupi_word *word, const char key[TUPI_MAX_WORD_KEY_SIZE]);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_word_key"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_word_multiplicity",
+      "symbol": "tupi_set_word_multiplicity",
+      "kind": "function",
+      "signature": "void tupi_set_word_multiplicity(tupi_word *word, int multiplicity);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_word_multiplicity"
+      ]
+    },
+    {
+      "api_id": "c-tupi_set_word_type",
+      "symbol": "tupi_set_word_type",
+      "kind": "function",
+      "signature": "void tupi_set_word_type(tupi_word *word, tupi_word_type type);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_set_word_type"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_sorting_keys",
+      "symbol": "tupi_sorting_keys",
+      "kind": "type",
+      "signature": "typedef struct tupi_sorting_keys { ... } tupi_sorting_keys;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_sorting_keys"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_trace",
+      "symbol": "tupi_trace",
+      "kind": "type",
+      "signature": "typedef struct tupi_trace { ... } tupi_trace;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_trace"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_trace_header",
+      "symbol": "tupi_trace_header",
+      "kind": "type",
+      "signature": "typedef struct tupi_trace_header { ... } tupi_trace_header;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_trace_header"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_trace_samples",
+      "symbol": "tupi_trace_samples",
+      "kind": "type",
+      "signature": "typedef struct tupi_trace_samples { ... } tupi_trace_samples;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_trace_samples"
+      ]
+    },
+    {
+      "api_id": "c-tupi_update_num_reg_map",
+      "symbol": "tupi_update_num_reg_map",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_update_num_reg_map(tupi_data* tupi_data) __attribute__((deprecated));",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_update_num_reg_map"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_word",
+      "symbol": "tupi_word",
+      "kind": "type",
+      "signature": "typedef struct _itp_word_t tupi_word;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_word"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_word_layout",
+      "symbol": "tupi_word_layout",
+      "kind": "type",
+      "signature": "typedef struct tupi_word_layout { ... } tupi_word_layout;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_word_layout"
+      ]
+    },
+    {
+      "api_id": "c-type-tupi_word_type",
+      "symbol": "tupi_word_type",
+      "kind": "type",
+      "signature": "typedef enum _itp_types tupi_word_type;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_word_type"
+      ]
+    },
+    {
+      "api_id": "c-tupi_write",
+      "symbol": "tupi_write",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_write(tupi_data *data, const tupi_trace *trace);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_write"
+      ]
+    },
+    {
+      "api_id": "c-tupi_write_layout",
+      "symbol": "tupi_write_layout",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_write_layout(tupi_data *data);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_write_layout"
+      ]
+    },
+    {
+      "api_id": "c-const-new_word",
+      "symbol": "NEW_WORD",
+      "kind": "constant",
+      "signature": "extern const tupi_word NEW_WORD;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-new_word"
+      ]
+    },
+    {
+      "api_id": "c-const-new_trace_header",
+      "symbol": "NEW_TRACE_HEADER",
+      "kind": "constant",
+      "signature": "extern const tupi_trace_header NEW_TRACE_HEADER;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-new_trace_header"
+      ]
+    },
+    {
+      "api_id": "c-const-new_trace_samples",
+      "symbol": "NEW_TRACE_SAMPLES",
+      "kind": "constant",
+      "signature": "extern const tupi_trace_samples NEW_TRACE_SAMPLES;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-new_trace_samples"
+      ]
+    },
+    {
+      "api_id": "c-const-new_trace",
+      "symbol": "NEW_TRACE",
+      "kind": "constant",
+      "signature": "extern const tupi_trace NEW_TRACE;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-new_trace"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_metadata_name",
+      "symbol": "TUPI_METADATA_NAME",
+      "kind": "constant",
+      "signature": "extern const char *TUPI_METADATA_NAME[TUPI_METADATA_SIZE];",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_metadata_name"
+      ]
+    },
+    {
+      "api_id": "c-const-tupi_error_messages",
+      "symbol": "TUPI_ERROR_MESSAGES",
+      "kind": "constant",
+      "signature": "extern const char* TUPI_ERROR_MESSAGES[];",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:api-c-tupi_error_messages"
+      ]
+    },
+    {
+      "api_id": "cpp-aggregate-header",
+      "symbol": "tupi/tupi.h",
+      "kind": "binding",
+      "signature": "#include \"tupi/tupi.h\" com linkage extern \"C\" nos headers públicos",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:tupi:public-aggregate",
+        "evidence:tupi:public-extern-cpp"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_new_data_f",
+      "symbol": "tupi_new_data_f",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_new_data_f(tupi_data **data_ptr, const char itp_path[], tupi_data *ref) {",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_new_data_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_delete_data_f",
+      "symbol": "tupi_delete_data_f",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_data_f(tupi_data **data_ptr){",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_delete_data_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_sorting_words_f",
+      "symbol": "tupi_get_sorting_words_f",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_sorting_words_f(tupi_data *data, const tupi_trace_header *trace_header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_sorting_words_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_is_last_trace_f",
+      "symbol": "tupi_is_last_trace_f",
+      "kind": "binding",
+      "signature": "bool tupi_is_last_trace_f(const tupi_data *data){",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_is_last_trace_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_sorting_ids",
+      "symbol": "tupi_get_sorting_ids",
+      "kind": "binding",
+      "signature": "function tupi_get_sorting_ids(data, word_ids)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_sorting_ids"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_minmax_header_words_f",
+      "symbol": "tupi_get_minmax_header_words_f",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_header_words_f(tupi_data *data, int num_words, tupi_word words[], double min[], double max[]){",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_minmax_header_words_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_minmax_sort_words_f",
+      "symbol": "tupi_get_minmax_sort_words_f",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_minmax_sort_words_f(tupi_data *data, tupi_word words[TUPI_MAX_SORTING_KEYS], double min[TUPI_MAX_SORTING_KEYS],",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_minmax_sort_words_f"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_get_header",
+      "symbol": "tupi_trace_get_header",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_get_header(trace, header)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_get_header"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_set_header",
+      "symbol": "tupi_trace_set_header",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_set_header(trace, header)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_set_header"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_get_samples",
+      "symbol": "tupi_trace_get_samples",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_get_samples(trace, samples)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_get_samples"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_set_samples",
+      "symbol": "tupi_trace_set_samples",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_set_samples(trace, samples)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_set_samples"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_bind_header",
+      "symbol": "tupi_trace_bind_header",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_bind_header(trace, header)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_bind_header"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_trace_bind_samples",
+      "symbol": "tupi_trace_bind_samples",
+      "kind": "binding",
+      "signature": "subroutine tupi_trace_bind_samples(trace, samples)",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_trace_bind_samples"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_add_global_word_int",
+      "symbol": "tupi_add_global_word_int",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_add_global_word_int"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_global_word_int",
+      "symbol": "tupi_set_global_word_int",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_global_word_int"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_global_word_int",
+      "symbol": "tupi_get_global_word_int",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_##type(const tupi_data *data, tupi_word *global_word, type* value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_global_word_int"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_header_word_value_int",
+      "symbol": "tupi_set_header_word_value_int",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_header_word_value_##type(tupi_data *data, tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_header_word_value_int"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_header_word_value_int",
+      "symbol": "tupi_get_header_word_value_int",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_value_##type(tupi_data *data, const tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_header_word_value_int"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_add_global_word_long",
+      "symbol": "tupi_add_global_word_long",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_add_global_word_long"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_global_word_long",
+      "symbol": "tupi_set_global_word_long",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_global_word_long"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_global_word_long",
+      "symbol": "tupi_get_global_word_long",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_##type(const tupi_data *data, tupi_word *global_word, type* value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_global_word_long"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_header_word_value_long",
+      "symbol": "tupi_set_header_word_value_long",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_header_word_value_##type(tupi_data *data, tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_header_word_value_long"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_header_word_value_long",
+      "symbol": "tupi_get_header_word_value_long",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_value_##type(tupi_data *data, const tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_header_word_value_long"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_add_global_word_float",
+      "symbol": "tupi_add_global_word_float",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_add_global_word_float"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_global_word_float",
+      "symbol": "tupi_set_global_word_float",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_global_word_float"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_global_word_float",
+      "symbol": "tupi_get_global_word_float",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_##type(const tupi_data *data, tupi_word *global_word, type* value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_global_word_float"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_header_word_value_float",
+      "symbol": "tupi_set_header_word_value_float",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_header_word_value_##type(tupi_data *data, tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_header_word_value_float"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_header_word_value_float",
+      "symbol": "tupi_get_header_word_value_float",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_value_##type(tupi_data *data, const tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_header_word_value_float"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_add_global_word_double",
+      "symbol": "tupi_add_global_word_double",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_add_global_word_double"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_global_word_double",
+      "symbol": "tupi_set_global_word_double",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_global_word_##type(tupi_data *data, tupi_word *global_word, type value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_global_word_double"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_global_word_double",
+      "symbol": "tupi_get_global_word_double",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_global_word_##type(const tupi_data *data, tupi_word *global_word, type* value);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_global_word_double"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_set_header_word_value_double",
+      "symbol": "tupi_set_header_word_value_double",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_header_word_value_##type(tupi_data *data, tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_set_header_word_value_double"
+      ]
+    },
+    {
+      "api_id": "fortran-tupi_get_header_word_value_double",
+      "symbol": "tupi_get_header_word_value_double",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_header_word_value_##type(tupi_data *data, const tupi_trace_header *header,",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:api-fortran-tupi_get_header_word_value_double"
+      ]
+    },
+    {
+      "api_id": "fortran-swig-modules",
+      "symbol": "tupi_fortran",
+      "kind": "binding",
+      "signature": "SWIG modules tupi_error, tupi_io, tupi_iterator, tupi_metadata, tupi_traco e tupi_word",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:tupi:binding-fortran-modules",
+        "evidence:tupi:build-fortran-target"
+      ]
+    },
+    {
+      "api_id": "python-swig-module",
+      "symbol": "tupi",
+      "kind": "binding",
+      "signature": "%module tupi; %include dos headers públicos C e itp/word.h",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:binding-python-swig",
+        "evidence:tupi:build-python-setup",
+        "evidence:tupi:build-python-package"
+      ]
+    },
+    {
+      "api_id": "python-tupi_get_sort_word_info",
+      "symbol": "tupi_get_sort_word_info",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_sort_word_info(const tupi_data *data, tupi_header_word *header_word){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_get_sort_word_info"
+      ]
+    },
+    {
+      "api_id": "python-tupi_get_sort_word",
+      "symbol": "tupi_get_sort_word",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_get_sort_word(tupi_data *data, const tupi_trace_header *header, tupi_header_word *header_word, tupi_attr_val* value){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_get_sort_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_set_sort_word_value",
+      "symbol": "tupi_set_sort_word_value",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_set_sort_word_value(tupi_data *data, tupi_trace_header *header, tupi_header_word *header_word, tupi_attr_val value){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_set_sort_word_value"
+      ]
+    },
+    {
+      "api_id": "python-tupi_iter_global_word",
+      "symbol": "tupi_iter_global_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_iter_word(global)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_iter_global_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_iter_header_word",
+      "symbol": "tupi_iter_header_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_iter_word(header)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_iter_header_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_iter_sort_word",
+      "symbol": "tupi_iter_sort_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_iter_word(sort)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_iter_sort_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_add_header_word",
+      "symbol": "tupi_add_header_word",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_header_word(tupi_data *data, itp_word_t* word){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_add_header_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_add_sort_word",
+      "symbol": "tupi_add_sort_word",
+      "kind": "binding",
+      "signature": "TUPI_ERR_NUMBER tupi_add_sort_word(tupi_data *data, itp_word_t* word){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_add_sort_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_descriptor_del_global_word",
+      "symbol": "tupi_descriptor_del_global_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_del_word(global)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_descriptor_del_global_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_descriptor_del_header_word",
+      "symbol": "tupi_descriptor_del_header_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_del_word(header)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_descriptor_del_header_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_descriptor_del_sort_word",
+      "symbol": "tupi_descriptor_del_sort_word",
+      "kind": "binding",
+      "signature": "__template_for_tupi_del_word(sort)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_descriptor_del_sort_word"
+      ]
+    },
+    {
+      "api_id": "python-tupi_dump_word_stderr",
+      "symbol": "tupi_dump_word_stderr",
+      "kind": "binding",
+      "signature": "void tupi_dump_word_stderr(itp_word_t *word, itp_value_t *value){",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-tupi_dump_word_stderr"
+      ]
+    },
+    {
+      "api_id": "python-asdict",
+      "symbol": "asdict",
+      "kind": "binding",
+      "signature": "def asdict(typeclass, obj):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-asdict"
+      ]
+    },
+    {
+      "api_id": "python-from_dict",
+      "symbol": "from_dict",
+      "kind": "binding",
+      "signature": "def from_dict(typeclass, obj_dict):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-from_dict"
+      ]
+    },
+    {
+      "api_id": "python-as_python_type",
+      "symbol": "as_python_type",
+      "kind": "binding",
+      "signature": "def as_python_type(type):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-as_python_type"
+      ]
+    },
+    {
+      "api_id": "python-value_to",
+      "symbol": "value_to",
+      "kind": "binding",
+      "signature": "def value_to(type, value):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-value_to"
+      ]
+    },
+    {
+      "api_id": "python-value_from",
+      "symbol": "value_from",
+      "kind": "binding",
+      "signature": "def value_from(type, value):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-value_from"
+      ]
+    },
+    {
+      "api_id": "python-itp_value_t_pyvalue_get",
+      "symbol": "itp_value_t_pyvalue_get",
+      "kind": "binding",
+      "signature": "def itp_value_t_pyvalue_get(self):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp_value_t_pyvalue_get"
+      ]
+    },
+    {
+      "api_id": "python-working-get_minmax_header_words",
+      "symbol": "get_minmax_header_words",
+      "kind": "binding",
+      "signature": "def get_minmax_header_words(data, words_key):",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-get_minmax_header_words"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itpreader",
+      "symbol": "itp.ItpReader",
+      "kind": "type",
+      "signature": "class ItpReader",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itpreader"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itpwriter",
+      "symbol": "itp.ItpWriter",
+      "kind": "type",
+      "signature": "class ItpWriter",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itpwriter"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itp_core-descriptor",
+      "symbol": "itp.itp_core.Descriptor",
+      "kind": "type",
+      "signature": "class Descriptor",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itp_core.descriptor"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itp_core-trace",
+      "symbol": "itp.itp_core.Trace",
+      "kind": "type",
+      "signature": "class Trace",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itp_core.trace"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itp_core-itpwordsinfodict",
+      "symbol": "itp.itp_core.ItpWordsInfoDict",
+      "kind": "type",
+      "signature": "class ItpWordsInfoDict",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itp_core.itpwordsinfodict"
+      ]
+    },
+    {
+      "api_id": "python-type-itp-itp_core-itpwordsvalueddict",
+      "symbol": "itp.itp_core.ItpWordsValuedDict",
+      "kind": "type",
+      "signature": "class ItpWordsValuedDict",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:api-python-itp.itp_core.itpwordsvalueddict"
+      ]
+    },
+    {
+      "api_id": "python-working-itpreader-header-minmax",
+      "symbol": "itp.ItpReader.header_minmax",
+      "kind": "binding",
+      "signature": "@property def header_minmax(self) -> working-tree wrapper result",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:tupi:working-itpheader-minmax"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "tupi_data",
+      "mutable_fields": [
+        "descriptor",
+        "itp",
+        "current_partition",
+        "current_segment",
+        "itp_path",
+        "grid_path",
+        "header_size",
+        "samples_size",
+        "num_partition",
+        "num_segment",
+        "num_record",
+        "segment_count",
+        "record_count",
+        "last_partition",
+        "last_segment",
+        "sorting_keys_size",
+        "sorting_keys",
+        "max_attempts",
+        "sleep_time",
+        "data_state",
+        "data_mode",
+        "access_mode",
+        "it_part_start",
+        "it_seg_start",
+        "it_rec_start",
+        "map",
+        "layout"
+      ],
+      "owner": "Caller owns the outer struct in C; tupi owns descriptor, ITP handles, paths and embedded map resources until close/delete transitions. The Fortran wrapper additionally owns the outer allocation.",
+      "create_operation": "tupi_new_data; tupi_new_data_f in Fortran",
+      "destroy_operation": "tupi_delete_data; tupi_delete_data_f in Fortran",
+      "lifetime": "DATA_INIT após new; DATA_OPEN após open; DATA_CLOSED após close; DATA_ERROR em várias falhas. Reabrir pode ocorrer de INIT/CLOSED. partição/segment correntes são fechados ou substituídos nas transições e delete libera os recursos retidos.",
+      "evidence_refs": [
+        "evidence:tupi:types-data",
+        "evidence:tupi:io-new-data",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:io-close-impl",
+        "evidence:tupi:io-delete-impl",
+        "evidence:tupi:fortran-data-lifetime",
+        "evidence:tupi:fortran-data-free"
+      ]
+    },
+    {
+      "object_name": "tupi_trace, tupi_trace_header e tupi_trace_samples",
+      "mutable_fields": [
+        "header.values",
+        "header.size",
+        "samples.values",
+        "samples.size"
+      ],
+      "owner": "Caller owns the outer structs and must release library-allocated value buffers with the delete operations; copy operations may allocate destination buffers.",
+      "create_operation": "tupi_new_trace, tupi_new_trace_header, tupi_new_trace_samples, tupi_copy_trace*",
+      "destroy_operation": "tupi_delete_trace e tupi_delete_trace_header para os buffers, não para o struct externo",
+      "lifetime": "Buffers válidos após criação com tupi_data aberto até delete; os buffers permanecem independentes do cursor do dataset, salvo views emprestadas criadas pelos bindings.",
+      "evidence_refs": [
+        "evidence:tupi:trace-new",
+        "evidence:tupi:trace-delete",
+        "evidence:tupi:trace-copy"
+      ]
+    },
+    {
+      "object_name": "tupi_data_map embutido em tupi_data",
+      "mutable_fields": [
+        "partitions",
+        "size",
+        "partitions[i][0..2]"
+      ],
+      "owner": "Owned by its containing tupi_data; storage is reallocated as partitions become known and released by clear/delete/open-error.",
+      "create_operation": "tupi_init_data_map sob demanda; tap enrichment por tupi_update_data_map e tupi_calculate_data_map",
+      "destroy_operation": "tupi_clear_data_map",
+      "lifetime": "Lazy desde a primeira open/init até delete ou falha de open; offline reutiliza entradas preenchidas, online recalcula o último segment. Armazena contagens, não conteúdo de segments.",
+      "evidence_refs": [
+        "evidence:tupi:map-public-layout",
+        "evidence:tupi:map-init",
+        "evidence:tupi:map-calc",
+        "evidence:tupi:map-clear",
+        "evidence:tupi:io-delete-impl"
+      ]
+    },
+    {
+      "object_name": "itp_descriptor_t retido por tupi_data",
+      "mutable_fields": [
+        "data->descriptor"
+      ],
+      "owner": "tupi_data owns a newly created or deep-copied descriptor; tupi_get_descriptor returns a borrowed const reference.",
+      "create_operation": "tupi_new_data; tupi_set_descriptor ou carga durante tupi_open",
+      "destroy_operation": "itp_descriptor_free em tupi_set_descriptor, read open e tupi_delete_data",
+      "lifetime": "Entre new/load e delete; a referência de tupi_get_descriptor não deve sobreviver ao owner nem a substituições do descriptor.",
+      "evidence_refs": [
+        "evidence:tupi:io-new-data",
+        "evidence:tupi:io-descriptor-get",
+        "evidence:tupi:io-descriptor-set",
+        "evidence:tupi:io-delete-impl"
+      ]
+    },
+    {
+      "object_name": "tupi_word e aliases tupi_global_word/tupi_header_word",
+      "mutable_fields": [
+        "index",
+        "key",
+        "desc",
+        "type",
+        "multiplicity"
+      ],
+      "owner": "Caller owns the struct value; strings returned by tupi_get_word_key/tupi_get_word_desc are fresh allocations owned by the caller.",
+      "create_operation": "tupi_new_word; tupi_copy_word; consultas preenchem o struct",
+      "destroy_operation": "free para as strings retornadas por get_word_key/get_word_desc; nenhum destroy para o struct",
+      "lifetime": "Valor independente, copiável; as strings alocadas precisam ser liberadas pelo consumidor após uso.",
+      "evidence_refs": [
+        "evidence:tupi:word-new",
+        "evidence:tupi:word-key-allocation",
+        "evidence:tupi:word-desc-allocation"
+      ]
+    },
+    {
+      "object_name": "word_ids retornado por tupi_get_sorting_ids",
+      "mutable_fields": [
+        "*word_ids",
+        "*size"
+      ],
+      "owner": "Caller receives a malloc-allocated C array; no matching tupi deallocator exists in the inspected public surface.",
+      "create_operation": "tupi_get_sorting_ids",
+      "destroy_operation": "free pelo caller C; lifetime/deallocation do pointer Fortran permanece OPEN",
+      "lifetime": "O array independe de tupi_data após a cópia; o wrapper Fortran c_f_pointer usa a mesma alocação sem rotina específica de liberação no adaptador lido.",
+      "evidence_refs": [
+        "evidence:tupi:io-sorting-ids",
+        "evidence:tupi:fortran-sorting-ids"
+      ]
+    },
+    {
+      "object_name": "TUPI_ERROR_MESSAGES e TUPI_METADATA_NAME",
+      "mutable_fields": [
+        "array pointer slots"
+      ],
+      "owner": "Process-wide static storage exported by tupi; pointees are string literals but pointer arrays are not declared const.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Duração do processo; compartilhado por todas as instâncias tupi_data e consumidores que ligam a biblioteca.",
+      "evidence_refs": [
+        "evidence:tupi:error-global-table",
+        "evidence:tupi:metadata-global-table"
+      ]
+    },
+    {
+      "object_name": "errno usado pelo logging",
+      "mutable_fields": [
+        "errno"
+      ],
+      "owner": "C runtime/thread-local state as supplied by the platform; tupi logging resets it to zero and does not wrap the mutation in a library lock.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Estado do ambiente de execução alterado incidentalmente por log_err, fora do ownership de tupi_data.",
+      "evidence_refs": [
+        "evidence:tupi:logging-errno"
+      ]
+    },
+    {
+      "object_name": "itp.ItpReader e itp.ItpWriter",
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_samples_minmax",
+        "_header_minmax",
+        "_index_minmax"
+      ],
+      "owner": "Python object owns its SWIG tupi_data and delegates close/delete; reader traces uses one reusable tupi_trace buffer.",
+      "create_operation": "__init__",
+      "destroy_operation": "close e __del__",
+      "lifetime": "Aberto no construtor até close; reader reutiliza um trace ao produzir wrappers Trace, portanto as views devem ser entendidas como emprestadas e não como cópias independentes.",
+      "evidence_refs": [
+        "evidence:tupi:python-reader-traces",
+        "evidence:tupi:python-reader-close",
+        "evidence:tupi:python-trace-buffer"
+      ]
+    },
+    {
+      "object_name": "itp.itp_core.Trace e NumPy samples view",
+      "mutable_fields": [
+        "_trace",
+        "index",
+        "header",
+        "samples"
+      ],
+      "owner": "Trace borrows a SWIG tupi_trace; samples is a NumPy view created from its address, not an owning copy.",
+      "create_operation": "Trace(data, tupi_trace)",
+      "destroy_operation": null,
+      "lifetime": "Válida apenas enquanto o buffer do tupi_trace subjacente permanecer válido e não for reutilizado; ItpReader reutiliza esse buffer durante a iteração.",
+      "evidence_refs": [
+        "evidence:tupi:python-trace-buffer",
+        "evidence:tupi:python-reader-traces"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "itp-link-include",
+      "topic": "build",
+      "claim": "tupi depends on internal provider itp by public includes, find_package(itp REQUIRED) and public link of both tupi and tupi_fortran to itp::itp.",
+      "evidence_refs": [
+        "evidence:tupi:itp-public-includes",
+        "evidence:tupi:itp-find-package",
+        "evidence:tupi:itp-link-target"
+      ]
+    },
+    {
+      "coupling_id": "itp-symbol-usage",
+      "topic": "other",
+      "claim": "A camada não apenas reexporta tipos: open/read/write chamam itp_data_*, itp_partition_* e itp_segment_* diretamente, enquanto word chama operações do descriptor ITP.",
+      "evidence_refs": [
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:io-write-impl",
+        "evidence:tupi:word-direct-forward"
+      ]
+    },
+    {
+      "coupling_id": "public-itp-abi",
+      "topic": "public-type",
+      "claim": "A public ABI expõe aliases para tipos ITP e structs tupi_data concretas com itp_descriptor_t, itp_data_t, itp_partition_t e itp_segment_t; consumer fica acoplado aos headers e invariantes de 1-based positions.",
+      "evidence_refs": [
+        "evidence:tupi:itp-public-includes",
+        "evidence:tupi:types-data",
+        "evidence:tupi:types-1based"
+      ]
+    },
+    {
+      "coupling_id": "trivial-word-forwarders",
+      "topic": "other",
+      "claim": "Casos triviais incluem aliases de tipos e forwarders diretos de contagens e acesso a words para ITP; agregações minmax e coordenação de estado/I/O são composições tupi, não simples renomeações.",
+      "evidence_refs": [
+        "evidence:tupi:word-direct-forward",
+        "evidence:tupi:word-global-minmax",
+        "evidence:tupi:itp-public-includes",
+        "evidence:tupi:io-open-impl"
+      ]
+    },
+    {
+      "coupling_id": "random-map-invariant",
+      "topic": "io",
+      "claim": "Random access por dataset/partition exige ACCESS_RANDOM e mantém mapa por tupi_data; o cálculo record→segment assume que todos os segments, exceto o último, têm a mesma quantidade de records.",
+      "evidence_refs": [
+        "evidence:tupi:io-random-open",
+        "evidence:tupi:io-random-kind",
+        "evidence:tupi:io-partition-kind",
+        "evidence:tupi:map-calc"
+      ]
+    },
+    {
+      "coupling_id": "map-reuse-not-cache",
+      "topic": "shared-state",
+      "claim": "A cache-like state presente é somente o mapa de contagens: offline entradas completas são reutilizadas, online último segment é recalculado; nenhum buffer de segment é retido nessa estrutura.",
+      "evidence_refs": [
+        "evidence:tupi:map-public-layout",
+        "evidence:tupi:map-calc",
+        "evidence:tupi:map-clear"
+      ]
+    },
+    {
+      "coupling_id": "shared-iterator-context",
+      "topic": "shared-state",
+      "claim": "Iteradores de dataset, partition e segment compartilham it_part_start, it_seg_start e it_rec_start em tupi_data, sem contextos independentes; has/next também altera handles e posição corrente.",
+      "evidence_refs": [
+        "evidence:tupi:types-data",
+        "evidence:tupi:iterator-comments",
+        "evidence:tupi:iterator-next-part",
+        "evidence:tupi:iterator-next-segment"
+      ]
+    },
+    {
+      "coupling_id": "partition-segment-transition",
+      "topic": "io",
+      "claim": "Troca sequencial de partition/segment fecha e reabre handles ITP; random access também pode fechar/reabrir tupi_data ao mudar de partition e substituir o current_segment ao mudar de segment.",
+      "evidence_refs": [
+        "evidence:tupi:iterator-next-part",
+        "evidence:tupi:iterator-next-segment",
+        "evidence:tupi:io-partition-kind",
+        "evidence:tupi:io-random-kind"
+      ]
+    },
+    {
+      "coupling_id": "pipe-flat-stream",
+      "topic": "io",
+      "claim": "Pipe usa itp_data_read_pipe/write_pipe como stream sem current_partition/current_segment e rejeita has/next de partition/segment; EOT ajusta record_count ao cursor atual.",
+      "evidence_refs": [
+        "evidence:tupi:io-read-pipe",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:iterator-next-part",
+        "evidence:tupi:io-write-impl"
+      ]
+    },
+    {
+      "coupling_id": "online-polling",
+      "topic": "io",
+      "claim": "is_online=true configura max_attempts=-1 e passa configuração à ITP para espera por dados; metadata implementa polling próprio com sleep(wait_sec), mostrando duas esperas em camadas diferentes.",
+      "evidence_refs": [
+        "evidence:tupi:io-online-open",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:metadata-check"
+      ]
+    },
+    {
+      "coupling_id": "parallel-partitions",
+      "topic": "threading",
+      "claim": "O modelo de paralelismo evidenciado é producer por partition com objetos/processos distintos e write marcando last partition; o teste usa fork, não threads internas, e está configurado com num_parts=1, portanto thread-safety não é estabelecida.",
+      "evidence_refs": [
+        "evidence:tupi:test-parallel-fork",
+        "evidence:tupi:test-parallel-count",
+        "evidence:tupi:io-write-impl",
+        "evidence:tupi:map-init"
+      ]
+    },
+    {
+      "coupling_id": "shared-globals",
+      "topic": "shared-state",
+      "claim": "TUPI_ERROR_MESSAGES e TUPI_METADATA_NAME têm storage global compartilhado e slots de ponteiro mutáveis, enquanto log_err escreve stderr e zera errno; esses efeitos ficam fora do isolamento por tupi_data.",
+      "evidence_refs": [
+        "evidence:tupi:error-global-table",
+        "evidence:tupi:metadata-global-table-coupling",
+        "evidence:tupi:logging-errno"
+      ]
+    },
+    {
+      "coupling_id": "errors-coarse-stateful",
+      "topic": "other",
+      "claim": "A maioria das operações retorna TUPI_ERR_NUMBER, traduz resultados ITP em grupos de erro e frequentemente marca DATA_ERROR; há ainda sentinels 0/-1/bool e tupi_halt_on_err que faz cleanup seguido de exit.",
+      "evidence_refs": [
+        "evidence:tupi:error-enum",
+        "evidence:tupi:error-msg-impl",
+        "evidence:tupi:io-random-kind",
+        "evidence:tupi:error-halt",
+        "evidence:tupi:io-num-record-sentinel"
+      ]
+    },
+    {
+      "coupling_id": "metadata-posix-shell",
+      "topic": "io",
+      "claim": "Metadata e Grid dependem de POSIX access/open/close e de system/popen com cp/find/ls/grep, adicionando comportamento de processo e filesystem fora da ITP.",
+      "evidence_refs": [
+        "evidence:tupi:metadata-exec",
+        "evidence:tupi:metadata-check",
+        "evidence:tupi:io-grid-system"
+      ]
+    },
+    {
+      "coupling_id": "binding-ownership",
+      "topic": "public-type",
+      "claim": "Fortran new/delete aloca e libera também o struct tupi_data, diferente do caller-provided struct C; Python Trace expõe NumPy views sobre buffers reutilizados pelo reader, exigindo lifetime emprestado.",
+      "evidence_refs": [
+        "evidence:tupi:fortran-data-lifetime",
+        "evidence:tupi:fortran-data-free",
+        "evidence:tupi:python-reader-traces",
+        "evidence:tupi:python-trace-buffer"
+      ]
+    },
+    {
+      "coupling_id": "build-dual-config",
+      "topic": "build",
+      "claim": "CMake produz tupi STATIC e tupi_fortran com c_std_11; tgmake usa C99 e outras opções e gera Python por SWIG separadamente, então superfície/exportação deve ser lida por rota de build e não por um único artefato presumido.",
+      "evidence_refs": [
+        "evidence:tupi:build-static-library",
+        "evidence:tupi:build-fortran-target",
+        "evidence:tupi:cmake-c11",
+        "evidence:tupi:tgmake-c99",
+        "evidence:tupi:tgmake-python-generation"
+      ]
+    },
+    {
+      "coupling_id": "public-private-ambiguity",
+      "topic": "public-type",
+      "claim": "tupi_cleanup.h diz privativo e três declarações de metadata dizem internal, mas os headers estão no FILE_SET público; o mapa segue a exportação efetiva C e marca a intenção conflitante como questão aberta.",
+      "evidence_refs": [
+        "evidence:tupi:cleanup-private-comment",
+        "evidence:tupi:metadata-internal-comment",
+        "evidence:tupi:metadata-fortran-ignore",
+        "evidence:tupi:build-file-set"
+      ]
+    },
+    {
+      "coupling_id": "legacy-binding-routes",
+      "topic": "build",
+      "claim": "tupi_swig.h é indicado como old Python binding no CMake, enquanto tgmake gera a partir de Fontes/python/tupi.i; não se deve somar legacy-swig à superfície principal sem build que o prove.",
+      "evidence_refs": [
+        "evidence:tupi:legacy-old-binding",
+        "evidence:tupi:tgmake-python-generation",
+        "evidence:tupi:build-python-setup"
+      ]
+    },
+    {
+      "coupling_id": "python-numpy",
+      "topic": "build",
+      "claim": "pyitp declara dependência numpy>=1.19.5 e usa ctypes para criar arrays sem cópia; o provider é externo ao workspace mapeado.",
+      "evidence_refs": [
+        "evidence:tupi:python-numpy-dependency",
+        "evidence:tupi:python-ctypes-import",
+        "evidence:tupi:python-trace-buffer"
+      ]
+    }
+  ],
+  "limitations": [
+    "Checkout medido sem rede nem PR: branch tutorial_fixes, HEAD fc30525a444f9dd385e93e9f855d6ae06e85eeff e project root 0647f4acf044c922930405d6af5f5a3162eb5ec5. Working tree estava dirty com 7 arquivos tracked modificados (Fontes/python/README-dev.md, build.sh, install.sh, itp/itp.py, itp/itp_core.py, tupi.i e Fontes/tgmake_gera.sh), 14 documentos untracked em Docs/resumo_técnico e 4 arquivos untracked em um dataset de Testes/Dados/Out.",
+    "O baseline estrutural C/C++/Fortran é o HEAD identificado; os arquivos nativos usados não estavam modificados. Working-tree state separado: Fontes/python/tupi.i substitui o stub tupi_get_minmax_header_words do HEAD pela função get_minmax_header_words e itp.py acrescenta ItpReader.header_minmax; somente essas duas entradas Python do mapa são exclusivas da working tree e estão prefixadas python-working ou identificadas aqui. As demais modificações não introduziram APIs mapeadas.",
+    "Não houve evidência de segment cache no HEAD nem na working tree pesquisada. Em particular, nenhum conteúdo de PR foi presumido: tupi_data_map armazena apenas contagens para posicionamento e não dados de segment. A pesquisa lexical por segment.?cache, batch e lote em Fontes e Includes retornou zero ocorrências; esse check é uma limitação de cobertura lexical, não prova sobre branches ou PRs.",
+    "Nenhuma batch API para traces está declarada nas public APIs mapeadas nem implementada nos módulos de I/O lidos. Loops de agregação minmax e mapas de posição não foram reclassificados como batch.",
+    "OPEN — intenção versus exportação: tupi_cleanup.h declara-se privado e tupi_has_metadata/tupi_check_metadata/tupi_get_metadata_path são comentados internal, mas o build instala os headers e C exporta os símbolos. Foram incluídos na superfície pública efetiva; os três metadata helpers são omitidos pelo binding Fortran.",
+    "O arquivo estático existente associado ao HEAD contém símbolos globais sem declaração em public headers: tupi_{init,calculate,update,clear}_data_map, tupi_data_map_{start_of,end,first,last}, tupi_exec_metadata, tupi_validate_err_code, tupi_partition_read_direct_kind, tupi_read_direct_kind, tupi_segment_read_direct, tupi_segment_read_direct_header, tupi_segment_read_direct_samples e tupi_segment_read_direct_kind; foram tratados como internal/link-visible, não como public API declarada. Esse binário não foi reconstruído nesta tarefa.",
+    "OPEN — word_ids de tupi_get_sorting_ids é malloc-owned pelo caller C e o wrapper Fortran expõe o mesmo ponteiro via c_f_pointer; nenhuma operação pública específica de liberação foi encontrada no adaptador lido.",
+    "OPEN — tupi_err_msg declara const char* na public API, mas a implementação lida imprime e não tem return; não se atribui válida referência/lifetime de string a esse símbolo.",
+    "Paralelismo foi mapeado apenas quanto ao desenho producer/partition visível no código e no teste com fork. O teste lido define num_parts=1; nenhuma conclusão de escalabilidade, atomicidade multiwriter ou thread-safety foi medida.",
+    "Não foram executados build, testes, SWIG ou benchmarks e não se inspecionou PR/rede. A enumeração binária usou somente artefato local já existente e tags curtas do HEAD; build scripts, fontes e headers são as evidências primárias do mapa.",
+    "A cobertura arquitetural limita-se a fontes mantidos, headers, bindings, build e teste específico de parallel write; exemplos, documentação, datasets, binários gerados e caches de ferramentas não foram promovidos a evidência de comportamento adicional."
+  ],
+  "evidence_refs": [
+    "evidence:tupi:api-c-data_closed",
+    "evidence:tupi:api-c-data_error",
+    "evidence:tupi:api-c-data_init",
+    "evidence:tupi:api-c-data_open",
+    "evidence:tupi:api-c-data_unknown",
+    "evidence:tupi:api-c-new_trace",
+    "evidence:tupi:api-c-new_trace_header",
+    "evidence:tupi:api-c-new_trace_samples",
+    "evidence:tupi:api-c-new_word",
+    "evidence:tupi:api-c-tupi_add_global_word",
+    "evidence:tupi:api-c-tupi_add_header_word_new",
+    "evidence:tupi:api-c-tupi_add_header_word_std",
+    "evidence:tupi:api-c-tupi_attr_val",
+    "evidence:tupi:api-c-tupi_check_grid",
+    "evidence:tupi:api-c-tupi_check_index",
+    "evidence:tupi:api-c-tupi_check_metadata",
+    "evidence:tupi:api-c-tupi_cleanup_data",
+    "evidence:tupi:api-c-tupi_close",
+    "evidence:tupi:api-c-tupi_close_last_partition",
+    "evidence:tupi:api-c-tupi_compare_word",
+    "evidence:tupi:api-c-tupi_copy_grid",
+    "evidence:tupi:api-c-tupi_copy_index",
+    "evidence:tupi:api-c-tupi_copy_metadata",
+    "evidence:tupi:api-c-tupi_copy_trace",
+    "evidence:tupi:api-c-tupi_copy_trace_header",
+    "evidence:tupi:api-c-tupi_copy_trace_samples",
+    "evidence:tupi:api-c-tupi_copy_word",
+    "evidence:tupi:api-c-tupi_data",
+    "evidence:tupi:api-c-tupi_data_access_mode",
+    "evidence:tupi:api-c-tupi_data_map",
+    "evidence:tupi:api-c-tupi_data_mode",
+    "evidence:tupi:api-c-tupi_data_state",
+    "evidence:tupi:api-c-tupi_del_global_word",
+    "evidence:tupi:api-c-tupi_del_header_word",
+    "evidence:tupi:api-c-tupi_delete_data",
+    "evidence:tupi:api-c-tupi_delete_trace",
+    "evidence:tupi:api-c-tupi_delete_trace_header",
+    "evidence:tupi:api-c-tupi_dump_layout",
+    "evidence:tupi:api-c-tupi_dump_word",
+    "evidence:tupi:api-c-tupi_err_invalid_argument",
+    "evidence:tupi:api-c-tupi_err_invalid_data_access_mode",
+    "evidence:tupi:api-c-tupi_err_invalid_data_position",
+    "evidence:tupi:api-c-tupi_err_invalid_data_properties_copy",
+    "evidence:tupi:api-c-tupi_err_invalid_data_properties_init",
+    "evidence:tupi:api-c-tupi_err_invalid_data_state",
+    "evidence:tupi:api-c-tupi_err_io_error_data_not_ready",
+    "evidence:tupi:api-c-tupi_err_io_error_invalid_numsmp",
+    "evidence:tupi:api-c-tupi_err_io_error_on_close",
+    "evidence:tupi:api-c-tupi_err_io_error_on_open",
+    "evidence:tupi:api-c-tupi_err_io_error_on_read",
+    "evidence:tupi:api-c-tupi_err_io_error_on_write",
+    "evidence:tupi:api-c-tupi_err_iterator",
+    "evidence:tupi:api-c-tupi_err_iterator_is_over",
+    "evidence:tupi:api-c-tupi_err_iterator_partition",
+    "evidence:tupi:api-c-tupi_err_iterator_segment",
+    "evidence:tupi:api-c-tupi_err_iterator_trace",
+    "evidence:tupi:api-c-tupi_err_layout_read",
+    "evidence:tupi:api-c-tupi_err_layout_write",
+    "evidence:tupi:api-c-tupi_err_metadata_copy",
+    "evidence:tupi:api-c-tupi_err_metadata_link",
+    "evidence:tupi:api-c-tupi_err_msg",
+    "evidence:tupi:api-c-tupi_err_number",
+    "evidence:tupi:api-c-tupi_err_unable_to_malloc",
+    "evidence:tupi:api-c-tupi_err_unsupported_operation",
+    "evidence:tupi:api-c-tupi_err_word",
+    "evidence:tupi:api-c-tupi_err_word_invalid_type",
+    "evidence:tupi:api-c-tupi_err_word_read",
+    "evidence:tupi:api-c-tupi_err_word_unavailable_key",
+    "evidence:tupi:api-c-tupi_err_word_unavailable_word",
+    "evidence:tupi:api-c-tupi_err_word_write",
+    "evidence:tupi:api-c-tupi_err_word_write_invalid_character",
+    "evidence:tupi:api-c-tupi_error_messages",
+    "evidence:tupi:api-c-tupi_error_messages_count",
+    "evidence:tupi:api-c-tupi_get_descriptor",
+    "evidence:tupi:api-c-tupi_get_global_word",
+    "evidence:tupi:api-c-tupi_get_global_word_count",
+    "evidence:tupi:api-c-tupi_get_global_word_index",
+    "evidence:tupi:api-c-tupi_get_global_word_info",
+    "evidence:tupi:api-c-tupi_get_header_word",
+    "evidence:tupi:api-c-tupi_get_header_word_count",
+    "evidence:tupi:api-c-tupi_get_header_word_index",
+    "evidence:tupi:api-c-tupi_get_header_word_info",
+    "evidence:tupi:api-c-tupi_get_header_word_value",
+    "evidence:tupi:api-c-tupi_get_metadata_path",
+    "evidence:tupi:api-c-tupi_get_minmax_header_words",
+    "evidence:tupi:api-c-tupi_get_minmax_samples",
+    "evidence:tupi:api-c-tupi_get_minmax_sort_words",
+    "evidence:tupi:api-c-tupi_get_minmax_time",
+    "evidence:tupi:api-c-tupi_get_num_partition",
+    "evidence:tupi:api-c-tupi_get_num_record",
+    "evidence:tupi:api-c-tupi_get_num_reg_part",
+    "evidence:tupi:api-c-tupi_get_num_reg_seg",
+    "evidence:tupi:api-c-tupi_get_num_segment",
+    "evidence:tupi:api-c-tupi_get_num_traces",
+    "evidence:tupi:api-c-tupi_get_segment_minmax_headers",
+    "evidence:tupi:api-c-tupi_get_segments_count",
+    "evidence:tupi:api-c-tupi_get_sort_word_count",
+    "evidence:tupi:api-c-tupi_get_sorting_ids",
+    "evidence:tupi:api-c-tupi_get_sorting_words",
+    "evidence:tupi:api-c-tupi_get_total_partitions",
+    "evidence:tupi:api-c-tupi_get_word_desc",
+    "evidence:tupi:api-c-tupi_get_word_index",
+    "evidence:tupi:api-c-tupi_get_word_key",
+    "evidence:tupi:api-c-tupi_get_word_layout",
+    "evidence:tupi:api-c-tupi_get_word_multiplicity",
+    "evidence:tupi:api-c-tupi_get_word_type",
+    "evidence:tupi:api-c-tupi_global_word",
+    "evidence:tupi:api-c-tupi_halt_on_err",
+    "evidence:tupi:api-c-tupi_has_metadata",
+    "evidence:tupi:api-c-tupi_has_next_partition",
+    "evidence:tupi:api-c-tupi_has_next_segment",
+    "evidence:tupi:api-c-tupi_has_next_trace",
+    "evidence:tupi:api-c-tupi_header_word",
+    "evidence:tupi:api-c-tupi_hoe",
+    "evidence:tupi:api-c-tupi_is_complete",
+    "evidence:tupi:api-c-tupi_is_global_word_std",
+    "evidence:tupi:api-c-tupi_is_header_word_std",
+    "evidence:tupi:api-c-tupi_is_last_trace",
+    "evidence:tupi:api-c-tupi_is_online",
+    "evidence:tupi:api-c-tupi_is_pipe",
+    "evidence:tupi:api-c-tupi_itdata_has_next_partition",
+    "evidence:tupi:api-c-tupi_itdata_has_next_segment",
+    "evidence:tupi:api-c-tupi_itdata_has_next_trace",
+    "evidence:tupi:api-c-tupi_itdata_next_partition",
+    "evidence:tupi:api-c-tupi_itdata_next_segment",
+    "evidence:tupi:api-c-tupi_itdata_next_trace",
+    "evidence:tupi:api-c-tupi_itpart_has_next_segment",
+    "evidence:tupi:api-c-tupi_itpart_has_next_trace",
+    "evidence:tupi:api-c-tupi_itpart_next_segment",
+    "evidence:tupi:api-c-tupi_itpart_next_trace",
+    "evidence:tupi:api-c-tupi_itseg_has_next_trace",
+    "evidence:tupi:api-c-tupi_itseg_next_trace",
+    "evidence:tupi:api-c-tupi_layout",
+    "evidence:tupi:api-c-tupi_link_index",
+    "evidence:tupi:api-c-tupi_link_metadata",
+    "evidence:tupi:api-c-tupi_max_path_length",
+    "evidence:tupi:api-c-tupi_max_sorting_keys",
+    "evidence:tupi:api-c-tupi_max_word_desc_size",
+    "evidence:tupi:api-c-tupi_max_word_key_size",
+    "evidence:tupi:api-c-tupi_metadata_descriptor",
+    "evidence:tupi:api-c-tupi_metadata_descriptor_name",
+    "evidence:tupi:api-c-tupi_metadata_grid",
+    "evidence:tupi:api-c-tupi_metadata_grid_name",
+    "evidence:tupi:api-c-tupi_metadata_history",
+    "evidence:tupi:api-c-tupi_metadata_history_name",
+    "evidence:tupi:api-c-tupi_metadata_index",
+    "evidence:tupi:api-c-tupi_metadata_index_name",
+    "evidence:tupi:api-c-tupi_metadata_name",
+    "evidence:tupi:api-c-tupi_metadata_size",
+    "evidence:tupi:api-c-tupi_metadata_type",
+    "evidence:tupi:api-c-tupi_new_data",
+    "evidence:tupi:api-c-tupi_new_trace",
+    "evidence:tupi:api-c-tupi_new_trace_header",
+    "evidence:tupi:api-c-tupi_new_trace_samples",
+    "evidence:tupi:api-c-tupi_new_word",
+    "evidence:tupi:api-c-tupi_next_header",
+    "evidence:tupi:api-c-tupi_next_partition",
+    "evidence:tupi:api-c-tupi_next_segment",
+    "evidence:tupi:api-c-tupi_next_trace",
+    "evidence:tupi:api-c-tupi_open_read",
+    "evidence:tupi:api-c-tupi_open_read_pipe",
+    "evidence:tupi:api-c-tupi_open_read_random",
+    "evidence:tupi:api-c-tupi_open_write",
+    "evidence:tupi:api-c-tupi_open_write_pipe",
+    "evidence:tupi:api-c-tupi_partition_read_direct",
+    "evidence:tupi:api-c-tupi_partition_read_direct_header",
+    "evidence:tupi:api-c-tupi_partition_read_direct_samples",
+    "evidence:tupi:api-c-tupi_read",
+    "evidence:tupi:api-c-tupi_read_current",
+    "evidence:tupi:api-c-tupi_read_current_header",
+    "evidence:tupi:api-c-tupi_read_direct",
+    "evidence:tupi:api-c-tupi_read_direct_header",
+    "evidence:tupi:api-c-tupi_read_direct_samples",
+    "evidence:tupi:api-c-tupi_read_layout",
+    "evidence:tupi:api-c-tupi_set_data_max_attempts",
+    "evidence:tupi:api-c-tupi_set_descriptor",
+    "evidence:tupi:api-c-tupi_set_global_word",
+    "evidence:tupi:api-c-tupi_set_header_word_value",
+    "evidence:tupi:api-c-tupi_set_pipe",
+    "evidence:tupi:api-c-tupi_set_sorting_ids",
+    "evidence:tupi:api-c-tupi_set_word_desc",
+    "evidence:tupi:api-c-tupi_set_word_index",
+    "evidence:tupi:api-c-tupi_set_word_key",
+    "evidence:tupi:api-c-tupi_set_word_multiplicity",
+    "evidence:tupi:api-c-tupi_set_word_type",
+    "evidence:tupi:api-c-tupi_sorting_keys",
+    "evidence:tupi:api-c-tupi_success",
+    "evidence:tupi:api-c-tupi_test_data_max_attempts",
+    "evidence:tupi:api-c-tupi_test_data_ready_sleep_time",
+    "evidence:tupi:api-c-tupi_trace",
+    "evidence:tupi:api-c-tupi_trace_header",
+    "evidence:tupi:api-c-tupi_trace_samples",
+    "evidence:tupi:api-c-tupi_update_num_reg_map",
+    "evidence:tupi:api-c-tupi_word",
+    "evidence:tupi:api-c-tupi_word_layout",
+    "evidence:tupi:api-c-tupi_word_type",
+    "evidence:tupi:api-c-tupi_write",
+    "evidence:tupi:api-c-tupi_write_layout",
+    "evidence:tupi:api-fortran-tupi_add_global_word_double",
+    "evidence:tupi:api-fortran-tupi_add_global_word_float",
+    "evidence:tupi:api-fortran-tupi_add_global_word_int",
+    "evidence:tupi:api-fortran-tupi_add_global_word_long",
+    "evidence:tupi:api-fortran-tupi_delete_data_f",
+    "evidence:tupi:api-fortran-tupi_get_global_word_double",
+    "evidence:tupi:api-fortran-tupi_get_global_word_float",
+    "evidence:tupi:api-fortran-tupi_get_global_word_int",
+    "evidence:tupi:api-fortran-tupi_get_global_word_long",
+    "evidence:tupi:api-fortran-tupi_get_header_word_value_double",
+    "evidence:tupi:api-fortran-tupi_get_header_word_value_float",
+    "evidence:tupi:api-fortran-tupi_get_header_word_value_int",
+    "evidence:tupi:api-fortran-tupi_get_header_word_value_long",
+    "evidence:tupi:api-fortran-tupi_get_minmax_header_words_f",
+    "evidence:tupi:api-fortran-tupi_get_minmax_sort_words_f",
+    "evidence:tupi:api-fortran-tupi_get_sorting_ids",
+    "evidence:tupi:api-fortran-tupi_get_sorting_words_f",
+    "evidence:tupi:api-fortran-tupi_is_last_trace_f",
+    "evidence:tupi:api-fortran-tupi_new_data_f",
+    "evidence:tupi:api-fortran-tupi_set_global_word_double",
+    "evidence:tupi:api-fortran-tupi_set_global_word_float",
+    "evidence:tupi:api-fortran-tupi_set_global_word_int",
+    "evidence:tupi:api-fortran-tupi_set_global_word_long",
+    "evidence:tupi:api-fortran-tupi_set_header_word_value_double",
+    "evidence:tupi:api-fortran-tupi_set_header_word_value_float",
+    "evidence:tupi:api-fortran-tupi_set_header_word_value_int",
+    "evidence:tupi:api-fortran-tupi_set_header_word_value_long",
+    "evidence:tupi:api-fortran-tupi_trace_bind_header",
+    "evidence:tupi:api-fortran-tupi_trace_bind_samples",
+    "evidence:tupi:api-fortran-tupi_trace_get_header",
+    "evidence:tupi:api-fortran-tupi_trace_get_samples",
+    "evidence:tupi:api-fortran-tupi_trace_set_header",
+    "evidence:tupi:api-fortran-tupi_trace_set_samples",
+    "evidence:tupi:api-python-as_python_type",
+    "evidence:tupi:api-python-asdict",
+    "evidence:tupi:api-python-from_dict",
+    "evidence:tupi:api-python-get_minmax_header_words",
+    "evidence:tupi:api-python-itp.itp_core.descriptor",
+    "evidence:tupi:api-python-itp.itp_core.itpwordsinfodict",
+    "evidence:tupi:api-python-itp.itp_core.itpwordsvalueddict",
+    "evidence:tupi:api-python-itp.itp_core.trace",
+    "evidence:tupi:api-python-itp.itpreader",
+    "evidence:tupi:api-python-itp.itpwriter",
+    "evidence:tupi:api-python-itp_value_t_pyvalue_get",
+    "evidence:tupi:api-python-tupi_add_header_word",
+    "evidence:tupi:api-python-tupi_add_sort_word",
+    "evidence:tupi:api-python-tupi_descriptor_del_global_word",
+    "evidence:tupi:api-python-tupi_descriptor_del_header_word",
+    "evidence:tupi:api-python-tupi_descriptor_del_sort_word",
+    "evidence:tupi:api-python-tupi_dump_word_stderr",
+    "evidence:tupi:api-python-tupi_get_sort_word",
+    "evidence:tupi:api-python-tupi_get_sort_word_info",
+    "evidence:tupi:api-python-tupi_iter_global_word",
+    "evidence:tupi:api-python-tupi_iter_header_word",
+    "evidence:tupi:api-python-tupi_iter_sort_word",
+    "evidence:tupi:api-python-tupi_set_sort_word_value",
+    "evidence:tupi:api-python-value_from",
+    "evidence:tupi:api-python-value_to",
+    "evidence:tupi:binding-fortran-modules",
+    "evidence:tupi:binding-python-swig",
+    "evidence:tupi:build-file-set",
+    "evidence:tupi:build-fortran-target",
+    "evidence:tupi:build-python-package",
+    "evidence:tupi:build-python-setup",
+    "evidence:tupi:build-static-library",
+    "evidence:tupi:cleanup-impl",
+    "evidence:tupi:cleanup-private-comment",
+    "evidence:tupi:cmake-c11",
+    "evidence:tupi:error-enum",
+    "evidence:tupi:error-global-table",
+    "evidence:tupi:error-halt",
+    "evidence:tupi:error-msg-impl",
+    "evidence:tupi:fortran-data-free",
+    "evidence:tupi:fortran-data-lifetime",
+    "evidence:tupi:fortran-sorting-ids",
+    "evidence:tupi:io-close-impl",
+    "evidence:tupi:io-delete-impl",
+    "evidence:tupi:io-descriptor-get",
+    "evidence:tupi:io-descriptor-set",
+    "evidence:tupi:io-grid-system",
+    "evidence:tupi:io-new-data",
+    "evidence:tupi:io-num-record-sentinel",
+    "evidence:tupi:io-online-open",
+    "evidence:tupi:io-open-impl",
+    "evidence:tupi:io-partition-kind",
+    "evidence:tupi:io-random-kind",
+    "evidence:tupi:io-random-open",
+    "evidence:tupi:io-read-pipe",
+    "evidence:tupi:io-sorting-ids",
+    "evidence:tupi:io-write-impl",
+    "evidence:tupi:iterator-comments",
+    "evidence:tupi:iterator-next-part",
+    "evidence:tupi:iterator-next-segment",
+    "evidence:tupi:itp-find-package",
+    "evidence:tupi:itp-link-target",
+    "evidence:tupi:itp-public-includes",
+    "evidence:tupi:legacy-old-binding",
+    "evidence:tupi:logging-errno",
+    "evidence:tupi:map-calc",
+    "evidence:tupi:map-clear",
+    "evidence:tupi:map-init",
+    "evidence:tupi:map-public-layout",
+    "evidence:tupi:metadata-check",
+    "evidence:tupi:metadata-exec",
+    "evidence:tupi:metadata-fortran-ignore",
+    "evidence:tupi:metadata-global-table",
+    "evidence:tupi:metadata-global-table-coupling",
+    "evidence:tupi:metadata-internal-comment",
+    "evidence:tupi:public-aggregate",
+    "evidence:tupi:public-extern-cpp",
+    "evidence:tupi:python-ctypes-import",
+    "evidence:tupi:python-numpy-dependency",
+    "evidence:tupi:python-reader-close",
+    "evidence:tupi:python-reader-traces",
+    "evidence:tupi:python-trace-buffer",
+    "evidence:tupi:test-parallel-count",
+    "evidence:tupi:test-parallel-fork",
+    "evidence:tupi:tgmake-c99",
+    "evidence:tupi:tgmake-python-generation",
+    "evidence:tupi:trace-copy",
+    "evidence:tupi:trace-delete",
+    "evidence:tupi:trace-new",
+    "evidence:tupi:types-1based",
+    "evidence:tupi:types-data",
+    "evidence:tupi:word-desc-allocation",
+    "evidence:tupi:word-direct-forward",
+    "evidence:tupi:word-global-minmax",
+    "evidence:tupi:word-key-allocation",
+    "evidence:tupi:word-new",
+    "evidence:tupi:working-itpheader-minmax"
+  ]
+}

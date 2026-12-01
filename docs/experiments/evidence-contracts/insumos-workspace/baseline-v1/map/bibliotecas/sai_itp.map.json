@@ -1,0 +1,562 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "sai_itp",
+  "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+  "layers": [
+    {
+      "layer_id": "shared-output-contract",
+      "responsibility": "[fato observado] Biblioteca Comum para validação/remoção, escrita com índice, parallel feed e preenchimento de layout.",
+      "module_ids": [
+        "filesystem-output",
+        "indexing-feed",
+        "layout-export"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:public:header",
+        "evidence:sai_itp:write",
+        "evidence:sai_itp:layout"
+      ]
+    },
+    {
+      "layer_id": "websintesi-output",
+      "responsibility": "[fato observado] Fluxo WebSintesi de leitura, escrita por partition, ordenação e reorder writer estagiado.",
+      "module_ids": [
+        "websintesi-flow",
+        "reorder-output"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:web:entry",
+        "evidence:sai_itp:web:write-loop",
+        "evidence:sai_itp:web:reorder"
+      ]
+    },
+    {
+      "layer_id": "promax-output",
+      "responsibility": "[fato observado] Fluxo Promax com conversão de headers, escrita por partition e geração de grid.",
+      "module_ids": [
+        "promax-flow"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:promax:entry",
+        "evidence:sai_itp:promax:write",
+        "evidence:sai_itp:promax:grid"
+      ]
+    },
+    {
+      "layer_id": "build-integration",
+      "responsibility": "[fato observado] Biblioteca estática, dois frontends, OpenMP e globais tgproj compõem o produto.",
+      "module_ids": [
+        "project-metadata",
+        "websintesi-flow",
+        "promax-flow"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:build:archive",
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "filesystem-output",
+      "name": "Output filesystem contract",
+      "responsibility": "[fato observado] Valida diretório pai/overwrite e remove a saída recursivamente por nftw.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/sai_itp.h",
+        "Comum/sai_itp.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:filesystem:check",
+        "evidence:sai_itp:filesystem:remove"
+      ]
+    },
+    {
+      "module_id": "indexing-feed",
+      "name": "Write and indexing context",
+      "responsibility": "[fato observado] Contexto opaco escreve trace, indexa posição base 1 e alterna entre add serial e feed por rounds.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/sai_itp.h",
+        "Comum/sai_itp.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:create",
+        "evidence:sai_itp:write",
+        "evidence:sai_itp:feed",
+        "evidence:sai_itp:ctx:flush"
+      ]
+    },
+    {
+      "module_id": "layout-export",
+      "name": "Layout from XTP",
+      "responsibility": "[fato observado] Abre o XTP, copia words/min/max/uniques/counts para layout e o grava por tupi.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/sai_itp.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:layout"
+      ]
+    },
+    {
+      "module_id": "websintesi-flow",
+      "name": "WebSintesi output flow",
+      "responsibility": "[fato observado] Adapta parâmetros WS e executa escrita simples ou ordenada, inclusive paralelismo externo por partitions.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/sai_itp.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:web:entry",
+        "evidence:sai_itp:web:params",
+        "evidence:sai_itp:web:no-sort"
+      ]
+    },
+    {
+      "module_id": "reorder-output",
+      "name": "Staged reorder engine",
+      "responsibility": "[fato observado] Lê temporário sequencialmente, obtém permutação e grava posições com tupi_reorder_writer; sai_itp_feed indexa fwd[p]+1.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/sai_itp.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:web:iterator",
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:feed-position"
+      ]
+    },
+    {
+      "module_id": "promax-flow",
+      "name": "Promax output flow",
+      "responsibility": "[fato observado] Converte traces Promax, escolhe partition por parâmetro ou PMI, cria índice e pode exportar grid.",
+      "visibility": "internal",
+      "source_files": [
+        "Promax/sai.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:promax:conversion",
+        "evidence:sai_itp:promax:rank",
+        "evidence:sai_itp:promax:write"
+      ]
+    },
+    {
+      "module_id": "project-metadata",
+      "name": "Project metadata",
+      "responsibility": "[fato observado] Emite globais tgproj/tglog a partir de macros de build.",
+      "visibility": "internal",
+      "source_files": [
+        "Comum/tgproj_constantes.c"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:metadata:globals"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "constant-max-str-len",
+      "symbol": "MAX_STR_LEN",
+      "kind": "constant",
+      "signature": "#define MAX_STR_LEN 1024",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:constant-max-str-len"
+      ]
+    },
+    {
+      "api_id": "function-check-itp-directory",
+      "symbol": "check_itp_directory",
+      "kind": "function",
+      "signature": "void check_itp_directory(char *path_itp, int flag_overwrite);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-check-itp-directory"
+      ]
+    },
+    {
+      "api_id": "function-remove-dir",
+      "symbol": "remove_dir",
+      "kind": "function",
+      "signature": "void remove_dir(const char *dir);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-remove-dir"
+      ]
+    },
+    {
+      "api_id": "type-indexer-ctx",
+      "symbol": "sai_itp_indexer_ctx",
+      "kind": "type",
+      "signature": "typedef struct sai_itp_indexer_ctx sai_itp_indexer_ctx;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:type-indexer-ctx"
+      ]
+    },
+    {
+      "api_id": "function-indexer",
+      "symbol": "sai_itp_indexer",
+      "kind": "function",
+      "signature": "sai_itp_indexer_ctx *sai_itp_indexer(int index_keys_size, int extra_index_keys_size, const tupi_data *itp_data_out, char **index_keys, char **extra_index_keys, int partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-indexer"
+      ]
+    },
+    {
+      "api_id": "function-write",
+      "symbol": "sai_itp_write",
+      "kind": "function",
+      "signature": "void sai_itp_write(const tupi_trace *trace, tupi_data *itp_data_out, sai_itp_indexer_ctx *ctx);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-write"
+      ]
+    },
+    {
+      "api_id": "function-feed",
+      "symbol": "sai_itp_feed",
+      "kind": "function",
+      "signature": "void sai_itp_feed(const tupi_trace *trace, tupi_data *itp_data_out, sai_itp_indexer_ctx *ctx, unsigned long reg);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-feed"
+      ]
+    },
+    {
+      "api_id": "function-indexer-finish",
+      "symbol": "sai_itp_indexer_finish",
+      "kind": "function",
+      "signature": "void sai_itp_indexer_finish(sai_itp_indexer_ctx *ctx);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-indexer-finish"
+      ]
+    },
+    {
+      "api_id": "function-fill-layout",
+      "symbol": "tupi_fill_layout",
+      "kind": "function",
+      "signature": "int tupi_fill_layout(tupi_data *itp_in);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-fill-layout"
+      ]
+    },
+    {
+      "api_id": "binding-websintesi-entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "binding",
+      "signature": "void FUNCAO_WS(void); Websintesi entry point",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:binding-websintesi-entry"
+      ]
+    },
+    {
+      "api_id": "binding-promax-entry",
+      "symbol": "socket_tool_c",
+      "kind": "binding",
+      "signature": "int socket_tool_c(int ac, char **av); Promax entry point",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:api:binding-promax-entry"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "sai_itp_indexer_ctx",
+      "mutable_fields": [
+        "indexer",
+        "partition",
+        "feeding",
+        "feed_threads",
+        "words_per_trace",
+        "traces_per_round",
+        "pending_count",
+        "pending_reg",
+        "pending_header",
+        "pending_itp_data_out"
+      ],
+      "owner": "caller após sai_itp_indexer; o ctx possui indexer e arrays alocados",
+      "create_operation": "sai_itp_indexer",
+      "destroy_operation": "sai_itp_indexer_finish",
+      "lifetime": "Opaco para consumidores. finish drena o batch, fecha feed/indexer, destrói headers e libera arrays/ctx; NULL é no-op. O handle tupi apontado permanece emprestado.",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:fields",
+        "evidence:sai_itp:ctx:create",
+        "evidence:sai_itp:ctx:destroy"
+      ]
+    },
+    {
+      "object_name": "sai_itp_indexer_ctx pending batch",
+      "mutable_fields": [
+        "pending_header[]",
+        "pending_reg[]",
+        "pending_count",
+        "pending_itp_data_out"
+      ],
+      "owner": "sai_itp_indexer_ctx",
+      "create_operation": "sai_itp_alloc_pending no primeiro feed; tupi_new_trace_header por slot",
+      "destroy_operation": "tupi_delete_trace_header por slot + free em sai_itp_indexer_finish",
+      "lifetime": "Headers e posições são copiados antes da reciclagem do trace do caller; flush zera pending_count após feed_round_end. Troca de partition drena e desativa feeding.",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:alloc",
+        "evidence:sai_itp:ctx:flush",
+        "evidence:sai_itp:feed",
+        "evidence:sai_itp:feed:partition"
+      ]
+    },
+    {
+      "object_name": "tupi_data input/output/tmp",
+      "mutable_fields": [
+        "layout",
+        "num_partition",
+        "record position",
+        "paths",
+        "provider state"
+      ],
+      "owner": "o entry point correspondente",
+      "create_operation": "tupi_new_data + tupi_open_* ou tupi_reorder_writer_open_sorted para a saída estagiada",
+      "destroy_operation": "tupi_close/delete_data; tupi_reorder_writer_close no caminho estagiado",
+      "lifetime": "O caller mantém handles durante indexação e não os transfere ao ctx. Na saída estagiada o reorder writer cria/grava/fecha o dado e o handle tupi restante só é liberado.",
+      "evidence_refs": [
+        "evidence:sai_itp:web:write-loop",
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:writer-close"
+      ]
+    },
+    {
+      "object_name": "tupi_reorder_writer",
+      "mutable_fields": [
+        "sort keys",
+        "partition",
+        "n_write",
+        "bin budget",
+        "RAM budget",
+        "spill path",
+        "provider state"
+      ],
+      "owner": "FUNCAO_WS no ramo flag_sort_engine",
+      "create_operation": "tupi_reorder_writer_open_sorted",
+      "destroy_operation": "tupi_reorder_writer_close",
+      "lifetime": "Recebe a saída e escreve traces por posição lógica; o iterador não transfere o mapa fwd ao writer. fwd é liberado pelo caller após close.",
+      "evidence_refs": [
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:writer-write",
+        "evidence:sai_itp:web:writer-close"
+      ]
+    },
+    {
+      "object_name": "XTP_Data em tupi_fill_layout",
+      "mutable_fields": [
+        "word_list",
+        "traces_len"
+      ],
+      "owner": "tupi_fill_layout",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "lifetime": "Local à função; copia valores para o layout antes de destruir o XTP e chamar tupi_write_layout.",
+      "evidence_refs": [
+        "evidence:sai_itp:layout"
+      ]
+    },
+    {
+      "object_name": "process indexing configuration",
+      "mutable_fields": [
+        "SAI_ITP_INDEX_THREADS",
+        "SAI_ITP_SPILL_BUFFER_BYTES",
+        "XTP spill buffer global"
+      ],
+      "owner": "processo e runtime xtplib_c",
+      "create_operation": "getenv / xtp_set_spill_buffer_bytes sob override explícito",
+      "destroy_operation": null,
+      "lifetime": "Threads default 4; valores menores que 1 viram 1. Override de spill só ocorre com feed_threads>1 e parsing integral; o estado global não é restaurado.",
+      "evidence_refs": [
+        "evidence:sai_itp:threads",
+        "evidence:sai_itp:spill:env",
+        "evidence:sai_itp:spill:set"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "public-provider-types",
+      "topic": "public-type",
+      "claim": "[fato observado] A public API inclui tupi_types e uitp_indexer e expõe tupi_data/tupi_trace concretos, mantendo apenas o ctx opaco.",
+      "evidence_refs": [
+        "evidence:sai_itp:public:tupi-include",
+        "evidence:sai_itp:public:uitp-include",
+        "evidence:sai_itp:public:ctx",
+        "evidence:sai_itp:api:function-indexer"
+      ]
+    },
+    {
+      "coupling_id": "archive-frontends",
+      "topic": "build",
+      "claim": "[fato observado] libsai_itp é arquivada de Comum e consumida por links WebSintesi e Promax; não há instalação separada declarada nesses arquivos.",
+      "evidence_refs": [
+        "evidence:sai_itp:build:archive",
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "coupling_id": "write-then-index",
+      "topic": "io",
+      "claim": "[fato observado] sai_itp_write primeiro grava com tupi_write e depois indexa a posição atual; sai_itp_feed separa indexação sem escrita.",
+      "evidence_refs": [
+        "evidence:sai_itp:write",
+        "evidence:sai_itp:feed"
+      ]
+    },
+    {
+      "coupling_id": "base-one-position",
+      "topic": "format",
+      "claim": "[fato observado] A public API de feed explicita record base 1; o reorder engine converte fwd[p] base 0 somando 1.",
+      "evidence_refs": [
+        "evidence:sai_itp:api:function-feed",
+        "evidence:sai_itp:web:feed-position"
+      ]
+    },
+    {
+      "coupling_id": "batch-feed",
+      "topic": "threading",
+      "claim": "[fato observado] pending_batch bufferiza headers e posições; flush executa parallel for por k, atomic write para erro e feed_round_end fora da região.",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:alloc",
+        "evidence:sai_itp:ctx:flush"
+      ]
+    },
+    {
+      "coupling_id": "openmp-build",
+      "topic": "threading",
+      "claim": "[fato observado] Comum e consumidores recebem TGPLAT_OPENMPFLAG para pragma e runtime, sem medir a equipe concedida.",
+      "evidence_refs": [
+        "evidence:sai_itp:build:openmp",
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:ctx:flush"
+      ]
+    },
+    {
+      "coupling_id": "partition-fallback",
+      "topic": "format",
+      "claim": "[fato observado] Na primeira mudança de partition o ctx drena/fecha feed e usa uitp_indexer_add definitivamente.",
+      "evidence_refs": [
+        "evidence:sai_itp:feed:partition"
+      ]
+    },
+    {
+      "coupling_id": "external-partitions",
+      "topic": "threading",
+      "claim": "[fato observado] WebSintesi/Promax paralelizam por invocações e partitions, desligam sort no modo paralelo WebSintesi e reutilizam a saída sem removê-la.",
+      "evidence_refs": [
+        "evidence:sai_itp:web:no-sort",
+        "evidence:sai_itp:web:remove-output",
+        "evidence:sai_itp:promax:rank"
+      ]
+    },
+    {
+      "coupling_id": "spill-global",
+      "topic": "shared-state",
+      "claim": "[fato observado] Override opcional altera configuração global xtplib_c antes de init_partition; parsing inválido silencia o override.",
+      "evidence_refs": [
+        "evidence:sai_itp:spill:env",
+        "evidence:sai_itp:spill:set",
+        "evidence:sai_itp:ctx:create"
+      ]
+    },
+    {
+      "coupling_id": "errors-frontends",
+      "topic": "other",
+      "claim": "[fato observado] Comum usa aip_fatal_error para falhas fatais e tupi_fill_layout retorna 0/1; os frontends usam WS_aborta e stErrFatal.",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:flush",
+        "evidence:sai_itp:layout",
+        "evidence:sai_itp:web:write-loop",
+        "evidence:sai_itp:promax:conversion"
+      ]
+    },
+    {
+      "coupling_id": "reorder-ownership",
+      "topic": "io",
+      "claim": "[fato observado] No motor estagiado o writer possui criação/escrita/fechamento da saída, enquanto sai_itp_feed apenas indexa sem tupi_write.",
+      "evidence_refs": [
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:writer-close",
+        "evidence:sai_itp:feed"
+      ]
+    }
+  ],
+  "limitations": [
+    "Escopo exclusivo do HEAD a7c24873ec5182cb400f757c68168ea1a5daaac6. A working tree diverge em Comum/sai_itp.c, Comum/sai_itp.h, Websintesi/Fontes/sai_itp.c e Testes/val_reorder_engine.c, além de Obj/ untracked; essas alterações não entram no mapa.",
+    "A divergência registrada por git diff --stat é de 419 inserções e 13 remoções nos quatro arquivos rastreados; nenhum conteúdo modificado foi usado como evidência do HEAD.",
+    "A superfície efetiva decorre de Comum/sai_itp.h consumido pelos dois frontends/testes e dos links; nenhum manifesto independente de instalação de header foi localizado.",
+    "Não houve build, execução de testes nem nm; entry points, símbolos globais sem header e public API foram separados por fonte e build.",
+    "Thread safety do mesmo contexto e do handle tupi compartilhado no flush fica not established. O mapa registra o padrão de batch, não uma garantia de concorrência externa.",
+    "Após a primeira troca de partition o parallel feed não retoma; não se afirma parallel indexing multi-partition. Resultados de sondas e números de desempenho em comentários não foram tratados como medição."
+  ],
+  "evidence_refs": [
+    "evidence:sai_itp:build:archive",
+    "evidence:sai_itp:build:sources",
+    "evidence:sai_itp:build:openmp",
+    "evidence:sai_itp:build:web-libs",
+    "evidence:sai_itp:build:promax-libs",
+    "evidence:sai_itp:public:header",
+    "evidence:sai_itp:public:tupi-include",
+    "evidence:sai_itp:public:uitp-include",
+    "evidence:sai_itp:public:ctx",
+    "evidence:sai_itp:ctx:fields",
+    "evidence:sai_itp:ctx:create",
+    "evidence:sai_itp:ctx:destroy",
+    "evidence:sai_itp:ctx:alloc",
+    "evidence:sai_itp:ctx:flush",
+    "evidence:sai_itp:write",
+    "evidence:sai_itp:feed",
+    "evidence:sai_itp:feed:partition",
+    "evidence:sai_itp:threads",
+    "evidence:sai_itp:spill:env",
+    "evidence:sai_itp:spill:set",
+    "evidence:sai_itp:filesystem:check",
+    "evidence:sai_itp:filesystem:remove",
+    "evidence:sai_itp:layout",
+    "evidence:sai_itp:web:entry",
+    "evidence:sai_itp:web:params",
+    "evidence:sai_itp:web:partition",
+    "evidence:sai_itp:web:no-sort",
+    "evidence:sai_itp:web:remove-output",
+    "evidence:sai_itp:web:write-loop",
+    "evidence:sai_itp:web:reorder",
+    "evidence:sai_itp:web:iterator",
+    "evidence:sai_itp:web:writer-open",
+    "evidence:sai_itp:web:writer-write",
+    "evidence:sai_itp:web:feed-position",
+    "evidence:sai_itp:web:writer-close",
+    "evidence:sai_itp:promax:entry",
+    "evidence:sai_itp:promax:conversion",
+    "evidence:sai_itp:promax:partition",
+    "evidence:sai_itp:promax:rank",
+    "evidence:sai_itp:promax:grid",
+    "evidence:sai_itp:promax:write",
+    "evidence:sai_itp:metadata:globals",
+    "evidence:sai_itp:web:global",
+    "evidence:sai_itp:web:itp-include",
+    "evidence:sai_itp:promax:itp-include",
+    "evidence:sai_itp:api:constant-max-str-len",
+    "evidence:sai_itp:api:function-check-itp-directory",
+    "evidence:sai_itp:api:function-remove-dir",
+    "evidence:sai_itp:api:type-indexer-ctx",
+    "evidence:sai_itp:api:function-indexer",
+    "evidence:sai_itp:api:function-write",
+    "evidence:sai_itp:api:function-feed",
+    "evidence:sai_itp:api:function-indexer-finish",
+    "evidence:sai_itp:api:function-fill-layout",
+    "evidence:sai_itp:api:binding-websintesi-entry",
+    "evidence:sai_itp:api:binding-promax-entry"
+  ]
+}

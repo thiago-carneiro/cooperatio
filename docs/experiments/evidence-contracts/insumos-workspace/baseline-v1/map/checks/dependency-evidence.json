@@ -1,0 +1,357 @@
+{
+  "contract_version": "1",
+  "gate": "d-dependency-evidence",
+  "magnitude": "0 unsupported edges; 0 reversed edges; 0 fan-in/fan-out mismatches; 0 cycles; scope: 99/99 edges supported by 108 resolved evidence references (36 include, 37 link, 26 symbol); 27 nodes",
+  "limit": "0 unsupported edges; 0 reversed edges",
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "../../../../../../up21/LibEngine/Fontes/mod_Paralelismo_c.f90",
+      "sha256": "6fe0b4c1d42d368902ab4b0d07738abee01cd89bd1ee22a314d97d4171b390f5"
+    },
+    {
+      "path": "../../../../../../up21/adaptador_itp/Fontes/adaptador_itp.c",
+      "sha256": "d0b44c0c3faaf9708a54b74996c00a89be74cf6e8faeaca2dbe4f5dfe76c7db5"
+    },
+    {
+      "path": "../../../../../../up21/cctools-7.4/work_queue/src/work_queue.c",
+      "sha256": "559aae6e1cbb74a62c657ff1dfe3cfe569478aec5763ad8c48a4f1c354a7e621"
+    },
+    {
+      "path": "../../../../../../up21/grid/Fontes/grid.c",
+      "sha256": "6f6dd5d03e66967c1321b182289a77676bc5dd92bc24057792e21c6fcf6b620c"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/dependency-analyst/dependency_graph_data.py",
+      "sha256": "f9e8851f005d5ce0ec07ea1c85014d762039bfd63e65d6ffc2db9b725da3b512"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/mapper-uitp-indexer.md",
+      "sha256": "fbc57aa3680e9491cfdffc4cc99844edf94e7e1eb8e2772225de5a88ebdd80f1"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/mapper-xtplib-c.md",
+      "sha256": "16b3e5fbe8e6eb271817311f04991a0dde86450444c837adb3be4f683938d4c4"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Comum/Makefile",
+      "sha256": "ec03a4de37032f94e8e18aa143256666ded1be21a709f9a062d3e42fd59d8264"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Comum/sai_itp.c",
+      "sha256": "7dcfe2edcceeec69212f0a8472b69e07391d56a44bf308799cd5b8e933b5b938"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Comum/sai_itp.h",
+      "sha256": "c2691bfc0cf1aa0887c3b820d4915178c5da5e791ca1949c901fb60acf4d99a1"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Promax/Makefile",
+      "sha256": "8c38a84a7891715e0b223bd740a31ee0551ecce11c81740973aeaa957364d926"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Promax/sai.c",
+      "sha256": "018a9352d4d1dadc329b8d29dfc0593e1af648efb1e1abbe1111d7b1fe436a1c"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Websintesi/Fontes/sai_itp.c",
+      "sha256": "67c0f7d0ea450dabacfecbd168ebe7c244c89fac3e3c2c26aa2ca2fdf17e8d30"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapeamento-arquitetural/sai_itp-head/Websintesi/Fontes/tgmake_usr_set_ambiente.sh",
+      "sha256": "1be127613006dfc64fe1bbdef173246a696852442de23f4fcff3ad677c7a0202"
+    },
+    {
+      "path": "../../../../../home2/tmp/mapper-tupi-evidence.json",
+      "sha256": "a19f930745833ffac489ffe808abed8db2fe5933e91b3dbaa88b14cab28c068d"
+    },
+    {
+      "path": "../../../ent_geovation/Websintesi/Fontes/Makefile",
+      "sha256": "22f120b8b62332d64e6882a3eb1b81f87faa9a432f4faa84ef2e357cab1a43cb"
+    },
+    {
+      "path": "../../../ent_geovation/Websintesi/Fontes/ent_geovation.c",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839"
+    },
+    {
+      "path": "../../../ent_geovation/Websintesi/Fontes/set_ambiente.sh",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503"
+    },
+    {
+      "path": "../../../ent_itp/Comum/Makefile",
+      "sha256": "736fce8f26f717b47077d8d9a25f3078861a26be064b2ae6b175dd2f72ef94dc"
+    },
+    {
+      "path": "../../../ent_itp/Comum/itp_grid.c",
+      "sha256": "b3cc231ac43d060c9cf29dea1255a0337829b459eb3389208161d0ab57b35b8c"
+    },
+    {
+      "path": "../../../ent_itp/Comum/itp_grid.h",
+      "sha256": "32b780db7c4eae2aa2e921733ddc02475528e9420867cf74fec3ed00705b44ac"
+    },
+    {
+      "path": "../../../ent_itp/Websintesi/Fontes/ent.c",
+      "sha256": "b9ccb8c1ee2c7ac300cf4dd1ed5ca128036002b5a3751b3934d0ee5309ee0214"
+    },
+    {
+      "path": "../../../ent_itp/Websintesi/Fontes/tgmake_usr_set_ambiente.sh",
+      "sha256": "555a73c094188fbff818b977abb312990305a3f9e8ddc48da1fb440da53f1ee7"
+    },
+    {
+      "path": "../../../itp-external/code-samples/sample/Makefile",
+      "sha256": "47ed4e78599ced2c6ec33b871bfee7461f939f4d284772af1098ab16ff12e46f"
+    },
+    {
+      "path": "../../../itp-external/code-samples/sample/sample.c",
+      "sha256": "1dd871b0d59894d5c097d018b55fe3cc2b9dcc55eb9e9362c548b98d1eed21b3"
+    },
+    {
+      "path": "../../../itp-external/code-samples/sample_index/Makefile",
+      "sha256": "885d620fcfcedd87832691c2477492e658404c0ce4a8cdb06d5cd96217065d83"
+    },
+    {
+      "path": "../../../itp-external/code-samples/sample_index/sample_index.c",
+      "sha256": "778f9037b5970d222b2b68923b01fb0014dc008264e58520f57efd6e573c4173"
+    },
+    {
+      "path": "../../../itp-external/libitp/Makefile",
+      "sha256": "2ba8fe7a4aaed99800229a61e196a6cc3aa874f81b07bb37dca436fe759905a2"
+    },
+    {
+      "path": "../../../itp-external/libitp/descriptor_file.c",
+      "sha256": "82a5dc5aed247ee1cdcffca1036c91516110bdcf33f910477f6a636e618963ad"
+    },
+    {
+      "path": "../../../itp-external/libitp/khash.h",
+      "sha256": "9b668d465e323b64d074e061e9f5cdbe3e91b2568f5d688a91b3975f909428e8"
+    },
+    {
+      "path": "../../../itp-external/libtupi/Makefile",
+      "sha256": "34ba19649b272f91f362bc48937a2d41a35bc579bb6f0d0e762a0941ecd210cd"
+    },
+    {
+      "path": "../../../itp-external/libtupi/tupi_data_map.c",
+      "sha256": "cbe0fff6e3c9bdacadd439e61d6696e4c4c69729f47eaab9c45f54dbd182ae58"
+    },
+    {
+      "path": "../../../itp-external/libtupi/tupi_io.c",
+      "sha256": "36a1ed85999832b6d77cb2566ef9e53d944b5a5a60350afd798fe99039878e8a"
+    },
+    {
+      "path": "../../../itp-external/libuitp_indexer/Makefile",
+      "sha256": "691374cd6e718eff2129617125e6f5776a286cdce99e6837bab4a194b5652897"
+    },
+    {
+      "path": "../../../itp-external/libuitp_indexer/uitp_indexed_iter.c",
+      "sha256": "172b144a456ae8a5b060b4dd93356725c15af12bd73ac5f45bee86ab245a19e8"
+    },
+    {
+      "path": "../../../itp-external/libuitp_indexer/uitp_indexer.c",
+      "sha256": "329d91c0742f4e1608fe4ec7ad7315fe2be1142b2904d2c606f99e401e73db23"
+    },
+    {
+      "path": "../../../itp-external/libuitp_indexer/uitp_indexer.h",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "path": "../../../itp-external/libxtplib_c/Makefile",
+      "sha256": "cd67481cc255a66de62ee60b87f5ade7e9849afdf85381199e60aea6cf9f5221"
+    },
+    {
+      "path": "../../../itp-external/libxtplib_c/sglib.h",
+      "sha256": "588b5a9e262fae5cca9c10caf5d24140210d0566109e5575368b88a210a01c28"
+    },
+    {
+      "path": "../../../itp-external/libxtplib_c/xtp_reader.c",
+      "sha256": "7ff232dd1b79916977606881c4093d059683b57bb7552c05dcfaf3fe17a83866"
+    },
+    {
+      "path": "../../../itp/Fontes/CMakeLists.txt",
+      "sha256": "5f95dff7cb127d1d5092fe7469c5d35f0b7d7b0d6b474af7f5501b6d2fd57e6f"
+    },
+    {
+      "path": "../../../itp/Fontes/data.c",
+      "sha256": "572d1644e8fa7ae6fbff32e2151ee738bff2386508b953a1a945121f98322642"
+    },
+    {
+      "path": "../../../itp/Fontes/descriptor_file.c",
+      "sha256": "8fb35bd628219fe49646e92e2e65eef495ef856f8215f9be5ea31d2bb07a62a9"
+    },
+    {
+      "path": "../../../itp/Includes/itp/word.h",
+      "sha256": "116cdea8004b634d8bdb7bc1ced31d5ec5cd16420b06dd81823db5816f4a1c8c"
+    },
+    {
+      "path": "../../../pyitp/pyitp.py",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "path": "../../../sai_geovation/Websintesi/Fontes/Makefile",
+      "sha256": "837374660b38d51ad56e0bbaf1b2be6804dad4131fc4abf41c015b656f41c334"
+    },
+    {
+      "path": "../../../sai_geovation/Websintesi/Fontes/sai_geovation.c",
+      "sha256": "0b79177ecb16740c3125913df07f7bfbccc3af6ee44329860cf8d75de3774a3c"
+    },
+    {
+      "path": "../../../sai_geovation/Websintesi/Fontes/set_ambiente.sh",
+      "sha256": "a57318aeaeec072f8c46c64d8f47d8f10dc8540ba4bd832937af1df68f008749"
+    },
+    {
+      "path": "../../../templates/.tgproj/templates.pc",
+      "sha256": "f17b0a3fdb8d847464f5981f39a0cb8281ff42b633a7dfb15042d1dec18c52c2"
+    },
+    {
+      "path": "../../../templates/includes/environment/ParallelEnvironmentWorkQueue.h",
+      "sha256": "80f8efbe22e6055c0b71a0fc413ea3e22c041d2659bce2efc1f25ced23a52fc6"
+    },
+    {
+      "path": "../../../templates/includes/io/BaseReaderWriterIndexedTupi.h",
+      "sha256": "8d5a04521ed29b5ef1f4072de1f9fcbdda32c75c8bb319947d9f56bfae232968"
+    },
+    {
+      "path": "../../../templates/includes/io/BaseReaderWriterTupi.h",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a"
+    },
+    {
+      "path": "../../../templates/includes/io/IOSeismicFunction.h",
+      "sha256": "b560f4e053a340fdbe22a7a0d20a58dd49aee9f216f63e379ed3585c7a4bc8bb"
+    },
+    {
+      "path": "../../../templates/includes/parameter/CmdLineParameterSeismicFunction.h",
+      "sha256": "473d4e9fe76c1863ec3fe32fb9cfd1c2568e5da586cbc08a22b070076fe46b5d"
+    },
+    {
+      "path": "../../../templates/src/Makefile",
+      "sha256": "af1e0e5dbed154177caeb5a27378660a671861a37170a32387ff2c8e21dac068"
+    },
+    {
+      "path": "../../../templates/src/environment/ParallelEnvironmentLibEngine.cpp",
+      "sha256": "12dfa392e221347f44c3983e5fb8e8844e8e27d79b9a0205ff4bb96098eb5988"
+    },
+    {
+      "path": "../../../templates/src/environment/ParallelEnvironmentWorkQueue.cpp",
+      "sha256": "8387fe4fe40a4415e20bc56300d704898d12a40ae121c16cc7c3332fe708ffac"
+    },
+    {
+      "path": "../../../templates/src/io/BaseReaderWriterIndexedTupi.cpp",
+      "sha256": "a3dfc6c7f833594618df125531926149ccf95c27e1c2d42f5f26074c9418a2e1"
+    },
+    {
+      "path": "../../../templates/src/io/BaseReaderWriterTupi.cpp",
+      "sha256": "a79bd09a4e5d4d2cc56fd9bb5b0d2dffc46df36a0b9ce04d53f880019fbfc904"
+    },
+    {
+      "path": "../../../templates/src/io/IOSeismicFunction.cpp",
+      "sha256": "46a5918caf44b47495480eee50887d18324c57cbca00773cf2f93e07f19d9fe0"
+    },
+    {
+      "path": "../../../templates/src/io/ReaderWriterTupiIndexedGatherIterator.cpp",
+      "sha256": "9e542bfafa7afb6ff1ddff7f7076a00d7e54faf1bc5426776d31809f69fbc572"
+    },
+    {
+      "path": "../../../tupi/Fontes/CMakeLists.txt",
+      "sha256": "0e66dd7b3d0d59bddb2d6d1fb1305ae4e93fdd458094a456dbde165a49a9f570"
+    },
+    {
+      "path": "../../../tupi/Fontes/tupi_io.c",
+      "sha256": "d890fc234a861656afb9e3e5f691b9b6ba4e5c0cea2a0a796457d807aafa8ecd"
+    },
+    {
+      "path": "../../../tupi/Fontes/tupi_word.c",
+      "sha256": "b9b2c6678eea234d291244b657e391f092e384bb353310ec8a183387a71d323a"
+    },
+    {
+      "path": "../../../tupi/Includes/tupi/tupi_types.h",
+      "sha256": "ace124bd5ef5193a6e75199eea1854607cc9d26fa727a7c4c27eba0d5ecd1985"
+    },
+    {
+      "path": "../../../uitp_indexer/Fontes/CMakeLists.txt",
+      "sha256": "76158361bf4ea4cbd15147d1de228aa5809d696d63529e22df8d5fa3bf4ec3b1"
+    },
+    {
+      "path": "../../../uitp_indexer/Fontes/uitp_indexed_iter.c",
+      "sha256": "f346b1fec92ebb0a967014efd8654d6479ef52ec318d6e3c5a62bbbbd99d4228"
+    },
+    {
+      "path": "../../../uitp_indexer/Fontes/uitp_indexer.c",
+      "sha256": "8978e8ee7892125668bcba2c11a28873c30730e24975cbeb33421366e0496508"
+    },
+    {
+      "path": "../../../uitp_indexer/Includes/uitp_indexer.h",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a"
+    },
+    {
+      "path": "../../../uitp_indexer/Testes/set_ambiente.sh",
+      "sha256": "6983da4bba03f209c62a2f3ce9cf7f58f55cd1af3aedd5170ceb6579dcd4bb89"
+    },
+    {
+      "path": "../../../xtplib_c/CMakeLists.txt",
+      "sha256": "b8b325868014eb3286ffdd33ec8f2dce5f71b74e6b5c293eefc5fd14a32a8023"
+    },
+    {
+      "path": "../../../xtplib_c/Fontes/sglib.h",
+      "sha256": "588b5a9e262fae5cca9c10caf5d24140210d0566109e5575368b88a210a01c28"
+    },
+    {
+      "path": "../../../xtplib_c/Fontes/xtp_read_loader.c",
+      "sha256": "f088d6886ded59a48b6f39a943a964f07263828ccc943df2e1e5fcb9bc17b712"
+    },
+    {
+      "path": "../../../xtplib_c/Fontes/xtp_reader.c",
+      "sha256": "3f845695950bb8d770b5a560bd283e0717ce7dabc96e3ea6b71dfe13046e2426"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/ent_geovation_sai_geovation.md",
+      "sha256": "87703bbaccc35d48421687935292af549e1ba2f546406b7ac10436f60af40859"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/ent_itp.md",
+      "sha256": "29b45c1fc9ddc02ced894a4286238ff87acdc75a4e1d0f8089015b77450cf49f"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/itp-external.md",
+      "sha256": "7f04b3f6de101f4f20288e223c9a85df3963973dc576e79fdc9580a0b51a312b"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/itp.md",
+      "sha256": "aecffa9c75a2cfcd29b07e5f09225ec52a3d63f9849ebe11b99a91a08ec2b1c7"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/pyitp.md",
+      "sha256": "ee756ba5d38a29343a080192a49eaf81767b5e8fea1eabb24ac7d80b9360242e"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/sai_itp.md",
+      "sha256": "bf484beab7f14541157528fe7514c7f73a958b1425d8f4c9f46cb86417fe207c"
+    },
+    {
+      "path": "../mapeamento/v1/bibliotecas/templates.md",
+      "sha256": "bde8ce173d131e10915c7fbde4f335e3e2957e99002565fb5d5425532fe06260"
+    },
+    {
+      "path": "../mapeamento/v1/dependencias/dependency-graph.json",
+      "sha256": "1f30f1fd13e106ef6c378a7da4921451f21a59d2b46f0e64c98880ce9e0d9000"
+    },
+    {
+      "path": "../mapeamento/v1/inventario/bibliotecas.json",
+      "sha256": "eefe69eb6e31be9e1b12451052f177c427df6b61e6bb49c7fdbf86d71b470ebd"
+    },
+    {
+      "path": "05-contracts/dependency-edge.schema.json",
+      "sha256": "febf54bdab9201082452037d9dd4c62484532ec85e52bb4b20c1590b5b1ddea4"
+    },
+    {
+      "path": "05-contracts/dependency-graph.schema.json",
+      "sha256": "62f684e62fb6a638dae8e4413c788692dc6528509db2aaf146ef87785ef026d8"
+    },
+    {
+      "path": "05-contracts/domain-result.schema.json",
+      "sha256": "a0a6866a9a5e60c9a80b7ed735ef6e80c3b4bcae62a1444b3cbcf732e3aae42f"
+    },
+    {
+      "path": "05-contracts/evidence.schema.json",
+      "sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e"
+    }
+  ]
+}

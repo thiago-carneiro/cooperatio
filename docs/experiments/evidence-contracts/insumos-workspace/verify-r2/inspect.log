@@ -1,0 +1,220 @@
+{
+  "CR1": {
+    "utf8_bom_crlf": {
+      "bytes_hex": "efbbbf616c7068610d0a626574610d",
+      "independent_validator_policy_digest": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+      "validator_content_digest": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+      "mapping_source_digest": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+      "assembly_file_sha256": "e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee",
+      "validator_equals_assembly": true,
+      "validator_equals_mapping": true
+    },
+    "latin1_invalid_utf8_crlf": {
+      "bytes_hex": "636166e90d0aff0d",
+      "independent_validator_policy_digest": "326ad655bf22bd1ff9f21b2c0fed69dba39163dd86428f57a3a598bbe755535d",
+      "validator_content_digest": "326ad655bf22bd1ff9f21b2c0fed69dba39163dd86428f57a3a598bbe755535d",
+      "mapping_source_digest": "2077978dda6db8b6f9958f9143acd384c3ad02e9cfc45f9f6c31e0fa8680f7a4",
+      "assembly_file_sha256": "326ad655bf22bd1ff9f21b2c0fed69dba39163dd86428f57a3a598bbe755535d",
+      "validator_equals_assembly": true,
+      "validator_equals_mapping": false
+    },
+    "shared_implementation": {
+      "validator_and_mapping": false,
+      "validator_and_assembly": false,
+      "mapping_input_records_use_validator": true
+    }
+  },
+  "IM1": {
+    "excluded_open_decision": {
+      "inventory_owner_decision": "production-exclusions",
+      "coverage_status": "excluded-by-owner",
+      "has_real_map": false,
+      "gate_result": "pass",
+      "findings": [],
+      "accounted_total": 1,
+      "unexplained_total": 0
+    },
+    "excluded_decided_without_covers": {
+      "inventory_owner_decision": "production-exclusions",
+      "coverage_status": "excluded-by-owner",
+      "has_real_map": false,
+      "gate_result": "pass",
+      "findings": [],
+      "accounted_total": 1,
+      "unexplained_total": 0
+    },
+    "zero_exclusions_open": {
+      "inventory_owner_decision": null,
+      "coverage_status": "mapped",
+      "has_real_map": true,
+      "gate_result": "pass",
+      "findings": [],
+      "accounted_total": 1,
+      "unexplained_total": 0
+    },
+    "function_accepts_owner_ledger_parameter": false
+  },
+  "IM3": {
+    "auxiliary_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/dependency-analyst/dependency_graph_data.py",
+    "auxiliary_exists": true,
+    "inside_cell": false,
+    "declared_in_03_artifacts": false,
+    "declared_in_layout": false,
+    "declared_in_manifest_dependency_inputs": false,
+    "domain_result_input_records": [
+      {
+        "path": "../../../../../home2/tmp/mapeamento-arquitetural/dependency-analyst/dependency_graph_data.py",
+        "sha256": "f9e8851f005d5ce0ec07ea1c85014d762039bfd63e65d6ffc2db9b725da3b512"
+      }
+    ],
+    "validator_stale_input_hits": [
+      "stale domain result: input `../../../ent_geovation/Websintesi/Fontes/Makefile` does not exist",
+      "stale domain result: input `../../../ent_geovation/Websintesi/Fontes/ent_geovation.c` does not exist",
+      "stale domain result: input `../../../ent_geovation/Websintesi/Fontes/set_ambiente.sh` does not exist",
+      "stale domain result: input `../../../ent_itp/Comum/Makefile` does not exist",
+      "stale domain result: input `../../../ent_itp/Comum/itp_grid.c` does not exist",
+      "stale domain result: input `../../../ent_itp/Comum/itp_grid.h` does not exist",
+      "stale domain result: input `../../../ent_itp/Websintesi/Fontes/ent.c` does not exist",
+      "stale domain result: input `../../../ent_itp/Websintesi/Fontes/tgmake_usr_set_ambiente.sh` does not exist",
+      "stale domain result: input `../../../itp-external/code-samples/sample/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/code-samples/sample/sample.c` does not exist",
+      "stale domain result: input `../../../itp-external/code-samples/sample_index/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/code-samples/sample_index/sample_index.c` does not exist",
+      "stale domain result: input `../../../itp-external/libitp/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/libitp/descriptor_file.c` does not exist",
+      "stale domain result: input `../../../itp-external/libitp/khash.h` does not exist",
+      "stale domain result: input `../../../itp-external/libtupi/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/libtupi/tupi_data_map.c` does not exist",
+      "stale domain result: input `../../../itp-external/libtupi/tupi_io.c` does not exist",
+      "stale domain result: input `../../../itp-external/libuitp_indexer/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/libuitp_indexer/uitp_indexed_iter.c` does not exist",
+      "stale domain result: input `../../../itp-external/libuitp_indexer/uitp_indexer.c` does not exist",
+      "stale domain result: input `../../../itp-external/libuitp_indexer/uitp_indexer.h` does not exist",
+      "stale domain result: input `../../../itp-external/libxtplib_c/Makefile` does not exist",
+      "stale domain result: input `../../../itp-external/libxtplib_c/sglib.h` does not exist",
+      "stale domain result: input `../../../itp-external/libxtplib_c/xtp_reader.c` does not exist",
+      "stale domain result: input `../../../itp/Fontes/CMakeLists.txt` does not exist",
+      "stale domain result: input `../../../itp/Fontes/data.c` does not exist",
+      "stale domain result: input `../../../itp/Fontes/descriptor_file.c` does not exist",
+      "stale domain result: input `../../../itp/Includes/itp/word.h` does not exist",
+      "stale domain result: input `../../../pyitp/pyitp.py` does not exist",
+      "stale domain result: input `../../../sai_geovation/Websintesi/Fontes/Makefile` does not exist",
+      "stale domain result: input `../../../sai_geovation/Websintesi/Fontes/sai_geovation.c` does not exist",
+      "stale domain result: input `../../../sai_geovation/Websintesi/Fontes/set_ambiente.sh` does not exist",
+      "stale domain result: input `../../../templates/.tgproj/templates.pc` does not exist",
+      "stale domain result: input `../../../templates/includes/environment/ParallelEnvironmentWorkQueue.h` does not exist",
+      "stale domain result: input `../../../templates/includes/io/BaseReaderWriterIndexedTupi.h` does not exist",
+      "stale domain result: input `../../../templates/includes/io/BaseReaderWriterTupi.h` does not exist",
+      "stale domain result: input `../../../templates/includes/io/IOSeismicFunction.h` does not exist",
+      "stale domain result: input `../../../templates/includes/parameter/CmdLineParameterSeismicFunction.h` does not exist",
+      "stale domain result: input `../../../templates/src/Makefile` does not exist",
+      "stale domain result: input `../../../templates/src/environment/ParallelEnvironmentLibEngine.cpp` does not exist",
+      "stale domain result: input `../../../templates/src/environment/ParallelEnvironmentWorkQueue.cpp` does not exist",
+      "stale domain result: input `../../../templates/src/io/BaseReaderWriterIndexedTupi.cpp` does not exist",
+      "stale domain result: input `../../../templates/src/io/BaseReaderWriterTupi.cpp` does not exist",
+      "stale domain result: input `../../../templates/src/io/IOSeismicFunction.cpp` does not exist",
+      "stale domain result: input `../../../templates/src/io/ReaderWriterTupiIndexedGatherIterator.cpp` does not exist",
+      "stale domain result: input `../../../tupi/Fontes/CMakeLists.txt` does not exist",
+      "stale domain result: input `../../../tupi/Fontes/tupi_io.c` does not exist",
+      "stale domain result: input `../../../tupi/Fontes/tupi_word.c` does not exist",
+      "stale domain result: input `../../../tupi/Includes/tupi/tupi_types.h` does not exist",
+      "stale domain result: input `../../../uitp_indexer/Fontes/CMakeLists.txt` does not exist",
+      "stale domain result: input `../../../uitp_indexer/Fontes/uitp_indexed_iter.c` does not exist",
+      "stale domain result: input `../../../uitp_indexer/Fontes/uitp_indexer.c` does not exist",
+      "stale domain result: input `../../../uitp_indexer/Includes/uitp_indexer.h` does not exist",
+      "stale domain result: input `../../../uitp_indexer/Testes/set_ambiente.sh` does not exist",
+      "stale domain result: input `../../../xtplib_c/CMakeLists.txt` does not exist",
+      "stale domain result: input `../../../xtplib_c/Fontes/sglib.h` does not exist",
+      "stale domain result: input `../../../xtplib_c/Fontes/xtp_read_loader.c` does not exist",
+      "stale domain result: input `../../../xtplib_c/Fontes/xtp_reader.c` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/ent_geovation_sai_geovation.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/ent_itp.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/itp-external.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/itp.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/pyitp.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/sai_itp.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/bibliotecas/templates.md` does not exist",
+      "stale domain result: input `../mapeamento/v1/dependencias/dependency-graph.json` does not exist",
+      "stale domain result: input `../mapeamento/v1/inventario/bibliotecas.json` does not exist"
+    ],
+    "custom_evidence_total": 32,
+    "custom_unused_by_graph": [],
+    "custom_also_declared_in_map_roots": [],
+    "dependency_prefixed_references_in_map_roots": [],
+    "handoff_schema_present": false
+  },
+  "IM4": {
+    "existing_external_glob": {
+      "pattern": "../map/bibliotecas/*.map.json",
+      "proposed": true,
+      "resolved": [],
+      "measurements": [
+        {
+          "document": "../map/bibliotecas/*.map.json",
+          "gate": "p-declared",
+          "magnitude": "proposed, not yet produced",
+          "limit": "exists",
+          "passed": null
+        }
+      ]
+    },
+    "existing_literal_proposed": {
+      "pattern": "../map/apis/public-apis.json",
+      "proposed": true,
+      "resolved": [
+        "../map/apis/public-apis.json"
+      ],
+      "measurements": []
+    },
+    "missing_literal_proposed": {
+      "pattern": "../map/owner/acceptance.json",
+      "proposed": true,
+      "resolved": [],
+      "measurements": [
+        {
+          "document": "../map/owner/acceptance.json",
+          "gate": "p-declared",
+          "magnitude": "proposed, not yet produced",
+          "limit": "exists",
+          "passed": null
+        }
+      ]
+    },
+    "external_map_files_on_disk": 10
+  },
+  "CR2": {
+    "magnitude_schema": {
+      "type": "string"
+    },
+    "schema_properties": [
+      "contract_version",
+      "gate",
+      "inputs",
+      "limit",
+      "magnitude",
+      "result"
+    ],
+    "contradictions": {
+      "scope_first_correct_facts": [
+        "the result says pass, but its magnitude scope: 99/99 edges; 0 unsupported edges; 0 reversed edges against the limit 0 unsupported edges; 0 reversed edges says fail"
+      ],
+      "failure_first_correct_facts": [],
+      "hidden_nonzero_second_metric": []
+    }
+  },
+  "IM2_counts": {
+    "p-anonymity": 1,
+    "p-canon-link": 7,
+    "p-card": 6,
+    "p-contract-shape": 1,
+    "p-declared": 1,
+    "p-efficacy-mark": 1,
+    "p-form": 8,
+    "p-frozen-rubric": 1,
+    "p-limit": 1,
+    "p-notes": 1,
+    "p-references": 2,
+    "p-terms": 2
+  },
+  "IM2_domain": "perturbations name gates the validator does not implement: d-coverage; the sensitivity test perturbs documents, and a domain gate's sensitivity is measured by the cell's own code"
+}

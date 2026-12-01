@@ -1,0 +1,65 @@
+{
+  "after_real_n1_inputs": {
+    "observed": {
+      "eligible_covered": 1,
+      "eligible_total": 1,
+      "unresolved_citations": 0
+    },
+    "p8_flags": [
+      "P8 coverage regression"
+    ],
+    "p8_new_defect_caught": 0,
+    "pilot_failure_codes": [
+      "coverage-regression"
+    ],
+    "pilot_passes": false
+  },
+  "before": {
+    "observed": {
+      "eligible_covered": "unknown",
+      "eligible_total": "unknown",
+      "unresolved_citations": "unknown"
+    },
+    "p8_flags": [
+      "P8 coverage regression",
+      "P8 citation regression"
+    ],
+    "p8_new_defect_caught": 0
+  },
+  "hypothesis": "The three unknown values originate only from missing selected v2 result files, not from a missing citation fixture key or a wrong input field.",
+  "interpretation": {
+    "citation_condition_now_true": true,
+    "frozen_ten_target_condition_now_true": false,
+    "green_measurement_produced": false,
+    "success_counts_fabricated": false,
+    "unknowns_removed_by_valid_inputs": true
+  },
+  "probe_isolation": {
+    "copied_work": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/p8-diagnostico/fase3/valid-work",
+    "production_inputs_modified": false,
+    "valid_baseline_process": {
+      "argv": [
+        "/u/u4w7/.venv/bin/python",
+        "-B",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain_mutations.py",
+        "check",
+        "--work",
+        "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/p8-diagnostico/fase3/valid-work",
+        "--case",
+        "guide-missing"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "[mapper]\n{\n  \"library_id\": \"tupi\",\n  \"status\": \"done\",\n  \"errors\": [],\n  \"missing\": []\n}\n[inventory]\nd-schema-validation: pass\ninventory-structure: pass\nd-citation-resolution: pass\nd-coverage: pass\ninventory-magnitude: 2 project identities; 1 eligible; 1 not-library; 2 checkouts; 0 worktrees\ncitation-magnitude: 2 citations inspected\ncoverage-pending: none\n[mapping]\nd-citation-resolution: pass\nd-schema-validation: pass\nd-coverage: pass\n100.00% of 7 citations resolved (7 verified, 0 failed); 0 unknown evidence references; 0 unreferenced structural claims; 0 failed claims; 0 missing guides\n0 invalid documents/relationships across 7 schema documents; 0 unknown fields\n100.00% of 1 eligible identities accounted (1 real maps, 0 valid owner exclusions); 0 unexplained; 1 automatic not-library exclusions; 0 stale pending statuses\nfinding-groups: 0; occurrences: 0\n[derived]\ndependency=pass diagram=pass\n[review]\nuncovered_open_high_blocking=0 note\nd-review-findings: pass\n"
+    },
+    "valid_fixture_source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/domain-fixtures/valid"
+  },
+  "real_source_results": {
+    "actual_citation_measurement": 0,
+    "actual_eligible_map_count": 1,
+    "citation_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/p8-diagnostico/fase3/valid-work/mapping/checks/citation-resolution.json",
+    "citation_result": "pass",
+    "coverage_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/p8-diagnostico/fase3/valid-work/mapping/checks/coverage.json",
+    "coverage_result": "pass"
+  }
+}

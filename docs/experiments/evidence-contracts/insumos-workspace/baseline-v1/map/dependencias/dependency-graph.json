@@ -1,0 +1,1338 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "nodes": [
+    {
+      "node_id": "ent_geovation_sai_geovation:ent",
+      "library_id": "ent_geovation_sai_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "fan_in": 0,
+      "fan_out": 9,
+      "evidence_refs": [
+        "evidence:geovation:ent:build-exe"
+      ]
+    },
+    {
+      "node_id": "ent_geovation_sai_geovation:sai",
+      "library_id": "ent_geovation_sai_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "fan_in": 0,
+      "fan_out": 5,
+      "evidence_refs": [
+        "evidence:geovation:sai:build-exe"
+      ]
+    },
+    {
+      "node_id": "ent_itp",
+      "library_id": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "fan_in": 0,
+      "fan_out": 14,
+      "evidence_refs": [
+        "evidence:ent_itp:build:archive"
+      ]
+    },
+    {
+      "node_id": "itp",
+      "library_id": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "fan_in": 13,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:itp:build:target"
+      ]
+    },
+    {
+      "node_id": "itp-external:libitp",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 6,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:itp-external:libitp:build:target"
+      ]
+    },
+    {
+      "node_id": "itp-external:libtupi",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 6,
+      "fan_out": 2,
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:build:target"
+      ]
+    },
+    {
+      "node_id": "itp-external:libuitp_indexer",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 2,
+      "fan_out": 6,
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:build:target"
+      ]
+    },
+    {
+      "node_id": "itp-external:libxtplib_c",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 3,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:build:target"
+      ]
+    },
+    {
+      "node_id": "itp-external:sample-basic",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 0,
+      "fan_out": 3,
+      "evidence_refs": [
+        "evidence:itp-external:samples:basic:link"
+      ]
+    },
+    {
+      "node_id": "itp-external:sample-index",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 0,
+      "fan_out": 6,
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:link"
+      ]
+    },
+    {
+      "node_id": "pyitp",
+      "library_id": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "fan_in": 0,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:pyitp:bindings:nanobind"
+      ]
+    },
+    {
+      "node_id": "sai_itp",
+      "library_id": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "fan_in": 0,
+      "fan_out": 17,
+      "evidence_refs": [
+        "evidence:sai_itp:build:archive"
+      ]
+    },
+    {
+      "node_id": "templates",
+      "library_id": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "fan_in": 0,
+      "fan_out": 20,
+      "evidence_refs": [
+        "evidence:templates:build:archive-rule"
+      ]
+    },
+    {
+      "node_id": "tupi",
+      "library_id": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "fan_in": 17,
+      "fan_out": 3,
+      "evidence_refs": [
+        "evidence:tupi:build-static-library"
+      ]
+    },
+    {
+      "node_id": "uitp_indexer",
+      "library_id": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "fan_in": 9,
+      "fan_out": 9,
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-lib-target"
+      ]
+    },
+    {
+      "node_id": "uitp_indexer:legacy-tests",
+      "library_id": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "fan_in": 0,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-legacy-basegeof"
+      ]
+    },
+    {
+      "node_id": "xtplib_c",
+      "library_id": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "fan_in": 11,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:xtplib_c:build-root"
+      ]
+    },
+    {
+      "node_id": "external:adaptador_itp",
+      "library_id": "adaptador_itp",
+      "root_commit": "a6e64220c79c7dae8a537f6f750a6a058b89a137",
+      "fan_in": 5,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs"
+      ]
+    },
+    {
+      "node_id": "external:basegeof",
+      "library_id": "basegeof",
+      "root_commit": "9ab88f560089560f374d75fdbf224946b4a75284",
+      "fan_in": 6,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:templates:dep:bsg"
+      ]
+    },
+    {
+      "node_id": "external:grid",
+      "library_id": "grid",
+      "root_commit": "a93ea98a609b179cfb9978c2b0a207f7391382fa",
+      "fan_in": 11,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:templates:dep:grid-include"
+      ]
+    },
+    {
+      "node_id": "external:libengine",
+      "library_id": "libengine",
+      "root_commit": "70106f977e82542e36fdc10140e3d0d2fb6634ab",
+      "fan_in": 3,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:templates:dep:libengine-include"
+      ]
+    },
+    {
+      "node_id": "external:cctools-workqueue",
+      "library_id": "cctools-7.4",
+      "root_commit": "332d4b7fe9df8bc583e2fac3e3e77b2fcb421881",
+      "fan_in": 2,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:templates:dep:workqueue-header"
+      ]
+    },
+    {
+      "node_id": "templates:cli11-vendored",
+      "library_id": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:templates:dep:cli11"
+      ]
+    },
+    {
+      "node_id": "itp:khash-vendored",
+      "library_id": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:itp:khash-include"
+      ]
+    },
+    {
+      "node_id": "xtplib_c:sglib-vendored",
+      "library_id": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:xtplib_c:sglib"
+      ]
+    },
+    {
+      "node_id": "itp-external:khash-vendored",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:itp-external:libitp:third-party:khash-license"
+      ]
+    },
+    {
+      "node_id": "itp-external:sglib-vendored",
+      "library_id": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:third-party:sglib-license"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>tupi:include",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:geovation-ent:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>tupi:symbol",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:ent:data-init"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>tupi:link",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>itp:link",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>external:grid:include",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "external:grid",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:geovation:ent:include-grid"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>external:grid:symbol",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "external:grid",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:geovation:ent:grid-read",
+        "evidence:dependency:grid:le-geovation-def"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>external:grid:link",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "external:grid",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>external:basegeof:link",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:ent>xtplib_c:link",
+      "consumer": "ent_geovation_sai_geovation:ent",
+      "provider": "xtplib_c",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:sai>tupi:include",
+      "consumer": "ent_geovation_sai_geovation:sai",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:geovation-sai:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:sai>tupi:symbol",
+      "consumer": "ent_geovation_sai_geovation:sai",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:sai:read-batch"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:sai>tupi:link",
+      "consumer": "ent_geovation_sai_geovation:sai",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:sai:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:sai>itp:link",
+      "consumer": "ent_geovation_sai_geovation:sai",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:geovation:sai:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_geovation_sai_geovation:sai>external:basegeof:link",
+      "consumer": "ent_geovation_sai_geovation:sai",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:geovation:sai:link-core"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>tupi:include",
+      "consumer": "ent_itp",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>tupi:symbol",
+      "consumer": "ent_itp",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:flow:input"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>tupi:link",
+      "consumer": "ent_itp",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>uitp_indexer:include",
+      "consumer": "ent_itp",
+      "provider": "uitp_indexer",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:uitp-include"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>uitp_indexer:symbol",
+      "consumer": "ent_itp",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:index:init",
+        "evidence:dependency:uitp:indexer-init-def"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>uitp_indexer:link",
+      "consumer": "ent_itp",
+      "provider": "uitp_indexer",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>xtplib_c:include",
+      "consumer": "ent_itp",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:xtp-include"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>xtplib_c:symbol",
+      "consumer": "ent_itp",
+      "provider": "xtplib_c",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:layout-symbol",
+        "evidence:ent_itp:spill:global",
+        "evidence:dependency:xtp:open-def"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>xtplib_c:link",
+      "consumer": "ent_itp",
+      "provider": "xtplib_c",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>itp:link",
+      "consumer": "ent_itp",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>external:grid:include",
+      "consumer": "ent_itp",
+      "provider": "external:grid",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:grid-include"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>external:grid:symbol",
+      "consumer": "ent_itp",
+      "provider": "external:grid",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:grid-symbol",
+        "evidence:dependency:grid:azimute-def"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>external:grid:link",
+      "consumer": "ent_itp",
+      "provider": "external:grid",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "ent_itp>external:basegeof:link",
+      "consumer": "ent_itp",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>tupi:include",
+      "consumer": "sai_itp",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:public:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>tupi:symbol",
+      "consumer": "sai_itp",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:write"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>tupi:link",
+      "consumer": "sai_itp",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>uitp_indexer:include",
+      "consumer": "sai_itp",
+      "provider": "uitp_indexer",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:public:uitp-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>uitp_indexer:symbol",
+      "consumer": "sai_itp",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:create",
+        "evidence:dependency:uitp:indexer-init-partition-def"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>uitp_indexer:link",
+      "consumer": "sai_itp",
+      "provider": "uitp_indexer",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>xtplib_c:include",
+      "consumer": "sai_itp",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:xtp-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>xtplib_c:symbol",
+      "consumer": "sai_itp",
+      "provider": "xtplib_c",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:layout",
+        "evidence:dependency:xtp:open-def"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>xtplib_c:link",
+      "consumer": "sai_itp",
+      "provider": "xtplib_c",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>itp:include",
+      "consumer": "sai_itp",
+      "provider": "itp",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:web:itp-include",
+        "evidence:sai_itp:promax:itp-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>itp:link",
+      "consumer": "sai_itp",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:adaptador_itp:include",
+      "consumer": "sai_itp",
+      "provider": "external:adaptador_itp",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:adaptador-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:adaptador_itp:symbol",
+      "consumer": "sai_itp",
+      "provider": "external:adaptador_itp",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:adaptador-symbol",
+        "evidence:dependency:adaptador:fatal-def"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:adaptador_itp:link",
+      "consumer": "sai_itp",
+      "provider": "external:adaptador_itp",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:grid:include",
+      "consumer": "sai_itp",
+      "provider": "external:grid",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:grid-include"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:grid:link",
+      "consumer": "sai_itp",
+      "provider": "external:grid",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "sai_itp>external:basegeof:link",
+      "consumer": "sai_itp",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:sai_itp:build:web-libs",
+        "evidence:sai_itp:build:promax-libs"
+      ]
+    },
+    {
+      "edge_id": "templates>tupi:include",
+      "consumer": "templates",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "templates>tupi:symbol",
+      "consumer": "templates",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:tupi-symbol",
+        "evidence:dependency:tupi:open-write-def"
+      ]
+    },
+    {
+      "edge_id": "templates>itp:include",
+      "consumer": "templates",
+      "provider": "itp",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:itp-include"
+      ]
+    },
+    {
+      "edge_id": "templates>itp:symbol",
+      "consumer": "templates",
+      "provider": "itp",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:itp-symbol",
+        "evidence:dependency:itp:config-build-def"
+      ]
+    },
+    {
+      "edge_id": "templates>uitp_indexer:include",
+      "consumer": "templates",
+      "provider": "uitp_indexer",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:indexer-include"
+      ]
+    },
+    {
+      "edge_id": "templates>uitp_indexer:symbol",
+      "consumer": "templates",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:indexer-symbol",
+        "evidence:dependency:uitp:indexer-init-partition-def"
+      ]
+    },
+    {
+      "edge_id": "templates>uitp_indexer:link",
+      "consumer": "templates",
+      "provider": "uitp_indexer",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires"
+      ]
+    },
+    {
+      "edge_id": "templates>xtplib_c:symbol",
+      "consumer": "templates",
+      "provider": "xtplib_c",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:templates:dep:xtp-symbol",
+        "evidence:dependency:xtp:open-def"
+      ]
+    },
+    {
+      "edge_id": "templates>external:grid:include",
+      "consumer": "templates",
+      "provider": "external:grid",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:grid-include"
+      ]
+    },
+    {
+      "edge_id": "templates>external:grid:symbol",
+      "consumer": "templates",
+      "provider": "external:grid",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:grid-symbol",
+        "evidence:dependency:grid:le-grid-def"
+      ]
+    },
+    {
+      "edge_id": "templates>external:grid:link",
+      "consumer": "templates",
+      "provider": "external:grid",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires"
+      ]
+    },
+    {
+      "edge_id": "templates>external:libengine:include",
+      "consumer": "templates",
+      "provider": "external:libengine",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:libengine-include"
+      ]
+    },
+    {
+      "edge_id": "templates>external:libengine:symbol",
+      "consumer": "templates",
+      "provider": "external:libengine",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:libengine-create",
+        "evidence:dependency:libengine:create-def"
+      ]
+    },
+    {
+      "edge_id": "templates>external:libengine:link",
+      "consumer": "templates",
+      "provider": "external:libengine",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires"
+      ]
+    },
+    {
+      "edge_id": "templates>external:cctools-workqueue:include",
+      "consumer": "templates",
+      "provider": "external:cctools-workqueue",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:workqueue-header"
+      ]
+    },
+    {
+      "edge_id": "templates>external:cctools-workqueue:symbol",
+      "consumer": "templates",
+      "provider": "external:cctools-workqueue",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:workqueue-create",
+        "evidence:dependency:cctools:work-queue-create-def"
+      ]
+    },
+    {
+      "edge_id": "templates>external:basegeof:link",
+      "consumer": "templates",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires"
+      ]
+    },
+    {
+      "edge_id": "templates>external:adaptador_itp:include",
+      "consumer": "templates",
+      "provider": "external:adaptador_itp",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:templates:adaptador-include"
+      ]
+    },
+    {
+      "edge_id": "templates>external:adaptador_itp:link",
+      "consumer": "templates",
+      "provider": "external:adaptador_itp",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires"
+      ]
+    },
+    {
+      "edge_id": "templates>templates:cli11-vendored:include",
+      "consumer": "templates",
+      "provider": "templates:cli11-vendored",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:templates:dep:cli11"
+      ]
+    },
+    {
+      "edge_id": "tupi>itp:include",
+      "consumer": "tupi",
+      "provider": "itp",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:tupi:itp-public-includes"
+      ]
+    },
+    {
+      "edge_id": "tupi>itp:link",
+      "consumer": "tupi",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:tupi:itp-link-target"
+      ]
+    },
+    {
+      "edge_id": "tupi>itp:symbol",
+      "consumer": "tupi",
+      "provider": "itp",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:word-direct-forward"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>itp:include",
+      "consumer": "uitp_indexer",
+      "provider": "itp",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp:itp-include"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>itp:link",
+      "consumer": "uitp_indexer",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-links"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>itp:symbol",
+      "consumer": "uitp_indexer",
+      "provider": "itp",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp:itp-symbol",
+        "evidence:dependency:itp:value-to-double-def"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>tupi:include",
+      "consumer": "uitp_indexer",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>tupi:link",
+      "consumer": "uitp_indexer",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-links"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>tupi:symbol",
+      "consumer": "uitp_indexer",
+      "provider": "tupi",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-record-position",
+        "evidence:dependency:tupi:get-num-reg-part-def"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>xtplib_c:include",
+      "consumer": "uitp_indexer",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp:xtp-include"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>xtplib_c:link",
+      "consumer": "uitp_indexer",
+      "provider": "xtplib_c",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-links"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer>xtplib_c:symbol",
+      "consumer": "uitp_indexer",
+      "provider": "xtplib_c",
+      "kind": "symbol",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-open-words",
+        "evidence:dependency:xtp:read-open-words-def"
+      ]
+    },
+    {
+      "edge_id": "uitp_indexer:legacy-tests>external:basegeof:link",
+      "consumer": "uitp_indexer:legacy-tests",
+      "provider": "external:basegeof",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-legacy-basegeof"
+      ]
+    },
+    {
+      "edge_id": "itp>itp:khash-vendored:include",
+      "consumer": "itp",
+      "provider": "itp:khash-vendored",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:itp:khash-include"
+      ]
+    },
+    {
+      "edge_id": "xtplib_c>xtplib_c:sglib-vendored:include",
+      "consumer": "xtplib_c",
+      "provider": "xtplib_c:sglib-vendored",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:xtp:sglib-include",
+        "evidence:xtplib_c:sglib"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libtupi>itp-external:libitp:include",
+      "consumer": "itp-external:libtupi",
+      "provider": "itp-external:libitp",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:dependency:itp-include"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libtupi>itp-external:libitp:symbol",
+      "consumer": "itp-external:libtupi",
+      "provider": "itp-external:libitp",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:data:descriptor-free"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libtupi:include",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libtupi",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:tupi-include"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libtupi:symbol",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libtupi",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:tupi-symbol"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libitp:include",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libitp",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:itp-include"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libitp:symbol",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libitp",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:itp-symbol"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libxtplib_c:include",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libxtplib_c",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:xtp-include"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libuitp_indexer>itp-external:libxtplib_c:symbol",
+      "consumer": "itp-external:libuitp_indexer",
+      "provider": "itp-external:libxtplib_c",
+      "kind": "symbol",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:dependency:xtp-symbol"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-basic>itp-external:libtupi:include",
+      "consumer": "itp-external:sample-basic",
+      "provider": "itp-external:libtupi",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:basic:includes"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-basic>itp-external:libtupi:link",
+      "consumer": "itp-external:sample-basic",
+      "provider": "itp-external:libtupi",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:basic:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-basic>itp-external:libitp:link",
+      "consumer": "itp-external:sample-basic",
+      "provider": "itp-external:libitp",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:basic:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libtupi:include",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libtupi",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:includes"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libuitp_indexer:include",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libuitp_indexer",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:external-sample:uitp-include"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libtupi:link",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libtupi",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libitp:link",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libitp",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libuitp_indexer:link",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libuitp_indexer",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:sample-index>itp-external:libxtplib_c:link",
+      "consumer": "itp-external:sample-index",
+      "provider": "itp-external:libxtplib_c",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:samples:index:link"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libitp>itp-external:khash-vendored:include",
+      "consumer": "itp-external:libitp",
+      "provider": "itp-external:khash-vendored",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libitp:descriptor:khash",
+        "evidence:itp-external:libitp:third-party:khash-license"
+      ]
+    },
+    {
+      "edge_id": "itp-external:libxtplib_c>itp-external:sglib-vendored:include",
+      "consumer": "itp-external:libxtplib_c",
+      "provider": "itp-external:sglib-vendored",
+      "kind": "include",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:third-party:sglib-include",
+        "evidence:itp-external:libxtp:third-party:sglib-license"
+      ]
+    }
+  ],
+  "layers": [
+    [
+      "ent_geovation_sai_geovation:ent",
+      "ent_geovation_sai_geovation:sai",
+      "ent_itp",
+      "itp-external:sample-basic",
+      "itp-external:sample-index",
+      "pyitp",
+      "sai_itp",
+      "templates",
+      "uitp_indexer:legacy-tests"
+    ],
+    [
+      "external:adaptador_itp",
+      "external:basegeof",
+      "external:cctools-workqueue",
+      "external:grid",
+      "external:libengine",
+      "itp-external:libuitp_indexer",
+      "templates:cli11-vendored",
+      "uitp_indexer"
+    ],
+    [
+      "itp-external:libtupi",
+      "itp-external:libxtplib_c",
+      "tupi",
+      "xtplib_c"
+    ],
+    [
+      "itp",
+      "itp-external:libitp",
+      "itp-external:sglib-vendored",
+      "xtplib_c:sglib-vendored"
+    ],
+    [
+      "itp-external:khash-vendored",
+      "itp:khash-vendored"
+    ]
+  ],
+  "cycles": []
+}

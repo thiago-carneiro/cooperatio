@@ -1,0 +1,917 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "ent_itp",
+  "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+  "layers": [
+    {
+      "layer_id": "shared-contract",
+      "responsibility": "[fato observado] Headers compartilhados para grid, time window, filtros e helpers escalares, com tipos tupi/grid na ABI.",
+      "module_ids": [
+        "grid-contract",
+        "time-window",
+        "trace-filter",
+        "scalar-helpers"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid:header",
+        "evidence:ent_itp:time:header",
+        "evidence:ent_itp:filter:header",
+        "evidence:ent_itp:minmax:header"
+      ]
+    },
+    {
+      "layer_id": "websintesi-input",
+      "responsibility": "[fato observado] Entrada por runtime WebSintesi: parâmetros, leitura tupi, filtros, grid, time window, escrita e layout.",
+      "module_ids": [
+        "input-parameters",
+        "input-orchestration"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:entry",
+        "evidence:ent_itp:flow:process",
+        "evidence:ent_itp:flow:output"
+      ]
+    },
+    {
+      "layer_id": "parallel-index",
+      "responsibility": "[fato observado] Indexação por iterator e parallel feed por rounds do OpenMP, com posições record base 1.",
+      "module_ids": [
+        "parallel-index-feed"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:feed:begin",
+        "evidence:ent_itp:feed:loop",
+        "evidence:ent_itp:feed:position"
+      ]
+    },
+    {
+      "layer_id": "build-integration",
+      "responsibility": "[fato observado] Biblioteca estática Comum, frontend WebSintesi e metadados tgproj integram o produto.",
+      "module_ids": [
+        "project-metadata",
+        "input-orchestration"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:build:archive",
+        "evidence:ent_itp:build:web",
+        "evidence:ent_itp:metadata:globals"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "grid-contract",
+      "name": "Grid shared API",
+      "responsibility": "[fato observado] Tipos e funções de grid; duas declarações são implementadas no módulo de parâmetros do frontend.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_grid.h",
+        "Comum/itp_grid.c",
+        "Websintesi/Fontes/entrada_itp_params.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid:types",
+        "evidence:ent_itp:grid:header",
+        "evidence:ent_itp:params:grid-defs",
+        "evidence:ent_itp:params:grid-obt-def"
+      ]
+    },
+    {
+      "module_id": "time-window",
+      "name": "Time window shared API",
+      "responsibility": "[fato observado] Converte ranges ajustados por TAPE_T0/SAMPRAT e copia traces completos ou janelados para a saída.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_time_window.h",
+        "Comum/itp_time_window.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:time:setup",
+        "evidence:ent_itp:time:write"
+      ]
+    },
+    {
+      "module_id": "trace-filter",
+      "name": "Trace and segment filter API",
+      "responsibility": "[fato observado] Listas tipadas de ranges, seleção AND entre words e OR entre ranges, com filtros por segment e trace.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_trace_filter.h",
+        "Comum/itp_trace_filter.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:filter:extract",
+        "evidence:ent_itp:filter:segment",
+        "evidence:ent_itp:filter:trace"
+      ]
+    },
+    {
+      "module_id": "scalar-helpers",
+      "name": "Inline scalar helpers",
+      "responsibility": "[fato observado] Declara min/max inline compartilhados pelo frontend; não é um instalador de símbolo independente.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/min_max.h",
+        "Websintesi/Fontes/entrada_itp_params.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:minmax:header"
+      ]
+    },
+    {
+      "module_id": "input-parameters",
+      "name": "WebSintesi parameter adapter",
+      "responsibility": "[fato observado] Captura parâmetros WS, words de ordenação, filtros, grid manual e configuração de time window.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/entrada_itp_params.h",
+        "Websintesi/Fontes/entrada_itp_params.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:params:type",
+        "evidence:ent_itp:params:grid-defs"
+      ]
+    },
+    {
+      "module_id": "input-orchestration",
+      "name": "Input flow and layout",
+      "responsibility": "[fato observado] Entry point WebSintesi que controla handles, headers-only, grid, filtros, layouts, leitura sequencial/indexada e escrita.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/ent.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:entry",
+        "evidence:ent_itp:flow:process",
+        "evidence:ent_itp:index:layout"
+      ]
+    },
+    {
+      "module_id": "parallel-index-feed",
+      "name": "OpenMP parallel index feed",
+      "responsibility": "[fato observado] Alimenta uitp_indexer em rounds com handles por worker, header próprio e slots determinísticos por k.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/ent.c"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:feed:handles",
+        "evidence:ent_itp:feed:trace",
+        "evidence:ent_itp:feed:round-end"
+      ]
+    },
+    {
+      "module_id": "project-metadata",
+      "name": "Project metadata",
+      "responsibility": "[fato observado] Emite globais tgproj/tglog a partir de macros configuradas no build.",
+      "visibility": "internal",
+      "source_files": [
+        "Comum/tgproj_constantes.c",
+        "Comum/tgmake_usr_fs_set_ambiente.sh"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:metadata:globals"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "type-parm-defgrid",
+      "symbol": "PARM_DEFGRID",
+      "kind": "type",
+      "signature": "typedef struct PARM_DEFGRID { 15 scalar fields } PARM_DEFGRID;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-parm-defgrid"
+      ]
+    },
+    {
+      "api_id": "type-grid-origem",
+      "symbol": "GRID_ORIGEM",
+      "kind": "type",
+      "signature": "typedef enum GRID_ORIGEM { ... } GRID_ORIGEM;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-grid-origem"
+      ]
+    },
+    {
+      "api_id": "constant-grid-ausente",
+      "symbol": "GRID_AUSENTE",
+      "kind": "constant",
+      "signature": "enum value GRID_AUSENTE = 0",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-ausente"
+      ]
+    },
+    {
+      "api_id": "constant-grid-projeto",
+      "symbol": "GRID_PROJETO",
+      "kind": "constant",
+      "signature": "enum value GRID_PROJETO = 1",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-projeto"
+      ]
+    },
+    {
+      "api_id": "constant-grid-dado",
+      "symbol": "GRID_DADO",
+      "kind": "constant",
+      "signature": "enum value GRID_DADO = 2",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-dado"
+      ]
+    },
+    {
+      "api_id": "constant-grid-arquivo",
+      "symbol": "GRID_ARQUIVO",
+      "kind": "constant",
+      "signature": "enum value GRID_ARQUIVO = 3",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-arquivo"
+      ]
+    },
+    {
+      "api_id": "constant-grid-manual",
+      "symbol": "GRID_MANUAL",
+      "kind": "constant",
+      "signature": "enum value GRID_MANUAL = 4",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-manual"
+      ]
+    },
+    {
+      "api_id": "constant-grid-origem-str",
+      "symbol": "GRID_ORIGEM_STR",
+      "kind": "constant",
+      "signature": "extern const char *GRID_ORIGEM_STR[];",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:constant-grid-origem-str"
+      ]
+    },
+    {
+      "api_id": "type-grid-words",
+      "symbol": "grid_words",
+      "kind": "type",
+      "signature": "typedef struct grid_words { five tupi_header_word/itp_value_t pairs } grid_words;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-grid-words"
+      ]
+    },
+    {
+      "api_id": "function-mod-ini-grid-manual",
+      "symbol": "mod_ini_grid_manual",
+      "kind": "function",
+      "signature": "void mod_ini_grid_manual(PARM_DEFGRID *par, GRID_TP_GRID3D *grid3D);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-mod-ini-grid-manual"
+      ]
+    },
+    {
+      "api_id": "function-test-parm-grid-manual",
+      "symbol": "test_parm_grid_manual",
+      "kind": "function",
+      "signature": "int test_parm_grid_manual(PARM_DEFGRID *par);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-test-parm-grid-manual"
+      ]
+    },
+    {
+      "api_id": "function-crit-test-parm-grid-manual",
+      "symbol": "crit_test_parm_grid_manual",
+      "kind": "function",
+      "signature": "void crit_test_parm_grid_manual(int ierr);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-crit-test-parm-grid-manual"
+      ]
+    },
+    {
+      "api_id": "function-mod-obt-parm-grid-manual",
+      "symbol": "mod_obt_parm_grid_manual",
+      "kind": "function",
+      "signature": "void mod_obt_parm_grid_manual(PARM_DEFGRID *par);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-mod-obt-parm-grid-manual"
+      ]
+    },
+    {
+      "api_id": "function-compute-grid",
+      "symbol": "compute_grid",
+      "kind": "function",
+      "signature": "void compute_grid(grid_words *words, tupi_data *uitp, tupi_trace_header *header, PROJ_PARM *proj, int counter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-compute-grid"
+      ]
+    },
+    {
+      "api_id": "function-compute-grid-init",
+      "symbol": "compute_grid_init",
+      "kind": "function",
+      "signature": "void compute_grid_init(grid_words *words, tupi_data *uitp, PROJ_PARM *projEnt);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-compute-grid-init"
+      ]
+    },
+    {
+      "api_id": "function-grid-words-value",
+      "symbol": "grid_words_value",
+      "kind": "function",
+      "signature": "void grid_words_value(grid_words *words, const tupi_trace_header *header, tupi_data *tupi);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-grid-words-value"
+      ]
+    },
+    {
+      "api_id": "function-grid-words-info",
+      "symbol": "grid_words_info",
+      "kind": "function",
+      "signature": "int grid_words_info(grid_words *words, tupi_data *tupi);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-grid-words-info"
+      ]
+    },
+    {
+      "api_id": "function-compute-grid-finish",
+      "symbol": "compute_grid_finish",
+      "kind": "function",
+      "signature": "void compute_grid_finish(char *grid_path, int tpIdioma);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-compute-grid-finish"
+      ]
+    },
+    {
+      "api_id": "type-time-window",
+      "symbol": "TIME_WINDOW",
+      "kind": "type",
+      "signature": "typedef struct TIME_WINDOW { range, indices, sampling and flags } TIME_WINDOW;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-time-window"
+      ]
+    },
+    {
+      "api_id": "function-setup-time-window",
+      "symbol": "setup_time_window",
+      "kind": "function",
+      "signature": "void setup_time_window(TIME_WINDOW *time_window, tupi_data *itp_in, tupi_data *itp_out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-setup-time-window"
+      ]
+    },
+    {
+      "api_id": "function-time-window-write",
+      "symbol": "time_window_write",
+      "kind": "function",
+      "signature": "int time_window_write(int flag_time_window, tupi_trace *trace_in, tupi_trace *trace_out, const TIME_WINDOW *time_window, tupi_data *itp_out, int flag_trc_type);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-time-window-write"
+      ]
+    },
+    {
+      "api_id": "function-map-indices-to-range",
+      "symbol": "mapIndicesToRange",
+      "kind": "function",
+      "signature": "int mapIndicesToRange(int vector_size, float start_value, float increment, float mapped_value_1, float mapped_value_2, int *mapped_index_1, int *mapped_index_2, float *actual_mapped_value_1);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-map-indices-to-range"
+      ]
+    },
+    {
+      "api_id": "function-calculate-mapped-value-with-bounds",
+      "symbol": "calculateMappedValueWithBounds",
+      "kind": "function",
+      "signature": "int calculateMappedValueWithBounds(int index, int vector_size, float start_value, float increment, float *mapped_value);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-calculate-mapped-value-with-bounds"
+      ]
+    },
+    {
+      "api_id": "type-filter-range",
+      "symbol": "FILTER_RANGE",
+      "kind": "type",
+      "signature": "typedef struct FILTER_RANGE { string/value triple and next } FILTER_RANGE;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-filter-range"
+      ]
+    },
+    {
+      "api_id": "type-trace-filter",
+      "symbol": "TRACE_FILTER",
+      "kind": "type",
+      "signature": "typedef struct TRACE_FILTER { idx, word, range and next } TRACE_FILTER;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:type-trace-filter"
+      ]
+    },
+    {
+      "api_id": "function-is-value-in-filter-range",
+      "symbol": "is_value_in_filter_range",
+      "kind": "function",
+      "signature": "bool is_value_in_filter_range(double value, FILTER_RANGE *range);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-is-value-in-filter-range"
+      ]
+    },
+    {
+      "api_id": "function-is-value-in-range",
+      "symbol": "is_value_in_range",
+      "kind": "function",
+      "signature": "bool is_value_in_range(double value, double min, double max, double inc);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-is-value-in-range"
+      ]
+    },
+    {
+      "api_id": "function-extract-trace-filter",
+      "symbol": "extract_trace_filter",
+      "kind": "function",
+      "signature": "void extract_trace_filter(char **vstr, int vstr_size, int *str_sizes, TRACE_FILTER **tr_filter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-extract-trace-filter"
+      ]
+    },
+    {
+      "api_id": "function-define-trace-filter",
+      "symbol": "define_trace_filter",
+      "kind": "function",
+      "signature": "int define_trace_filter(tupi_data *uitp_data, TRACE_FILTER **tr_filter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-define-trace-filter"
+      ]
+    },
+    {
+      "api_id": "function-filter-segment",
+      "symbol": "filter_segment",
+      "kind": "function",
+      "signature": "bool filter_segment(tupi_data *uitp_data, tupi_trace_header header_min, tupi_trace_header header_max, TRACE_FILTER **tr_filter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-filter-segment"
+      ]
+    },
+    {
+      "api_id": "function-filter-trace",
+      "symbol": "filter_trace",
+      "kind": "function",
+      "signature": "bool filter_trace(tupi_data *uitp_data, tupi_trace_header header, TRACE_FILTER **tr_filter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-filter-trace"
+      ]
+    },
+    {
+      "api_id": "function-clean-trace-filter",
+      "symbol": "clean_trace_filter",
+      "kind": "function",
+      "signature": "void clean_trace_filter(TRACE_FILTER **tr_filter);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-clean-trace-filter"
+      ]
+    },
+    {
+      "api_id": "function-min",
+      "symbol": "min",
+      "kind": "function",
+      "signature": "inline int min(int a, int b);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-min"
+      ]
+    },
+    {
+      "api_id": "function-max",
+      "symbol": "max",
+      "kind": "function",
+      "signature": "inline int max(int a, int b);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:function-max"
+      ]
+    },
+    {
+      "api_id": "binding-websintesi-entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "binding",
+      "signature": "void FUNCAO_WS(void); Websintesi entry point",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:api:binding-websintesi-entry"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "PARM_DEFGRID",
+      "mutable_fields": [
+        "nrVertices",
+        "linha1",
+        "linhaN",
+        "xlinha1",
+        "xlinhaN",
+        "incLin",
+        "incXlin",
+        "cmp1",
+        "x1..x3",
+        "y1..y3",
+        "distLin"
+      ],
+      "owner": "caller, por valor; embutido em itp_entrada_params",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Valor sem buffers; preenchido pelo adaptador WS e convertido em GRID_TP_GRID3D do caller.",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:types",
+        "evidence:ent_itp:params:type"
+      ]
+    },
+    {
+      "object_name": "grid_words",
+      "mutable_fields": [
+        "cdp/cdp_val",
+        "cdp_xd/cdp_xd_val",
+        "cdp_yd/cdp_yd_val",
+        "iline_no/iline_no_val",
+        "xline_no/xline_no_val"
+      ],
+      "owner": "caller, por valor",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Cinco pares word/value permanecem no stack; handles tupi são emprestados apenas durante as chamadas.",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:words",
+        "evidence:ent_itp:grid:info"
+      ]
+    },
+    {
+      "object_name": "TIME_WINDOW",
+      "mutable_fields": [
+        "val_begin",
+        "val_end",
+        "idx_begin",
+        "idx_end",
+        "samp_rate",
+        "num_samp",
+        "flag_idx",
+        "tape_t0"
+      ],
+      "owner": "caller, por valor; embutido em itp_entrada_params",
+      "create_operation": "verifica_parametros / setup_time_window",
+      "destroy_operation": null,
+      "lifetime": "setup_time_window ajusta limites e NUMSMP da saída; time_window_write lê o valor sem destruí-lo.",
+      "evidence_refs": [
+        "evidence:ent_itp:time:type",
+        "evidence:ent_itp:time:setup",
+        "evidence:ent_itp:time:write"
+      ]
+    },
+    {
+      "object_name": "TRACE_FILTER / FILTER_RANGE",
+      "mutable_fields": [
+        "idx",
+        "word",
+        "range",
+        "next",
+        "str_min",
+        "str_max",
+        "str_inc",
+        "min",
+        "max",
+        "inc"
+      ],
+      "owner": "caller após extract_trace_filter; cada nó possui seus ranges e strings",
+      "create_operation": "extract_trace_filter",
+      "destroy_operation": "clean_trace_filter",
+      "lifetime": "malloc/strdup formam listas ligadas; clean libera nós e strings, mas não zera o ponteiro do caller. tupi_data é emprestado; filter_trace ainda altera word.index.",
+      "evidence_refs": [
+        "evidence:ent_itp:filter:extract",
+        "evidence:ent_itp:filter:clean",
+        "evidence:ent_itp:filter:mutation"
+      ]
+    },
+    {
+      "object_name": "itp_entrada_params",
+      "mutable_fields": [
+        "paths",
+        "flags",
+        "grid_org_id",
+        "chaves_ordenacao",
+        "vstr",
+        "str_sizes",
+        "tr_filter",
+        "time_window",
+        "parm_grid_manual"
+      ],
+      "owner": "stack de FUNCAO_WS",
+      "create_operation": "inicialização {0} + verifica_parametros",
+      "destroy_operation": null,
+      "lifetime": "Vive até o retorno do entry point; arrays são inline. O código não estabelece ownership nem destruição de vstr/str_sizes obtidos do runtime.",
+      "evidence_refs": [
+        "evidence:ent_itp:params:type",
+        "evidence:ent_itp:params:read"
+      ]
+    },
+    {
+      "object_name": "tupi_data de entrada e saída",
+      "mutable_fields": [
+        "layout",
+        "paths",
+        "iterators/provider state",
+        "num_traces"
+      ],
+      "owner": "FUNCAO_WS após tupi_new_data",
+      "create_operation": "tupi_new_data + tupi_open_*",
+      "destroy_operation": "tupi_delete_data; tupi_close quando aplicável",
+      "lifetime": "Input/output têm handles independentes no fluxo principal; são emprestados aos helpers. Output é criado por cópia do input e aberto em disco ou pipe.",
+      "evidence_refs": [
+        "evidence:ent_itp:flow:input",
+        "evidence:ent_itp:flow:output"
+      ]
+    },
+    {
+      "object_name": "uitp_indexer do frontend",
+      "mutable_fields": [
+        "index keys",
+        "XTP provider state",
+        "layout state"
+      ],
+      "owner": "FUNCAO_WS, objeto concreto no stack",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish",
+      "lifetime": "Termina antes do processamento indexado; parallel feed o utiliza por referência sem transferir ownership.",
+      "evidence_refs": [
+        "evidence:ent_itp:index:init",
+        "evidence:ent_itp:index:finish",
+        "evidence:ent_itp:feed:helper"
+      ]
+    },
+    {
+      "object_name": "ent_itp_index_parallel local workspace",
+      "mutable_fields": [
+        "handles[]",
+        "headers[]",
+        "base",
+        "round",
+        "filtered_count",
+        "had_error"
+      ],
+      "owner": "a função ent_itp_index_parallel",
+      "create_operation": "calloc + tupi_new_data/open + tupi_new_trace_header por worker",
+      "destroy_operation": "tupi_delete_trace_header/close/delete_data por worker + free",
+      "lifetime": "Arrays vivem entre feed_begin e feed_end; cada slot k conserva posição explícita base 1 e filtered_count usa reduction.",
+      "evidence_refs": [
+        "evidence:ent_itp:feed:handles",
+        "evidence:ent_itp:feed:loop",
+        "evidence:ent_itp:feed:cleanup"
+      ]
+    },
+    {
+      "object_name": "process configuration and globals",
+      "mutable_fields": [
+        "ENT_ITP_INDEX_THREADS",
+        "XTP spill buffer global",
+        "perc_maior_que_100"
+      ],
+      "owner": "processo e runtime xtplib_c; frontend para o booleano de progresso",
+      "create_operation": "getenv / xtp_set_spill_buffer_bytes",
+      "destroy_operation": null,
+      "lifetime": "A configuração de spill muda estado global do provider antes de uitp_indexer_init; não há operação local de restauração. O booleano de progresso persiste até o fim do processo.",
+      "evidence_refs": [
+        "evidence:ent_itp:spill:global",
+        "evidence:ent_itp:progress:global"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "abi-tupi-grid",
+      "topic": "public-type",
+      "claim": "[fato observado] A public ABI contém tupi_data, tupi_trace, tupi_header_word, itp_value_t, PROJ_PARM e GRID_TP_GRID3D concretos.",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:types",
+        "evidence:ent_itp:time:type",
+        "evidence:ent_itp:filter:types"
+      ]
+    },
+    {
+      "coupling_id": "archive-and-frontend-definitions",
+      "topic": "build",
+      "claim": "[fato observado] libent_itp reúne Comum, mas mod_obt/crit_test residem no frontend; a shared API não é inteiramente autossuficiente na biblioteca estática.",
+      "evidence_refs": [
+        "evidence:ent_itp:build:archive",
+        "evidence:ent_itp:params:grid-defs",
+        "evidence:ent_itp:params:grid-obt-def"
+      ]
+    },
+    {
+      "coupling_id": "tupi-io",
+      "topic": "io",
+      "claim": "[fato observado] O fluxo usa tupi para leitura sequencial/random, escrita sequencial/pipe, headers, words e metadata.",
+      "evidence_refs": [
+        "evidence:ent_itp:flow:input",
+        "evidence:ent_itp:flow:sequential-read",
+        "evidence:ent_itp:flow:output"
+      ]
+    },
+    {
+      "coupling_id": "indexer-xtp",
+      "topic": "format",
+      "claim": "[fato observado] uitp_indexer e xtplib_c constroem o índice e alimentam layout; são consumidos por includes, links e chamadas diretas.",
+      "evidence_refs": [
+        "evidence:ent_itp:flow:indexed-read",
+        "evidence:ent_itp:index:init",
+        "evidence:ent_itp:index:layout",
+        "evidence:ent_itp:build:web-libs"
+      ]
+    },
+    {
+      "coupling_id": "feed-positions",
+      "topic": "format",
+      "claim": "[fato observado] Parallel feed atribui reg = 1 + base + k e slot = k * words_per_trace, desacoplando posição lógica do worker que processa o trace.",
+      "evidence_refs": [
+        "evidence:ent_itp:feed:position",
+        "evidence:ent_itp:feed:trace"
+      ]
+    },
+    {
+      "coupling_id": "openmp-build",
+      "topic": "threading",
+      "claim": "[fato observado] O pragma parallel for requer TGPLAT_OPENMPFLAG tanto na compilação quanto no link; num_threads configura o pedido, não prova a equipe concedida.",
+      "evidence_refs": [
+        "evidence:ent_itp:build:openmp",
+        "evidence:ent_itp:feed:loop"
+      ]
+    },
+    {
+      "coupling_id": "filter-shared-mutation",
+      "topic": "shared-state",
+      "claim": "[fato observado] filter_trace escreve curr_tr_filter->word.index; em parallel feed o mesmo tr_filter é passado aos workers sem sincronização local.",
+      "evidence_refs": [
+        "evidence:ent_itp:filter:mutation",
+        "evidence:ent_itp:feed:trace"
+      ]
+    },
+    {
+      "coupling_id": "spill-global",
+      "topic": "shared-state",
+      "claim": "[fato observado] O ajuste de spill chama configuração global de xtplib_c antes de uitp_indexer_init.",
+      "evidence_refs": [
+        "evidence:ent_itp:spill:global",
+        "evidence:ent_itp:index:init"
+      ]
+    },
+    {
+      "coupling_id": "errors-mixed",
+      "topic": "other",
+      "claim": "[fato observado] TUPI_ERR_NUMBER, inteiros e booleanos convivem com WS_aborta; time_window_write retorna o erro ao caller, que decide abortar.",
+      "evidence_refs": [
+        "evidence:ent_itp:time:write",
+        "evidence:ent_itp:flow:process",
+        "evidence:ent_itp:grid:info"
+      ]
+    },
+    {
+      "coupling_id": "index-indices",
+      "topic": "format",
+      "claim": "[fato observado] A leitura direta usa posição record base 1; os helpers de time window convertem índices de amostra base 1 para cálculo 0-based.",
+      "evidence_refs": [
+        "evidence:ent_itp:feed:position",
+        "evidence:ent_itp:api:function-map-indices-to-range"
+      ]
+    },
+    {
+      "coupling_id": "shell-side-effects",
+      "topic": "io",
+      "claim": "[fato observado] O frontend executa comandos shell para grid e pipe, além da I/O delegada a tupi.",
+      "evidence_refs": [
+        "evidence:ent_itp:system:shell-copy",
+        "evidence:ent_itp:system:shell-remove"
+      ]
+    }
+  ],
+  "limitations": [
+    "A superfície efetiva foi derivada dos quatro headers Comum compartilhados com frontend/testes e das regras de build; não foi localizado manifesto independente de instalação de headers.",
+    "Não houve build, execução de testes nem nm; a separação entre public API, entry point e linkage auxiliar decorre de headers, fontes e flags rastreados.",
+    "A análise de parallel feed cobre o caminho que abre partition 1; não generaliza o comportamento para múltiplas partitions.",
+    "Thread safety não foi estabelecida para o TRACE_FILTER compartilhado nem para configuração global do provider. Comentários sobre sondas e igualdade byte a byte não foram tratados como resultado medido.",
+    "Reutilização de libent_itp sem o frontend precisa resolver mod_obt_parm_grid_manual e crit_test_parm_grid_manual, declarados Comum e definidos em Websintesi/Fontes."
+  ],
+  "evidence_refs": [
+    "evidence:ent_itp:build:archive",
+    "evidence:ent_itp:build:sources",
+    "evidence:ent_itp:build:web",
+    "evidence:ent_itp:build:web-libs",
+    "evidence:ent_itp:build:openmp",
+    "evidence:ent_itp:grid:header",
+    "evidence:ent_itp:grid:grid-include",
+    "evidence:ent_itp:grid:generator-include",
+    "evidence:ent_itp:grid:proj-include",
+    "evidence:ent_itp:grid:tupi-include",
+    "evidence:ent_itp:grid:types",
+    "evidence:ent_itp:grid:words",
+    "evidence:ent_itp:grid:origin",
+    "evidence:ent_itp:grid:info",
+    "evidence:ent_itp:time:header",
+    "evidence:ent_itp:time:type",
+    "evidence:ent_itp:time:setup",
+    "evidence:ent_itp:time:write",
+    "evidence:ent_itp:filter:header",
+    "evidence:ent_itp:filter:types",
+    "evidence:ent_itp:filter:extract",
+    "evidence:ent_itp:filter:segment",
+    "evidence:ent_itp:filter:trace",
+    "evidence:ent_itp:filter:mutation",
+    "evidence:ent_itp:filter:clean",
+    "evidence:ent_itp:minmax:header",
+    "evidence:ent_itp:params:type",
+    "evidence:ent_itp:params:read",
+    "evidence:ent_itp:params:grid-defs",
+    "evidence:ent_itp:params:grid-obt-def",
+    "evidence:ent_itp:entry",
+    "evidence:ent_itp:flow:input",
+    "evidence:ent_itp:flow:process",
+    "evidence:ent_itp:flow:indexed-read",
+    "evidence:ent_itp:flow:sequential-read",
+    "evidence:ent_itp:flow:output",
+    "evidence:ent_itp:flow:headers-only",
+    "evidence:ent_itp:index:init",
+    "evidence:ent_itp:index:finish",
+    "evidence:ent_itp:index:layout",
+    "evidence:ent_itp:feed:helper",
+    "evidence:ent_itp:feed:begin",
+    "evidence:ent_itp:feed:handles",
+    "evidence:ent_itp:feed:loop",
+    "evidence:ent_itp:feed:position",
+    "evidence:ent_itp:feed:trace",
+    "evidence:ent_itp:feed:round-end",
+    "evidence:ent_itp:feed:end",
+    "evidence:ent_itp:feed:cleanup",
+    "evidence:ent_itp:spill:global",
+    "evidence:ent_itp:progress:global",
+    "evidence:ent_itp:metadata:globals",
+    "evidence:ent_itp:system:shell-copy",
+    "evidence:ent_itp:system:shell-remove",
+    "evidence:ent_itp:api:type-parm-defgrid",
+    "evidence:ent_itp:api:type-grid-origem",
+    "evidence:ent_itp:api:constant-grid-ausente",
+    "evidence:ent_itp:api:constant-grid-projeto",
+    "evidence:ent_itp:api:constant-grid-dado",
+    "evidence:ent_itp:api:constant-grid-arquivo",
+    "evidence:ent_itp:api:constant-grid-manual",
+    "evidence:ent_itp:api:constant-grid-origem-str",
+    "evidence:ent_itp:api:type-grid-words",
+    "evidence:ent_itp:api:function-mod-ini-grid-manual",
+    "evidence:ent_itp:api:function-test-parm-grid-manual",
+    "evidence:ent_itp:api:function-crit-test-parm-grid-manual",
+    "evidence:ent_itp:api:function-mod-obt-parm-grid-manual",
+    "evidence:ent_itp:api:function-compute-grid",
+    "evidence:ent_itp:api:function-compute-grid-init",
+    "evidence:ent_itp:api:function-grid-words-value",
+    "evidence:ent_itp:api:function-grid-words-info",
+    "evidence:ent_itp:api:function-compute-grid-finish",
+    "evidence:ent_itp:api:type-time-window",
+    "evidence:ent_itp:api:function-setup-time-window",
+    "evidence:ent_itp:api:function-time-window-write",
+    "evidence:ent_itp:api:function-map-indices-to-range",
+    "evidence:ent_itp:api:function-calculate-mapped-value-with-bounds",
+    "evidence:ent_itp:api:type-filter-range",
+    "evidence:ent_itp:api:type-trace-filter",
+    "evidence:ent_itp:api:function-is-value-in-filter-range",
+    "evidence:ent_itp:api:function-is-value-in-range",
+    "evidence:ent_itp:api:function-extract-trace-filter",
+    "evidence:ent_itp:api:function-define-trace-filter",
+    "evidence:ent_itp:api:function-filter-segment",
+    "evidence:ent_itp:api:function-filter-trace",
+    "evidence:ent_itp:api:function-clean-trace-filter",
+    "evidence:ent_itp:api:function-min",
+    "evidence:ent_itp:api:function-max",
+    "evidence:ent_itp:api:binding-websintesi-entry"
+  ]
+}

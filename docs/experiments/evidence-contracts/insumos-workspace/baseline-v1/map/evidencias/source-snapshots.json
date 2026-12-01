@@ -1,0 +1,2595 @@
+{
+  "contract_version": "1",
+  "sources": [
+    {
+      "checkout": "LibEngine",
+      "revision": "b8b77cf3071e930c7cde524c0f60de9c089428d2",
+      "mode": "head",
+      "path": "Fontes/mod_Paralelismo_c.f90",
+      "sha256": "444b426135ca4a0dfbd72a08ce97bb490ce8fff1cdb03ac651544985f9a1c318"
+    },
+    {
+      "checkout": "adaptador_itp",
+      "revision": "adda664715a88d74dd926bf3d4be86f35dc286fb",
+      "mode": "head",
+      "path": "Fontes/adaptador_itp.c",
+      "sha256": "d0b44c0c3faaf9708a54b74996c00a89be74cf6e8faeaca2dbe4f5dfe76c7db5"
+    },
+    {
+      "checkout": "cctools-7.4",
+      "revision": "98f438a5afbf93adcf6fea126de74156bf8a0d86",
+      "mode": "head",
+      "path": "work_queue/src/work_queue.c",
+      "sha256": "559aae6e1cbb74a62c657ff1dfe3cfe569478aec5763ad8c48a4f1c354a7e621"
+    },
+    {
+      "checkout": "docs",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "arquitetura/production-cell-mapeamento/08-validator/validator.py",
+      "sha256": "30ec719ed250cd70922f6e99284add165f715e1d106f73410c1ab0f4b46cb32f"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": ".tgproj/set_ambiente.sh",
+      "sha256": "ad792ebe6fc5f1ff9753b0349b9a06d87fbacd0e41e3b00bbce0c3fb03f16527"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": ".tgproj/tgproj.conf",
+      "sha256": "60aad2076fc54fd01a647879de2475c37646b8cd7aea6a501508bfe4df2e266b"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "sha256": "686b620c1e1c8f39568ff7182c23a819f3e7501051df32883688226416a693d5"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Comum/set_ambiente.sh",
+      "sha256": "cb1b6ab24ae498afaf181482b6dbdc5dfd32ff54658baba5c26a9c7ac4e83ea7"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Comum/tgproj_constantes.c",
+      "sha256": "e0c959470aee5a9cf53ac8183957a6122622afcde2756550b6037318a191d593"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/Makefile",
+      "sha256": "22f120b8b62332d64e6882a3eb1b81f87faa9a432f4faa84ef2e357cab1a43cb"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/dbg.h",
+      "sha256": "2ca9b86b104eb9e5a3f484d32dec16d98f120e8a74ffdf2eb5ec116fcb84b376"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/ent_geovation.c",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/ent_geovation.h",
+      "sha256": "63b3c9e1fd5243755c30badd9cf6b7d57e200ba7079e9e80e1531887ea516263"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/set_ambiente.sh",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/trace_filter.c",
+      "sha256": "70cb5e95ec96aae42e5f9db964bdf750eaf888140570cc847eb95ace8b42d5d5"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/trace_filter.h",
+      "sha256": "3241ef7282aa435227cd882a7660265d509421b6202a087aae7d6f7ec4b6a204"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "sha256": "8242d2b2d9d29c2bc6cc72f350d9a821275f3f83c9bfd46e4480d2e33aae2942"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_grid.c",
+      "sha256": "b3cc231ac43d060c9cf29dea1255a0337829b459eb3389208161d0ab57b35b8c"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_grid.h",
+      "sha256": "32b780db7c4eae2aa2e921733ddc02475528e9420867cf74fec3ed00705b44ac"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_time_window.c",
+      "sha256": "34020fd220d6e036df6945bfb8d724e8b05302a0edd2caef99058395c0a1df8c"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_time_window.h",
+      "sha256": "45a23f0f09ef2adf9900831c0244ecb9d456038696a438e408a3576e07b85b9b"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_trace_filter.c",
+      "sha256": "b84e0b2b2a9393be3472096a7a4c4e8039163649ff6234eb678983efe6ec59ed"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_trace_filter.h",
+      "sha256": "f72a0e0bdbb8c2d0665e0542bf1e52594f62e9e38ded23e28e32719e6bfc8de6"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/min_max.h",
+      "sha256": "a2c70af8eb1d971666497db9a1e76f9ee06a7c9331f446e453304e60161b9a11"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_fs_set_ambiente.sh",
+      "sha256": "d8157d2002db2bb07105f1968a0928e05ee14b2fa2e563c5296811720e4a147c"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_gera.sh",
+      "sha256": "daed70329a8687f14acbf3f07a5e7da7daf3c7303feca23919ed8ddc055beda6"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/tgproj_constantes.c",
+      "sha256": "e0c959470aee5a9cf53ac8183957a6122622afcde2756550b6037318a191d593"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/Makefile",
+      "sha256": "31346371bfdec53ee4798268828e19f9baf8b54797e7075fdfa2f643d188a82e"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/ent.c",
+      "sha256": "b9ccb8c1ee2c7ac300cf4dd1ed5ca128036002b5a3751b3934d0ee5309ee0214"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/entrada_itp_params.c",
+      "sha256": "b51b01067a503051a62e6d66f98f78ef68b16fa4fcd91e5abffb0c1a6f0279a9"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/entrada_itp_params.h",
+      "sha256": "a0c22bf176036c66c713eff06cdf590880dc7cf522ddd1f5b2b27d2ce98a46fe"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Websintesi/Fontes/tgmake_usr_set_ambiente.sh",
+      "sha256": "555a73c094188fbff818b977abb312990305a3f9e8ddc48da1fb440da53f1ee7"
+    },
+    {
+      "checkout": "grid",
+      "revision": "31af98b9b3001cb86561ca2eee63cea2cb76e95e",
+      "mode": "head",
+      "path": "Fontes/grid.c",
+      "sha256": "6f6dd5d03e66967c1321b182289a77676bc5dd92bc24057792e21c6fcf6b620c"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": ".gitignore",
+      "sha256": "9794c93132e0d78710fd0fc61c842353e968ceb2900f7fc63f281afacafc5fa9"
+    },
+    {
+      "checkout": "itp",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "0891d99a2285ad85c4c65761c6b1c939baf5a1c48362e5f10bd780d7e8414621"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "5f95dff7cb127d1d5092fe7469c5d35f0b7d7b0d6b474af7f5501b6d2fd57e6f"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/checksum.c",
+      "sha256": "bf236f5b865d30c90c995111e9fd1a2f66b382e12c36039dbf6792ba1b7e59da"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/checksum.h",
+      "sha256": "7901f886db04e5fdfec319225d1fc9b8dc9ee3f48a7c77df1375dc4205c4109a"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/config.h",
+      "sha256": "160905336b8ee99f49a8699076bfa2ff5a701b1e009c04c53d133ef6c88e92eb"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/data.c",
+      "sha256": "572d1644e8fa7ae6fbff32e2151ee738bff2386508b953a1a945121f98322642"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/data_trace_iterator.c",
+      "sha256": "056d3f0dc4b072e88090103a39672fd96c14aa258ff687c58e9879a4fe2d28ee"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor.c",
+      "sha256": "a21428d68c459cfaaf701fd216686f4dec384d8939e2f4d6cd78f784f7da3528"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor_file.c",
+      "sha256": "8fb35bd628219fe49646e92e2e65eef495ef856f8215f9be5ea31d2bb07a62a9"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor_file.h",
+      "sha256": "c5ced8e4f29775a26513a34f9f15d9595df5402ad2ab112308477954893ec688"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor_priv.h",
+      "sha256": "eeaef6f859a4e6a6775a965bac46b806e31402ab92fd5ee9e754e901e624cfdb"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor_words.c",
+      "sha256": "f210c8cc15d9ad14a9747896f8005e5814627c3d7a51bfbdf0bf5d16038b60d0"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/filesystem.c",
+      "sha256": "f5c823610e2b2b26271f0e188bbe0af6f80e6880594955fa3709bde2341c7743"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/filesystem.h",
+      "sha256": "de41bee95713a8602c19819cdfb8eccd6f129748459deb879a642a0794b234d7"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/fortran_bindc_extra.swg",
+      "sha256": "816c52e7296cb0771500e1bf33805131fa1a2fe2ad2208bba56be34dfd429f45"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_configuration.i",
+      "sha256": "71241bce762ce4adfcfb81ec3f8d2bb03d514bdb98a0dfb36857ecaae0381475"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_data.i",
+      "sha256": "a36f804e50438269a40913143b1f3dd21f91b0ab99da93c7099311f2245778e3"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_data_descriptor.c",
+      "sha256": "6071f0b07bca2905ead531b64845e9868bd7ea3e33acc282644a345a92e21ac9"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_descriptor.i",
+      "sha256": "0e8a08d9c817d7d1c36ca4596a10a069c8ef11d86aad2defaa25028e2d25f2be"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_partition.i",
+      "sha256": "6d902efab012671ec7f011e7918b300f15bb29eb0eafbe5a54f1e3b7e5b85e13"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_result.i",
+      "sha256": "e1a4c10b501ed36b1915f3955c077bfad6cd3a43dcfc6a01769b5518ee10f380"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_segment.i",
+      "sha256": "40ea4eca2ed35433ecd88401d7ef4bf0a9ce41fa38ca6dc60ce9267c3eec3830"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/itp_word.i",
+      "sha256": "43844f2a745d3aa6989102729580d62ad63fe4bcc3fcd45a9769bcb1eccba1da"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/khash.h",
+      "sha256": "eaaa4ac6645fce131328837ee29ab4ebe1169a5af19189e8cbdf0568eb2f0cb2"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/partition.c",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/partition_iterator.c",
+      "sha256": "f383b45a55e6ff1d2a98632dcb4e3fc169fb3596d56615bd81e9ddd892f2da9a"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/partition_trace_iterator.c",
+      "sha256": "23bd7b36b84aa29c0409735cb49203f59dca4abf9b1e67f8abe94f43578ec864"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/private_types.h",
+      "sha256": "126889d3531da1b071df4e5677a6e7ef56c8483149711bdddaee700afee110ac"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/result.c",
+      "sha256": "d3920c8cc5cd12380f5624d933ec56819df7274c9650e037f64ad05e5fb1ab78"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment.c",
+      "sha256": "fdec38064558f586c24d9d0a98377147dd5008edbdcc9affcc60aaec0fc139db"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment_file.c",
+      "sha256": "aa1ad7804fa67a3cdda8387978f9e7818e9f00fe58f4e55321005d2103cdad34"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment_file.h",
+      "sha256": "4de4403ec6440bbbf3af9da4dd677ee7fbe61a5fc99bfd3afe301e54b2467895"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment_iterator.c",
+      "sha256": "26d045865ae16912a08936125fc373b964e0202ad56b82f0b51a97fa4f8e4bcd"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment_trace_iterator.c",
+      "sha256": "b91d447d222d73f338c17672ec425cc464361c33f46865d28d57f41456e07f93"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/tolerant_io.c",
+      "sha256": "8481d8f30d7c634f890c418da769b434c94235049527818464a10256696371f6"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/tolerant_io.h",
+      "sha256": "9d1f1d8e0ee719929d1715772065dfd496ecc5e3240241dd6a451e0336f1dbb7"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/word.c",
+      "sha256": "1ed4944079f0942fa91a496351543cbedafcaeaf0f28e2bb8c31dda2b2fe355a"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/word_lists.c",
+      "sha256": "b107155927a3d1a890477c70b56f013b7731dd68824bc0ab4b872f27cf55896b"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/word_lists.h",
+      "sha256": "23dc9274844c3da89fd7f4d5e519b323d54f03c18abd610a81fd2b61ddbb8059"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/configuration.h",
+      "sha256": "c38a1094e45eb97535f369b2e7a05aac66cd3f0b5a8cda5959478f55771fb1f2"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/data.h",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/data_trace_iterator.h",
+      "sha256": "2bafcd934ec8fd7809a48d57ecdeeeee4d6707f848b6ed0433f64dec0c283bfb"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/default_words.h",
+      "sha256": "880ff04a71182600d4a63b8352da8558958cb097289ed609b80d37ed1427012f"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/descriptor.h",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/partition.h",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/partition_iterator.h",
+      "sha256": "3180a6858b96a69e21d29f307cc3487cd54b15223d778a676b1dacc2007ed570"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/partition_trace_iterator.h",
+      "sha256": "df1fe73e140e3305164069a2cb5ed57ce1813a832c9275fbbf5ec9c40d65b760"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/result.h",
+      "sha256": "c42c025ff1754f469007e1a16d1c24880060916f9467242d030ac7d774953ca8"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/segment.h",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/segment_iterator.h",
+      "sha256": "a3ae0b82f666336bdb3bbd69cf11476601a3ccdb579813f52b179993e02be553"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/segment_trace_iterator.h",
+      "sha256": "5e8a3f454f0b7ed1095dc41e4dfdd9ebae84464ead044844fe55bbade7f144da"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/word.h",
+      "sha256": "116cdea8004b634d8bdb7bc1ced31d5ec5cd16420b06dd81823db5816f4a1c8c"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "cmake/package-helpers.cmake",
+      "sha256": "b2a24514419e805ea41544c613ab80ae639d1d3276725527f73331cf6a2b3a2a"
+    },
+    {
+      "checkout": "itp-cli-tools",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "Makefile",
+      "sha256": "be4ad9aff2b5b58b6929ccd4806a20ec5616056d6231c0e2349ebe3bde62dd4a"
+    },
+    {
+      "checkout": "itp-cli-tools",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "itpdiff/src/CMakeLists.txt",
+      "sha256": "371f02d27204284b2155e48b6a109f0853098826ac497252539b38a338dae2de"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "code-samples/sample/Makefile",
+      "sha256": "47ed4e78599ced2c6ec33b871bfee7461f939f4d284772af1098ab16ff12e46f"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "code-samples/sample/sample.c",
+      "sha256": "1dd871b0d59894d5c097d018b55fe3cc2b9dcc55eb9e9362c548b98d1eed21b3"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "code-samples/sample_index/Makefile",
+      "sha256": "885d620fcfcedd87832691c2477492e658404c0ce4a8cdb06d5cd96217065d83"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "code-samples/sample_index/sample_index.c",
+      "sha256": "778f9037b5970d222b2b68923b01fb0014dc008264e58520f57efd6e573c4173"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "libitp/Makefile",
+      "sha256": "2ba8fe7a4aaed99800229a61e196a6cc3aa874f81b07bb37dca436fe759905a2"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/checksum.c",
+      "sha256": "0af3128b3afe7e1e1d4931c7309d8c8df73c1712db51a021df49b8471c0b3ab8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/checksum.h",
+      "sha256": "9f1a86e50bc544b1beeecf458b2c87299e8bba0e186320cda07cac39064f1a55"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/config.h",
+      "sha256": "349d60bb7aff4e6867d640bd5ea1e61d5e3227d07809a59880b594d2ec638fde"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/data.c",
+      "sha256": "147cfeecbebe468b291c43491a1e9fa8b049d6190260de2ab2574d6594e8aba8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/descriptor.c",
+      "sha256": "dcfb477bacbcc7b473eb3523090acae2d3fcc4e55a22e6024c3b04734ecdb30a"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/descriptor_file.c",
+      "sha256": "82a5dc5aed247ee1cdcffca1036c91516110bdcf33f910477f6a636e618963ad"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/descriptor_file.h",
+      "sha256": "f0945a5ba1d65c0872bdc7e96614956ed50e6ba6b895570c4a4a8f408570716e"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/descriptor_priv.h",
+      "sha256": "df4e6c073b606af1c2b2a6b12467f40cc18589702a4c8bfe3c48758e3daae9ac"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/descriptor_words.c",
+      "sha256": "a33d7e10dc553713c21805232bfde5462c08a7df4fc0f6cc00fe612c5659c2c8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/filesystem.c",
+      "sha256": "c238fc6ac2f5d2b9101da807fd64083645151b7deec85d0dfd23f1872913c437"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/filesystem.h",
+      "sha256": "ed07d21fca671e065bf58ffb7ca9e513b1a936a0caf1ccad8e40f252f08b5155"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/configuration.h",
+      "sha256": "0858fa58c042c683723443e77486535c95afe616ce6c604761522891198bbf3e"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/data.h",
+      "sha256": "e096e3ec0f9374fc011a20cd3cfb5b24a0dda3c06067ce7b5e45bdbebc1671e4"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/default_words.h",
+      "sha256": "9600c9fd554f79b5b92e6aeca05997fcd1ac5a9403d7818025b34a0ddbb32a4e"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/descriptor.h",
+      "sha256": "6f7e262fba02cbe71ba98dd220647185d2b4759be17122aeaba7f12170b505d8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/partition.h",
+      "sha256": "8f89ab6b1cfcb1ff0aebb39be2f67db3dfa50c7932079eea2e4217cf2a47ce83"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/result.h",
+      "sha256": "5e04b09ade28ed7d428e6618239952b5251a2765d31c63d568c21e4b7050e7d7"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/segment.h",
+      "sha256": "f61887a446230d94f4986a90c70b1351c5aef9ffde5b15b430f706630305c2e1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/word.h",
+      "sha256": "0c3ea35081cfb40764fe05e4b8a5d62be4ed2c126f40e25ac61f5e84f25c5a89"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp_data_descriptor.c",
+      "sha256": "4d3509feab950a27113b04112c24a37677d4079183abb680a0fb979b3f496981"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/khash.h",
+      "sha256": "9b668d465e323b64d074e061e9f5cdbe3e91b2568f5d688a91b3975f909428e8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/partition.c",
+      "sha256": "960a734b71449eb7d2895c5e859e8bd08b474e8c3f8caddcdaf07c9441c997ec"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/private_types.h",
+      "sha256": "bd5254b25e8e6edb0662d61bd1ad100b50981a377d5d4664fe70580a0ce1871f"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/result.c",
+      "sha256": "08b77e6663d69c93281e419a233a923526f9cc04225a3c972f9576534eea7235"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/segment.c",
+      "sha256": "9edfd704797e747ca185167793938dcdbebf5d9c07b7684004210a7c6284d483"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/segment_file.c",
+      "sha256": "6ed712c7826bf28393dd971ec25361a1aff7f062958ea454217ca641a5059117"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/segment_file.h",
+      "sha256": "0bc37d330f340c3edb2d99ea7096ece2a8abc197516006817f57f51585d0ee46"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/tolerant_io.c",
+      "sha256": "448c5ddd3ad05b9894a6438e8f9987ae33b4d37120dabec32224145ae2d1fa31"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/tolerant_io.h",
+      "sha256": "9609a61f18278dcae60597c14a1e3eae9a04aaaa1ae23363681b5497553ea9f7"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/word.c",
+      "sha256": "bb404a2c0da355673bcc47838c3189beaaed566a7614ce5852ee8c3bc5d5deb9"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/word_lists.c",
+      "sha256": "3993a444e6ad1cb36b79ea30618e5231350de422b1443c93732cb115e2c9c759"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/word_lists.h",
+      "sha256": "7ab151366ec3109d76de7140e51510d3c3f09e263b84708782caf67fc79ecbe8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "libtupi/Makefile",
+      "sha256": "34ba19649b272f91f362bc48937a2d41a35bc579bb6f0d0e762a0941ecd210cd"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/dbg.h",
+      "sha256": "3805e8a6498cab67dd5d19192a9c2a713d76e88ef2187508e3dfdc98d9b97f02"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi.h",
+      "sha256": "07f0dab2f3b56f0c3ae6d052a7e70910360ebce1ebab00658e2304ee93956aee"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_cleanup.h",
+      "sha256": "3abd7fc5a6aeeaa1d2863675dc88b88c68806e44426e4441dff6aa4b23d2b98a"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_error.h",
+      "sha256": "55605dc0c1fa30c6926e0b24ea597bf25c07b0a6311eafd45ea36fcd6979ef66"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_io.h",
+      "sha256": "9fc17dcac3daf3e8f7694e43ca6384a8884d9ca3868477c05b076296aa4ea34f"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_iterator.h",
+      "sha256": "3b3fb63559e53d7105dae2e14e4ca2f9817a042a63f8a1cce5a200496434b1dd"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_metadata.h",
+      "sha256": "ff088d34938d85b82448fe5173f847eaf223c1574639f16f361f617018cd7083"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_trace.h",
+      "sha256": "d3569210f76927d9a4d059069e6f57a20d4f81e04192ae6b05dcf620e5a4b8e2"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_types.h",
+      "sha256": "1d2dd8dc01c17f5cddd242dd518cd1678ae659e11c5518664d10752ed0ad7648"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi_word.h",
+      "sha256": "8cd3f67247f09ae780b3354eee09ce40534fb9f5ba162be5a2d552fbb2d6d719"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_cleanup.c",
+      "sha256": "18fdc8b934e0002c0389e6fa795834d127a2ac528c06bf0dc591054fe703510f"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_data_map.c",
+      "sha256": "cbe0fff6e3c9bdacadd439e61d6696e4c4c69729f47eaab9c45f54dbd182ae58"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_data_map.h",
+      "sha256": "af73a1af82d301dd86312aa0f3e82a712d43b7371b1b462a5d972d41a97ee247"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_error.c",
+      "sha256": "5e9a10801ff893b6311079f72c53bd34f56b3e0376c651955bd6e4b0d55ea2e4"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_io.c",
+      "sha256": "36a1ed85999832b6d77cb2566ef9e53d944b5a5a60350afd798fe99039878e8a"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_iterator.c",
+      "sha256": "c0f1119abf009a219151402c240786db7a606cb0a15b4a97a86fcadf4ece5b44"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_metadata.c",
+      "sha256": "51308198773f0c2ec2f7a6d46c4012098fa1dbd5e1ae2ebed24961a709223978"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_swig.h",
+      "sha256": "16ab68e2fec7ca0e640b058013ef8840eda0604ef285a5d30dc2881098efbf47"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_trace.c",
+      "sha256": "26f1c1b1b33e04680583f448a111a08131e82156b9d7c09276ffb89d91deaa8b"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_types.c",
+      "sha256": "5d584cc776b18485ecc30cd6adb96b440a87e55381aff20bd3b49ff2d0e00767"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi_word.c",
+      "sha256": "c768537d5395e945383ef8b0a284e497b80d2d317b5b1fade74bf019cd3fc404"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "libuitp_indexer/Makefile",
+      "sha256": "691374cd6e718eff2129617125e6f5776a286cdce99e6837bab4a194b5652897"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexed_iter.c",
+      "sha256": "172b144a456ae8a5b060b4dd93356725c15af12bd73ac5f45bee86ab245a19e8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexed_iter.h",
+      "sha256": "e6d9a8728fdea0104e9da60b50f0b40e7000ac6253d643160a092720047434ca"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexer.c",
+      "sha256": "f4b233395bfc8f9fb7b4b6a03433de3737a8aafef4518dd52e0d7f6903438503"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexer.h",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexer_err.h",
+      "sha256": "7a6443f871874d79e64ad588b0c0e82c4a081404da92c8c711fbeaf1224e7fa8"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "libxtplib_c/Makefile",
+      "sha256": "cd67481cc255a66de62ee60b87f5ade7e9849afdf85381199e60aea6cf9f5221"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/XTP.h",
+      "sha256": "65114a09e4ee27841430720be89db6a297f35cc2fdad74d0a960f706092b17a6"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/byte_ops.c",
+      "sha256": "bdf70b6ae636fdd6c3b5ffc027d41b43882ddda70dc24ad44f2acb0b854ba47f"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/byte_ops.h",
+      "sha256": "9e02fc9e1eb843e5a8ceb9c9df09c3542f0056733bfdac35aa225613d18cb5c2"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/dbg.h",
+      "sha256": "21d33f604b8786b6261f211c809dd44dfa6001ea1989642d8d3fd160d1e289db"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/dyn_array.c",
+      "sha256": "9295f4fb3de10907bf279500867639306a896dc5874f32818564da97b74b7930"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/dyn_array.h",
+      "sha256": "43cc04434fb26f7f47f395e18b28ebe059f1cac77b72fd2ffcc4c4dfcafa83d9"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/file_utils.c",
+      "sha256": "bd98e13914e3fe24b86b9a7e393e8424015ff184c9847a0a5b0d287042584057"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/file_utils.h",
+      "sha256": "7459d025d684b89418e55a0ca1d4b150a8e8cb1ddfd9b8c0c7a5d6fd7741b711"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/properties.c",
+      "sha256": "3ec8661e088c540c1cfc9efa5d67b5e2b7cda54e6e1903e3649ff26bdee397ee"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/properties.h",
+      "sha256": "27ea5c83299eb96955d8f9cf3a639dca34443b13ca87fd34f6300818890c3faf"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/sglib.h",
+      "sha256": "588b5a9e262fae5cca9c10caf5d24140210d0566109e5575368b88a210a01c28"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_const.h",
+      "sha256": "77c723741d44aed98aeb65ce81903d8f1f49c342a698ecd0cae15e4813fac3c3"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_find.c",
+      "sha256": "d6c97ad70ffa58a5b182718d3a430c11b7bac14afca0af403aff13f5d9e9d097"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_find.h",
+      "sha256": "1ac20837bab08d7541fa68a59c2f7c11427a85f9f64a20f55eba7a8d193a5c22"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_part_reader.c",
+      "sha256": "b9afdb7c80118dc2f742c7adffc63812a61ab9d1f9eba6ae30a8d15e450fd436"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_reader.c",
+      "sha256": "7ff232dd1b79916977606881c4093d059683b57bb7552c05dcfaf3fe17a83866"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_ret_codes.h",
+      "sha256": "d50f80b10d5f7339266166ffe45509f39c2fefe0516aa3f310e90e437ed96d55"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_types.h",
+      "sha256": "b2679ea1e34a0f71e352411e74d4c0ef05c435cb292b54b9a404cbc885b52872"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_word.c",
+      "sha256": "50be785c447b6fb3713544c41ec4f7c8a245432df547a33b845a72d87f8532b7"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_word.h",
+      "sha256": "7d59174e8f53825558578e60c5b745648bfe8013a0fa9537e326c9a2c586763a"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_writer.c",
+      "sha256": "d6f3727619071d3f26a8bf2a5e51f5b82019d7034e445040743d110f66f6a2d2"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/xtp_writer.h",
+      "sha256": "b1b7635e64f25eaf61048c5f02b2bc8468d8e328d195f0907853d4a5cb96bb0c"
+    },
+    {
+      "checkout": "makeover",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "d2e45c05261188e3ce93e5683a6066fd19aaa4052db9332b793af561a16a589b"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "build.sh",
+      "sha256": "829f97361845fd7919551fcc14df96b5c5866a2539fdf70cb0e00981ec60de1b"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "publish.sh",
+      "sha256": "755b86cfecb929b697db301d5345d33db13599a03763b4154aa0bd712b9fa068"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "pyitp.def",
+      "sha256": "3247b2c9962529d84aeb58f7f826e49d438f50fb4e4d3663e7dc81ab48d6a845"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "pyitp.py",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "teste_pyitp.py",
+      "sha256": "5ede9f04f311134d5a815cbeeb979d222cf1c7b12913c2f42e25d19b27ecd3a4"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": ".tgproj/set_ambiente.sh",
+      "sha256": "ad792ebe6fc5f1ff9753b0349b9a06d87fbacd0e41e3b00bbce0c3fb03f16527"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": ".tgproj/tgproj.conf",
+      "sha256": "42e3fafc1a05be4591bfce1ccd0aa34ae541908bc85b5ab5e5eb55dc75db2b6d"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "sha256": "686b620c1e1c8f39568ff7182c23a819f3e7501051df32883688226416a693d5"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Comum/set_ambiente.sh",
+      "sha256": "cb1b6ab24ae498afaf181482b6dbdc5dfd32ff54658baba5c26a9c7ac4e83ea7"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Comum/tgproj_constantes.c",
+      "sha256": "e0c959470aee5a9cf53ac8183957a6122622afcde2756550b6037318a191d593"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Websintesi/Fontes/Makefile",
+      "sha256": "837374660b38d51ad56e0bbaf1b2be6804dad4131fc4abf41c015b656f41c334"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Websintesi/Fontes/sai_geovation.c",
+      "sha256": "0b79177ecb16740c3125913df07f7bfbccc3af6ee44329860cf8d75de3774a3c"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Websintesi/Fontes/sai_geovation.h",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "checkout": "sai_geovation",
+      "revision": "1a7c232897d552c26ab3df14c768d69e4f1de682",
+      "mode": "head",
+      "path": "Websintesi/Fontes/set_ambiente.sh",
+      "sha256": "a57318aeaeec072f8c46c64d8f47d8f10dc8540ba4bd832937af1df68f008749"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/Makefile",
+      "sha256": "0339a5ba383eb13ac87003fb968200b6a532515ce6f0ada566d62e35c65c4c2f"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/sai_itp.c",
+      "sha256": "7dcfe2edcceeec69212f0a8472b69e07391d56a44bf308799cd5b8e933b5b938"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/sai_itp.h",
+      "sha256": "c2691bfc0cf1aa0887c3b820d4915178c5da5e791ca1949c901fb60acf4d99a1"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_fs_set_ambiente.sh",
+      "sha256": "37424f3b9529b86be45157a7609f921601bb827b0e49c802335caf2631b61871"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/tgmake_usr_gera.sh",
+      "sha256": "956ce0f723866fd6303aaff5ac75f07f87a8d6912a1ffdaee66cbe0ddf94cdba"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/tgproj_constantes.c",
+      "sha256": "ef7695f5de173d9aae643b599af12cc3165c271d692716038ce63dd229df73f6"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Promax/Makefile",
+      "sha256": "8c38a84a7891715e0b223bd740a31ee0551ecce11c81740973aeaa957364d926"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Promax/sai.c",
+      "sha256": "018a9352d4d1dadc329b8d29dfc0593e1af648efb1e1abbe1111d7b1fe436a1c"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Websintesi/Fontes/sai_itp.c",
+      "sha256": "67c0f7d0ea450dabacfecbd168ebe7c244c89fac3e3c2c26aa2ca2fdf17e8d30"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Websintesi/Fontes/tgmake_usr_set_ambiente.sh",
+      "sha256": "1be127613006dfc64fe1bbdef173246a696852442de23f4fcff3ad677c7a0202"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": ".tgproj/set_ambiente.sh",
+      "sha256": "b49c3f7dd7b6bd82aa7a3ff440841ff1803e52f6a13ba3f1212e3adbc4173372"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": ".tgproj/templates.pc",
+      "sha256": "f17b0a3fdb8d847464f5981f39a0cb8281ff42b633a7dfb15042d1dec18c52c2"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": ".tgproj/tgproj.conf",
+      "sha256": "61d932b54c7cb7dfa67873652097f8afa0b519e74102a254b633a18600e4faa0"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "examples",
+      "sha256": "48cd6d04dd0053882af91809424f3cdc24e6257cb8dd72ada284f19ea6b1ea7a"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "examples/ex_loc_tt/src/common/process.cpp",
+      "sha256": "14679d052634299f56001430023035a5e7fadb005b1e4992eb28fe48ca178cd5"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "examples/ex_locrem_tt_wq/src/remote/remote.cpp",
+      "sha256": "2ec0a952bee99e2bae1c7ea6dbb332f43da4eb5c79a5814aaa607aefe11cf72c"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/BaseEnvironment.h",
+      "sha256": "7d42b7b9f5dcebc18413eeffaf90471b5246772539ac18672ec8a2b1aa892e30"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/BaseParallelEnvironment.h",
+      "sha256": "806fcca664b43ee352f88d2c1e3d436e7f87ff903d510136a8d153cf003ddf05"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/LocalEnvironment.h",
+      "sha256": "75fa204809fe5d1a86450e2af019282fa909f295f635018f2caeca2ffeca61c3"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/ParallelEnvironment.h",
+      "sha256": "691ebfc8e11a2d93f7c208138817db10aa67b19c295426b4e4f99f26775e9d23"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/ParallelEnvironmentLibEngine.h",
+      "sha256": "274c67f5f7b482d5bb9189925481f8d04a4139a674920289ccbc77880817f77f"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/ParallelEnvironmentWorkQueue.h",
+      "sha256": "80f8efbe22e6055c0b71a0fc413ea3e22c041d2659bce2efc1f25ced23a52fc6"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/function/BaseFunction.h",
+      "sha256": "dc2c96cb1a7fe0547853c831afe8d16b6cb0a378ee0fbe2d4f309ca34ec12a75"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/function/SeismicFunction.h",
+      "sha256": "ce0cf80e88c191d04b8f646782fad943a1883a5164a35d9de39060454e93b91d"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/BaseIO.h",
+      "sha256": "a3e39918a8b0fe832e9be5ee78153237e415b6452fb8846f096e9ca18cadf17c"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/BaseReaderWriter.h",
+      "sha256": "358040872b1f33edb09dd4f62988a97a1a47bb4818f64c4b9d0c41bfe51b8e69"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/BaseReaderWriterIndexedTupi.h",
+      "sha256": "8d5a04521ed29b5ef1f4072de1f9fcbdda32c75c8bb319947d9f56bfae232968"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/BaseReaderWriterTupi.h",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/IOSeismicFunction.h",
+      "sha256": "b560f4e053a340fdbe22a7a0d20a58dd49aee9f216f63e379ed3585c7a4bc8bb"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/ReaderWriterTupiIndexedGatherIterator.h",
+      "sha256": "2193e3e7209a0242ab7edd08ca802cff1588000dff6960e2c93b043235ac62de"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/ReaderWriterTupiIndexedRandomGather.h",
+      "sha256": "d65bf6c466bb8531012fb76f1fc02d930db7114afa10c93102f8228d078b066a"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/ReaderWriterTupiSeqTrace.h",
+      "sha256": "eb0db50d542e4cfa3e490168d1c8982d0e0a571a64f5b905e700c62583c114f9"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/parameter/BaseParameter.h",
+      "sha256": "3388fd8c4ffb7b3c607cc73ac38dd2172222d128a0891c45098f4c8023f5ffb4"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/parameter/CLI11.hpp",
+      "sha256": "5fbee4f3eefc3b17015758c5df06b4473047a68bc93c1707683ca9a0ce7e62d4"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/parameter/CmdLineParameterSeismicFunction.h",
+      "sha256": "473d4e9fe76c1863ec3fe32fb9cfd1c2568e5da586cbc08a22b070076fe46b5d"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/parameter/ParallelParameter.h",
+      "sha256": "9056403a8817277cdc8629a01cea2f46c7f39b6bf30fa6e78b0c8dc70cb9c0ab"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/tempUtils/tempUtils.hpp",
+      "sha256": "4a417753bf622af89aa02868ad02a12408f18f107e1ee6f9819d4e8f6be470bc"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/tempUtils/tupiUtils.hpp",
+      "sha256": "c554b3de4b19b3991a2b822fe9f5108b9ca027845b4839c67c77ac2c5b5ee2c1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/Makefile",
+      "sha256": "af1e0e5dbed154177caeb5a27378660a671861a37170a32387ff2c8e21dac068"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/environment/BaseParallelEnvironment.cpp",
+      "sha256": "7143925a668824f28247245a9ffa1803cf0fee2748b1d475ede23089a9017bec"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/environment/LocalEnvironment.cpp",
+      "sha256": "11028c4133f210aa298d028075f79b3c2bac1f4a6237c126af265ca3595b34f5"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/environment/ParallelEnvironmentLibEngine.cpp",
+      "sha256": "12dfa392e221347f44c3983e5fb8e8844e8e27d79b9a0205ff4bb96098eb5988"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/environment/ParallelEnvironmentWorkQueue.cpp",
+      "sha256": "8387fe4fe40a4415e20bc56300d704898d12a40ae121c16cc7c3332fe708ffac"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/BaseReaderWriterIndexedTupi.cpp",
+      "sha256": "a3dfc6c7f833594618df125531926149ccf95c27e1c2d42f5f26074c9418a2e1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/BaseReaderWriterTupi.cpp",
+      "sha256": "a79bd09a4e5d4d2cc56fd9bb5b0d2dffc46df36a0b9ce04d53f880019fbfc904"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/IOSeismicFunction.cpp",
+      "sha256": "46a5918caf44b47495480eee50887d18324c57cbca00773cf2f93e07f19d9fe0"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/ReaderWriterTupiIndexedGatherIterator.cpp",
+      "sha256": "9e542bfafa7afb6ff1ddff7f7076a00d7e54faf1bc5426776d31809f69fbc572"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/ReaderWriterTupiIndexedRandomGather.cpp",
+      "sha256": "9aa2a3b94628e60ce76e896cac257184eaa804647c91de38abf12411c4c1176e"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/io/ReaderWriterTupiSeqTrace.cpp",
+      "sha256": "58c8f695b54e2a47ef6c0209bfe0d9e1395cfe3726857f796f9b38fef302e792"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/parameter/CmdLineParameterSeismicFunction.cpp",
+      "sha256": "64a18d52bc24da43728e67da8f85ef14038d41cf4d77359ffed456c7ee7a43ba"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/set_ambiente.sh",
+      "sha256": "f26e857a1f6fa23c53ca226739f5d050191c26b23248ee4b149c9b2212144cf1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/tgmake_gera.sh",
+      "sha256": "3e69d3b0204f48db2bbac834aec00f82401a083b694d81678eda12fc5539ef06"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/utils/tempUtils.cpp",
+      "sha256": "9508c8801030b74ad88b55688134a4c6bed5790bf739e7693e7c787d39240659"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/utils/tupiUtils.cpp",
+      "sha256": "8843d409f4dcbf7cf393463ba625ab717e8a4c62a12c7d14538565d3ee8a47a0"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "tools/newproj/models",
+      "sha256": "600ec2b942524d897c1b4f7d9b9568ea96dca0e89fdf5ae067b2f0b874511188"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "tools/newproj/models/funcs/tt/src/common/function.cpp",
+      "sha256": "71fcbf7a3740ac3d00fb494ed70d289c880e054f1d192807828be42f5fbcc1e3"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "tools/newproj/models/funcs/tt/src/common/io.cpp",
+      "sha256": "8cfe4ec56f8cf362032f191a8ed627b89ca246177fbd070dd576d9a042facb8e"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "tools/newproj/newproj.sh",
+      "sha256": "a6132fe07a07ba9a005548853e851626fe40f8b187419874561fe75b13801705"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "377182d4c8450cbac3318368304f12a2dfd04f5ed5069db846c790160965ebd3"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "0e66dd7b3d0d59bddb2d6d1fb1305ae4e93fdd458094a456dbde165a49a9f570"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/dbg.h",
+      "sha256": "b9740bb52da0d9990bfa4ed3cfc4fd42b584ba51fbc62ed6dd46e91d96fa8cef"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/itp/__init__.py",
+      "sha256": "05fba75cae3f546df140bf752aa0ca02f3e3e8705bd9583a28156f4c452e08d3"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/itp/itp.py",
+      "sha256": "a4c79313596546fc971b7fb94394a1b72c24ea449500fcc85d9646214e6551c1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/itp/itp_core.py",
+      "sha256": "d99f2654a71f9b87163eac67856710e1f54147106f50d4873e06ff7a5c10f10b"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/pyproject.toml",
+      "sha256": "9af8030280abcd8ded0e74cd1e58346d8fd8523dc2a44f12df56ccf15ab470e8"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/setup.py",
+      "sha256": "cc755dcd2ee110faf962af53f30021139c6353f5a8a28b3f12cabe1ad433197e"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/python/tupi.i",
+      "sha256": "c028ef9344107622d3b72caef424ebf9c7c4a3e16cad5d37b7f4f94046101c35"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/set_ambiente.sh",
+      "sha256": "f45a22678860d89f962b63b1bb85ee284cf5d0a12e671d1624e78e70e04d311d"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/swigpy/pytupi.i",
+      "sha256": "d7b100da019d35295fc80acbcc6532a291d2f8f9959f0a1e8fb2dbf3668ee4ba"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tgmake_gera.sh",
+      "sha256": "3608e3d25840b0c639100e8b27e574a84b7b81e62a65b6e47a6239c2b517a098"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi.i",
+      "sha256": "226a2c4a2420c2e3dc1d27e8710b6893af5347b23845833d4113fd4e6dd8ab65"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_cleanup.c",
+      "sha256": "52083c68f9d02d7902fd69199861b667211c91da571020b64dbe1aacb09c9302"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_data_map.c",
+      "sha256": "bdb5cc1677885a21ab39ad66f520a42aa436aba950202eee97123527ec3a1286"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_data_map.h",
+      "sha256": "c451f3ebeff9aebeac8f80a67fcbcf71d448477cddefa9179a8c24263d5e2112"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_error.c",
+      "sha256": "044d802ba555d31baee818d16373af2e55903fdd82899d797805f494cd9d96dc"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_error.i",
+      "sha256": "90b26fda03c503a866bb6f9ebbeb3ec1968d8b914b75410d1a194b88b818a0a1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_io.c",
+      "sha256": "d890fc234a861656afb9e3e5f691b9b6ba4e5c0cea2a0a796457d807aafa8ecd"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_io.i",
+      "sha256": "ba3debbec0075d306dc6723c67a5f1f88ce1f8451c0e62c85f0d91ef61fa2aec"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_iterator.c",
+      "sha256": "bd8c66b102ea175e768184bf06ab12753689d2e018d9473c88d1bff03c13894d"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_iterator.i",
+      "sha256": "5772e561b84c0d90bd9458440487494bff6f7072b68eb7682a3bd831316084a9"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_metadata.c",
+      "sha256": "5f41f5d9792116a0ab6699eb92facf9ea3b47dfb4930ec5247104b3bc7d1749f"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_metadata.i",
+      "sha256": "ac60d0ce68d67a786ccfad4a35973a9d7f23d4520494fb88899f46ce8f7e61ac"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_swig.h",
+      "sha256": "3167fdf6b9e6f9f9f61adb13a5d542900ae75e7b822549bf0cf6b0cc9ba89889"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_trace.c",
+      "sha256": "76e46eb6b3d32edef2e030b78f5eb985a06e0fe69de66e0d0018a297ba2cde01"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_traco.i",
+      "sha256": "bebfa802ad7ac92e68bec03e921e8a58dee880d3f33d1850f88e5c9dfddc3883"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_types.c",
+      "sha256": "86108edb934205c4ba4d781956d934878c1da1c4d2b72310d26d82e64cfa5037"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_word.c",
+      "sha256": "b9b2c6678eea234d291244b657e391f092e384bb353310ec8a183387a71d323a"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/tupi_word.i",
+      "sha256": "bfcf142c6958befb73830f5f7bd8fdaab20a9d30be1e0323fc38c561d2ee6fc1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi.h",
+      "sha256": "b973ad6ac11acff07ca75cdc5a7165a76bc690faf53a6342b118f6a8e69e8bf8"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_cleanup.h",
+      "sha256": "56924f235127ff343330744d03e65aab13b9be3b6ee3666b5b634b6efd27c819"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_error.h",
+      "sha256": "1ad172c65f69032b2c96949b28e7db38a7a2c45b36be820387d2cc31bb525868"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_io.h",
+      "sha256": "f253be5dfc010fb71ca45181fb4108186891241381e1dd441918aca140b2e9a8"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_iterator.h",
+      "sha256": "8d01116a0f6c63ea3a2f68b9419b654ff26e4e47f29fa3e27cf963b01941909f"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_metadata.h",
+      "sha256": "87dd3a00dba0c09f27ce2de99b8462ceaf3453ac4e11887783c469889ad9b86b"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_trace.h",
+      "sha256": "15f1b6f2f446f5ecfec85baf0c17b6710281490f1882da0cde4b99379542d05f"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_types.h",
+      "sha256": "ace124bd5ef5193a6e75199eea1854607cc9d26fa727a7c4c27eba0d5ecd1985"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_word.h",
+      "sha256": "0c651589c12a5a6b6f9617d8d809b4e274bbbe1a45de67cf9523bf9b735ba6fd"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Testes/tupi_parallel_write.cpp",
+      "sha256": "c8ddbe1278864e822c6d1e0998c76754352c40f00378dbda22ed35c1c6e704f5"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "cmake/tupiDeps.cmake",
+      "sha256": "8b6fa199e6bf0dcaa3c8a880ca920930b7d548ed26aa6cde7ea1055bad2596d2"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": ".gitlab-ci.yml",
+      "sha256": "f22ad46b3d20347a9a8318d5f8d1715264091683372da4815863c94a1716cfda"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": ".tgproj/tgproj.conf",
+      "sha256": "d563af11ea8b44fe75a73de806a026f7d45a6d3bc061cea93cb74bf99ccdbda3"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": ".tgproj/uitp_indexer.pc",
+      "sha256": "5cdd52f3b0a3ccec3979688cfc5c7a96ae329715e2c6d2f455a4dd005aa413ea"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "CMakeLists.txt",
+      "sha256": "dc4620e10915feeba728ebf701409bdd518341363902183aabb7e39c0205b416"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "76158361bf4ea4cbd15147d1de228aa5809d696d63529e22df8d5fa3bf4ec3b1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/set_ambiente.sh",
+      "sha256": "bfd8d060da5576392f62b36d5d80a718bb550bf7f8306d44bcae548d03cb1084"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexed_iter.c",
+      "sha256": "f346b1fec92ebb0a967014efd8654d6479ef52ec318d6e3c5a62bbbbd99d4228"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexed_iter_f.f90",
+      "sha256": "242cffdc711e590175322465c0581cd12f3d0dcb83ebed0db2d8abac8589b3df"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer.c",
+      "sha256": "8978e8ee7892125668bcba2c11a28873c30730e24975cbeb33421366e0496508"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer_f.f90",
+      "sha256": "d6ea1b2b906bb1c1c4a6905bd69a4165898aad14d6d07a7164743c45e5a1ff8e"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer_feed.c",
+      "sha256": "e3fbd60ff6e5f38f5959bb6b5c2b97f971853ac32efbac6faf90e466f102240d"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer_internal.h",
+      "sha256": "f2e20c339a53f70bd38dfd0a1497bec7d16132d87236028fcd9b666523fdf219"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer_omp.c",
+      "sha256": "f9c6223b9d381af666cd8caa436518a8b2aaacfa112ce5b3db83d022fa61efb8"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_proc.c",
+      "sha256": "1cf57ef9892b7f74e948aefb07340950c8a7541956026c4727486e5d223ffd73"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_proc_json.c",
+      "sha256": "a13e9123cb895e07e849ec762c041bbeaf760a1155aa55e1bc8ad802bb801ce2"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_proc_json.h",
+      "sha256": "5fee30ab93336be3224695cd16cb136f99bb927a2c933890f9fec192dfe686ed"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexed_iter.h",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexer.h",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexer_err.h",
+      "sha256": "7a6443f871874d79e64ad588b0c0e82c4a081404da92c8c711fbeaf1224e7fa8"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexer_feed.h",
+      "sha256": "c2a87613aa575490cb295dcce1cc1acd4c918e1f9ac45bd9e9bce0ae9c9c6be0"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_proc.h",
+      "sha256": "cae48ac0dc395a583d7b32aa4c52d4493dbb9456837929178c4e76fc10974008"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/CMakeLists.txt",
+      "sha256": "06298a6981fb8bfaca9b832292d0a33a1c8f76cd499e221efd8c731ad4e3b093"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/set_ambiente.sh",
+      "sha256": "6983da4bba03f209c62a2f3ce9cf7f58f55cd1af3aedd5170ceb6579dcd4bb89"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_custom_paths.cpp",
+      "sha256": "5272d7498af47ba805fb7fb90f15a2477db7f3035d94fd67347a7559f9e316d0"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_indexed_iter.cpp",
+      "sha256": "b9f2d50a472ffef145a8be52c48221b2339ce2fc0952011290aed1ebe6b8b78e"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_indexer.cpp",
+      "sha256": "c5bbb3cccc3afd44b5b6995d1f695c4e34d4d57349b4ca055938065bfaaddc57"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_indexer_feed.cpp",
+      "sha256": "530fc74b19d86b2a51a2fa0e7238b81944ac7e26f42e1b62ab0cdd728a6dc925"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_integration.cpp",
+      "sha256": "6ef222ea11dfbd0d55a17349f4fad10324beff15cdb075e38732dc22a8cf3f64"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_large_dataset.cpp",
+      "sha256": "49a9c4e9dbd9f30183a45613ece642f824c0a727e7605e99d435232439af271c"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/test_uitp_proc.cpp",
+      "sha256": "7041ba453b69f0f510d6281f12ae387ed5447a3a6f7a5d4b8e788a79662ecd23"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/teste_integracao.sh",
+      "sha256": "310026b50a729060c159e418efb315277c7997dacc7e1230a83762be2b8721ae"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/teste_spill_bytes.sh",
+      "sha256": "8fb0f82426967d78ed63caa3da1df401c93bd84f156815b5d06a477bdc600050"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/uitp_index_tool.cpp",
+      "sha256": "e2ee247d9e9cf298e052d3f12e6583d52dd8909d41739a0be9478f296f43ee2f"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Testes/uitp_iterate_tool.cpp",
+      "sha256": "e223038c0b23db6f6bb1123d095b8b2d3c2216b3a28f781720e9a4e239cb1834"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "cmake/uitp_indexerDeps.cmake",
+      "sha256": "bbecc3c6758d1c7e92d58854ceb7d9274c1d1df5902361cf192410bc6cf0d315"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "deps.cmake",
+      "sha256": "dcd9f5627358428e640a26e8b47dce97b51c836f5501d32c37012e872507b905"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "CMakeLists.txt",
+      "sha256": "b8b325868014eb3286ffdd33ec8f2dce5f71b74e6b5c293eefc5fd14a32a8023"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "bfec79569e9826e0348d725c795d6fc0e2f235fb5831e5a260825573f67d0e5b"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/Makefile.mk",
+      "sha256": "bc52cad1ac7295d74e22e0c7c30d93868376f11aa78eb4e9c2c044c852808297"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/byte_ops.c",
+      "sha256": "bdf70b6ae636fdd6c3b5ffc027d41b43882ddda70dc24ad44f2acb0b854ba47f"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/byte_ops.h",
+      "sha256": "9e02fc9e1eb843e5a8ceb9c9df09c3542f0056733bfdac35aa225613d18cb5c2"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/dbg.h",
+      "sha256": "21d33f604b8786b6261f211c809dd44dfa6001ea1989642d8d3fd160d1e289db"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/dyn_array.c",
+      "sha256": "9295f4fb3de10907bf279500867639306a896dc5874f32818564da97b74b7930"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/dyn_array.h",
+      "sha256": "43cc04434fb26f7f47f395e18b28ebe059f1cac77b72fd2ffcc4c4dfcafa83d9"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/properties.c",
+      "sha256": "bc133f25bd2a07a23db116b21ba3b6753135404f8e75ed174a5d917a42416c12"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/properties.h",
+      "sha256": "ce0c7d960fe1400573708e38e9ba37d79a6b3044bd923b20aebac96bfabcb0a9"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/sglib.h",
+      "sha256": "588b5a9e262fae5cca9c10caf5d24140210d0566109e5575368b88a210a01c28"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_block_size.c",
+      "sha256": "e4699ef082478c27f4f1bce3200d9fe73389f619b655a4fbed21d4c89d8a167b"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_block_size.h",
+      "sha256": "2c9440d24b048e59a9a532536c7d6bc35851d9aad1ba3e08b9a197ab6b6ee203"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_find.c",
+      "sha256": "d6c97ad70ffa58a5b182718d3a430c11b7bac14afca0af403aff13f5d9e9d097"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_find.h",
+      "sha256": "1ac20837bab08d7541fa68a59c2f7c11427a85f9f64a20f55eba7a8d193a5c22"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_io_utils.c",
+      "sha256": "27e836098fd651e47c7d4120354158d5365f6609ecc055d97f4815f3b706854c"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_io_utils.h",
+      "sha256": "a0a130a9b281b371d2bcd4a29524aa0d9ed501bcb3c37233979f8b83efc5be26"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_part_reader.c",
+      "sha256": "862246be7585764e97760458aebf1de9492adb59762003736acc05babe3c8774"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_part_reader.h",
+      "sha256": "bd595a5155aafaa54db835886c22ed096883e36356e1ff4b267cbf8399772113"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_common.c",
+      "sha256": "ac34e5dc11a5351496f2a372c087555f5a4b4ff8f04713db6a61f0fff51db5ae"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_internal.h",
+      "sha256": "2c07d930787112a05f8e2f1e1a90b280b0589b768691e49abc259b05edd27838"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_loader.c",
+      "sha256": "f088d6886ded59a48b6f39a943a964f07263828ccc943df2e1e5fcb9bc17b712"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_query.c",
+      "sha256": "f469cea3234ef72da4801c03002996363be76db18999455d546197c4ebc09d06"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_range.c",
+      "sha256": "52acb9f06466c290f78a3a09eaf500d8f72dce90514303a21f7955405d4f612d"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_wordmap.c",
+      "sha256": "86b0e47f108b868af853487fbd13fb1a8278497898faf1651e18426f95e97ace"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_wordmap.h",
+      "sha256": "b886df150dc6a9afe638aa460963c00836fb51413cff4eb065da915c3b19977d"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_words.c",
+      "sha256": "6d8402ed3a031cd1f1d3b2af74d79211d687b91e137123f640f271d7eebd1f5f"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_reader.c",
+      "sha256": "3f845695950bb8d770b5a560bd283e0717ce7dabc96e3ea6b71dfe13046e2426"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_word.c",
+      "sha256": "823473a39f18651e2c63d99b9db1688731c29a48db8c52a868a805791bc402a2"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_writer.c",
+      "sha256": "1eb8c2e042ad5e3f507885e898a0a5decd230cd590cfb42ef5c5e680afbc64fd"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_writer_omp.c",
+      "sha256": "7458a68a85eed6ca12f8c6f1d5b8acd58f8ca1b118faa5e1151caee6288a7972"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_zones.c",
+      "sha256": "89ea51e30a0877eeee6a3b4b4369b50e694de8d8df867fdf1edf43bdb46874cb"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_zones.h",
+      "sha256": "3b0d5d4ad1642a8f3b461403ce85353253f949fa05428db35d9481711b49021d"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP.h",
+      "sha256": "713c1f5c04bbac28f07ccd85a056f69472ecaf54044e6befa2c256f4bb602295"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP_read.h",
+      "sha256": "fb2ed8504874ed5129f4d611b349c2c44e96d93665bf6c9a8152a33e9b43c905"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP_write.h",
+      "sha256": "219a14852ac5e771db0d87e4dc43a1b452046b9034bfbfc48286fc79bf3d4c90"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP_write_omp.h",
+      "sha256": "0f90eb517fbfc6d8bd57eee4973516a27db34567de0e8c62e93f661566516c6f"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/xtp_const.h",
+      "sha256": "77c723741d44aed98aeb65ce81903d8f1f49c342a698ecd0cae15e4813fac3c3"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/xtp_ret_codes.h",
+      "sha256": "b48a21c2c2fcd0fc2cb4faeff9a494a628754644043f37173c562e166b387498"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/xtp_types.h",
+      "sha256": "b2679ea1e34a0f71e352411e74d4c0ef05c435cb292b54b9a404cbc885b52872"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/xtp_word.h",
+      "sha256": "be023e09f22a3a9f0cc4d7d1ace91fd258a375e631ef3d04ac38fe6a380d8461"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Makefile",
+      "sha256": "c18737d49b372239d107214e9b042445777c727c7994a09bd45bfba95fd12e27"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Testes/CMakeLists.txt",
+      "sha256": "94098392080bd345fbbd6c8933d4db8153a8a9a30973af7ad369cc4f400a34ab"
+    }
+  ]
+}

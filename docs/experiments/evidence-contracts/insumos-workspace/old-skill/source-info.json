@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-11-28T18:18:38.886580+00:00",
+  "purpose": "Immutable OLD-SKILL input for old/new evaluation; no production cell or experiment output.",
+  "source_repository": {
+    "real_root": "/tgdesenv/src/proj0/u4w7/src/cooperatio",
+    "head": "6353e5d3d27862dd8a1f297e849f5d7b836fcb94",
+    "version": "0.7.2",
+    "dirty": true,
+    "dirty_summary": {
+      "entry_count": 1,
+      "counts_by_status": {
+        "??": 1
+      },
+      "entries": [
+        {
+          "status": "??",
+          "path": "docs/specs/2026-11-28-evidence-contracts-design.md"
+        }
+      ],
+      "copied_paths_clean": true
+    }
+  },
+  "snapshot": {
+    "base": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill",
+    "cooperatio_root": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio",
+    "copied_file_count": 44,
+    "copied_paths": [
+      {
+        "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/skills/cooperatio-teamwork",
+        "destination": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/skills/cooperatio-teamwork",
+        "file_count": 7,
+        "tree_sha256": "1c155089dd460ce3513d3a8b9a15f8fec5ef431419813bca22f0073c8658227d",
+        "matches_source": true,
+        "source_dirty_entries": []
+      },
+      {
+        "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/02-reflexive-application",
+        "destination": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application",
+        "file_count": 36,
+        "tree_sha256": "945c0a0ac8ba3e4f0ac830d866f3760281051596d36f08527d0c1018a3495540",
+        "matches_source": true,
+        "source_dirty_entries": []
+      },
+      {
+        "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/01-principle.md",
+        "destination": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/01-principle.md",
+        "file_count": 1,
+        "tree_sha256": "0f9d3a3b44eb6fc0052fae635d78ab21f7b0478f7a85cfdbadf00338190fd337",
+        "matches_source": true,
+        "source_dirty_entries": []
+      }
+    ],
+    "additional_repository_files_copied": [],
+    "omitted_as_unnecessary": [
+      "benchmark/",
+      "docs/",
+      "instances/",
+      "README.md",
+      "CHANGELOG.md",
+      "LICENSE",
+      "VERSION"
+    ],
+    "self_contained_for_scaffold": true,
+    "scope_note": "Self-contained for SKILL links and for scaffold copying validator, sensitivity, perturbations and contracts; no claim about unrelated repository tests or experiments."
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/snapshot-sha256.txt",
+    "manifest_scope": "All 44 regular files copied into cooperatio/; metadata files under old-skill/ are not part of this source manifest.",
+    "manifest_sha256": "69799ba8350803a496f0b0776d2aae9f99527bd51a666b89ed1cfc2e67ef473f",
+    "snapshot_sha256": "69799ba8350803a496f0b0776d2aae9f99527bd51a666b89ed1cfc2e67ef473f",
+    "component_tree_sha256": {
+      "skills/cooperatio-teamwork": "1c155089dd460ce3513d3a8b9a15f8fec5ef431419813bca22f0073c8658227d",
+      "02-reflexive-application": "945c0a0ac8ba3e4f0ac830d866f3760281051596d36f08527d0c1018a3495540",
+      "01-principle.md": "0f9d3a3b44eb6fc0052fae635d78ab21f7b0478f7a85cfdbadf00338190fd337"
+    },
+    "diff_qr_skill_exit": 0,
+    "diff_qr_reflexive_exit": 0,
+    "cmp_principle_exit": 0
+  },
+  "structural_check": {
+    "report": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/structural-check.json",
+    "scaffold_help": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/scaffold-help.txt",
+    "status": "pass",
+    "production_cell_created": false
+  }
+}

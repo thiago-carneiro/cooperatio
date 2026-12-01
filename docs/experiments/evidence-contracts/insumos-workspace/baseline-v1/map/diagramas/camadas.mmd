@@ -1,0 +1,137 @@
+flowchart LR
+  subgraph layer_1["layer 1"]
+    ent_geovation_sai_geovation:ent["ent_geovation_sai_geovation:ent"]
+    ent_geovation_sai_geovation:sai["ent_geovation_sai_geovation:sai"]
+    ent_itp["ent_itp"]
+    itp-external:sample-basic["itp-external:sample-basic"]
+    itp-external:sample-index["itp-external:sample-index"]
+    pyitp["pyitp"]
+    sai_itp["sai_itp"]
+    templates["templates"]
+    uitp_indexer:legacy-tests["uitp_indexer:legacy-tests"]
+  end
+  subgraph layer_2["layer 2"]
+    external:adaptador_itp["external:adaptador_itp"]
+    external:basegeof["external:basegeof"]
+    external:cctools-workqueue["external:cctools-workqueue"]
+    external:grid["external:grid"]
+    external:libengine["external:libengine"]
+    itp-external:libuitp_indexer["itp-external:libuitp_indexer"]
+    templates:cli11-vendored["templates:cli11-vendored"]
+    uitp_indexer["uitp_indexer"]
+  end
+  subgraph layer_3["layer 3"]
+    itp-external:libtupi["itp-external:libtupi"]
+    itp-external:libxtplib_c["itp-external:libxtplib_c"]
+    tupi["tupi"]
+    xtplib_c["xtplib_c"]
+  end
+  subgraph layer_4["layer 4"]
+    itp["itp"]
+    itp-external:libitp["itp-external:libitp"]
+    itp-external:sglib-vendored["itp-external:sglib-vendored"]
+    xtplib_c:sglib-vendored["xtplib_c:sglib-vendored"]
+  end
+  subgraph layer_5["layer 5"]
+    itp-external:khash-vendored["itp-external:khash-vendored"]
+    itp:khash-vendored["itp:khash-vendored"]
+  end
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>external:basegeof:link| external:basegeof
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>external:grid:include| external:grid
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>external:grid:link| external:grid
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>external:grid:symbol| external:grid
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>itp:link| itp
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>tupi:include| tupi
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>tupi:link| tupi
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>tupi:symbol| tupi
+  ent_geovation_sai_geovation:ent -->|ent_geovation_sai_geovation:ent>xtplib_c:link| xtplib_c
+  ent_geovation_sai_geovation:sai -->|ent_geovation_sai_geovation:sai>external:basegeof:link| external:basegeof
+  ent_geovation_sai_geovation:sai -->|ent_geovation_sai_geovation:sai>itp:link| itp
+  ent_geovation_sai_geovation:sai -->|ent_geovation_sai_geovation:sai>tupi:include| tupi
+  ent_geovation_sai_geovation:sai -->|ent_geovation_sai_geovation:sai>tupi:link| tupi
+  ent_geovation_sai_geovation:sai -->|ent_geovation_sai_geovation:sai>tupi:symbol| tupi
+  ent_itp -->|ent_itp>external:basegeof:link| external:basegeof
+  ent_itp -->|ent_itp>external:grid:include| external:grid
+  ent_itp -->|ent_itp>external:grid:link| external:grid
+  ent_itp -->|ent_itp>external:grid:symbol| external:grid
+  ent_itp -->|ent_itp>itp:link| itp
+  ent_itp -->|ent_itp>tupi:include| tupi
+  ent_itp -->|ent_itp>tupi:link| tupi
+  ent_itp -->|ent_itp>tupi:symbol| tupi
+  ent_itp -->|ent_itp>uitp_indexer:include| uitp_indexer
+  ent_itp -->|ent_itp>uitp_indexer:link| uitp_indexer
+  ent_itp -->|ent_itp>uitp_indexer:symbol| uitp_indexer
+  ent_itp -->|ent_itp>xtplib_c:include| xtplib_c
+  ent_itp -->|ent_itp>xtplib_c:link| xtplib_c
+  ent_itp -->|ent_itp>xtplib_c:symbol| xtplib_c
+  itp-external:libitp -->|itp-external:libitp>itp-external:khash-vendored:include| itp-external:khash-vendored
+  itp-external:libtupi -->|itp-external:libtupi>itp-external:libitp:include| itp-external:libitp
+  itp-external:libtupi -->|itp-external:libtupi>itp-external:libitp:symbol| itp-external:libitp
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libitp:include| itp-external:libitp
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libitp:symbol| itp-external:libitp
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libtupi:include| itp-external:libtupi
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libtupi:symbol| itp-external:libtupi
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libxtplib_c:include| itp-external:libxtplib_c
+  itp-external:libuitp_indexer -->|itp-external:libuitp_indexer>itp-external:libxtplib_c:symbol| itp-external:libxtplib_c
+  itp-external:libxtplib_c -->|itp-external:libxtplib_c>itp-external:sglib-vendored:include| itp-external:sglib-vendored
+  itp-external:sample-basic -->|itp-external:sample-basic>itp-external:libitp:link| itp-external:libitp
+  itp-external:sample-basic -->|itp-external:sample-basic>itp-external:libtupi:include| itp-external:libtupi
+  itp-external:sample-basic -->|itp-external:sample-basic>itp-external:libtupi:link| itp-external:libtupi
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libitp:link| itp-external:libitp
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libtupi:include| itp-external:libtupi
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libtupi:link| itp-external:libtupi
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libuitp_indexer:include| itp-external:libuitp_indexer
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libuitp_indexer:link| itp-external:libuitp_indexer
+  itp-external:sample-index -->|itp-external:sample-index>itp-external:libxtplib_c:link| itp-external:libxtplib_c
+  itp -->|itp>itp:khash-vendored:include| itp:khash-vendored
+  sai_itp -->|sai_itp>external:adaptador_itp:include| external:adaptador_itp
+  sai_itp -->|sai_itp>external:adaptador_itp:link| external:adaptador_itp
+  sai_itp -->|sai_itp>external:adaptador_itp:symbol| external:adaptador_itp
+  sai_itp -->|sai_itp>external:basegeof:link| external:basegeof
+  sai_itp -->|sai_itp>external:grid:include| external:grid
+  sai_itp -->|sai_itp>external:grid:link| external:grid
+  sai_itp -->|sai_itp>itp:include| itp
+  sai_itp -->|sai_itp>itp:link| itp
+  sai_itp -->|sai_itp>tupi:include| tupi
+  sai_itp -->|sai_itp>tupi:link| tupi
+  sai_itp -->|sai_itp>tupi:symbol| tupi
+  sai_itp -->|sai_itp>uitp_indexer:include| uitp_indexer
+  sai_itp -->|sai_itp>uitp_indexer:link| uitp_indexer
+  sai_itp -->|sai_itp>uitp_indexer:symbol| uitp_indexer
+  sai_itp -->|sai_itp>xtplib_c:include| xtplib_c
+  sai_itp -->|sai_itp>xtplib_c:link| xtplib_c
+  sai_itp -->|sai_itp>xtplib_c:symbol| xtplib_c
+  templates -->|templates>external:adaptador_itp:include| external:adaptador_itp
+  templates -->|templates>external:adaptador_itp:link| external:adaptador_itp
+  templates -->|templates>external:basegeof:link| external:basegeof
+  templates -->|templates>external:cctools-workqueue:include| external:cctools-workqueue
+  templates -->|templates>external:cctools-workqueue:symbol| external:cctools-workqueue
+  templates -->|templates>external:grid:include| external:grid
+  templates -->|templates>external:grid:link| external:grid
+  templates -->|templates>external:grid:symbol| external:grid
+  templates -->|templates>external:libengine:include| external:libengine
+  templates -->|templates>external:libengine:link| external:libengine
+  templates -->|templates>external:libengine:symbol| external:libengine
+  templates -->|templates>itp:include| itp
+  templates -->|templates>itp:symbol| itp
+  templates -->|templates>templates:cli11-vendored:include| templates:cli11-vendored
+  templates -->|templates>tupi:include| tupi
+  templates -->|templates>tupi:symbol| tupi
+  templates -->|templates>uitp_indexer:include| uitp_indexer
+  templates -->|templates>uitp_indexer:link| uitp_indexer
+  templates -->|templates>uitp_indexer:symbol| uitp_indexer
+  templates -->|templates>xtplib_c:symbol| xtplib_c
+  tupi -->|tupi>itp:include| itp
+  tupi -->|tupi>itp:link| itp
+  tupi -->|tupi>itp:symbol| itp
+  uitp_indexer:legacy-tests -->|uitp_indexer:legacy-tests>external:basegeof:link| external:basegeof
+  uitp_indexer -->|uitp_indexer>itp:include| itp
+  uitp_indexer -->|uitp_indexer>itp:link| itp
+  uitp_indexer -->|uitp_indexer>itp:symbol| itp
+  uitp_indexer -->|uitp_indexer>tupi:include| tupi
+  uitp_indexer -->|uitp_indexer>tupi:link| tupi
+  uitp_indexer -->|uitp_indexer>tupi:symbol| tupi
+  uitp_indexer -->|uitp_indexer>xtplib_c:include| xtplib_c
+  uitp_indexer -->|uitp_indexer>xtplib_c:link| xtplib_c
+  uitp_indexer -->|uitp_indexer>xtplib_c:symbol| xtplib_c
+  xtplib_c -->|xtplib_c>xtplib_c:sglib-vendored:include| xtplib_c:sglib-vendored

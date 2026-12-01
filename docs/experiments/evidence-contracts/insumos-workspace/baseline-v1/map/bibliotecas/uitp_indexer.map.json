@@ -1,0 +1,1685 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "uitp_indexer",
+  "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+  "layers": [
+    {
+      "layer_id": "index-building",
+      "responsibility": "Constrói e atualiza índices XTP por partition, em RAM ou com external sort, resolvendo palavras e posições de traces.",
+      "module_ids": [
+        "serial-indexer",
+        "shared-word-resolution",
+        "feed-indexer",
+        "feed-openmp"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-resolve",
+        "evidence:uitp_indexer:feed-object",
+        "evidence:uitp_indexer:feed-openmp-impl"
+      ]
+    },
+    {
+      "layer_id": "ordered-reading",
+      "responsibility": "Converte índices persistidos em sequências ordenadas e filtradas de traces e recupera posições de origem.",
+      "module_ids": [
+        "indexed-iterator"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:iterator-get-index-impl"
+      ]
+    },
+    {
+      "layer_id": "provenance",
+      "responsibility": "Persiste e verifica evidência de atualidade do dado-fonte sem alterar o conteúdo XTP.",
+      "module_ids": [
+        "provenance",
+        "proc-json"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-journal-path",
+        "evidence:uitp_indexer:proc-check-impl",
+        "evidence:uitp_indexer:proc-json-parse"
+      ]
+    },
+    {
+      "layer_id": "language-contracts",
+      "responsibility": "Expõe status comuns e interfaces Fortran bind(c) para as operações serial e de leitura.",
+      "module_ids": [
+        "error-status",
+        "fortran-indexer-binding",
+        "fortran-iterator-binding"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-status-type",
+        "evidence:uitp_indexer:fortran-indexer-module",
+        "evidence:uitp_indexer:fortran-iterator-module"
+      ]
+    },
+    {
+      "layer_id": "delivery-and-verification",
+      "responsibility": "Empacota a biblioteca e as ferramentas, declara dependências e preserva verificações de comportamento e equivalência.",
+      "module_ids": [
+        "build-export",
+        "cli-tools",
+        "behavior-tests"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-lib-target",
+        "evidence:uitp_indexer:test-cli-install",
+        "evidence:uitp_indexer:test-feed-byte-identity",
+        "evidence:uitp_indexer:test-spill-equivalence"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "serial-indexer",
+      "name": "Indexador serial em RAM",
+      "responsibility": "Resolve palavras faltantes, cria ou estende XTP por partition, registra uma posição por trace e fecha o índice; a troca de partition grava o XTP anterior antes de abrir ou criar o seguinte.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexer.h",
+        "Fontes/uitp_indexer.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:serial-resolve",
+        "evidence:uitp_indexer:serial-partition-switch",
+        "evidence:uitp_indexer:serial-finish-impl"
+      ]
+    },
+    {
+      "module_id": "shared-word-resolution",
+      "name": "Resolução compartilhada de palavras",
+      "responsibility": "Separa a validação no descriptor e o diff contra palavras já presentes no XTP; compartilha esse resultado entre o indexador serial e o feed sem instalar o header interno.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/uitp_indexer_internal.h",
+        "Fontes/uitp_indexer.c",
+        "Fontes/uitp_indexer_feed.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-resolve",
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:build-export-headers"
+      ]
+    },
+    {
+      "module_id": "feed-indexer",
+      "name": "Feed com external sort",
+      "responsibility": "Indexa uma partition sobre XTP_Part_Writer com buffer limitado, rounds, slots determinísticos, runs e fusão; mantém objetos de palavras por dado e recusa estender um índice existente.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexer_feed.h",
+        "Fontes/uitp_indexer_feed.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-type",
+        "evidence:uitp_indexer:feed-object",
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:feed-trace-impl",
+        "evidence:uitp_indexer:feed-finish-impl"
+      ]
+    },
+    {
+      "module_id": "feed-openmp",
+      "name": "Adaptador OpenMP do writer",
+      "responsibility": "Registra o callback OpenMP da xtplib_c em unidade separada da biblioteca estática, evitando impor o runtime a consumidores que não referenciam esse adaptador.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/uitp_indexer_omp.c",
+        "Includes/uitp_indexer_feed.h"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-openmp-impl",
+        "evidence:uitp_indexer:feed-use-openmp"
+      ]
+    },
+    {
+      "module_id": "indexed-iterator",
+      "name": "Leitor ordenado e consulta de posição",
+      "responsibility": "Abre somente as palavras de ordenação do XTP, materializa a permutação de traces, aplica filtros inclusivos e faz leituras posicionais; oferece caminhos single-word, multi-word e filtros esparsos.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexed_iter.h",
+        "Fontes/uitp_indexed_iter.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-open-words",
+        "evidence:uitp_indexer:iterator-multiword",
+        "evidence:uitp_indexer:iterator-sparse-map",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:iterator-get-index-impl"
+      ]
+    },
+    {
+      "module_id": "provenance",
+      "name": "Âncora de atualidade Processamentos",
+      "responsibility": "Mede bytes e mtime de cada partition, anexa identidades em JSON-lines sob lock, lê em chunks e classifica o índice como MATCHES, DIVERGED ou UNKNOWN; reancora somente com âncora prévia.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_proc.h",
+        "Fontes/uitp_proc.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measure-impl",
+        "evidence:uitp_indexer:proc-append-impl",
+        "evidence:uitp_indexer:proc-read-impl",
+        "evidence:uitp_indexer:proc-check-impl",
+        "evidence:uitp_indexer:proc-reanchor-impl"
+      ]
+    },
+    {
+      "module_id": "proc-json",
+      "name": "JSON interno do journal",
+      "responsibility": "Faz parse e escape do subconjunto JSON usado pelo journal, preservando int64 e rejeitando profundidade excessiva, números fracionários, escapes inválidos e documentos truncados; depende apenas da libc.",
+      "visibility": "internal",
+      "source_files": [
+        "Fontes/uitp_proc_json.h",
+        "Fontes/uitp_proc_json.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-json-tree",
+        "evidence:uitp_indexer:proc-json-parse",
+        "evidence:uitp_indexer:proc-json-depth"
+      ]
+    },
+    {
+      "module_id": "error-status",
+      "name": "Status público do indexador e do iterador",
+      "responsibility": "Define os códigos compartilhados de sucesso, memória, acesso, argumento/UITP, XTP e fim de iteração traduzidos das operações C.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexer_err.h"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-status-type",
+        "evidence:uitp_indexer:status-success",
+        "evidence:uitp_indexer:status-err-done-iter"
+      ]
+    },
+    {
+      "module_id": "fortran-indexer-binding",
+      "name": "Binding Fortran do indexador serial",
+      "responsibility": "Declara interfaces bind(c) para criação, liberação, início, acréscimo, consulta de trabalho e finalização do indexador serial, com tipos itp_word e tupi_traco.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/uitp_indexer_f.f90"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-module",
+        "evidence:uitp_indexer:fortran-indexer-new",
+        "evidence:uitp_indexer:fortran-indexer-finish"
+      ]
+    },
+    {
+      "module_id": "fortran-iterator-binding",
+      "name": "Binding Fortran do iterador",
+      "responsibility": "Declara interfaces bind(c) para alocação, liberação, início, consumo de trace ou header e finalização do iterador; não declara a consulta get_trace_index.",
+      "visibility": "public",
+      "source_files": [
+        "Fontes/uitp_indexed_iter_f.f90"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-module",
+        "evidence:uitp_indexer:fortran-iterator-init",
+        "evidence:uitp_indexer:fortran-iterator-next",
+        "evidence:uitp_indexer:fortran-iterator-finish",
+        "evidence:uitp_indexer:iterator-get-trace-index"
+      ]
+    },
+    {
+      "module_id": "build-export",
+      "name": "Build, instalação e metadados",
+      "responsibility": "Produz biblioteca estática C com bindings Fortran, instala cinco headers e módulos, exporta o alias CMake e requisitos pkg-config; mantém também o caminho tgmake usado pela CI.",
+      "visibility": "internal",
+      "source_files": [
+        "CMakeLists.txt",
+        "Fontes/CMakeLists.txt",
+        "deps.cmake",
+        "cmake/uitp_indexerDeps.cmake",
+        ".tgproj/tgproj.conf",
+        ".tgproj/uitp_indexer.pc",
+        ".gitlab-ci.yml"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-project",
+        "evidence:uitp_indexer:build-lib-target",
+        "evidence:uitp_indexer:build-export-headers",
+        "evidence:uitp_indexer:build-links",
+        "evidence:uitp_indexer:build-installer",
+        "evidence:uitp_indexer:build-pkg-deps",
+        "evidence:uitp_indexer:legacy-ci"
+      ]
+    },
+    {
+      "module_id": "cli-tools",
+      "name": "Ferramentas instaladas de indexação e leitura",
+      "responsibility": "Oferece drivers C++ para escolher serial ou feed, processar partitions, ler em batch e filtrar a saída; usam CLI11 e OpenMP e são instalados junto com a biblioteca no build CMake.",
+      "visibility": "public",
+      "source_files": [
+        "Testes/uitp_index_tool.cpp",
+        "Testes/uitp_iterate_tool.cpp",
+        "Testes/CMakeLists.txt"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-cli-install",
+        "evidence:uitp_indexer:test-cli11",
+        "evidence:uitp_indexer:test-openmp",
+        "evidence:uitp_indexer:test-feed-batch"
+      ]
+    },
+    {
+      "module_id": "behavior-tests",
+      "name": "Verificação comportamental e de equivalência",
+      "responsibility": "Cobre indexação incremental, ordem e posição, feed em batch e paralelo, parser e journal, concorrência de append, custom paths e datasets grandes; scripts comparam bytes entre modos de construção e incluem um caso E2E de grande porte.",
+      "visibility": "internal",
+      "source_files": [
+        "Testes/test_uitp_indexer.cpp",
+        "Testes/test_uitp_indexed_iter.cpp",
+        "Testes/test_uitp_indexer_feed.cpp",
+        "Testes/test_uitp_proc.cpp",
+        "Testes/test_uitp_custom_paths.cpp",
+        "Testes/test_uitp_integration.cpp",
+        "Testes/test_uitp_large_dataset.cpp",
+        "Testes/teste_spill_bytes.sh",
+        "Testes/teste_integracao.sh"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-build",
+        "evidence:uitp_indexer:test-feed-byte-identity",
+        "evidence:uitp_indexer:test-feed-batch",
+        "evidence:uitp_indexer:test-iterator-order",
+        "evidence:uitp_indexer:test-iterator-position",
+        "evidence:uitp_indexer:test-proc-contention",
+        "evidence:uitp_indexer:test-spill-equivalence",
+        "evidence:uitp_indexer:test-e2e-scope"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "indexer-status-type",
+      "symbol": "uitp_indexer_status",
+      "kind": "type",
+      "signature": "typedef enum uitp_indexer_status { ... } uitp_indexer_status;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-status-type"
+      ]
+    },
+    {
+      "api_id": "status-success",
+      "symbol": "UITP_INDEXER_SUCCESS",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_SUCCESS of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-success"
+      ]
+    },
+    {
+      "api_id": "status-err-xtp",
+      "symbol": "UITP_INDEXER_ERR_XTP",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_ERR_XTP of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-err-xtp"
+      ]
+    },
+    {
+      "api_id": "status-err-mem",
+      "symbol": "UITP_INDEXER_ERR_MEM",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_ERR_MEM of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-err-mem"
+      ]
+    },
+    {
+      "api_id": "status-err-uitp",
+      "symbol": "UITP_INDEXER_ERR_UITP",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_ERR_UITP of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-err-uitp"
+      ]
+    },
+    {
+      "api_id": "status-err-done-iter",
+      "symbol": "UITP_INDEXER_ERR_DONE_ITER",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_ERR_DONE_ITER of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-err-done-iter"
+      ]
+    },
+    {
+      "api_id": "status-err-access",
+      "symbol": "UITP_INDEXER_ERR_ACCESS",
+      "kind": "constant",
+      "signature": "enumerator UITP_INDEXER_ERR_ACCESS of uitp_indexer_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:status-err-access"
+      ]
+    },
+    {
+      "api_id": "indexer-type",
+      "symbol": "uitp_indexer",
+      "kind": "type",
+      "signature": "typedef struct uitp_indexer { size_t new_words_size; bool has_index; XTP_Part xtp_part; tupi_header_word *new_words; } uitp_indexer;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type"
+      ]
+    },
+    {
+      "api_id": "indexer-init-custom",
+      "symbol": "uitp_indexer_init_custom",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init_custom(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *, const char *index_dir);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init-custom"
+      ]
+    },
+    {
+      "api_id": "indexer-init",
+      "symbol": "uitp_indexer_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init"
+      ]
+    },
+    {
+      "api_id": "indexer-init-partition-custom",
+      "symbol": "uitp_indexer_init_partition_custom",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init_partition_custom(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *, int partition, const char *index_dir);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init-partition-custom"
+      ]
+    },
+    {
+      "api_id": "indexer-init-partition",
+      "symbol": "uitp_indexer_init_partition",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init_partition(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *, int partition);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init-partition"
+      ]
+    },
+    {
+      "api_id": "indexer-add",
+      "symbol": "uitp_indexer_add",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_add(uitp_indexer *, const tupi_trace_header *, tupi_data *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-add"
+      ]
+    },
+    {
+      "api_id": "indexer-need-calculate",
+      "symbol": "uitp_indexer_need_calculate",
+      "kind": "function",
+      "signature": "bool uitp_indexer_need_calculate(const uitp_indexer *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-need-calculate"
+      ]
+    },
+    {
+      "api_id": "indexer-finish",
+      "symbol": "uitp_indexer_finish",
+      "kind": "function",
+      "signature": "void uitp_indexer_finish(uitp_indexer *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish"
+      ]
+    },
+    {
+      "api_id": "indexer-finish-status",
+      "symbol": "uitp_indexer_finish_status",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_finish_status(uitp_indexer *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "api_id": "feed-type",
+      "symbol": "uitp_indexer_feed",
+      "kind": "type",
+      "signature": "typedef struct uitp_indexer_feed uitp_indexer_feed; /* opaque */",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-type"
+      ]
+    },
+    {
+      "api_id": "words-type",
+      "symbol": "uitp_indexer_words",
+      "kind": "type",
+      "signature": "typedef struct uitp_indexer_words uitp_indexer_words; /* opaque */",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:words-type"
+      ]
+    },
+    {
+      "api_id": "words-open",
+      "symbol": "uitp_indexer_words_open",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_words_open(uitp_indexer_words **out, size_t, const tupi_header_word *, const tupi_data *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:words-open"
+      ]
+    },
+    {
+      "api_id": "words-close",
+      "symbol": "uitp_indexer_words_close",
+      "kind": "function",
+      "signature": "void uitp_indexer_words_close(uitp_indexer_words *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:words-close"
+      ]
+    },
+    {
+      "api_id": "feed-create",
+      "symbol": "uitp_indexer_feed_create",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_create(uitp_indexer_feed **out, size_t, const tupi_header_word *, const tupi_data *, int partition, const char *index_dir, size_t spill_buffer_bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-create"
+      ]
+    },
+    {
+      "api_id": "feed-create-with-words",
+      "symbol": "uitp_indexer_feed_create_with_words",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_create_with_words(uitp_indexer_feed **out, const uitp_indexer_words *, tupi_data *, int partition, const char *index_dir, size_t spill_buffer_bytes);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-create-with-words"
+      ]
+    },
+    {
+      "api_id": "feed-destroy",
+      "symbol": "uitp_indexer_feed_destroy",
+      "kind": "function",
+      "signature": "void uitp_indexer_feed_destroy(uitp_indexer_feed **);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-destroy"
+      ]
+    },
+    {
+      "api_id": "feed-set-parallel-for",
+      "symbol": "uitp_indexer_feed_set_parallel_for",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_set_parallel_for(uitp_indexer_feed *, XTP_Parallel_For, void *ctx, int n_workers);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-set-parallel-for"
+      ]
+    },
+    {
+      "api_id": "feed-use-openmp",
+      "symbol": "uitp_indexer_feed_use_openmp",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_use_openmp(uitp_indexer_feed *, int n_workers);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-use-openmp"
+      ]
+    },
+    {
+      "api_id": "feed-set-async-runs",
+      "symbol": "uitp_indexer_feed_set_async_runs",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_set_async_runs(uitp_indexer_feed *, bool enabled);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-set-async-runs"
+      ]
+    },
+    {
+      "api_id": "feed-need-calculate",
+      "symbol": "uitp_indexer_feed_need_calculate",
+      "kind": "function",
+      "signature": "bool uitp_indexer_feed_need_calculate(const uitp_indexer_feed *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-need-calculate"
+      ]
+    },
+    {
+      "api_id": "feed-words-per-trace",
+      "symbol": "uitp_indexer_feed_words_per_trace",
+      "kind": "function",
+      "signature": "size_t uitp_indexer_feed_words_per_trace(const uitp_indexer_feed *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-words-per-trace"
+      ]
+    },
+    {
+      "api_id": "feed-begin",
+      "symbol": "uitp_indexer_feed_begin",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_begin(uitp_indexer_feed *, int n_threads, size_t max_traces_per_round, size_t *traces_per_round);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-begin"
+      ]
+    },
+    {
+      "api_id": "feed-trace",
+      "symbol": "uitp_indexer_feed_trace",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_trace(uitp_indexer_feed *, int thread_id, size_t slot_base, const tupi_trace_header *, tupi_data *, size_t trace_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-trace"
+      ]
+    },
+    {
+      "api_id": "feed-round-end",
+      "symbol": "uitp_indexer_feed_round_end",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_round_end(uitp_indexer_feed *, size_t n_traces);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-round-end"
+      ]
+    },
+    {
+      "api_id": "feed-end",
+      "symbol": "uitp_indexer_feed_end",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_end(uitp_indexer_feed *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-end"
+      ]
+    },
+    {
+      "api_id": "feed-finish",
+      "symbol": "uitp_indexer_feed_finish",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_feed_finish(uitp_indexer_feed *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-finish"
+      ]
+    },
+    {
+      "api_id": "indexed-trace-type",
+      "symbol": "uitp_indexed_trace",
+      "kind": "type",
+      "signature": "typedef struct uitp_indexed_trace uitp_indexed_trace; /* opaque */",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexed-trace-type"
+      ]
+    },
+    {
+      "api_id": "iterator-type",
+      "symbol": "uitp_indexed_iterator",
+      "kind": "type",
+      "signature": "typedef struct uitp_indexed_iterator { tupi_data partition; uitp_indexed_trace *trace_list; size_t trace_len; size_t current; } uitp_indexed_iterator;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type"
+      ]
+    },
+    {
+      "api_id": "word-filter-type",
+      "symbol": "struct word_filter",
+      "kind": "type",
+      "signature": "struct word_filter { double min; double max; };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:word-filter-type"
+      ]
+    },
+    {
+      "api_id": "trace-filter-type",
+      "symbol": "struct trace_filter",
+      "kind": "type",
+      "signature": "struct trace_filter { struct word_filter **words; };",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:trace-filter-type"
+      ]
+    },
+    {
+      "api_id": "iterator-init-custom",
+      "symbol": "uitp_indexed_iterator_init_custom",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_init_custom(uitp_indexed_iterator *, size_t, const tupi_header_word *, const tupi_data *, struct trace_filter *, const char *index_dir);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init-custom"
+      ]
+    },
+    {
+      "api_id": "iterator-init",
+      "symbol": "uitp_indexed_iterator_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_init(uitp_indexed_iterator *, size_t, const tupi_header_word *, const tupi_data *, struct trace_filter *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init"
+      ]
+    },
+    {
+      "api_id": "iterator-has-next",
+      "symbol": "uitp_indexed_iterator_has_next",
+      "kind": "function",
+      "signature": "bool uitp_indexed_iterator_has_next(uitp_indexed_iterator *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-has-next"
+      ]
+    },
+    {
+      "api_id": "iterator-next",
+      "symbol": "uitp_indexed_iterator_next",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next(uitp_indexed_iterator *, tupi_trace *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next"
+      ]
+    },
+    {
+      "api_id": "iterator-next-header",
+      "symbol": "uitp_indexed_iterator_next_header",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next_header(uitp_indexed_iterator *, tupi_trace_header *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next-header"
+      ]
+    },
+    {
+      "api_id": "iterator-finish",
+      "symbol": "uitp_indexed_iterator_finish",
+      "kind": "function",
+      "signature": "void uitp_indexed_iterator_finish(uitp_indexed_iterator *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    },
+    {
+      "api_id": "iterator-get-trace-index",
+      "symbol": "uitp_indexed_iterator_get_trace_index",
+      "kind": "function",
+      "signature": "size_t uitp_indexed_iterator_get_trace_index(uitp_indexed_iterator *, size_t iterator_index);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-get-trace-index"
+      ]
+    },
+    {
+      "api_id": "proc-file-name",
+      "symbol": "UITP_PROC_FILE_NAME",
+      "kind": "constant",
+      "signature": "#define UITP_PROC_FILE_NAME \"Processamentos\"",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-file-name"
+      ]
+    },
+    {
+      "api_id": "proc-max-line",
+      "symbol": "UITP_PROC_MAX_LINE",
+      "kind": "constant",
+      "signature": "#define UITP_PROC_MAX_LINE (64 * 1024)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-max-line"
+      ]
+    },
+    {
+      "api_id": "proc-max-path",
+      "symbol": "UITP_PROC_MAX_PATH",
+      "kind": "constant",
+      "signature": "#define UITP_PROC_MAX_PATH 4096",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-max-path"
+      ]
+    },
+    {
+      "api_id": "proc-path-buf",
+      "symbol": "UITP_PROC_PATH_BUF",
+      "kind": "constant",
+      "signature": "#define UITP_PROC_PATH_BUF 4352",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-path-buf"
+      ]
+    },
+    {
+      "api_id": "proc-status-type",
+      "symbol": "uitp_proc_status",
+      "kind": "type",
+      "signature": "typedef enum { ... } uitp_proc_status;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-status-type"
+      ]
+    },
+    {
+      "api_id": "proc-matches",
+      "symbol": "UITP_PROC_MATCHES",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_MATCHES of uitp_proc_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-matches"
+      ]
+    },
+    {
+      "api_id": "proc-diverged",
+      "symbol": "UITP_PROC_DIVERGED",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_DIVERGED of uitp_proc_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-diverged"
+      ]
+    },
+    {
+      "api_id": "proc-unknown",
+      "symbol": "UITP_PROC_UNKNOWN",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_UNKNOWN of uitp_proc_status",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-unknown"
+      ]
+    },
+    {
+      "api_id": "proc-measurement-type",
+      "symbol": "uitp_proc_measurement",
+      "kind": "type",
+      "signature": "typedef struct { uint64_t bytes; int64_t mtime; } uitp_proc_measurement;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measurement-type"
+      ]
+    },
+    {
+      "api_id": "proc-result-type",
+      "symbol": "uitp_proc_result",
+      "kind": "type",
+      "signature": "typedef enum { ... } uitp_proc_result;",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-result-type"
+      ]
+    },
+    {
+      "api_id": "proc-ok",
+      "symbol": "UITP_PROC_OK",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_OK of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-ok"
+      ]
+    },
+    {
+      "api_id": "proc-err-arg",
+      "symbol": "UITP_PROC_ERR_ARG",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_ERR_ARG of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-err-arg"
+      ]
+    },
+    {
+      "api_id": "proc-err-cap",
+      "symbol": "UITP_PROC_ERR_CAP",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_ERR_CAP of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-err-cap"
+      ]
+    },
+    {
+      "api_id": "proc-err-lock",
+      "symbol": "UITP_PROC_ERR_LOCK",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_ERR_LOCK of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-err-lock"
+      ]
+    },
+    {
+      "api_id": "proc-err-io",
+      "symbol": "UITP_PROC_ERR_IO",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_ERR_IO of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-err-io"
+      ]
+    },
+    {
+      "api_id": "proc-err-no-anchor",
+      "symbol": "UITP_PROC_ERR_NO_ANCHOR",
+      "kind": "constant",
+      "signature": "enumerator UITP_PROC_ERR_NO_ANCHOR of uitp_proc_result",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-err-no-anchor"
+      ]
+    },
+    {
+      "api_id": "proc-status-text",
+      "symbol": "uitp_proc_status_text",
+      "kind": "function",
+      "signature": "const char *uitp_proc_status_text(uitp_proc_status);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-status-text"
+      ]
+    },
+    {
+      "api_id": "proc-measure",
+      "symbol": "uitp_proc_measure",
+      "kind": "function",
+      "signature": "uitp_proc_result uitp_proc_measure(const char *itp_path, int partition, uitp_proc_measurement *out);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measure"
+      ]
+    },
+    {
+      "api_id": "proc-write-index-entry",
+      "symbol": "uitp_proc_write_index_entry",
+      "kind": "function",
+      "signature": "uitp_proc_result uitp_proc_write_index_entry(const char *index_dir, int partition, const char *const *word_keys, const uitp_proc_measurement *);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-write-index-entry"
+      ]
+    },
+    {
+      "api_id": "proc-check-index",
+      "symbol": "uitp_proc_check_index",
+      "kind": "function",
+      "signature": "uitp_proc_result uitp_proc_check_index(const char *itp_path, const char *index_dir, int partition, const char *const *word_keys, uitp_proc_status *, uitp_proc_measurement *current);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-check-index"
+      ]
+    },
+    {
+      "api_id": "proc-reanchor",
+      "symbol": "uitp_proc_reanchor",
+      "kind": "function",
+      "signature": "uitp_proc_result uitp_proc_reanchor(const char *itp_path, const char *index_dir, int partition, const char *const *word_keys);",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-reanchor"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-new",
+      "symbol": "uitp_indexer_new",
+      "kind": "binding",
+      "signature": "module uitp_indexer; type(c_ptr) function uitp_indexer_new() bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-new"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-free",
+      "symbol": "uitp_indexer_free",
+      "kind": "binding",
+      "signature": "module uitp_indexer; subroutine uitp_indexer_free(indexer) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-free"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-init",
+      "symbol": "uitp_indexer_init",
+      "kind": "binding",
+      "signature": "module uitp_indexer; integer(c_int) function uitp_indexer_init(indexer, num_words, words, itp_in) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-init"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-init-partition",
+      "symbol": "uitp_indexer_init_partition",
+      "kind": "binding",
+      "signature": "module uitp_indexer; integer(c_int) function uitp_indexer_init_partition(indexer, num_words, words, itp_in, partition) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-init-partition"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-add",
+      "symbol": "uitp_indexer_add",
+      "kind": "binding",
+      "signature": "module uitp_indexer; integer(c_int) function uitp_indexer_add(indexer, header, itp_in) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-add"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-need-calculate",
+      "symbol": "uitp_indexer_need_calculate",
+      "kind": "binding",
+      "signature": "module uitp_indexer; logical(c_bool) function uitp_indexer_need_calculate(indexer) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-need-calculate"
+      ]
+    },
+    {
+      "api_id": "fortran-indexer-finish",
+      "symbol": "uitp_indexer_finish",
+      "kind": "binding",
+      "signature": "module uitp_indexer; subroutine uitp_indexer_finish(indexer) bind(c);",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-indexer-finish"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-new",
+      "symbol": "iterator_new",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; type(c_ptr) function iterator_new() bind(c, name=\"uitp_indexed_iterator_new\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-new"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-free",
+      "symbol": "iterator_free",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; subroutine iterator_free(iter) bind(c, name=\"uitp_indexed_iterator_free\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-free"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-init",
+      "symbol": "iterator_init",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; integer(c_int) function iterator_init(...) bind(c, name=\"uitp_indexed_iterator_init\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-init"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-has-next",
+      "symbol": "iterator_has_next",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; logical(c_bool) function iterator_has_next(iter) bind(c, name=\"uitp_indexed_iterator_has_next\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-has-next"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-next",
+      "symbol": "iterator_next",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; integer(c_int) function iterator_next(iter, trace) bind(c, name=\"uitp_indexed_iterator_next\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-next"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-next-header",
+      "symbol": "iterator_next_header",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; integer(c_int) function iterator_next_header(iter, header) bind(c, name=\"uitp_indexed_iterator_next_header\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-next-header"
+      ]
+    },
+    {
+      "api_id": "fortran-iterator-finish",
+      "symbol": "iterator_finish",
+      "kind": "binding",
+      "signature": "module uitp_indexed_iter; subroutine iterator_finish(iter) bind(c, name=\"uitp_indexed_iterator_finish\");",
+      "binding": "Fortran",
+      "evidence_refs": [
+        "evidence:uitp_indexer:fortran-iterator-finish"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "uitp_indexer",
+      "mutable_fields": [
+        "new_words_size",
+        "has_index",
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "A struct pertence ao chamador; a biblioteca possui new_words e os recursos de xtp_part até finish.",
+      "create_operation": "uitp_indexer_init, _custom, _partition ou _partition_custom",
+      "destroy_operation": "uitp_indexer_finish ou uitp_indexer_finish_status",
+      "lifetime": "Init zera a struct e adquire recursos; add pode trocar o XTP de partition; finish libera em qualquer resultado e zera a struct, tornando a finalização idempotente.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:serial-partition-switch",
+        "evidence:uitp_indexer:serial-finish-impl"
+      ]
+    },
+    {
+      "object_name": "uitp_indexer_feed",
+      "mutable_fields": [
+        "writer",
+        "index_dir",
+        "partition",
+        "itp_path",
+        "words",
+        "words_len",
+        "word_ids",
+        "word_plan",
+        "measurement",
+        "measurement_ok",
+        "written"
+      ],
+      "owner": "O chamador possui o ponteiro opaco; a biblioteca aloca o objeto e possui writer e todas as cópias internas.",
+      "create_operation": "uitp_indexer_feed_create ou uitp_indexer_feed_create_with_words",
+      "destroy_operation": "uitp_indexer_feed_destroy",
+      "lifetime": "Create copia palavras, caminhos e plano e cria o writer apenas quando há trabalho; finish grava sem liberar e marca written; destroy é obrigatório inclusive após falha, apaga recursos e zera o ponteiro.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-object",
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:feed-plan-copy",
+        "evidence:uitp_indexer:feed-destroy-impl",
+        "evidence:uitp_indexer:feed-finish-impl"
+      ]
+    },
+    {
+      "object_name": "uitp_indexer_words",
+      "mutable_fields": [
+        "num_words, words, word_plan, keys e data_key somente durante open; nenhum é escrito depois por disciplina de implementação"
+      ],
+      "owner": "O chamador possui o ponteiro; o objeto possui cópias profundas das palavras, chaves e plano.",
+      "create_operation": "uitp_indexer_words_open",
+      "destroy_operation": "uitp_indexer_words_close",
+      "lifetime": "Imutável após open e compartilhável entre creates concorrentes; precisa sobreviver somente às chamadas create_with_words, pois cada feed copia o necessário antes de retornar; close aceita NULL.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-shared-words",
+        "evidence:uitp_indexer:feed-words-open-impl",
+        "evidence:uitp_indexer:words-close",
+        "evidence:uitp_indexer:feed-plan-copy"
+      ]
+    },
+    {
+      "object_name": "uitp_indexed_iterator",
+      "mutable_fields": [
+        "partition",
+        "trace_list",
+        "trace_len",
+        "current"
+      ],
+      "owner": "A struct pertence ao chamador; após init a biblioteca possui trace_list e o handle partition. No uso Fortran, o chamador também possui a alocação da struct.",
+      "create_operation": "uitp_indexed_iterator_init ou _custom; uitp_indexed_iterator_new apenas para alocação Fortran",
+      "destroy_operation": "uitp_indexed_iterator_finish; depois uitp_indexed_iterator_free quando alocado por new",
+      "lifetime": "Init zera a struct, materializa trace_list e abre partition; next avança current; finish fecha partition, libera trace_list e zera a struct. Free sem finish não libera os membros.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:iterator-finish-impl",
+        "evidence:uitp_indexer:iterator-finish",
+        "evidence:uitp_indexer:iterator-new-impl"
+      ]
+    },
+    {
+      "object_name": "word_map global do iterador",
+      "mutable_fields": [
+        "map",
+        "values",
+        "num_traces",
+        "num_words"
+      ],
+      "owner": "Estado mutável de escopo de arquivo em uitp_indexed_iter.c, compartilhado por invocações e não associado a uma instância do iterador.",
+      "create_operation": "init_map ou init_sparse_map_from_global_indexes durante init",
+      "destroy_operation": "clean_map",
+      "lifetime": "Existe temporariamente para qsort lexicográfico e filtros esparsos durante init; é liberado antes do retorno bem-sucedido. Seu compartilhamento impede tratar inits concorrentes como seguros.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-global-map",
+        "evidence:uitp_indexer:iterator-qsort",
+        "evidence:uitp_indexer:iterator-sparse-map",
+        "evidence:uitp_indexer:iterator-init-impl"
+      ]
+    },
+    {
+      "object_name": "uitp_proc_measurement",
+      "mutable_fields": [
+        "bytes",
+        "mtime"
+      ],
+      "owner": "Valor de propriedade do chamador, sem recursos dinâmicos.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "lifetime": "Preenchido por uitp_proc_measure ou opcionalmente por check_index; contém soma de bytes e mtime em nanossegundos de uma partition no instante da medição.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measurement-type",
+        "evidence:uitp_indexer:proc-measure-impl",
+        "evidence:uitp_indexer:proc-check-impl"
+      ]
+    },
+    {
+      "object_name": "Processamentos por partition",
+      "mutable_fields": [
+        "linhas JSON append-only com particao, palavras e medicao"
+      ],
+      "owner": "O arquivo pertence ao diretório Indice.NNNNNN da partition; uitp_proc escreve e lê, sem destrutor da persistência.",
+      "create_operation": "uitp_proc_write_index_entry; o feed chama após gravar o XTP",
+      "destroy_operation": null,
+      "lifetime": "Persiste após os handles; cada linha válida acrescenta uma âncora e a última entrada da identidade decide a conferência. Cauda incompleta e linhas inválidas são ignoradas; remoção fica fora da API.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-file-name",
+        "evidence:uitp_indexer:proc-journal-path",
+        "evidence:uitp_indexer:proc-append-impl",
+        "evidence:uitp_indexer:proc-read-impl",
+        "evidence:uitp_indexer:proc-verdict",
+        "evidence:uitp_indexer:feed-anchor-impl"
+      ]
+    },
+    {
+      "object_name": "uitp_pjson_value",
+      "mutable_fields": [
+        "type",
+        "is_integer",
+        "integer",
+        "string",
+        "items",
+        "items_len",
+        "keys",
+        "values",
+        "pairs_len"
+      ],
+      "owner": "Árvore interna possuída por quem chama o parser; os nós e strings são alocados pelo módulo.",
+      "create_operation": "uitp_pjson_parse",
+      "destroy_operation": "uitp_pjson_free",
+      "lifetime": "Parse devolve uma árvore completa ou NULL sem manter saída parcial; free percorre recursivamente os nós e aceita NULL; os dados copiados de journal_entry não retêm ponteiros para a árvore.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-json-tree",
+        "evidence:uitp_indexer:proc-json-parse",
+        "evidence:uitp_indexer:proc-json-free",
+        "evidence:uitp_indexer:proc-read-impl"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "public-tupi-xtp-types",
+      "topic": "public-type",
+      "claim": "Os headers públicos incorporam tupi_data, tupi_header_word, tupi_trace, XTP_Part e XTP_Parallel_For; as structs públicas uitp_indexer e uitp_indexed_iterator expõem layout e handles de tupi/xtplib_c, enquanto feed e words são opacos.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:feed-type",
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-next",
+        "evidence:uitp_indexer:feed-set-parallel-for",
+        "evidence:uitp_indexer:build-links"
+      ]
+    },
+    {
+      "coupling_id": "itp-word-layout",
+      "topic": "public-type",
+      "claim": "O plano otimizado do feed reproduz offsets e conversões de itp_word_t; o índice da palavra é 1-based e convertido explicitamente para offset 0-based, com fallback para tupi/itp quando a validação do plano falha.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-word-plan",
+        "evidence:uitp_indexer:feed-word-plan-build",
+        "evidence:uitp_indexer:feed-trace-impl"
+      ]
+    },
+    {
+      "coupling_id": "xtp-persistence-owner",
+      "topic": "format",
+      "claim": "A serialização XTP e suas consultas permanecem na xtplib_c: este projeto chama XTP_Part, XTP_Part_Writer e XTP_Read_Data em vez de implementar o formato; a persistência adicional própria é somente Processamentos.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-resolve",
+        "evidence:uitp_indexer:feed-trace-impl",
+        "evidence:uitp_indexer:iterator-open-words",
+        "evidence:uitp_indexer:proc-journal-path",
+        "evidence:uitp_indexer:build-links"
+      ]
+    },
+    {
+      "coupling_id": "incremental-index-split",
+      "topic": "format",
+      "claim": "A indexação incremental diverge por API: o indexador serial abre um XTP existente e adiciona as palavras faltantes; o feed só cria índice novo e retorna ERR_XTP quando faltam palavras em um índice existente.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-resolve",
+        "evidence:uitp_indexer:serial-partition-switch",
+        "evidence:uitp_indexer:feed-create-impl"
+      ]
+    },
+    {
+      "coupling_id": "serial-write-order",
+      "topic": "io",
+      "claim": "O indexador serial usa tupi_get_num_reg_part como posição do trace; durante a criação do dataset, tupi_write precisa ocorrer antes de uitp_indexer_add para que o registro corrente aponte para o trace recém-escrito.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-write-order",
+        "evidence:uitp_indexer:serial-record-position",
+        "evidence:uitp_indexer:serial-partition-switch"
+      ]
+    },
+    {
+      "coupling_id": "record-index-bases",
+      "topic": "other",
+      "claim": "As fronteiras misturam bases deliberadamente: partitions e trace_index públicos são 1-based; o feed recebe trace_index 1-based; o iterador guarda posições 0-based e soma um ao ler ou responder get_trace_index; o plano de palavras também converte de 1-based para offset 0-based.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:serial-record-position",
+        "evidence:uitp_indexer:feed-word-plan-build",
+        "evidence:uitp_indexer:feed-trace",
+        "evidence:uitp_indexer:iterator-get-index-impl",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:proc-measure"
+      ]
+    },
+    {
+      "coupling_id": "iterator-order-algorithms",
+      "topic": "other",
+      "claim": "Com f == NULL, single-word reutiliza a ordem linear da xtplib_c e multi-word aplica counting sort estável por buckets da última à primeira palavra. Single-word com um filtro ativo consulta o range diretamente; os demais filtros ativos constroem um mapa esparso e usam qsort lexicográfico antes da leitura posicional.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-multiword",
+        "evidence:uitp_indexer:iterator-single-filter",
+        "evidence:uitp_indexer:iterator-sparse-map",
+        "evidence:uitp_indexer:iterator-qsort",
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-open-words"
+      ]
+    },
+    {
+      "coupling_id": "iterator-shared-init-state",
+      "topic": "shared-state",
+      "claim": "O ponteiro global map e o comparator que o lê tornam a inicialização do iterador não thread-safe nos caminhos que usam esse mapa; o estado não pertence a cada instância e precisa de serialização externa.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-global-map",
+        "evidence:uitp_indexer:iterator-qsort",
+        "evidence:uitp_indexer:iterator-sparse-map",
+        "evidence:uitp_indexer:iterator-init-impl"
+      ]
+    },
+    {
+      "coupling_id": "feed-concurrency-model",
+      "topic": "threading",
+      "claim": "As threads de alimentação pertencem ao chamador e usam handles tupi e thread_id próprios; feed_trace lê campos imutáveis durante a round e delega slots ao writer. O objeto words é somente leitura após open; callbacks de ordenação/fusão e a thread assíncrona de runs são configurados separadamente.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-trace-impl",
+        "evidence:uitp_indexer:feed-trace",
+        "evidence:uitp_indexer:feed-shared-words",
+        "evidence:uitp_indexer:feed-set-parallel-for",
+        "evidence:uitp_indexer:feed-set-async-runs",
+        "evidence:uitp_indexer:feed-use-openmp"
+      ]
+    },
+    {
+      "coupling_id": "openmp-link-boundary",
+      "topic": "build",
+      "claim": "OpenMP fica atrás do símbolo uitp_indexer_feed_use_openmp em objeto próprio; a biblioteca não o propaga como dependência pública, mas testes e CLIs que usam esse caminho ligam OpenMP explicitamente.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-openmp-impl",
+        "evidence:uitp_indexer:build-links",
+        "evidence:uitp_indexer:test-openmp"
+      ]
+    },
+    {
+      "coupling_id": "partition-path-formats",
+      "topic": "format",
+      "claim": "Processamentos deriva Indice.NNNNNN pelo INDEX_DIRECTORY_PATH_FORMAT de xtp_const; a medição reproduz localmente Particao.%06d, constante privada do itp, acoplando a leitura da âncora aos dois layouts de diretório.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-journal-path",
+        "evidence:uitp_indexer:proc-partition-format",
+        "evidence:uitp_indexer:proc-measure-impl"
+      ]
+    },
+    {
+      "coupling_id": "measurement-filesystem-scope",
+      "topic": "io",
+      "claim": "A medição percorre apenas o nível plano de Particao.NNNNNN, ignora dotfiles e objetos não regulares e falha quando nenhum byte mensurável resta; check_index converte essa falha em UNKNOWN, não em MATCHES com medição zero.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measure-file",
+        "evidence:uitp_indexer:proc-measure-impl",
+        "evidence:uitp_indexer:proc-check-impl"
+      ]
+    },
+    {
+      "coupling_id": "journal-persistent-format",
+      "topic": "format",
+      "claim": "Cada entrada contém particao, palavras e medicao com bytes e mtime int64; a identidade é partition mais o conjunto de palavras, insensível à ordem e a duplicatas. A última entrada casada determina o veredito: medição ilegível ou divergente resulta DIVERGED; ausência de entrada resulta UNKNOWN.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-format-impl",
+        "evidence:uitp_indexer:proc-read-impl",
+        "evidence:uitp_indexer:proc-verdict",
+        "evidence:uitp_indexer:proc-check-impl",
+        "evidence:uitp_indexer:test-proc-check"
+      ]
+    },
+    {
+      "coupling_id": "journal-io-durability",
+      "topic": "io",
+      "claim": "O append monta a linha antes de abrir, limita 64 KiB, usa F_OFD_SETLKW no arquivo inteiro, uma única write em O_APPEND, fsync, leitura de verificação e fsync do diretório na criação; o leitor usa chunks de 16 KiB e descarta cauda incompleta.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-max-line",
+        "evidence:uitp_indexer:proc-append-impl",
+        "evidence:uitp_indexer:proc-read-impl",
+        "evidence:uitp_indexer:test-proc-contention"
+      ]
+    },
+    {
+      "coupling_id": "feed-anchor-best-effort",
+      "topic": "io",
+      "claim": "O feed mede a origem antes da leitura e grava a âncora somente depois do XTP. Falha de medição deixa o índice sem prova; falha ao montar as chaves ou gravar o journal emite aviso. Nenhuma dessas falhas transforma um XTP já gravado em erro de finish.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:feed-anchor-impl",
+        "evidence:uitp_indexer:feed-finish-impl",
+        "evidence:uitp_indexer:proc-check-impl"
+      ]
+    },
+    {
+      "coupling_id": "error-translation",
+      "topic": "other",
+      "claim": "As APIs C traduzem falhas de dependência para uitp_indexer_status e uitp_proc_result; o finish serial histórico é void e apenas registra falha no stderr, enquanto finish_status preserva ERR_XTP; check_index converte dados ou journal não mensuráveis em UNKNOWN com resultado OK.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-status-type",
+        "evidence:uitp_indexer:serial-finish-void",
+        "evidence:uitp_indexer:indexer-finish-status",
+        "evidence:uitp_indexer:proc-result-type",
+        "evidence:uitp_indexer:proc-check-impl",
+        "evidence:uitp_indexer:feed-finish-impl"
+      ]
+    },
+    {
+      "coupling_id": "assert-only-preconditions",
+      "topic": "other",
+      "claim": "Parte das precondições do indexador serial e do iterador é verificada somente por assert: tamanho e ordem do vetor de filtros, ponteiros e limites de get_trace_index ficam sob responsabilidade do chamador quando NDEBUG remove essas checagens.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-get-trace-index",
+        "evidence:uitp_indexer:indexer-init-partition",
+        "evidence:uitp_indexer:iterator-get-index-impl"
+      ]
+    },
+    {
+      "coupling_id": "iterator-memory-and-io",
+      "topic": "io",
+      "claim": "A inicialização abre somente as palavras solicitadas, mas materializa toda a permutação filtrada em trace_list; cada next faz tupi_read_direct ou tupi_read_direct_header na posição armazenada, portanto o controle de memória e o I/O aleatório pertencem a essa fronteira.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-open-words",
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:iterator-type"
+      ]
+    },
+    {
+      "coupling_id": "words-dataset-identity",
+      "topic": "shared-state",
+      "claim": "O objeto words congela uma chave lexical com classe de caminho absoluto ou relativo; create_with_words rejeita outro caminho, mas essa chave não detecta mutação in-place do mesmo dataset nem resolve identidade por filesystem.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-shared-words",
+        "evidence:uitp_indexer:feed-words-open-impl",
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:words-type"
+      ]
+    },
+    {
+      "coupling_id": "dual-build-contracts",
+      "topic": "build",
+      "claim": "CMake declara biblioteca estática C11 e exporta cinco headers, módulos Fortran e alias; tgmake mantém C99 e suprime bindings em Geovation/Tecgraf; a CI executa tgmake, portanto os dois caminhos precisam ser distinguidos ao validar compatibilidade.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:build-lib-target",
+        "evidence:uitp_indexer:build-alias",
+        "evidence:uitp_indexer:build-c-standard",
+        "evidence:uitp_indexer:build-export-headers",
+        "evidence:uitp_indexer:build-fortran-modules",
+        "evidence:uitp_indexer:legacy-c-standard",
+        "evidence:uitp_indexer:legacy-fortran-selection",
+        "evidence:uitp_indexer:legacy-ci"
+      ]
+    },
+    {
+      "coupling_id": "basegeof-legacy-test-link",
+      "topic": "build",
+      "claim": "O vínculo nominal encontrado para BaseGeof é -lBaseGeof na lista de link dos testes tgmake, ao lado de uitp_indexer, xtplib_c, tupi e itp. Sem evidence include ou de símbolo no código de produção mapeado, esse link não foi promovido a aresta direta da biblioteca.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-legacy-basegeof",
+        "evidence:uitp_indexer:build-links",
+        "evidence:uitp_indexer:build-lib-sources"
+      ]
+    },
+    {
+      "coupling_id": "tool-only-dependencies",
+      "topic": "build",
+      "claim": "CLI11 é obtido para as duas ferramentas e OpenMP é exigido por testes e ferramentas; Catch2 permanece vendorizado na suíte. Essas dependências não são requisitos pkg-config da biblioteca, que declara xtplib_c, tupi e itp.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-cli11",
+        "evidence:uitp_indexer:test-openmp",
+        "evidence:uitp_indexer:test-catch2",
+        "evidence:uitp_indexer:build-pkg-deps"
+      ]
+    },
+    {
+      "coupling_id": "equivalence-evidence",
+      "topic": "other",
+      "claim": "Os testes corroboram identidade byte a byte entre serial e feed, leituras batch e por trace, variação de buffers e threads, ordem/posição do iterador e append concorrente; o script E2E adiciona dataset grande e cópia fiel. Eles evidenciam comportamento coberto, não criam garantias para configurações não exercitadas.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:test-feed-byte-identity",
+        "evidence:uitp_indexer:test-feed-batch",
+        "evidence:uitp_indexer:test-spill-equivalence",
+        "evidence:uitp_indexer:test-iterator-order",
+        "evidence:uitp_indexer:test-iterator-position",
+        "evidence:uitp_indexer:test-proc-contention",
+        "evidence:uitp_indexer:test-e2e-scope"
+      ]
+    }
+  ],
+  "limitations": [
+    "O catálogo global de evidências ainda não existe nesta etapa; as references do mapa são determinísticas e o relatório auxiliar do mapper preserva citation, symbol, source_kind e root_commit para resolução posterior.",
+    "A validação executada nesta produção foi local e estática: schema, integridade estrutural, existência dos source_files e resolução de cada citation na linha citada. Nenhum binário foi reconstruído e nenhum teste foi executado; o build_xtp3 existente é anterior às fontes inspecionadas e não foi usado como evidência de execução.",
+    "A superfície Fortran é mais estreita que a C: não declara feed, provenance, variantes custom nem uitp_indexed_iterator_get_trace_index; uitp_indexer_finish_status também não tem wrapper nos dois módulos inspecionados.",
+    "A âncora Processamentos compara soma de bytes e mtime, não conteúdo; coincidência dessas medidas não distingue datasets diferentes, e reanchor depende da garantia externa de equivalência e quiescência.",
+    "Não foi encontrado um contrato público uniforme para desempate entre traces com todas as palavras iguais: os caminhos qsort e counting sort têm propriedades diferentes e o mapeamento não eleva uma ordem incidental a especificação.",
+    "A thread-safety fora dos contratos explícitos não foi generalizada: o iterador tem estado global temporário em init, o serial compartilha structs mutáveis e a tupi exige handles por thread; comportamento de inserções concorrentes na mesma partition de XTP não foi estabelecido pelo código deste checkout."
+  ],
+  "evidence_refs": [
+    "evidence:uitp_indexer:build-alias",
+    "evidence:uitp_indexer:build-c-standard",
+    "evidence:uitp_indexer:build-export-headers",
+    "evidence:uitp_indexer:build-fortran-modules",
+    "evidence:uitp_indexer:build-installer",
+    "evidence:uitp_indexer:build-lib-sources",
+    "evidence:uitp_indexer:build-lib-target",
+    "evidence:uitp_indexer:build-links",
+    "evidence:uitp_indexer:build-pkg-deps",
+    "evidence:uitp_indexer:build-project",
+    "evidence:uitp_indexer:feed-anchor-impl",
+    "evidence:uitp_indexer:feed-begin",
+    "evidence:uitp_indexer:feed-create",
+    "evidence:uitp_indexer:feed-create-impl",
+    "evidence:uitp_indexer:feed-create-with-words",
+    "evidence:uitp_indexer:feed-destroy",
+    "evidence:uitp_indexer:feed-destroy-impl",
+    "evidence:uitp_indexer:feed-end",
+    "evidence:uitp_indexer:feed-finish",
+    "evidence:uitp_indexer:feed-finish-impl",
+    "evidence:uitp_indexer:feed-need-calculate",
+    "evidence:uitp_indexer:feed-object",
+    "evidence:uitp_indexer:feed-openmp-impl",
+    "evidence:uitp_indexer:feed-plan-copy",
+    "evidence:uitp_indexer:feed-round-end",
+    "evidence:uitp_indexer:feed-set-async-runs",
+    "evidence:uitp_indexer:feed-set-parallel-for",
+    "evidence:uitp_indexer:feed-shared-words",
+    "evidence:uitp_indexer:feed-trace",
+    "evidence:uitp_indexer:feed-trace-impl",
+    "evidence:uitp_indexer:feed-type",
+    "evidence:uitp_indexer:feed-use-openmp",
+    "evidence:uitp_indexer:feed-word-plan",
+    "evidence:uitp_indexer:feed-word-plan-build",
+    "evidence:uitp_indexer:feed-words-open-impl",
+    "evidence:uitp_indexer:feed-words-per-trace",
+    "evidence:uitp_indexer:fortran-indexer-add",
+    "evidence:uitp_indexer:fortran-indexer-finish",
+    "evidence:uitp_indexer:fortran-indexer-free",
+    "evidence:uitp_indexer:fortran-indexer-init",
+    "evidence:uitp_indexer:fortran-indexer-init-partition",
+    "evidence:uitp_indexer:fortran-indexer-module",
+    "evidence:uitp_indexer:fortran-indexer-need-calculate",
+    "evidence:uitp_indexer:fortran-indexer-new",
+    "evidence:uitp_indexer:fortran-iterator-finish",
+    "evidence:uitp_indexer:fortran-iterator-free",
+    "evidence:uitp_indexer:fortran-iterator-has-next",
+    "evidence:uitp_indexer:fortran-iterator-init",
+    "evidence:uitp_indexer:fortran-iterator-module",
+    "evidence:uitp_indexer:fortran-iterator-new",
+    "evidence:uitp_indexer:fortran-iterator-next",
+    "evidence:uitp_indexer:fortran-iterator-next-header",
+    "evidence:uitp_indexer:indexed-trace-type",
+    "evidence:uitp_indexer:indexer-add",
+    "evidence:uitp_indexer:indexer-finish",
+    "evidence:uitp_indexer:indexer-finish-status",
+    "evidence:uitp_indexer:indexer-init",
+    "evidence:uitp_indexer:indexer-init-custom",
+    "evidence:uitp_indexer:indexer-init-partition",
+    "evidence:uitp_indexer:indexer-init-partition-custom",
+    "evidence:uitp_indexer:indexer-need-calculate",
+    "evidence:uitp_indexer:indexer-status-type",
+    "evidence:uitp_indexer:indexer-type",
+    "evidence:uitp_indexer:iterator-finish",
+    "evidence:uitp_indexer:iterator-finish-impl",
+    "evidence:uitp_indexer:iterator-get-index-impl",
+    "evidence:uitp_indexer:iterator-get-trace-index",
+    "evidence:uitp_indexer:iterator-global-map",
+    "evidence:uitp_indexer:iterator-has-next",
+    "evidence:uitp_indexer:iterator-init",
+    "evidence:uitp_indexer:iterator-init-custom",
+    "evidence:uitp_indexer:iterator-init-impl",
+    "evidence:uitp_indexer:iterator-multiword",
+    "evidence:uitp_indexer:iterator-new-impl",
+    "evidence:uitp_indexer:iterator-next",
+    "evidence:uitp_indexer:iterator-next-header",
+    "evidence:uitp_indexer:iterator-next-impl",
+    "evidence:uitp_indexer:iterator-open-words",
+    "evidence:uitp_indexer:iterator-qsort",
+    "evidence:uitp_indexer:iterator-single-filter",
+    "evidence:uitp_indexer:iterator-sparse-map",
+    "evidence:uitp_indexer:iterator-type",
+    "evidence:uitp_indexer:legacy-c-standard",
+    "evidence:uitp_indexer:legacy-ci",
+    "evidence:uitp_indexer:legacy-fortran-selection",
+    "evidence:uitp_indexer:proc-append-impl",
+    "evidence:uitp_indexer:proc-check-impl",
+    "evidence:uitp_indexer:proc-check-index",
+    "evidence:uitp_indexer:proc-diverged",
+    "evidence:uitp_indexer:proc-err-arg",
+    "evidence:uitp_indexer:proc-err-cap",
+    "evidence:uitp_indexer:proc-err-io",
+    "evidence:uitp_indexer:proc-err-lock",
+    "evidence:uitp_indexer:proc-err-no-anchor",
+    "evidence:uitp_indexer:proc-file-name",
+    "evidence:uitp_indexer:proc-format-impl",
+    "evidence:uitp_indexer:proc-journal-path",
+    "evidence:uitp_indexer:proc-json-depth",
+    "evidence:uitp_indexer:proc-json-free",
+    "evidence:uitp_indexer:proc-json-parse",
+    "evidence:uitp_indexer:proc-json-tree",
+    "evidence:uitp_indexer:proc-matches",
+    "evidence:uitp_indexer:proc-max-line",
+    "evidence:uitp_indexer:proc-max-path",
+    "evidence:uitp_indexer:proc-measure",
+    "evidence:uitp_indexer:proc-measure-file",
+    "evidence:uitp_indexer:proc-measure-impl",
+    "evidence:uitp_indexer:proc-measurement-type",
+    "evidence:uitp_indexer:proc-ok",
+    "evidence:uitp_indexer:proc-partition-format",
+    "evidence:uitp_indexer:proc-path-buf",
+    "evidence:uitp_indexer:proc-read-impl",
+    "evidence:uitp_indexer:proc-reanchor",
+    "evidence:uitp_indexer:proc-reanchor-impl",
+    "evidence:uitp_indexer:proc-result-type",
+    "evidence:uitp_indexer:proc-status-text",
+    "evidence:uitp_indexer:proc-status-type",
+    "evidence:uitp_indexer:proc-unknown",
+    "evidence:uitp_indexer:proc-verdict",
+    "evidence:uitp_indexer:proc-write-index-entry",
+    "evidence:uitp_indexer:serial-finish-impl",
+    "evidence:uitp_indexer:serial-finish-void",
+    "evidence:uitp_indexer:serial-partition-switch",
+    "evidence:uitp_indexer:serial-record-position",
+    "evidence:uitp_indexer:serial-resolve",
+    "evidence:uitp_indexer:serial-write-order",
+    "evidence:uitp_indexer:status-err-access",
+    "evidence:uitp_indexer:status-err-done-iter",
+    "evidence:uitp_indexer:status-err-mem",
+    "evidence:uitp_indexer:status-err-uitp",
+    "evidence:uitp_indexer:status-err-xtp",
+    "evidence:uitp_indexer:status-success",
+    "evidence:uitp_indexer:test-build",
+    "evidence:uitp_indexer:test-catch2",
+    "evidence:uitp_indexer:test-cli-install",
+    "evidence:uitp_indexer:test-cli11",
+    "evidence:uitp_indexer:test-e2e-scope",
+    "evidence:uitp_indexer:test-feed-batch",
+    "evidence:uitp_indexer:test-feed-byte-identity",
+    "evidence:uitp_indexer:test-iterator-order",
+    "evidence:uitp_indexer:test-iterator-position",
+    "evidence:uitp_indexer:test-legacy-basegeof",
+    "evidence:uitp_indexer:test-openmp",
+    "evidence:uitp_indexer:test-proc-check",
+    "evidence:uitp_indexer:test-proc-contention",
+    "evidence:uitp_indexer:test-spill-equivalence",
+    "evidence:uitp_indexer:trace-filter-type",
+    "evidence:uitp_indexer:word-filter-type",
+    "evidence:uitp_indexer:words-close",
+    "evidence:uitp_indexer:words-open",
+    "evidence:uitp_indexer:words-type"
+  ]
+}

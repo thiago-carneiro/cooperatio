@@ -1,0 +1,2366 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "objects": [
+    {
+      "object_key": "ent_geovation_sai_geovation:ent_geovation:tupi_data",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "ent_geovation:tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "samples_size",
+        "grid_path",
+        "layout.num_traces",
+        "descriptor e estado de escrita gerenciados por tupi"
+      ],
+      "owner": "[fato observado] O frame de FUNCAO_WS possui o objeto stack-allocated; as operações tupi gerenciam os recursos associados.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:ent:data-init",
+        "evidence:geovation:ent:header-only",
+        "evidence:geovation:ent:grid-write",
+        "evidence:geovation:ent:data-cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:sai_geovation:tupi_data",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "sai_geovation:tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "descriptor visível ao adapter",
+        "modo pipe e cursor sequencial gerenciados por tupi"
+      ],
+      "owner": "[fato observado] O frame de FUNCAO_WS possui o objeto stack-allocated; as operações tupi gerenciam os recursos associados.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:sai:data-init",
+        "evidence:geovation:sai:open-read",
+        "evidence:geovation:sai:pipe",
+        "evidence:geovation:sai:data-cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:ent_geovation:trace_filter",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "ent_geovation:trace_filter",
+      "opaque": false,
+      "mutable_fields": [
+        "key",
+        "range",
+        "next",
+        "filter_range.str_min/str_max/str_inc/next"
+      ],
+      "owner": "[fato observado] A lista fica associada ao frame de FUNCAO_WS, que a libera no ramo flagSelectTraces.",
+      "create_operation": "new_trace_filter e extract_trace_filter",
+      "destroy_operation": "delete_trace_filter",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:ent:filter-types",
+        "evidence:geovation:ent:filter-new",
+        "evidence:geovation:ent:filter-parse",
+        "evidence:geovation:ent:filter-use",
+        "evidence:geovation:ent:filter-delete",
+        "evidence:geovation:ent:filter-cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:ent_geovation:g2_reader",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "ent_geovation:g2_reader",
+      "opaque": false,
+      "mutable_fields": [
+        "cursor de leitura e estado do backend Geovation, opacos ao adapter"
+      ],
+      "owner": "[fato observado] FUNCAO_WS cria o ponteiro, o utiliza até esgotar g2_reader_has_next e o fecha.",
+      "create_operation": "g2_reader_init",
+      "destroy_operation": "g2_reader_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:reader-close"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:sai_geovation:g2_writer",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "sai_geovation:g2_writer",
+      "opaque": false,
+      "mutable_fields": [
+        "estado de escrita do backend Geovation, opaco ao adapter"
+      ],
+      "owner": "[fato observado] FUNCAO_WS abre o ponteiro, entrega todos os batches e o fecha.",
+      "create_operation": "g2_writer_open",
+      "destroy_operation": "g2_writer_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:sai:writer-open",
+        "evidence:geovation:sai:write-batch",
+        "evidence:geovation:sai:writer-close"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:ent_geovation:tupi_trace_buffer",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "ent_geovation:tupi_trace_buffer",
+      "opaque": false,
+      "mutable_fields": [
+        "100000 tupi_trace reutilizados entre batches",
+        "headers e samples preenchidos por g2_reader_read"
+      ],
+      "owner": "[fato observado] FUNCAO_WS aloca o array, inicializa cada elemento com tupi_new_trace e os destrói antes de free.",
+      "create_operation": "malloc e tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace e free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:ent:batch-size",
+        "evidence:geovation:ent:batch-alloc",
+        "evidence:geovation:ent:batch-cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:sai_geovation:tupi_trace_buffer",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "sai_geovation:tupi_trace_buffer",
+      "opaque": false,
+      "mutable_fields": [
+        "1000 tupi_trace reutilizados entre batches",
+        "headers e samples preenchidos por tupi_read"
+      ],
+      "owner": "[fato observado] FUNCAO_WS aloca o array, inicializa cada elemento com tupi_new_trace e os destrói antes de free.",
+      "create_operation": "malloc e tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace e free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:sai:batch-size",
+        "evidence:geovation:sai:batch-alloc",
+        "evidence:geovation:sai:batch-cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:ent_geovation:map_words",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "ent_geovation:map_words",
+      "opaque": false,
+      "mutable_fields": [
+        "lista de pares source/target carregada pelo backend"
+      ],
+      "owner": "[questão aberta] FUNCAO_WS aloca e repassa o ponteiro a g2_reader_init, mas o ownership final não está definido no adapter.",
+      "create_operation": "malloc e load_map_words",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:ent:mapfile",
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:ent:end"
+      ]
+    },
+    {
+      "object_key": "ent_geovation_sai_geovation:sai_geovation:map_words",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "sai_geovation:map_words",
+      "opaque": false,
+      "mutable_fields": [
+        "lista de pares source/target carregada pelo backend"
+      ],
+      "owner": "[questão aberta] FUNCAO_WS aloca e repassa o ponteiro a g2_writer_open, mas o ownership final não está definido no adapter.",
+      "create_operation": "malloc e load_map_words",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:geovation:sai:mapfile",
+        "evidence:geovation:sai:writer-open",
+        "evidence:geovation:sai:end"
+      ]
+    },
+    {
+      "object_key": "ent_itp:parm_defgrid",
+      "library_id": "ent_itp",
+      "object_name": "PARM_DEFGRID",
+      "opaque": false,
+      "mutable_fields": [
+        "nrVertices",
+        "linha1",
+        "linhaN",
+        "xlinha1",
+        "xlinhaN",
+        "incLin",
+        "incXlin",
+        "cmp1",
+        "x1..x3",
+        "y1..y3",
+        "distLin"
+      ],
+      "owner": "caller, por valor; embutido em itp_entrada_params",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:types",
+        "evidence:ent_itp:params:type"
+      ]
+    },
+    {
+      "object_key": "ent_itp:grid_words",
+      "library_id": "ent_itp",
+      "object_name": "grid_words",
+      "opaque": false,
+      "mutable_fields": [
+        "cdp/cdp_val",
+        "cdp_xd/cdp_xd_val",
+        "cdp_yd/cdp_yd_val",
+        "iline_no/iline_no_val",
+        "xline_no/xline_no_val"
+      ],
+      "owner": "caller, por valor",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:grid:words",
+        "evidence:ent_itp:grid:info"
+      ]
+    },
+    {
+      "object_key": "ent_itp:time_window",
+      "library_id": "ent_itp",
+      "object_name": "TIME_WINDOW",
+      "opaque": false,
+      "mutable_fields": [
+        "val_begin",
+        "val_end",
+        "idx_begin",
+        "idx_end",
+        "samp_rate",
+        "num_samp",
+        "flag_idx",
+        "tape_t0"
+      ],
+      "owner": "caller, por valor; embutido em itp_entrada_params",
+      "create_operation": "verifica_parametros / setup_time_window",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:time:type",
+        "evidence:ent_itp:time:setup",
+        "evidence:ent_itp:time:write"
+      ]
+    },
+    {
+      "object_key": "ent_itp:trace_filter-filter_range",
+      "library_id": "ent_itp",
+      "object_name": "TRACE_FILTER / FILTER_RANGE",
+      "opaque": false,
+      "mutable_fields": [
+        "idx",
+        "word",
+        "range",
+        "next",
+        "str_min",
+        "str_max",
+        "str_inc",
+        "min",
+        "max",
+        "inc"
+      ],
+      "owner": "caller após extract_trace_filter; cada nó possui seus ranges e strings",
+      "create_operation": "extract_trace_filter",
+      "destroy_operation": "clean_trace_filter",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:filter:extract",
+        "evidence:ent_itp:filter:clean",
+        "evidence:ent_itp:filter:mutation"
+      ]
+    },
+    {
+      "object_key": "ent_itp:itp_entrada_params",
+      "library_id": "ent_itp",
+      "object_name": "itp_entrada_params",
+      "opaque": false,
+      "mutable_fields": [
+        "paths",
+        "flags",
+        "grid_org_id",
+        "chaves_ordenacao",
+        "vstr",
+        "str_sizes",
+        "tr_filter",
+        "time_window",
+        "parm_grid_manual"
+      ],
+      "owner": "stack de FUNCAO_WS",
+      "create_operation": "inicialização {0} + verifica_parametros",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:params:type",
+        "evidence:ent_itp:params:read"
+      ]
+    },
+    {
+      "object_key": "ent_itp:tupi_data-de-entrada-e-sa-da",
+      "library_id": "ent_itp",
+      "object_name": "tupi_data de entrada e saída",
+      "opaque": false,
+      "mutable_fields": [
+        "layout",
+        "paths",
+        "iterators/provider state",
+        "num_traces"
+      ],
+      "owner": "FUNCAO_WS após tupi_new_data",
+      "create_operation": "tupi_new_data + tupi_open_*",
+      "destroy_operation": "tupi_delete_data; tupi_close quando aplicável",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:flow:input",
+        "evidence:ent_itp:flow:output"
+      ]
+    },
+    {
+      "object_key": "ent_itp:uitp_indexer-do-frontend",
+      "library_id": "ent_itp",
+      "object_name": "uitp_indexer do frontend",
+      "opaque": false,
+      "mutable_fields": [
+        "index keys",
+        "XTP provider state",
+        "layout state"
+      ],
+      "owner": "FUNCAO_WS, objeto concreto no stack",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:index:init",
+        "evidence:ent_itp:index:finish",
+        "evidence:ent_itp:feed:helper"
+      ]
+    },
+    {
+      "object_key": "ent_itp:ent_itp_index_parallel-local-workspace",
+      "library_id": "ent_itp",
+      "object_name": "ent_itp_index_parallel local workspace",
+      "opaque": false,
+      "mutable_fields": [
+        "handles[]",
+        "headers[]",
+        "base",
+        "round",
+        "filtered_count",
+        "had_error"
+      ],
+      "owner": "a função ent_itp_index_parallel",
+      "create_operation": "calloc + tupi_new_data/open + tupi_new_trace_header por worker",
+      "destroy_operation": "tupi_delete_trace_header/close/delete_data por worker + free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:feed:handles",
+        "evidence:ent_itp:feed:loop",
+        "evidence:ent_itp:feed:cleanup"
+      ]
+    },
+    {
+      "object_key": "ent_itp:process-configuration-and-globals",
+      "library_id": "ent_itp",
+      "object_name": "process configuration and globals",
+      "opaque": false,
+      "mutable_fields": [
+        "ENT_ITP_INDEX_THREADS",
+        "XTP spill buffer global",
+        "perc_maior_que_100"
+      ],
+      "owner": "processo e runtime xtplib_c; frontend para o booleano de progresso",
+      "create_operation": "getenv / xtp_set_spill_buffer_bytes",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:spill:global",
+        "evidence:ent_itp:progress:global"
+      ]
+    },
+    {
+      "object_key": "itp:itp_configuration_t",
+      "library_id": "itp",
+      "object_name": "itp_configuration_t",
+      "opaque": true,
+      "mutable_fields": [
+        "open",
+        "access",
+        "tolerancy",
+        "offline"
+      ],
+      "owner": "caller; valor por cópia",
+      "create_operation": "itp_config_build",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:configuration:types",
+        "evidence:itp:data:config-copy"
+      ]
+    },
+    {
+      "object_key": "itp:itp_word_t",
+      "library_id": "itp",
+      "object_name": "itp_word_t",
+      "opaque": true,
+      "mutable_fields": [
+        "index",
+        "key",
+        "desc",
+        "type",
+        "multiplicity"
+      ],
+      "owner": "caller; objeto por valor",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:word:type",
+        "evidence:itp:default:words"
+      ]
+    },
+    {
+      "object_key": "itp:itp_value_t",
+      "library_id": "itp",
+      "object_name": "itp_value_t",
+      "opaque": true,
+      "mutable_fields": [
+        "value",
+        "type"
+      ],
+      "owner": "caller; objeto por valor",
+      "create_operation": "itp_value_from_int / long / float / double / type",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:word:value-type"
+      ]
+    },
+    {
+      "object_key": "itp:itp_descriptor_t",
+      "library_id": "itp",
+      "object_name": "itp_descriptor_t",
+      "opaque": true,
+      "mutable_fields": [
+        "version",
+        "revision",
+        "numsmp_id",
+        "global",
+        "values",
+        "global_len",
+        "header",
+        "header_len",
+        "sort",
+        "sort_len",
+        "sort_to_header"
+      ],
+      "owner": "caller após new/load/copy; itp_data_t possui uma cópia embutida",
+      "create_operation": "itp_descriptor_new / load / copy",
+      "destroy_operation": "itp_descriptor_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:descriptor:fields",
+        "evidence:itp:descriptor:new",
+        "evidence:itp:descriptor:load",
+        "evidence:itp:descriptor:copy",
+        "evidence:itp:data:get-descriptor"
+      ]
+    },
+    {
+      "object_key": "itp:itp_data_t",
+      "library_id": "itp",
+      "object_name": "itp_data_t",
+      "opaque": true,
+      "mutable_fields": [
+        "path",
+        "desc",
+        "partition_count",
+        "config",
+        "pipe",
+        "is_pipe_empty"
+      ],
+      "owner": "caller após open",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:data:fields",
+        "evidence:itp:data:open",
+        "evidence:itp:data:close"
+      ]
+    },
+    {
+      "object_key": "itp:itp_partition_t",
+      "library_id": "itp",
+      "object_name": "itp_partition_t",
+      "opaque": true,
+      "mutable_fields": [
+        "segment_count",
+        "data",
+        "part_num",
+        "partition_path"
+      ],
+      "owner": "caller após open, ou iterator até detach",
+      "create_operation": "itp_partition_open",
+      "destroy_operation": "itp_partition_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:partition:fields",
+        "evidence:itp:partition:open",
+        "evidence:itp:partition-iterator:detach"
+      ]
+    },
+    {
+      "object_key": "itp:itp_segment_t",
+      "library_id": "itp",
+      "object_name": "itp_segment_t",
+      "opaque": true,
+      "mutable_fields": [
+        "segment_number",
+        "narqs",
+        "segment_files",
+        "part",
+        "desc",
+        "config",
+        "sort",
+        "tamreg",
+        "min_record",
+        "max_record"
+      ],
+      "owner": "caller após open, ou iterator até detach",
+      "create_operation": "itp_segment_open",
+      "destroy_operation": "itp_segment_close_read / close_write",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment:fields",
+        "evidence:itp:segment:open",
+        "evidence:itp:segment:close-write"
+      ]
+    },
+    {
+      "object_key": "itp:itp_segment_file_t-internal",
+      "library_id": "itp",
+      "object_name": "itp_segment_file_t (internal)",
+      "opaque": false,
+      "mutable_fields": [
+        "file",
+        "preamble",
+        "file_path",
+        "config"
+      ],
+      "owner": "itp_segment_t",
+      "create_operation": "itp_segment_file_open",
+      "destroy_operation": "itp_segment_file_close_read / close_write",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment-file:fields",
+        "evidence:itp:segment-file:open"
+      ]
+    },
+    {
+      "object_key": "itp:tolerant_file-internal",
+      "library_id": "itp",
+      "object_name": "tolerant_file (internal)",
+      "opaque": false,
+      "mutable_fields": [
+        "max_tries",
+        "seconds",
+        "error_count",
+        "buff_mode",
+        "buff_size",
+        "buff_ptr",
+        "path",
+        "mode",
+        "stream",
+        "access"
+      ],
+      "owner": "camada de arquivo que o abriu",
+      "create_operation": "tolerant_open / tolerant_open_access",
+      "destroy_operation": "tolerant_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:tolerant-io:fields",
+        "evidence:itp:tolerant-io:close"
+      ]
+    },
+    {
+      "object_key": "itp:itp_part_reader_iter-itp_part_writer_iter",
+      "library_id": "itp",
+      "object_name": "itp_part_reader_iter / itp_part_writer_iter",
+      "opaque": false,
+      "mutable_fields": [
+        "data",
+        "total",
+        "current_index",
+        "current_partition",
+        "detached"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_reader_iter_new / itp_part_writer_iter_new",
+      "destroy_operation": "itp_part_reader_iter_free / itp_part_writer_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:partition-iterator:fields",
+        "evidence:itp:partition-iterator:detach"
+      ]
+    },
+    {
+      "object_key": "itp:itp_seg_reader_iter-itp_seg_writer_iter",
+      "library_id": "itp",
+      "object_name": "itp_seg_reader_iter / itp_seg_writer_iter",
+      "opaque": false,
+      "mutable_fields": [
+        "partition",
+        "total",
+        "current_index",
+        "current_segment",
+        "detached"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_reader_iter_new / itp_seg_writer_iter_new",
+      "destroy_operation": "itp_seg_reader_iter_free / itp_seg_writer_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment-iterator:fields",
+        "evidence:itp:segment-iterator:detach"
+      ]
+    },
+    {
+      "object_key": "itp:itp_seg_trace_reader_iter",
+      "library_id": "itp",
+      "object_name": "itp_seg_trace_reader_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "segment",
+        "curr_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_trace_reader_iter_new",
+      "destroy_operation": "itp_seg_trace_reader_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment-trace-iterator:fields",
+        "evidence:itp:segment-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_key": "itp:itp_seg_trace_writer_iter",
+      "library_id": "itp",
+      "object_name": "itp_seg_trace_writer_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "segment",
+        "curr_pos",
+        "max_traces",
+        "full"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_seg_trace_writer_iter_new",
+      "destroy_operation": "itp_seg_trace_writer_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment-trace-iterator:writer-fields",
+        "evidence:itp:segment-trace-iterator:set-trace"
+      ]
+    },
+    {
+      "object_key": "itp:itp_part_trace_reader_iter",
+      "library_id": "itp",
+      "object_name": "itp_part_trace_reader_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "seg_it",
+        "trace_it",
+        "global_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_trace_reader_iter_new",
+      "destroy_operation": "itp_part_trace_reader_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:partition-trace-iterator:reader-fields",
+        "evidence:itp:partition-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_key": "itp:itp_part_trace_writer_iter",
+      "library_id": "itp",
+      "object_name": "itp_part_trace_writer_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "seg_it",
+        "trace_it",
+        "global_pos",
+        "max_traces_per_segment",
+        "max_segments_per_partition",
+        "current_segment_index",
+        "partition_full"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_part_trace_writer_iter_new",
+      "destroy_operation": "itp_part_trace_writer_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:partition-trace-iterator:writer-fields",
+        "evidence:itp:partition-trace-iterator:writer-free"
+      ]
+    },
+    {
+      "object_key": "itp:itp_data_trace_reader_iter",
+      "library_id": "itp",
+      "object_name": "itp_data_trace_reader_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "data",
+        "part_it",
+        "part_trace_it",
+        "global_pos"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_data_trace_reader_iter_new",
+      "destroy_operation": "itp_data_trace_reader_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:reader-fields",
+        "evidence:itp:data-trace-iterator:reader-free"
+      ]
+    },
+    {
+      "object_key": "itp:itp_data_trace_writer_iter",
+      "library_id": "itp",
+      "object_name": "itp_data_trace_writer_iter",
+      "opaque": true,
+      "mutable_fields": [
+        "data",
+        "part_it",
+        "part_trace_it",
+        "global_pos",
+        "max_segments_per_partition",
+        "max_traces_per_segment"
+      ],
+      "owner": "caller após new",
+      "create_operation": "itp_data_trace_writer_iter_new",
+      "destroy_operation": "itp_data_trace_writer_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:data-trace-iterator:writer-fields",
+        "evidence:itp:data-trace-iterator:writer-free"
+      ]
+    },
+    {
+      "object_key": "itp-external:libitp:itp-descriptor-t",
+      "library_id": "itp-external",
+      "object_name": "itp_descriptor_t",
+      "opaque": true,
+      "mutable_fields": [
+        "version",
+        "revision",
+        "global",
+        "values",
+        "header",
+        "sort",
+        "lengths and ids"
+      ],
+      "owner": "caller allocates through library and owns the returned handle",
+      "create_operation": "itp_descriptor_new/load/copy",
+      "destroy_operation": "itp_descriptor_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libitp:descriptor:new",
+        "evidence:itp-external:libitp:descriptor:fields"
+      ]
+    },
+    {
+      "object_key": "itp-external:libitp:itp-data-t",
+      "library_id": "itp-external",
+      "object_name": "itp_data_t",
+      "opaque": true,
+      "mutable_fields": [
+        "path",
+        "desc",
+        "partition_count",
+        "config",
+        "pipe",
+        "is_pipe_empty"
+      ],
+      "owner": "caller owns the handle returned by itp_data_open",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libitp:data:open",
+        "evidence:itp-external:libitp:data:fields",
+        "evidence:itp-external:libitp:data:close"
+      ]
+    },
+    {
+      "object_key": "itp-external:libitp:itp-partition-t",
+      "library_id": "itp-external",
+      "object_name": "itp_partition_t",
+      "opaque": true,
+      "mutable_fields": [
+        "segment_count",
+        "part_num",
+        "partition_path"
+      ],
+      "owner": "caller owns the handle returned by itp_partition_open",
+      "create_operation": "itp_partition_open",
+      "destroy_operation": "itp_partition_close",
+      "borrowed_references": [
+        "const itp_data_t *data"
+      ],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libitp:partition:open",
+        "evidence:itp-external:libitp:partition:fields"
+      ]
+    },
+    {
+      "object_key": "itp-external:libitp:itp-segment-t",
+      "library_id": "itp-external",
+      "object_name": "itp_segment_t",
+      "opaque": true,
+      "mutable_fields": [
+        "segment_number",
+        "narqs",
+        "segment_files",
+        "sort",
+        "tamreg",
+        "min_record",
+        "max_record"
+      ],
+      "owner": "caller owns the handle returned by itp_segment_open",
+      "create_operation": "itp_segment_open",
+      "destroy_operation": "itp_segment_close_read/close_write",
+      "borrowed_references": [
+        "const itp_partition_t *part",
+        "const itp_descriptor_t *desc",
+        "const itp_configuration_t *config"
+      ],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libitp:segment:open",
+        "evidence:itp-external:libitp:segment:fields"
+      ]
+    },
+    {
+      "object_key": "itp-external:libtupi:tupi-data",
+      "library_id": "itp-external",
+      "object_name": "tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "descriptor",
+        "itp",
+        "current_partition",
+        "current_segment",
+        "paths",
+        "positions",
+        "data_state",
+        "data_mode",
+        "access_mode",
+        "iterator flags",
+        "map",
+        "layout"
+      ],
+      "owner": "caller owns the struct; library-owned internal allocations are cleaned by tupi_delete_data",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:data:fields",
+        "evidence:itp-external:libtupi:data:new",
+        "evidence:itp-external:libtupi:data:delete"
+      ]
+    },
+    {
+      "object_key": "itp-external:libtupi:tupi-data-map",
+      "library_id": "itp-external",
+      "object_name": "tupi_data_map",
+      "opaque": false,
+      "mutable_fields": [
+        "partitions",
+        "size"
+      ],
+      "owner": "nested in and owned by tupi_data",
+      "create_operation": null,
+      "destroy_operation": "tupi_clear_data_map",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:data:fields",
+        "evidence:itp-external:libtupi:data:delete"
+      ]
+    },
+    {
+      "object_key": "itp-external:libtupi:tupi-trace",
+      "library_id": "itp-external",
+      "object_name": "tupi_trace",
+      "opaque": false,
+      "mutable_fields": [
+        "header.values",
+        "header.size",
+        "samples.values",
+        "samples.size"
+      ],
+      "owner": "caller owns the struct and must call library delete operations for its buffers",
+      "create_operation": "tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi:trace:new",
+        "evidence:itp-external:libtupi:trace:delete"
+      ]
+    },
+    {
+      "object_key": "itp-external:libuitp:uitp-indexer",
+      "library_id": "itp-external",
+      "object_name": "uitp_indexer",
+      "opaque": false,
+      "mutable_fields": [
+        "new_words_size",
+        "has_index",
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "caller owns the struct; library cleans embedded XTP state and new_words",
+      "create_operation": "uitp_indexer_init/uitp_indexer_init_partition",
+      "destroy_operation": "uitp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:indexer:fields",
+        "evidence:itp-external:libuitp:indexer:init-partition",
+        "evidence:itp-external:libuitp:indexer:finish"
+      ]
+    },
+    {
+      "object_key": "itp-external:libuitp:uitp-indexed-iterator",
+      "library_id": "itp-external",
+      "object_name": "uitp_indexed_iterator",
+      "opaque": false,
+      "mutable_fields": [
+        "partition",
+        "trace_list",
+        "trace_len",
+        "current"
+      ],
+      "owner": "caller owns the struct; library owns embedded partition resources and trace_list",
+      "create_operation": "uitp_indexed_iterator_init",
+      "destroy_operation": "uitp_indexed_iterator_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libuitp:iterator:fields",
+        "evidence:itp-external:libuitp:iterator:init",
+        "evidence:itp-external:libuitp:iterator:finish",
+        "evidence:itp-external:libuitp:iterator:global-map"
+      ]
+    },
+    {
+      "object_key": "itp-external:libxtp:xtp-data",
+      "library_id": "itp-external",
+      "object_name": "XTP_Data",
+      "opaque": false,
+      "mutable_fields": [
+        "itp_path",
+        "num_parts",
+        "part_traces_acc",
+        "traces_len",
+        "word_list"
+      ],
+      "owner": "caller owns the struct; xtp_destroy releases only internal allocations",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:data:fields",
+        "evidence:itp-external:libxtp:data:open",
+        "evidence:itp-external:libxtp:data:destroy"
+      ]
+    },
+    {
+      "object_key": "itp-external:libxtp:xtp-part",
+      "library_id": "itp-external",
+      "object_name": "XTP_Part",
+      "opaque": false,
+      "mutable_fields": [
+        "itp_path",
+        "version",
+        "part_no",
+        "traces_len",
+        "word_list"
+      ],
+      "owner": "caller owns the struct; xtp_part_destroy releases only internal allocations",
+      "create_operation": "xtp_part_open/xtp_part_create",
+      "destroy_operation": "xtp_part_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:part:fields",
+        "evidence:itp-external:libxtp:part:open",
+        "evidence:itp-external:libxtp:part:create",
+        "evidence:itp-external:libxtp:part:destroy"
+      ]
+    },
+    {
+      "object_key": "itp-external:libxtp:xtp-word",
+      "library_id": "itp-external",
+      "object_name": "XTP_Word",
+      "opaque": false,
+      "mutable_fields": [
+        "word_name",
+        "min",
+        "max",
+        "trace_index",
+        "tree_len",
+        "tree",
+        "next"
+      ],
+      "owner": "owned through the containing XTP_Word_List",
+      "create_operation": "xtp_word_new",
+      "destroy_operation": "xtp_word_list_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:libxtp:word:fields",
+        "evidence:itp-external:libxtp:word:new",
+        "evidence:itp-external:libxtp:word:list-destroy",
+        "evidence:itp-external:libxtp:word:outputs"
+      ]
+    },
+    {
+      "object_key": "pyitp:itpdata",
+      "library_id": "pyitp",
+      "object_name": "ItpData",
+      "opaque": false,
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_path",
+        "_mode",
+        "_reader_iter",
+        "_writer_iter",
+        "_header_size",
+        "_samples_size",
+        "_is_pipe",
+        "_partition_num",
+        "_max_tps",
+        "_max_spp",
+        "_closed"
+      ],
+      "owner": "A instância Python possui o state; o handle C é fechado por ela.",
+      "create_operation": "open_read/open_read_partition/create_from/create_new + itp_data_open",
+      "destroy_operation": "close + itp_data_close; __del__ como fallback",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:data-fields",
+        "evidence:pyitp:bindings:descriptor",
+        "evidence:pyitp:state:data-close",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_key": "pyitp:trace",
+      "library_id": "pyitp",
+      "object_name": "Trace",
+      "opaque": false,
+      "mutable_fields": [
+        "_header",
+        "samples",
+        "_descriptor"
+      ],
+      "owner": "Python Trace possui bytearray e ndarray; descriptor nativo é emprestado do ItpData.",
+      "create_operation": "Trace(...)",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:trace-fields",
+        "evidence:pyitp:state:trace-copy",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_key": "pyitp:partitionwriter",
+      "library_id": "pyitp",
+      "object_name": "PartitionWriter",
+      "opaque": false,
+      "mutable_fields": [
+        "_data",
+        "_partition_num",
+        "_partition",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "PartitionWriter possui partition e writer nativos; ItpData é referência emprestada.",
+      "create_operation": "__init__ + itp_partition_open + itp_part_trace_writer_iter_new",
+      "destroy_operation": "close + iterator free + partition close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:partition-writer",
+        "evidence:pyitp:state:partition-close",
+        "evidence:pyitp:api:method-itp-data-partition-writer"
+      ]
+    },
+    {
+      "object_key": "pyitp:native-read-iterators",
+      "library_id": "pyitp",
+      "object_name": "native read iterators",
+      "opaque": false,
+      "mutable_fields": [
+        "iterator native",
+        "samples_bytes",
+        "header_bytes"
+      ],
+      "owner": "O generator possui o iterator durante a iteração; Trace resultante é independente do iterator, mas retém descriptor.",
+      "create_operation": "itp_data_trace_reader_iter_new/itp_part_trace_reader_iter_new",
+      "destroy_operation": "iterator free em finally; partition close quando aplicável",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:reader-finally",
+        "evidence:pyitp:state:partition-reader-finally",
+        "evidence:pyitp:state:trace-descriptor"
+      ]
+    },
+    {
+      "object_key": "pyitp:_tracepushbackcursor-e-gather",
+      "library_id": "pyitp",
+      "object_name": "_TracePushbackCursor e gather",
+      "opaque": false,
+      "mutable_fields": [
+        "_traces",
+        "_pending",
+        "current_key_val",
+        "materialize"
+      ],
+      "owner": "Cursor e generator descartam/reentregam no máximo um trace de lookahead.",
+      "create_operation": "_TracePushbackCursor(self.traces())",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:cursor",
+        "evidence:pyitp:state:gather",
+        "evidence:pyitp:state:gather-skip"
+      ]
+    },
+    {
+      "object_key": "pyitp:temporary-numeric-buffers",
+      "library_id": "pyitp",
+      "object_name": "temporary numeric buffers",
+      "opaque": false,
+      "mutable_fields": [
+        "flat",
+        "global_min_arr",
+        "global_max_arr",
+        "all_samples"
+      ],
+      "owner": "Locals do chamador/gestor do método.",
+      "create_operation": "headers/sample_min_max/stack_gather",
+      "destroy_operation": "retorno ou fim do método",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:io:batch-headers-memory",
+        "evidence:pyitp:io:minmax",
+        "evidence:pyitp:state:stack-buffer"
+      ]
+    },
+    {
+      "object_key": "pyitp:read_all_traces-result",
+      "library_id": "pyitp",
+      "object_name": "read_all_traces result",
+      "opaque": false,
+      "mutable_fields": [
+        "traces list",
+        "data handle"
+      ],
+      "owner": "Caller possui a lista e deve fechar explicitamente o ItpData retornado.",
+      "create_operation": "read_all_traces",
+      "destroy_operation": "ItpData.close pelo caller",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:state:all-traces",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_key": "pyitp:itp_bindings-native-runtime",
+      "library_id": "pyitp",
+      "object_name": "itp_bindings / native runtime",
+      "opaque": false,
+      "mutable_fields": [
+        "native handles e estado de runtime externos"
+      ],
+      "owner": "Provider externo; o repositório pyitp não contém a implementação.",
+      "create_operation": "import itp_bindings registra itp em sys.modules",
+      "destroy_operation": "não estabelecido neste checkout",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:build:bindings-loader",
+        "evidence:pyitp:bindings:nanobind",
+        "evidence:pyitp:limits:no-threading"
+      ]
+    },
+    {
+      "object_key": "sai_itp:sai_itp_indexer_ctx",
+      "library_id": "sai_itp",
+      "object_name": "sai_itp_indexer_ctx",
+      "opaque": true,
+      "mutable_fields": [
+        "indexer",
+        "partition",
+        "feeding",
+        "feed_threads",
+        "words_per_trace",
+        "traces_per_round",
+        "pending_count",
+        "pending_reg",
+        "pending_header",
+        "pending_itp_data_out"
+      ],
+      "owner": "caller após sai_itp_indexer; o ctx possui indexer e arrays alocados",
+      "create_operation": "sai_itp_indexer",
+      "destroy_operation": "sai_itp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:fields",
+        "evidence:sai_itp:ctx:create",
+        "evidence:sai_itp:ctx:destroy"
+      ]
+    },
+    {
+      "object_key": "sai_itp:sai_itp_indexer_ctx-pending-batch",
+      "library_id": "sai_itp",
+      "object_name": "sai_itp_indexer_ctx pending batch",
+      "opaque": false,
+      "mutable_fields": [
+        "pending_header[]",
+        "pending_reg[]",
+        "pending_count",
+        "pending_itp_data_out"
+      ],
+      "owner": "sai_itp_indexer_ctx",
+      "create_operation": "sai_itp_alloc_pending no primeiro feed; tupi_new_trace_header por slot",
+      "destroy_operation": "tupi_delete_trace_header por slot + free em sai_itp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:ctx:alloc",
+        "evidence:sai_itp:ctx:flush",
+        "evidence:sai_itp:feed",
+        "evidence:sai_itp:feed:partition"
+      ]
+    },
+    {
+      "object_key": "sai_itp:tupi_data-input-output-tmp",
+      "library_id": "sai_itp",
+      "object_name": "tupi_data input/output/tmp",
+      "opaque": false,
+      "mutable_fields": [
+        "layout",
+        "num_partition",
+        "record position",
+        "paths",
+        "provider state"
+      ],
+      "owner": "o entry point correspondente",
+      "create_operation": "tupi_new_data + tupi_open_* ou tupi_reorder_writer_open_sorted para a saída estagiada",
+      "destroy_operation": "tupi_close/delete_data; tupi_reorder_writer_close no caminho estagiado",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:web:write-loop",
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:writer-close"
+      ]
+    },
+    {
+      "object_key": "sai_itp:tupi_reorder_writer",
+      "library_id": "sai_itp",
+      "object_name": "tupi_reorder_writer",
+      "opaque": false,
+      "mutable_fields": [
+        "sort keys",
+        "partition",
+        "n_write",
+        "bin budget",
+        "RAM budget",
+        "spill path",
+        "provider state"
+      ],
+      "owner": "FUNCAO_WS no ramo flag_sort_engine",
+      "create_operation": "tupi_reorder_writer_open_sorted",
+      "destroy_operation": "tupi_reorder_writer_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:web:writer-open",
+        "evidence:sai_itp:web:writer-write",
+        "evidence:sai_itp:web:writer-close"
+      ]
+    },
+    {
+      "object_key": "sai_itp:xtp_data-em-tupi_fill_layout",
+      "library_id": "sai_itp",
+      "object_name": "XTP_Data em tupi_fill_layout",
+      "opaque": false,
+      "mutable_fields": [
+        "word_list",
+        "traces_len"
+      ],
+      "owner": "tupi_fill_layout",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:layout"
+      ]
+    },
+    {
+      "object_key": "sai_itp:process-indexing-configuration",
+      "library_id": "sai_itp",
+      "object_name": "process indexing configuration",
+      "opaque": false,
+      "mutable_fields": [
+        "SAI_ITP_INDEX_THREADS",
+        "SAI_ITP_SPILL_BUFFER_BYTES",
+        "XTP spill buffer global"
+      ],
+      "owner": "processo e runtime xtplib_c",
+      "create_operation": "getenv / xtp_set_spill_buffer_bytes sob override explícito",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:threads",
+        "evidence:sai_itp:spill:env",
+        "evidence:sai_itp:spill:set"
+      ]
+    },
+    {
+      "object_key": "templates:basereaderwritertupi",
+      "library_id": "templates",
+      "object_name": "BaseReaderWriterTupi",
+      "opaque": false,
+      "mutable_fields": [
+        "data_read",
+        "data_write",
+        "traces",
+        "part",
+        "last_part",
+        "pipe_read",
+        "pipe_write",
+        "num_traces",
+        "uniques_per_partition"
+      ],
+      "owner": "A instância possui os structs tupi_data e todos os tupi_trace* em traces; data_ref e state de configuração são referências/valores externos.",
+      "create_operation": "prepare_read/prepare_write + new tupi_data; prepare_traces_* + new tupi_trace",
+      "destroy_operation": "close/clean_traces + tupi_delete_data/tupi_delete_trace/delete",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:rw-fields",
+        "evidence:templates:state:rw-cleanup",
+        "evidence:templates:state:trace-cleanup"
+      ]
+    },
+    {
+      "object_key": "templates:ioseismicfunction",
+      "library_id": "templates",
+      "object_name": "IOSeismicFunction",
+      "opaque": false,
+      "mutable_fields": [
+        "inputs",
+        "outputs",
+        "ref_reader",
+        "grid_grid3d",
+        "grid_proj",
+        "grid_tpIdioma",
+        "grid_unidMedid"
+      ],
+      "owner": "IOSeismicFunction possui os reader/writer pointers adicionados aos vetores; ref_reader é alias não possuído de um input.",
+      "create_operation": "consumer configure aloca readers/writers; prepare inicializa handles",
+      "destroy_operation": "close + close/delete de cada reader/writer e pop dos vetores",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:io-fields",
+        "evidence:templates:state:io-close",
+        "evidence:templates:state:ref-alias",
+        "evidence:templates:dep:grid-symbol"
+      ]
+    },
+    {
+      "object_key": "templates:basereaderwriterindexedtupi",
+      "library_id": "templates",
+      "object_name": "BaseReaderWriterIndexedTupi",
+      "opaque": false,
+      "mutable_fields": [
+        "words_index",
+        "indexer"
+      ],
+      "owner": "A instância possui words e o objeto uitp_indexer embutido, além do state herdado.",
+      "create_operation": "configure/open_read/open_write + uitp_indexer_init ou init_partition",
+      "destroy_operation": "close_write + uitp_indexer_finish; close limpa words e delega ao base",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:indexer-fields",
+        "evidence:templates:io:index-write",
+        "evidence:templates:state:indexer-close"
+      ]
+    },
+    {
+      "object_key": "templates:readerwritertupiindexedgatheriterator",
+      "library_id": "templates",
+      "object_name": "ReaderWriterTupiIndexedGatherIterator",
+      "opaque": false,
+      "mutable_fields": [
+        "iterator",
+        "aux_trace",
+        "uniques",
+        "next_uniques",
+        "num_prim_uniques",
+        "has_next_data",
+        "curr_unique"
+      ],
+      "owner": "A instância possui iterator e aux_trace; ao entrar em traces, o trace passa ao cleanup herdado.",
+      "create_operation": "open_read/calc_iterator + first read",
+      "destroy_operation": "close_read + uitp_indexed_iterator_finish e BaseReaderWriterTupi::close_read",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:gather-aux",
+        "evidence:templates:state:gather-iterator-close",
+        "evidence:templates:state:trace-cleanup"
+      ]
+    },
+    {
+      "object_key": "templates:baseparallelenvironment",
+      "library_id": "templates",
+      "object_name": "BaseParallelEnvironment",
+      "opaque": false,
+      "mutable_fields": [
+        "actual_environment",
+        "process_environment",
+        "parallelParameter params",
+        "menu_params/io/func pointers",
+        "curr_work/n_work/n_work_final",
+        "resources_per_worker/processes_per_node/n_req_nodes",
+        "temp_dir",
+        "tp",
+        "is_closed"
+      ],
+      "owner": "O environment possui params e tp; menu_params, io e func são referências emprestadas. IO possui seus readers/writers.",
+      "create_operation": "configure + prepare; tp = new tempProgress",
+      "destroy_operation": "close fecha io/func/params e remove tempdir quando configurado; tp delete está comentado no caminho comum",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:env-fields",
+        "evidence:templates:state:env-prepare",
+        "evidence:templates:state:env-close"
+      ]
+    },
+    {
+      "object_key": "templates:parallelenvironmentworkqueue",
+      "library_id": "templates",
+      "object_name": "ParallelEnvironmentWorkQueue",
+      "opaque": false,
+      "mutable_fields": [
+        "queue",
+        "tasks",
+        "task_ids",
+        "managerName",
+        "launch_thread detached",
+        "n_work/n_work_final"
+      ],
+      "owner": "O environment possui queue e task pointers; o launcher thread captura this sem ownership next.",
+      "create_operation": "remote_launch + work_queue_create/task_create/submit",
+      "destroy_operation": "wait_remote_finish: task_delete em loop e work_queue_delete em sucesso",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:wq-fields",
+        "evidence:templates:state:wq-cleanup",
+        "evidence:templates:thread:wq-detach",
+        "evidence:templates:dep:workqueue-create"
+      ]
+    },
+    {
+      "object_key": "templates:cmdlineparameterseismicfunction",
+      "library_id": "templates",
+      "object_name": "CmdLineParameterSeismicFunction",
+      "opaque": false,
+      "mutable_fields": [
+        "cmdId",
+        "cliParams",
+        "option values"
+      ],
+      "owner": "O objeto possui std::unique_ptr<CLI::App>; ParallelParameter adiciona campos por valor.",
+      "create_operation": "constructor + unique_ptr<CLI::App>; parse/read",
+      "destroy_operation": "destructor default automatic; close é no-op",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:parameter",
+        "evidence:templates:errors:cli"
+      ]
+    },
+    {
+      "object_key": "templates:temputils::tempprogress",
+      "library_id": "templates",
+      "object_name": "tempUtils::tempProgress",
+      "opaque": false,
+      "mutable_fields": [
+        "elemName",
+        "percStepShow",
+        "nextPrintedPerc",
+        "ws_prog_filename_with_path",
+        "output_fs"
+      ],
+      "owner": "Objeto possui seu std::ofstream.",
+      "create_operation": "constructor; define_remotedir cria symlink",
+      "destroy_operation": "destructor fecha output_fs",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:progress",
+        "evidence:templates:state:env-prepare"
+      ]
+    },
+    {
+      "object_key": "templates:trace_filter-indexed-filters-e-xtp-values",
+      "library_id": "templates",
+      "object_name": "trace_filter, indexed filters e XTP values",
+      "opaque": false,
+      "mutable_fields": [
+        "filter.words",
+        "word_filter*",
+        "xtp_uniques",
+        "word_ids"
+      ],
+      "owner": "Caller local aloca/libera buffers; filtros são usados pelo iterator durante init e depois descartados.",
+      "create_operation": "calloc/new por read/filters; xtp_get_word_values e tupi_get_sorting_ids alocam buffers",
+      "destroy_operation": "free dos elementos word_filter/xtp_uniques/word_ids nos caminhos mostrados",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:state:filter-memory",
+        "evidence:templates:state:xtp-buffers",
+        "evidence:templates:dep:xtp-symbol",
+        "evidence:templates:io:logical-parts"
+      ]
+    },
+    {
+      "object_key": "templates:native-remote-and-i-o-runtime",
+      "library_id": "templates",
+      "object_name": "Native remote and I/O runtime",
+      "opaque": false,
+      "mutable_fields": [
+        "LibEngine manager/worker state",
+        "AIP_PLATFORM",
+        "WEBSINTESI_* environment",
+        "Work Queue process/network state",
+        "tupi/ITP data flags"
+      ],
+      "owner": "Providers externos mantêm estado por processo; templates o configura/consome.",
+      "create_operation": "elr_prl_cria_paralelismo_c/elr_manwrk_cria_c e providers open",
+      "destroy_operation": "elr_manwrk_destroi_c/elr_prl_destroi_paralelismo_c e close apropriados",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:dep:libengine-create",
+        "evidence:templates:dep:libengine-destroy",
+        "evidence:templates:dep:adaptador",
+        "evidence:templates:dep:tupi-include"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_data",
+      "library_id": "tupi",
+      "object_name": "tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "descriptor",
+        "itp",
+        "current_partition",
+        "current_segment",
+        "itp_path",
+        "grid_path",
+        "header_size",
+        "samples_size",
+        "num_partition",
+        "num_segment",
+        "num_record",
+        "segment_count",
+        "record_count",
+        "last_partition",
+        "last_segment",
+        "sorting_keys_size",
+        "sorting_keys",
+        "max_attempts",
+        "sleep_time",
+        "data_state",
+        "data_mode",
+        "access_mode",
+        "it_part_start",
+        "it_seg_start",
+        "it_rec_start",
+        "map",
+        "layout"
+      ],
+      "owner": "Caller owns the outer struct in C; tupi owns descriptor, ITP handles, paths and embedded map resources until close/delete transitions. The Fortran wrapper additionally owns the outer allocation.",
+      "create_operation": "tupi_new_data; tupi_new_data_f in Fortran",
+      "destroy_operation": "tupi_delete_data; tupi_delete_data_f in Fortran",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:types-data",
+        "evidence:tupi:io-new-data",
+        "evidence:tupi:io-open-impl",
+        "evidence:tupi:io-close-impl",
+        "evidence:tupi:io-delete-impl",
+        "evidence:tupi:fortran-data-lifetime",
+        "evidence:tupi:fortran-data-free"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_trace-tupi_trace_header-e-tupi_trace_samples",
+      "library_id": "tupi",
+      "object_name": "tupi_trace, tupi_trace_header e tupi_trace_samples",
+      "opaque": false,
+      "mutable_fields": [
+        "header.values",
+        "header.size",
+        "samples.values",
+        "samples.size"
+      ],
+      "owner": "Caller owns the outer structs and must release library-allocated value buffers with the delete operations; copy operations may allocate destination buffers.",
+      "create_operation": "tupi_new_trace, tupi_new_trace_header, tupi_new_trace_samples, tupi_copy_trace*",
+      "destroy_operation": "tupi_delete_trace e tupi_delete_trace_header para os buffers, não para o struct externo",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:trace-new",
+        "evidence:tupi:trace-delete",
+        "evidence:tupi:trace-copy"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_data_map-embutido-em-tupi_data",
+      "library_id": "tupi",
+      "object_name": "tupi_data_map embutido em tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "partitions",
+        "size",
+        "partitions[i][0..2]"
+      ],
+      "owner": "Owned by its containing tupi_data; storage is reallocated as partitions become known and released by clear/delete/open-error.",
+      "create_operation": "tupi_init_data_map sob demanda; tap enrichment por tupi_update_data_map e tupi_calculate_data_map",
+      "destroy_operation": "tupi_clear_data_map",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:map-public-layout",
+        "evidence:tupi:map-init",
+        "evidence:tupi:map-calc",
+        "evidence:tupi:map-clear",
+        "evidence:tupi:io-delete-impl"
+      ]
+    },
+    {
+      "object_key": "tupi:itp_descriptor_t-retido-por-tupi_data",
+      "library_id": "tupi",
+      "object_name": "itp_descriptor_t retido por tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "data->descriptor"
+      ],
+      "owner": "tupi_data owns a newly created or deep-copied descriptor; tupi_get_descriptor returns a borrowed const reference.",
+      "create_operation": "tupi_new_data; tupi_set_descriptor ou carga durante tupi_open",
+      "destroy_operation": "itp_descriptor_free em tupi_set_descriptor, read open e tupi_delete_data",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:io-new-data",
+        "evidence:tupi:io-descriptor-get",
+        "evidence:tupi:io-descriptor-set",
+        "evidence:tupi:io-delete-impl"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_word-e-aliases-tupi_global_word-tupi_header_word",
+      "library_id": "tupi",
+      "object_name": "tupi_word e aliases tupi_global_word/tupi_header_word",
+      "opaque": false,
+      "mutable_fields": [
+        "index",
+        "key",
+        "desc",
+        "type",
+        "multiplicity"
+      ],
+      "owner": "Caller owns the struct value; strings returned by tupi_get_word_key/tupi_get_word_desc are fresh allocations owned by the caller.",
+      "create_operation": "tupi_new_word; tupi_copy_word; consultas preenchem o struct",
+      "destroy_operation": "free para as strings retornadas por get_word_key/get_word_desc; nenhum destroy para o struct",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:word-new",
+        "evidence:tupi:word-key-allocation",
+        "evidence:tupi:word-desc-allocation"
+      ]
+    },
+    {
+      "object_key": "tupi:word_ids-retornado-por-tupi_get_sorting_ids",
+      "library_id": "tupi",
+      "object_name": "word_ids retornado por tupi_get_sorting_ids",
+      "opaque": false,
+      "mutable_fields": [
+        "*word_ids",
+        "*size"
+      ],
+      "owner": "Caller receives a malloc-allocated C array; no matching tupi deallocator exists in the inspected public surface.",
+      "create_operation": "tupi_get_sorting_ids",
+      "destroy_operation": "free pelo caller C; lifetime/deallocation do pointer Fortran permanece OPEN",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:io-sorting-ids",
+        "evidence:tupi:fortran-sorting-ids"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_error_messages-e-tupi_metadata_name",
+      "library_id": "tupi",
+      "object_name": "TUPI_ERROR_MESSAGES e TUPI_METADATA_NAME",
+      "opaque": false,
+      "mutable_fields": [
+        "array pointer slots"
+      ],
+      "owner": "Process-wide static storage exported by tupi; pointees are string literals but pointer arrays are not declared const.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:error-global-table",
+        "evidence:tupi:metadata-global-table"
+      ]
+    },
+    {
+      "object_key": "tupi:errno-usado-pelo-logging",
+      "library_id": "tupi",
+      "object_name": "errno usado pelo logging",
+      "opaque": false,
+      "mutable_fields": [
+        "errno"
+      ],
+      "owner": "C runtime/thread-local state as supplied by the platform; tupi logging resets it to zero and does not wrap the mutation in a library lock.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:logging-errno"
+      ]
+    },
+    {
+      "object_key": "tupi:itp.itpreader-e-itp.itpwriter",
+      "library_id": "tupi",
+      "object_name": "itp.ItpReader e itp.ItpWriter",
+      "opaque": false,
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_samples_minmax",
+        "_header_minmax",
+        "_index_minmax"
+      ],
+      "owner": "Python object owns its SWIG tupi_data and delegates close/delete; reader traces uses one reusable tupi_trace buffer.",
+      "create_operation": "__init__",
+      "destroy_operation": "close e __del__",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:python-reader-traces",
+        "evidence:tupi:python-reader-close",
+        "evidence:tupi:python-trace-buffer"
+      ]
+    },
+    {
+      "object_key": "tupi:itp.itp_core.trace-e-numpy-samples-view",
+      "library_id": "tupi",
+      "object_name": "itp.itp_core.Trace e NumPy samples view",
+      "opaque": false,
+      "mutable_fields": [
+        "_trace",
+        "index",
+        "header",
+        "samples"
+      ],
+      "owner": "Trace borrows a SWIG tupi_trace; samples is a NumPy view created from its address, not an owning copy.",
+      "create_operation": "Trace(data, tupi_trace)",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:python-trace-buffer",
+        "evidence:tupi:python-reader-traces"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexer",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexer",
+      "opaque": false,
+      "mutable_fields": [
+        "new_words_size",
+        "has_index",
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "A struct pertence ao chamador; a biblioteca possui new_words e os recursos de xtp_part até finish.",
+      "create_operation": "uitp_indexer_init, _custom, _partition ou _partition_custom",
+      "destroy_operation": "uitp_indexer_finish ou uitp_indexer_finish_status",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:serial-partition-switch",
+        "evidence:uitp_indexer:serial-finish-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexer_feed",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexer_feed",
+      "opaque": true,
+      "mutable_fields": [
+        "writer",
+        "index_dir",
+        "partition",
+        "itp_path",
+        "words",
+        "words_len",
+        "word_ids",
+        "word_plan",
+        "measurement",
+        "measurement_ok",
+        "written"
+      ],
+      "owner": "O chamador possui o ponteiro opaco; a biblioteca aloca o objeto e possui writer e todas as cópias internas.",
+      "create_operation": "uitp_indexer_feed_create ou uitp_indexer_feed_create_with_words",
+      "destroy_operation": "uitp_indexer_feed_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-object",
+        "evidence:uitp_indexer:feed-create-impl",
+        "evidence:uitp_indexer:feed-plan-copy",
+        "evidence:uitp_indexer:feed-destroy-impl",
+        "evidence:uitp_indexer:feed-finish-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexer_words",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexer_words",
+      "opaque": true,
+      "mutable_fields": [
+        "num_words, words, word_plan, keys e data_key somente durante open; nenhum é escrito depois por disciplina de implementação"
+      ],
+      "owner": "O chamador possui o ponteiro; o objeto possui cópias profundas das palavras, chaves e plano.",
+      "create_operation": "uitp_indexer_words_open",
+      "destroy_operation": "uitp_indexer_words_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:feed-shared-words",
+        "evidence:uitp_indexer:feed-words-open-impl",
+        "evidence:uitp_indexer:words-close",
+        "evidence:uitp_indexer:feed-plan-copy"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexed_iterator",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexed_iterator",
+      "opaque": false,
+      "mutable_fields": [
+        "partition",
+        "trace_list",
+        "trace_len",
+        "current"
+      ],
+      "owner": "A struct pertence ao chamador; após init a biblioteca possui trace_list e o handle partition. No uso Fortran, o chamador também possui a alocação da struct.",
+      "create_operation": "uitp_indexed_iterator_init ou _custom; uitp_indexed_iterator_new apenas para alocação Fortran",
+      "destroy_operation": "uitp_indexed_iterator_finish; depois uitp_indexed_iterator_free quando alocado por new",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-init-impl",
+        "evidence:uitp_indexer:iterator-next-impl",
+        "evidence:uitp_indexer:iterator-finish-impl",
+        "evidence:uitp_indexer:iterator-finish",
+        "evidence:uitp_indexer:iterator-new-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:word_map-global-do-iterador",
+      "library_id": "uitp_indexer",
+      "object_name": "word_map global do iterador",
+      "opaque": false,
+      "mutable_fields": [
+        "map",
+        "values",
+        "num_traces",
+        "num_words"
+      ],
+      "owner": "Estado mutável de escopo de arquivo em uitp_indexed_iter.c, compartilhado por invocações e não associado a uma instância do iterador.",
+      "create_operation": "init_map ou init_sparse_map_from_global_indexes durante init",
+      "destroy_operation": "clean_map",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-global-map",
+        "evidence:uitp_indexer:iterator-qsort",
+        "evidence:uitp_indexer:iterator-sparse-map",
+        "evidence:uitp_indexer:iterator-init-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_proc_measurement",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_proc_measurement",
+      "opaque": false,
+      "mutable_fields": [
+        "bytes",
+        "mtime"
+      ],
+      "owner": "Valor de propriedade do chamador, sem recursos dinâmicos.",
+      "create_operation": null,
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-measurement-type",
+        "evidence:uitp_indexer:proc-measure-impl",
+        "evidence:uitp_indexer:proc-check-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:processamentos-por-partition",
+      "library_id": "uitp_indexer",
+      "object_name": "Processamentos por partition",
+      "opaque": false,
+      "mutable_fields": [
+        "linhas JSON append-only com particao, palavras e medicao"
+      ],
+      "owner": "O arquivo pertence ao diretório Indice.NNNNNN da partition; uitp_proc escreve e lê, sem destrutor da persistência.",
+      "create_operation": "uitp_proc_write_index_entry; o feed chama após gravar o XTP",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-file-name",
+        "evidence:uitp_indexer:proc-journal-path",
+        "evidence:uitp_indexer:proc-append-impl",
+        "evidence:uitp_indexer:proc-read-impl",
+        "evidence:uitp_indexer:proc-verdict",
+        "evidence:uitp_indexer:feed-anchor-impl"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_pjson_value",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_pjson_value",
+      "opaque": false,
+      "mutable_fields": [
+        "type",
+        "is_integer",
+        "integer",
+        "string",
+        "items",
+        "items_len",
+        "keys",
+        "values",
+        "pairs_len"
+      ],
+      "owner": "Árvore interna possuída por quem chama o parser; os nós e strings são alocados pelo módulo.",
+      "create_operation": "uitp_pjson_parse",
+      "destroy_operation": "uitp_pjson_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:proc-json-tree",
+        "evidence:uitp_indexer:proc-json-parse",
+        "evidence:uitp_indexer:proc-json-free",
+        "evidence:uitp_indexer:proc-read-impl"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_data-legacy",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Data (legacy)",
+      "opaque": false,
+      "mutable_fields": [
+        "itp_path",
+        "num_parts",
+        "part_traces_acc",
+        "traces_len",
+        "word_list"
+      ],
+      "owner": "O chamador possui o struct externo; a biblioteca possui part_traces_acc e o grafo de words/buckets/indexes até xtp_destroy.",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:word-lifecycle"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_part-legacy-reader-ou-in-ram-writer",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Part (legacy reader ou in-RAM writer)",
+      "opaque": false,
+      "mutable_fields": [
+        "itp_path",
+        "version",
+        "part_no",
+        "traces_len",
+        "word_list.words",
+        "word_list.words_len",
+        "tree/buckets por word"
+      ],
+      "owner": "O chamador possui o struct externo e o layout público; a biblioteca aloca/libera o grafo interno.",
+      "create_operation": "xtp_part_open ou xtp_part_create",
+      "destroy_operation": "xtp_part_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:legacy-part",
+        "evidence:xtplib_c:word-lifecycle",
+        "evidence:xtplib_c:writer-lifecycle"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_word_list-xtp_word-bucket_node-xtp_bucket",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Word_List/XTP_Word/Bucket_Node/XTP_Bucket",
+      "opaque": false,
+      "mutable_fields": [
+        "words",
+        "words_len",
+        "next",
+        "tree",
+        "tree_len",
+        "min/max",
+        "bucket.indexes",
+        "bucket.len",
+        "bucket.allocated_len"
+      ],
+      "owner": "A estrutura proprietária XTP_Data/XTP_Part; nós e payloads são alocados pela biblioteca, embora seus layouts sejam exportados.",
+      "create_operation": "xtp_word_new/xtp_bucket_new",
+      "destroy_operation": "xtp_word_list_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-types",
+        "evidence:xtplib_c:legacy-tree",
+        "evidence:xtplib_c:word-lifecycle"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_read_data",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Read_Data",
+      "opaque": true,
+      "mutable_fields": [
+        "part_traces_acc",
+        "words",
+        "cache_clock",
+        "word.values/bucket_offsets/bucket_lens",
+        "word.traces/partitions/map",
+        "word.cached_bytes/last_use"
+      ],
+      "owner": "A biblioteca aloca o handle e todos os arrays/cache; o chamador possui apenas o ponteiro e deve destruí-lo.",
+      "create_operation": "xtp_read_open ou xtp_read_open_words",
+      "destroy_operation": "xtp_read_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_read_part",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Read_Part",
+      "opaque": true,
+      "mutable_fields": [
+        "version",
+        "part_no",
+        "words",
+        "cache_clock",
+        "word.values/bucket_offsets/bucket_lens",
+        "word.traces/partitions/map",
+        "word.cached_bytes/last_use"
+      ],
+      "owner": "A biblioteca aloca o handle e seus dados; o chamador possui apenas o ponteiro.",
+      "create_operation": "xtp_part_read_open",
+      "destroy_operation": "xtp_part_read_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-cache"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_read_word-cache-entries",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Read_Word cache entries",
+      "opaque": false,
+      "mutable_fields": [
+        "traces",
+        "partitions",
+        "const_partition",
+        "map",
+        "traces_map_len",
+        "cached_bytes",
+        "last_use",
+        "bucket_offsets"
+      ],
+      "owner": "XTP_Read_Data/XTP_Read_Part pai; ponteiros são estado da entrada e desalocação segue free, munmap ou xtp_word_map_free conforme o caminho.",
+      "create_operation": "xtp_read_ensure_word_loaded",
+      "destroy_operation": "xtp_read_word_unload ou destroy do handle pai",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-types",
+        "evidence:xtplib_c:read-cache",
+        "evidence:xtplib_c:read-wordmap-types",
+        "evidence:xtplib_c:read-wordmap"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_part_writer-xtp_spill_state",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Part_Writer/XTP_Spill_State",
+      "opaque": false,
+      "mutable_fields": [
+        "part",
+        "buffer",
+        "buffer_spare",
+        "buffered",
+        "total_records",
+        "run_dir",
+        "n_runs",
+        "words_by_id",
+        "parallel_for/parallel_ctx/n_workers",
+        "run_writer/run_job",
+        "async_runs",
+        "failed_rc/run_failed",
+        "feed_minmax/feed_count"
+      ],
+      "owner": "A biblioteca possui o writer, state, words e runs; o chamador fornece ctx do hook e buffers de entrada sem transferir ownership.",
+      "create_operation": "xtp_part_writer_create",
+      "destroy_operation": "xtp_part_writer_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-write",
+        "evidence:xtplib_c:writer-spill",
+        "evidence:xtplib_c:writer-async",
+        "evidence:xtplib_c:writer-lifecycle"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_write_plan",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Write_Plan",
+      "opaque": true,
+      "mutable_fields": [
+        "inram_peak_bytes",
+        "node_ram_bytes",
+        "usable_bytes",
+        "recommended_spill_bytes",
+        "spill_peak_bytes",
+        "inram_fits",
+        "node_processes",
+        "usable_per_process_bytes",
+        "async_runs"
+      ],
+      "owner": "A biblioteca aloca e escreve; o chamador lê somente por accessors e destrói.",
+      "create_operation": "xtp_write_plan",
+      "destroy_operation": "xtp_write_plan_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-core",
+        "evidence:xtplib_c:writer-plan"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_openmp_team_report",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_OpenMP_Team_Report",
+      "opaque": true,
+      "mutable_fields": [
+        "regions",
+        "short_regions",
+        "smallest_team",
+        "largest_team",
+        "smallest_cpu_count",
+        "oversubscribed_regions"
+      ],
+      "owner": "A biblioteca aloca e escreve; quem passa o relatório como ctx garante sua vida durante as chamadas do writer.",
+      "create_operation": "xtp_openmp_team_report_create",
+      "destroy_operation": "xtp_openmp_team_report_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-openmp",
+        "evidence:xtplib_c:writer-openmp"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:query-output-arrays-e-soa",
+      "library_id": "xtplib_c",
+      "object_name": "Query output arrays e SoA",
+      "opaque": false,
+      "mutable_fields": [
+        "indexes",
+        "word_values",
+        "word_names e strings",
+        "traces",
+        "partitions",
+        "const_partition",
+        "n"
+      ],
+      "owner": "O chamador após retorno; handle e cache permanecem na biblioteca.",
+      "create_operation": "funções xtp_read_get_*, xtp_read_query_* e legacy correspondentes",
+      "destroy_operation": "free; xtp_read_free_soa para o par SoA",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:api-read",
+        "evidence:xtplib_c:read-common",
+        "evidence:xtplib_c:api-core"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_zone_builder-e-xtp_zones",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Zone_Builder e XTP_Zones",
+      "opaque": false,
+      "mutable_fields": [
+        "leaves",
+        "count/capacity",
+        "block_sz",
+        "open_value/open_offset/has_open",
+        "words/words_len"
+      ],
+      "owner": "O chamador possui o builder externo e libera suas leaves; a biblioteca aloca XTP_Zones aberto e o chamador o destrói.",
+      "create_operation": "xtp_zone_builder_init; xtp_zones_open",
+      "destroy_operation": "xtp_zone_builder_free; xtp_zones_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:zones-types",
+        "evidence:xtplib_c:zones-read",
+        "evidence:xtplib_c:read-range"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_word_map-e-xtp_bucket_iter",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Word_Map e XTP_Bucket_Iter",
+      "opaque": false,
+      "mutable_fields": [
+        "parts",
+        "mapped_bytes",
+        "cursor",
+        "bucket/next_part/bucket_done"
+      ],
+      "owner": "A word pai possui o map; o consumidor possui o iterador, cujos runs são referências emprestadas à word.",
+      "create_operation": "xtp_word_map_load; xtp_bucket_iter_init",
+      "destroy_operation": "xtp_word_map_free; xtp_bucket_iter_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-wordmap-types",
+        "evidence:xtplib_c:read-wordmap",
+        "evidence:xtplib_c:read-cache"
+      ]
+    }
+  ]
+}

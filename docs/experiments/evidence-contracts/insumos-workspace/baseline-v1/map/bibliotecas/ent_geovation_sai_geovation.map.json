@@ -1,0 +1,543 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "ent_geovation_sai_geovation",
+  "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+  "layers": [
+    {
+      "layer_id": "entry-integration",
+      "responsibility": "[fato observado] Integra cada perfil ao WebSintesi por FUNCAO_WS, lê os parâmetros do respectivo menu e coordena recursos até a finalização da conversão.",
+      "module_ids": [
+        "ent-lifecycle",
+        "sai-lifecycle"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:entry",
+        "evidence:geovation:sai:entry",
+        "evidence:geovation:ent:params",
+        "evidence:geovation:sai:params"
+      ]
+    },
+    {
+      "layer_id": "format-conversion",
+      "responsibility": "[fato observado] Converte Geovation para tupi no perfil de entrada e tupi para Geovation no perfil de saída, com batches de tamanhos diferentes e fronteiras de I/O distintas.",
+      "module_ids": [
+        "ent-conversion",
+        "sai-conversion"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:write",
+        "evidence:geovation:sai:read-batch",
+        "evidence:geovation:sai:write-batch"
+      ]
+    },
+    {
+      "layer_id": "input-selection-and-geometry",
+      "responsibility": "[fato observado] Restringe traces por filtros compostos e, opcionalmente, converte grid Geovation para um grid temporário associado ao dado de saída; essa camada só existe no perfil de entrada.",
+      "module_ids": [
+        "ent-filter",
+        "ent-grid"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:filter-query",
+        "evidence:geovation:ent:grid-read",
+        "evidence:geovation:ent:grid-write"
+      ]
+    },
+    {
+      "layer_id": "build-support",
+      "responsibility": "[fato observado] Produz um executável por perfil, arquiva metadados tgproj em bibliotecas estáticas próprias e resolve bibliotecas WebSintesi, Geovation, tupi e demais dependências de link.",
+      "module_ids": [
+        "ent-build-support",
+        "sai-build-support"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:build-exe",
+        "evidence:geovation:sai:build-exe",
+        "evidence:geovation:ent:build-comum",
+        "evidence:geovation:sai:build-comum",
+        "evidence:geovation:ent:link-core",
+        "evidence:geovation:sai:link-core"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "ent-lifecycle",
+      "name": "Entrada Geovation — lifecycle e configuração",
+      "responsibility": "[fato observado] Expõe o entrypoint FUNCAO_WS do executável de entrada, obtém parâmetros, prepara tupi_data e metadata global e escolhe I/O por pipe ou disco.",
+      "visibility": "public",
+      "source_files": [
+        "Websintesi/Fontes/ent_geovation.c",
+        "Websintesi/Fontes/ent_geovation.h"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:entry",
+        "evidence:geovation:ent:metadata",
+        "evidence:geovation:ent:open-output",
+        "evidence:geovation:ent:data-cleanup"
+      ]
+    },
+    {
+      "module_id": "ent-conversion",
+      "name": "Entrada Geovation — leitura e escrita de traces",
+      "responsibility": "[fato observado] Inicializa g2_reader com a query e o descriptor de destino, lê até 100000 traces por chamada, escreve trace a trace em tupi e acumula o header summary.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/ent_geovation.c"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:write",
+        "evidence:geovation:ent:summary"
+      ]
+    },
+    {
+      "module_id": "ent-grid",
+      "name": "Entrada Geovation — conversão de grid",
+      "responsibility": "[fato observado] Lê grid e projeção Geovation quando has_grid é verdadeiro, cria diretório temporário, grava o grid convertido e copia seu path para tupi_data.grid_path.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/ent_geovation.c"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:grid-read",
+        "evidence:geovation:ent:grid-temp",
+        "evidence:geovation:ent:grid-write"
+      ]
+    },
+    {
+      "module_id": "ent-filter",
+      "name": "Entrada Geovation — seleção de traces",
+      "responsibility": "[fato observado] Mantém listas ligadas trace_filter e filter_range, converte grupos de quatro valores em ranges e gera uma query com OR entre ranges e AND entre chaves.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/trace_filter.c",
+        "Websintesi/Fontes/trace_filter.h",
+        "Websintesi/Fontes/dbg.h"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:filter-types",
+        "evidence:geovation:ent:filter-parse",
+        "evidence:geovation:ent:filter-query",
+        "evidence:geovation:ent:filter-delete"
+      ]
+    },
+    {
+      "module_id": "sai-lifecycle",
+      "name": "Saída Geovation — lifecycle e configuração",
+      "responsibility": "[fato observado] Expõe o entrypoint FUNCAO_WS do executável de saída, lê parâmetros, inicializa tupi_data para leitura sequencial e identifica I/O por pipe ou disco.",
+      "visibility": "public",
+      "source_files": [
+        "Websintesi/Fontes/sai_geovation.c",
+        "Websintesi/Fontes/sai_geovation.h"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:sai:entry",
+        "evidence:geovation:sai:data-init",
+        "evidence:geovation:sai:open-read",
+        "evidence:geovation:sai:pipe",
+        "evidence:geovation:sai:data-cleanup"
+      ]
+    },
+    {
+      "module_id": "sai-conversion",
+      "name": "Saída Geovation — leitura e escrita de traces",
+      "responsibility": "[fato observado] Abre g2_writer com o descriptor de entrada, lê até 1000 traces individualmente por tupi_read e entrega cada batch, inclusive o final parcial, a g2_writer_write.",
+      "visibility": "internal",
+      "source_files": [
+        "Websintesi/Fontes/sai_geovation.c"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:sai:writer-open",
+        "evidence:geovation:sai:batch-size",
+        "evidence:geovation:sai:read-batch",
+        "evidence:geovation:sai:write-batch"
+      ]
+    },
+    {
+      "module_id": "ent-build-support",
+      "name": "Entrada Geovation — build e deploy",
+      "responsibility": "[fato observado] Compila ent_geovation.c e trace_filter.c diretamente no executável, separa libent_geovation.a para metadados tgproj e adiciona grid, header summary e xtplib_c às dependências de link.",
+      "visibility": "internal",
+      "source_files": [
+        ".tgproj/set_ambiente.sh",
+        ".tgproj/tgproj.conf",
+        "Comum/Makefile",
+        "Comum/set_ambiente.sh",
+        "Comum/tgproj_constantes.c",
+        "Websintesi/Fontes/Makefile",
+        "Websintesi/Fontes/set_ambiente.sh"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:ent:build-exe",
+        "evidence:geovation:ent:build-comum",
+        "evidence:geovation:ent:project-constants",
+        "evidence:geovation:ent:link-core",
+        "evidence:geovation:ent:deploy"
+      ]
+    },
+    {
+      "module_id": "sai-build-support",
+      "name": "Saída Geovation — build e deploy",
+      "responsibility": "[fato observado] Compila sai_geovation.c no executável, separa libsai_geovation.a para metadados tgproj e não declara as dependências extras de grid, header summary e xtplib_c do perfil de entrada.",
+      "visibility": "internal",
+      "source_files": [
+        ".tgproj/set_ambiente.sh",
+        ".tgproj/tgproj.conf",
+        "Comum/Makefile",
+        "Comum/set_ambiente.sh",
+        "Comum/tgproj_constantes.c",
+        "Websintesi/Fontes/Makefile",
+        "Websintesi/Fontes/set_ambiente.sh"
+      ],
+      "evidence_refs": [
+        "evidence:geovation:sai:build-exe",
+        "evidence:geovation:sai:build-comum",
+        "evidence:geovation:sai:project-constants",
+        "evidence:geovation:sai:link-core",
+        "evidence:geovation:sai:deploy"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "ent-geovation-entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:geovation:ent:entry",
+        "evidence:geovation:ent:build-exe"
+      ]
+    },
+    {
+      "api_id": "sai-geovation-entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:geovation:sai:entry",
+        "evidence:geovation:sai:build-exe"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "ent_geovation:tupi_data",
+      "mutable_fields": [
+        "samples_size",
+        "grid_path",
+        "layout.num_traces",
+        "descriptor e estado de escrita gerenciados por tupi"
+      ],
+      "owner": "[fato observado] O frame de FUNCAO_WS possui o objeto stack-allocated; as operações tupi gerenciam os recursos associados.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "lifetime": "[fato observado] Da inicialização antes da configuração até a liberação após g2_reader_close e a destruição dos traces.",
+      "evidence_refs": [
+        "evidence:geovation:ent:data-init",
+        "evidence:geovation:ent:header-only",
+        "evidence:geovation:ent:grid-write",
+        "evidence:geovation:ent:data-cleanup"
+      ]
+    },
+    {
+      "object_name": "sai_geovation:tupi_data",
+      "mutable_fields": [
+        "descriptor visível ao adapter",
+        "modo pipe e cursor sequencial gerenciados por tupi"
+      ],
+      "owner": "[fato observado] O frame de FUNCAO_WS possui o objeto stack-allocated; as operações tupi gerenciam os recursos associados.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "lifetime": "[fato observado] Da inicialização antes de tupi_open_read até a liberação após g2_writer_close e a destruição dos traces.",
+      "evidence_refs": [
+        "evidence:geovation:sai:data-init",
+        "evidence:geovation:sai:open-read",
+        "evidence:geovation:sai:pipe",
+        "evidence:geovation:sai:data-cleanup"
+      ]
+    },
+    {
+      "object_name": "ent_geovation:trace_filter",
+      "mutable_fields": [
+        "key",
+        "range",
+        "next",
+        "filter_range.str_min/str_max/str_inc/next"
+      ],
+      "owner": "[fato observado] A lista fica associada ao frame de FUNCAO_WS, que a libera no ramo flagSelectTraces.",
+      "create_operation": "new_trace_filter e extract_trace_filter",
+      "destroy_operation": "delete_trace_filter",
+      "lifetime": "[fato observado] Criada a partir de TAB_SELECT_TRACES, usada por extract_query e g2_reader_init e liberada após o término da conversão.",
+      "evidence_refs": [
+        "evidence:geovation:ent:filter-types",
+        "evidence:geovation:ent:filter-new",
+        "evidence:geovation:ent:filter-parse",
+        "evidence:geovation:ent:filter-use",
+        "evidence:geovation:ent:filter-delete",
+        "evidence:geovation:ent:filter-cleanup"
+      ]
+    },
+    {
+      "object_name": "ent_geovation:g2_reader",
+      "mutable_fields": [
+        "cursor de leitura e estado do backend Geovation, opacos ao adapter"
+      ],
+      "owner": "[fato observado] FUNCAO_WS cria o ponteiro, o utiliza até esgotar g2_reader_has_next e o fecha.",
+      "create_operation": "g2_reader_init",
+      "destroy_operation": "g2_reader_close",
+      "lifetime": "[fato observado] Da criação após a configuração do dado até o fechamento após o loop de leitura.",
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:reader-close"
+      ]
+    },
+    {
+      "object_name": "sai_geovation:g2_writer",
+      "mutable_fields": [
+        "estado de escrita do backend Geovation, opaco ao adapter"
+      ],
+      "owner": "[fato observado] FUNCAO_WS abre o ponteiro, entrega todos os batches e o fecha.",
+      "create_operation": "g2_writer_open",
+      "destroy_operation": "g2_writer_close",
+      "lifetime": "[fato observado] Da abertura após tupi_open_read até o fechamento após o loop de traces.",
+      "evidence_refs": [
+        "evidence:geovation:sai:writer-open",
+        "evidence:geovation:sai:write-batch",
+        "evidence:geovation:sai:writer-close"
+      ]
+    },
+    {
+      "object_name": "ent_geovation:tupi_trace_buffer",
+      "mutable_fields": [
+        "100000 tupi_trace reutilizados entre batches",
+        "headers e samples preenchidos por g2_reader_read"
+      ],
+      "owner": "[fato observado] FUNCAO_WS aloca o array, inicializa cada elemento com tupi_new_trace e os destrói antes de free.",
+      "create_operation": "malloc e tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace e free",
+      "lifetime": "[fato observado] Uma única alocação cobre todos os batches de leitura e é liberada após g2_reader_close.",
+      "evidence_refs": [
+        "evidence:geovation:ent:batch-size",
+        "evidence:geovation:ent:batch-alloc",
+        "evidence:geovation:ent:batch-cleanup"
+      ]
+    },
+    {
+      "object_name": "sai_geovation:tupi_trace_buffer",
+      "mutable_fields": [
+        "1000 tupi_trace reutilizados entre batches",
+        "headers e samples preenchidos por tupi_read"
+      ],
+      "owner": "[fato observado] FUNCAO_WS aloca o array, inicializa cada elemento com tupi_new_trace e os destrói antes de free.",
+      "create_operation": "malloc e tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace e free",
+      "lifetime": "[fato observado] Uma única alocação cobre todos os batches de escrita e é liberada após g2_writer_close.",
+      "evidence_refs": [
+        "evidence:geovation:sai:batch-size",
+        "evidence:geovation:sai:batch-alloc",
+        "evidence:geovation:sai:batch-cleanup"
+      ]
+    },
+    {
+      "object_name": "ent_geovation:map_words",
+      "mutable_fields": [
+        "lista de pares source/target carregada pelo backend"
+      ],
+      "owner": "[questão aberta] FUNCAO_WS aloca e repassa o ponteiro a g2_reader_init, mas o ownership final não está definido no adapter.",
+      "create_operation": "malloc e load_map_words",
+      "destroy_operation": null,
+      "lifetime": "[questão aberta] Alocação e uso são visíveis; não foi localizada liberação local no caminho completo de FUNCAO_WS.",
+      "evidence_refs": [
+        "evidence:geovation:ent:mapfile",
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:ent:end"
+      ]
+    },
+    {
+      "object_name": "sai_geovation:map_words",
+      "mutable_fields": [
+        "lista de pares source/target carregada pelo backend"
+      ],
+      "owner": "[questão aberta] FUNCAO_WS aloca e repassa o ponteiro a g2_writer_open, mas o ownership final não está definido no adapter.",
+      "create_operation": "malloc e load_map_words",
+      "destroy_operation": null,
+      "lifetime": "[questão aberta] Alocação e uso são visíveis; não foi localizada liberação local no caminho completo de FUNCAO_WS.",
+      "evidence_refs": [
+        "evidence:geovation:sai:mapfile",
+        "evidence:geovation:sai:writer-open",
+        "evidence:geovation:sai:end"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "entrypoint-not-header-api",
+      "topic": "public-type",
+      "claim": "[fato observado] A integração pública é o entrypoint FUNCAO_WS de dois executáveis separados, não uma C header API: os headers homônimos não declaram FUNCAO_WS e o build não exporta headers.",
+      "evidence_refs": [
+        "evidence:geovation:ent:entry",
+        "evidence:geovation:sai:entry",
+        "evidence:geovation:ent:header",
+        "evidence:geovation:sai:header",
+        "evidence:geovation:ent:build-exe",
+        "evidence:geovation:sai:build-exe",
+        "evidence:geovation:ent:deploy",
+        "evidence:geovation:sai:deploy"
+      ]
+    },
+    {
+      "coupling_id": "descriptor-format-bridge",
+      "topic": "format",
+      "claim": "[fato observado] O descriptor de tupi_data atravessa a fronteira de conversão: entra na criação de g2_reader no perfil de entrada e de g2_writer no perfil de saída.",
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-init",
+        "evidence:geovation:sai:writer-open"
+      ]
+    },
+    {
+      "coupling_id": "dataset-global-state",
+      "topic": "shared-state",
+      "claim": "[fato observado] set_global_word altera metadata global do objeto tupi_data passado por ponteiro, não estado global de processo; cursor e modo de I/O permanecem encapsulados pelas operações tupi.",
+      "evidence_refs": [
+        "evidence:geovation:ent:set-global-word",
+        "evidence:geovation:ent:metadata",
+        "evidence:geovation:sai:pipe",
+        "evidence:geovation:sai:read-batch"
+      ]
+    },
+    {
+      "coupling_id": "sequential-flow-no-local-parallelism",
+      "topic": "threading",
+      "claim": "[fato observado] Os loops de conversão são sequenciais e não criam workers, threads ou regiões paralelas no código dos adapters; eventual concorrência dentro das bibliotecas consumidas não fica estabelecida por este mapa.",
+      "evidence_refs": [
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:write",
+        "evidence:geovation:sai:read-batch",
+        "evidence:geovation:sai:write-batch"
+      ]
+    },
+    {
+      "coupling_id": "pipe-and-disk-io",
+      "topic": "io",
+      "claim": "[fato observado] O perfil de entrada escolhe explicitamente tupi_open_write_pipe ou tupi_open_write por flag_pipe; o de saída abre leitura sequencial e consulta tupi_is_pipe para reportar o modo detectado.",
+      "evidence_refs": [
+        "evidence:geovation:ent:open-output",
+        "evidence:geovation:sai:open-read",
+        "evidence:geovation:sai:pipe"
+      ]
+    },
+    {
+      "coupling_id": "asymmetric-batch-boundaries",
+      "topic": "io",
+      "claim": "[fato observado] Entrada usa batches de 100000 na leitura Geovation mas chama tupi_write por trace; saída usa batches de 1000 na leitura tupi e delega o batch inteiro a g2_writer_write.",
+      "evidence_refs": [
+        "evidence:geovation:ent:batch-size",
+        "evidence:geovation:ent:reader-batch",
+        "evidence:geovation:ent:write",
+        "evidence:geovation:sai:batch-size",
+        "evidence:geovation:sai:read-batch",
+        "evidence:geovation:sai:write-batch"
+      ]
+    },
+    {
+      "coupling_id": "framework-error-boundary",
+      "topic": "other",
+      "claim": "[fato observado] Parâmetros e falhas fatais atravessam WS_critRet ou WS_aborta; parte das chamadas tupi usa tupi_hoe ou comparação explícita com TUPI_SUCCESS. Não há contrato de erro unificado por valor de retorno em FUNCAO_WS.",
+      "evidence_refs": [
+        "evidence:geovation:ent:params",
+        "evidence:geovation:ent:set-global-word",
+        "evidence:geovation:sai:data-error",
+        "evidence:geovation:sai:read-error"
+      ]
+    },
+    {
+      "coupling_id": "profile-specific-link-surface",
+      "topic": "build",
+      "claim": "[fato observado] A entrada declara dependências de link para CONVPROJCOOR, grid, itp_header_summary_lib e xtplib_c além da base comum; a saída mantém uma lista menor e não inclui esses quatro artefatos em PACOTE_LIBS.",
+      "evidence_refs": [
+        "evidence:geovation:ent:link-core",
+        "evidence:geovation:ent:include-grid",
+        "evidence:geovation:ent:include-summary",
+        "evidence:geovation:sai:link-core"
+      ]
+    }
+  ],
+  "limitations": [
+    "[questão aberta] Não foi executado build nem teste; objetos, archives e executáveis pré-existentes serviram apenas para inspeção suplementar de símbolos, sem provar correspondência binária com os HEADs registrados.",
+    "[questão aberta] A destruição e o ownership final de map_words não estão estabelecidos no adapter; g2_reader_close/g2_writer_close não foram reabertos no backend externo para inferir liberação indireta.",
+    "[questão aberta] A thread safety de FUNCAO_WS e das bibliotecas externas não foi estabelecida. A ausência de criação local de threads não declara os backends thread-safe.",
+    "[questão aberta] O cleanup do diretório temporário usado para o grid convertido não é visível no perfil de entrada; seu ownership posterior não foi estabelecido.",
+    "[questão aberta] Erros retornados por tupi_write, g2_writer_write e extract_query não são propagados por FUNCAO_WS nos call sites lidos; o comportamento interno dessas funções externas não foi inferido.",
+    "[questão aberta] Nenhum header instalado foi localizado nas regras lidas. trace_filter.h tem declarações locais, mas não foi promovido a public header sem evidência de exportação.",
+    "[questão aberta] Dependências manifestadas apenas por PACOTE_LIBS ou G2_INFO_LINK foram distinguidas de uso direto por include/símbolo; a análise não atribuiu includes ou calls inexistentes aos adapters."
+  ],
+  "evidence_refs": [
+    "evidence:geovation:ent:entry",
+    "evidence:geovation:sai:entry",
+    "evidence:geovation:ent:params",
+    "evidence:geovation:sai:params",
+    "evidence:geovation:ent:metadata",
+    "evidence:geovation:ent:open-output",
+    "evidence:geovation:ent:data-init",
+    "evidence:geovation:ent:data-cleanup",
+    "evidence:geovation:ent:header-only",
+    "evidence:geovation:ent:reader-init",
+    "evidence:geovation:ent:reader-batch",
+    "evidence:geovation:ent:reader-close",
+    "evidence:geovation:ent:write",
+    "evidence:geovation:ent:summary",
+    "evidence:geovation:ent:grid-read",
+    "evidence:geovation:ent:grid-temp",
+    "evidence:geovation:ent:grid-write",
+    "evidence:geovation:ent:filter-types",
+    "evidence:geovation:ent:filter-new",
+    "evidence:geovation:ent:filter-parse",
+    "evidence:geovation:ent:filter-query",
+    "evidence:geovation:ent:filter-use",
+    "evidence:geovation:ent:filter-delete",
+    "evidence:geovation:ent:filter-cleanup",
+    "evidence:geovation:ent:set-global-word",
+    "evidence:geovation:ent:batch-size",
+    "evidence:geovation:ent:batch-alloc",
+    "evidence:geovation:ent:batch-cleanup",
+    "evidence:geovation:ent:mapfile",
+    "evidence:geovation:ent:end",
+    "evidence:geovation:sai:data-init",
+    "evidence:geovation:sai:open-read",
+    "evidence:geovation:sai:pipe",
+    "evidence:geovation:sai:data-cleanup",
+    "evidence:geovation:sai:writer-open",
+    "evidence:geovation:sai:writer-close",
+    "evidence:geovation:sai:batch-size",
+    "evidence:geovation:sai:batch-alloc",
+    "evidence:geovation:sai:batch-cleanup",
+    "evidence:geovation:sai:read-batch",
+    "evidence:geovation:sai:write-batch",
+    "evidence:geovation:sai:data-error",
+    "evidence:geovation:sai:read-error",
+    "evidence:geovation:sai:mapfile",
+    "evidence:geovation:sai:end",
+    "evidence:geovation:ent:header",
+    "evidence:geovation:sai:header",
+    "evidence:geovation:ent:project-constants",
+    "evidence:geovation:sai:project-constants",
+    "evidence:geovation:ent:build-exe",
+    "evidence:geovation:sai:build-exe",
+    "evidence:geovation:ent:build-comum",
+    "evidence:geovation:sai:build-comum",
+    "evidence:geovation:ent:link-core",
+    "evidence:geovation:sai:link-core",
+    "evidence:geovation:ent:deploy",
+    "evidence:geovation:sai:deploy",
+    "evidence:geovation:ent:include-grid",
+    "evidence:geovation:ent:include-summary"
+  ]
+}

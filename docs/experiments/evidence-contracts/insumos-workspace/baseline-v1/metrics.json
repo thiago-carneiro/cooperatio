@@ -1,0 +1,265 @@
+{
+  "contract_version": "1",
+  "snapshot": {
+    "map_source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v1",
+    "cell_source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+    "map_copy": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map",
+    "cell_copy": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell",
+    "verification": "diff -qr produced no differences for both complete directory trees",
+    "file_counts": {
+      "map": 40,
+      "cell": 78
+    },
+    "whole_snapshot_sha256_manifest": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/snapshot-sha256.txt",
+    "note": "This is a frozen copy of the architecture map and its production cell with produced outputs; it is not a copy of the production-cells template directory."
+  },
+  "magnitudes": {
+    "map_guides": 10,
+    "structured_maps": 10,
+    "eligible_project_identities": 10,
+    "covered_eligible_project_identities": 10,
+    "evidence_citations_resolved": 2422,
+    "evidence_citations_total": 2422,
+    "claims_verified": 4460,
+    "claims_total": 4460,
+    "public_apis": 1755,
+    "states": 101,
+    "dependency_nodes": 27,
+    "dependency_edges": 99,
+    "dependency_evidence_references": 108,
+    "dependency_evidence_scope": "0 unsupported edges; 0 reversed edges; 0 fan-in/fan-out mismatches; 0 cycles; scope: 99/99 edges supported by 108 resolved evidence references (36 include, 37 link, 26 symbol); 27 nodes",
+    "evidence_source_paths_hashed": 370,
+    "inventory_automatic_not_library_exclusions": 3
+  },
+  "assembly_manifest": {
+    "entries": 40,
+    "status_counts": {
+      "current": 7,
+      "pending": 2,
+      "stale": 31
+    }
+  },
+  "latest_validator": {
+    "report_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.md",
+    "exit_record_path": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.txt",
+    "exit_code": 4,
+    "measurement_rows": 102,
+    "result_counts": {
+      "pass": 95,
+      "pending": 7,
+      "fail": 0
+    },
+    "by_gate": {
+      "d-citation-resolution": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "d-coverage": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "d-dependency-evidence": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "d-diagram-consistency": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "d-review-findings": {
+        "pass": 0,
+        "pending": 1,
+        "fail": 0
+      },
+      "d-schema-validation": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-anonymity": {
+        "pass": 0,
+        "pending": 1,
+        "fail": 0
+      },
+      "p-canon-link": {
+        "pass": 13,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-card": {
+        "pass": 6,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-contract-shape": {
+        "pass": 30,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-declared": {
+        "pass": 1,
+        "pending": 5,
+        "fail": 0
+      },
+      "p-efficacy-mark": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-form": {
+        "pass": 13,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-frozen-rubric": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-limit": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-notes": {
+        "pass": 2,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-references": {
+        "pass": 8,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-sensitivity": {
+        "pass": 1,
+        "pending": 0,
+        "fail": 0
+      },
+      "p-terms": {
+        "pass": 13,
+        "pending": 0,
+        "fail": 0
+      }
+    },
+    "pending_rows": [
+      {
+        "report_line": 13,
+        "document": "../mapeamento/v1/bibliotecas/*.map.json",
+        "gate": "p-declared",
+        "magnitude": "proposed, not yet produced",
+        "limit": "exists",
+        "result": "pending"
+      },
+      {
+        "report_line": 14,
+        "document": "../mapeamento/v1/bibliotecas/*.md",
+        "gate": "p-declared",
+        "magnitude": "proposed, not yet produced",
+        "limit": "exists",
+        "result": "pending"
+      },
+      {
+        "report_line": 23,
+        "document": "../mapeamento/v1/checks/review-findings.json",
+        "gate": "p-declared",
+        "magnitude": "proposed, not yet produced",
+        "limit": "exists",
+        "result": "pending"
+      },
+      {
+        "report_line": 38,
+        "document": "../mapeamento/v1/owner/acceptance.json",
+        "gate": "p-declared",
+        "magnitude": "proposed, not yet produced",
+        "limit": "exists",
+        "result": "pending"
+      },
+      {
+        "report_line": 39,
+        "document": "../mapeamento/v1/revisao/independente.md",
+        "gate": "p-declared",
+        "magnitude": "proposed, not yet produced",
+        "limit": "exists",
+        "result": "pending"
+      },
+      {
+        "report_line": 40,
+        "document": "00-brief.md",
+        "gate": "p-anonymity",
+        "magnitude": "0 paths and dates; identifiers not measured (no list)",
+        "limit": "0",
+        "result": "pending"
+      },
+      {
+        "report_line": 96,
+        "document": "06-gates.md",
+        "gate": "d-review-findings",
+        "magnitude": "not measured (no domain result for this gate under the layout key domain-results)",
+        "limit": "a result file",
+        "result": "pending"
+      }
+    ],
+    "notes": {
+      "blocking": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "instrument": {
+      "m-determinism": "pass"
+    },
+    "self_test_checks_passed": 185,
+    "report_sha256": "73d3c18ddd4165ee73d64e4af84445c476a3ac473073d6ffe00f6c96c5423918",
+    "exit_record_sha256": "d68243f5d671380d5e6c69cee50193e5fc0317a9ca6bd99422d0a38a5671b85c"
+  },
+  "key_artifact_sha256": {
+    "cell/00-brief.md": "be8dd7b247820ce332f7b890e52c6d67d1ac1f95cfdf75307a2b294995a788d6",
+    "cell/02-canon.json": "5f659c20cb085231e6400b15f1ec51a65e03543f4924110fd0a02aeeeb99cead",
+    "cell/03-artifacts.json": "082d1d4dca5e8acd90b7cbe303d9356f446496ddca3a59319fb06c8da7d2b7b7",
+    "cell/06-gates.md": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a",
+    "cell/07-rubric.md": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f",
+    "cell/open-notes.json": "040cd94430ae39b6474f7229a0dd05ec703a78755755cccf473e4c702ad06d16",
+    "cell/state/notes-status.jsonl": "445654fd84d067c490d2f747d10e2e4c4969497cde330416fa13f3030765a6d4",
+    "cell/state/owner-decisions.jsonl": "cf2b104d3df0c7322f595ae0a85618643d0f7845ce430f95968b7af4052cdee3",
+    "cell/state/round-record.jsonl": "7ddda48ec660299112795b9507e4ee24472aa9b76e72aa2391958a402f9bf248",
+    "map/apis/public-apis.json": "5d3cc4f62a368e3d8dc3456a1ee6a60d33fabf0984b01d0b57822ee9265bee14",
+    "map/assembly-manifest.json": "651e636eeb84024a226e223cc2c8e7967ea82cd6384a123fc9aa019978a241d0",
+    "map/bibliotecas/ent_geovation_sai_geovation.map.json": "4f1d68836c93b68240630f0710b2b73c0275ec2ccdb2e91819e9b4cb88ffd905",
+    "map/bibliotecas/ent_geovation_sai_geovation.md": "87703bbaccc35d48421687935292af549e1ba2f546406b7ac10436f60af40859",
+    "map/bibliotecas/ent_itp.map.json": "f3cece30680a24fdaa5fba1a70cf3dcbc09052d28c55be8d516515b99f3ae5dd",
+    "map/bibliotecas/ent_itp.md": "29b45c1fc9ddc02ced894a4286238ff87acdc75a4e1d0f8089015b77450cf49f",
+    "map/bibliotecas/itp-external.map.json": "1ba29a11df184e216c977ca64a231611ec7ad5a93dd4741558b60a7d63fe356e",
+    "map/bibliotecas/itp-external.md": "7f04b3f6de101f4f20288e223c9a85df3963973dc576e79fdc9580a0b51a312b",
+    "map/bibliotecas/itp.map.json": "d3e6772d296db0c84b9a732f2eb8272aa993c51147d550f8fb58587bce1600c2",
+    "map/bibliotecas/itp.md": "aecffa9c75a2cfcd29b07e5f09225ec52a3d63f9849ebe11b99a91a08ec2b1c7",
+    "map/bibliotecas/pyitp.map.json": "7ff3e8693fd5e295724e4c1f5d45fb0f8ea8468e5a54122fffc21738d1cd18d7",
+    "map/bibliotecas/pyitp.md": "ee756ba5d38a29343a080192a49eaf81767b5e8fea1eabb24ac7d80b9360242e",
+    "map/bibliotecas/sai_itp.map.json": "c996c6874d4c99abe6c7982a2e3a58359a294e4419ad3b5bd08d77d6badde260",
+    "map/bibliotecas/sai_itp.md": "bf484beab7f14541157528fe7514c7f73a958b1425d8f4c9f46cb86417fe207c",
+    "map/bibliotecas/templates.map.json": "c728f53618157aec89b6e43e253e66f3bb0f85fe805620c5ef6b3d3ec30c6067",
+    "map/bibliotecas/templates.md": "bde8ce173d131e10915c7fbde4f335e3e2957e99002565fb5d5425532fe06260",
+    "map/bibliotecas/tupi.map.json": "218c633726a069f6826c1856338fc0831b79d4daf7d6ccae417193051af040b5",
+    "map/bibliotecas/tupi.md": "49a7291221b68f124f713a185ad0c3938d77ecd3e12cbd3efd307d008bf7a5c9",
+    "map/bibliotecas/uitp_indexer.map.json": "e34a5757f30a0210af4a411a5426f657641a6275c6268d980c6765699e082fd6",
+    "map/bibliotecas/uitp_indexer.md": "bf3e1326a0d73dccec086d821afea44963c047d536666da7e6d6e92948aff185",
+    "map/bibliotecas/xtplib_c.map.json": "ce5d0c27ce0f430b19bd59455db4e324e716955b1bc451ab630d727daf91f4de",
+    "map/bibliotecas/xtplib_c.md": "139564adbe22d0114caace37987afaa6163b69edf755bf36297b9b161b08cd49",
+    "map/checks/citation-resolution.json": "f05ca8fbc7c74ca338fd42f9f29f421ede2f497981a50f1d4b25e8f68237426c",
+    "map/checks/coverage.json": "7acde7d08cbc3f1416661fa9000e75dff84a3ca8e9aafd665c3acf9a9141207f",
+    "map/checks/dependency-evidence.json": "57806383c9b91a58358ae27c82f1130d1a54959fbe88590fdc663fe1fac960e4",
+    "map/checks/diagram-consistency.json": "29b7cb301b546f46cab0b50ea20a44481c0513fd675e84f60c00a9e722cf4fab",
+    "map/checks/schema-validation.json": "5f8d048993e79fe994da7d5440e1323afeadb4208023574e37b742cd8f33dc7a",
+    "map/consolidado/acoplamento.md": "81dde9972f891223e5cfb52ad75f1d4c1113c80eb9261e4bd011ed07bc6c4b62",
+    "map/consolidado/index.md": "75d70be209706528b267476dd8b0e2deb00098d9eb5df7843918f5f0996172d7",
+    "map/dependencias/dependency-graph.json": "1f30f1fd13e106ef6c378a7da4921451f21a59d2b46f0e64c98880ce9e0d9000",
+    "map/estado/state-ownership.json": "60de2d3130632f0c0943a9ef8bc464cb73607adf9fe9081c2e9070b96875937b",
+    "map/evidencias/evidence-report.json": "28b3574e18bafe16019a40244c15834cbbcf61d8985ed96b24814bac654ee96f",
+    "map/evidencias/source-snapshots.json": "6240b20cc48cef4f005cda137a301195f4a48752b470ade5d5270f0ba90f80e1",
+    "map/inventario/bibliotecas.json": "eefe69eb6e31be9e1b12451052f177c427df6b61e6bb49c7fdbf86d71b470ebd"
+  }
+}

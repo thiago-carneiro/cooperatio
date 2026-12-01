@@ -1,0 +1,1251 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "pyitp",
+  "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+  "layers": [
+    {
+      "layer_id": "python-facade",
+      "responsibility": "[fato observado] Classes Python para dataset, trace, escrita por partition e utilitários funcionais.",
+      "module_ids": [
+        "data-lifecycle",
+        "trace-model",
+        "sequential-read",
+        "metadata-read",
+        "partition-write",
+        "functional-utils"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:api:type-itp-data",
+        "evidence:pyitp:api:type-trace",
+        "evidence:pyitp:api:type-partition-writer"
+      ]
+    },
+    {
+      "layer_id": "native-itp-access",
+      "responsibility": "[fato observado] Chamadas diretas ao módulo externo itp, registrado por itp_bindings e exposto por nanobind, para lifecycle, iterators, descriptors e I/O em disco/pipe.",
+      "module_ids": [
+        "data-lifecycle",
+        "sequential-read",
+        "metadata-read",
+        "partition-write"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:bindings:nanobind",
+        "evidence:pyitp:bindings:itp-handle",
+        "evidence:pyitp:bindings:native-read",
+        "evidence:pyitp:bindings:native-write"
+      ]
+    },
+    {
+      "layer_id": "packaging-and-container",
+      "responsibility": "[fato observado] Wheel pure Python gerado por staging, dependência de wheel nativo externo e imagem Alpine com NumPy.",
+      "module_ids": [
+        "python-packaging"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:build:pure-wheel",
+        "evidence:pyitp:build:exports",
+        "evidence:pyitp:build:container"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "trace-model",
+      "name": "Trace and error model",
+      "responsibility": "[fato observado] Trace copia header para bytearray, mantém NumPy samples e delega leitura/escrita de words ao descriptor nativo emprestado.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:api:type-trace",
+        "evidence:pyitp:state:trace-fields",
+        "evidence:pyitp:state:trace-descriptor"
+      ]
+    },
+    {
+      "module_id": "data-lifecycle",
+      "name": "ITP data lifecycle",
+      "responsibility": "[fato observado] ItpData abre/cria datasets, configura modos offline/online e pipe, retém handles e fecha writer e data.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:api:type-itp-data",
+        "evidence:pyitp:state:data-close",
+        "evidence:pyitp:io:read-access"
+      ]
+    },
+    {
+      "module_id": "sequential-read",
+      "name": "Sequential, partition and gather readers",
+      "responsibility": "[fato observado] Generators leem disco ou FIFO trace a trace; leitura por partition possui handles próprios e gathers usa cursor com pushback de um trace.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:state:reader-finally",
+        "evidence:pyitp:state:partition-reader-finally",
+        "evidence:pyitp:state:gather"
+      ]
+    },
+    {
+      "module_id": "metadata-read",
+      "name": "Metadata and statistics",
+      "responsibility": "[fato observado] Headers são lidos por segment sem samples; contagens/min/max usam helpers de metadata e sample_stats percorre traces.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:io:headers",
+        "evidence:pyitp:io:minmax",
+        "evidence:pyitp:io:stats"
+      ]
+    },
+    {
+      "module_id": "partition-write",
+      "name": "Dataset and partition writers",
+      "responsibility": "[fato observado] Escrita de dataset usa writer lazy; PartitionWriter mantém iterator e partition próprios até close e escolhe marcador PART/DATA.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:state:work-buffer",
+        "evidence:pyitp:state:partition-close"
+      ]
+    },
+    {
+      "module_id": "functional-utils",
+      "name": "Functional helpers",
+      "responsibility": "[fato observado] summary, round-robin merge, materialização read_all_traces e stack por matriz NumPy.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:api:function-summary",
+        "evidence:pyitp:api:function-merge-traces",
+        "evidence:pyitp:state:stack-buffer"
+      ]
+    },
+    {
+      "module_id": "python-packaging",
+      "name": "Pure Python packaging",
+      "responsibility": "[fato observado] publish.sh copia o wrapper, gera __init__/setup e exporta sete nomes; o wheel depende do pacote nativo externo.",
+      "visibility": "internal",
+      "source_files": [
+        "publish.sh",
+        "build.sh",
+        "pyitp.def"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:build:exports",
+        "evidence:pyitp:build:bindings-loader",
+        "evidence:pyitp:build:dependency"
+      ]
+    },
+    {
+      "module_id": "integration-script-tests",
+      "name": "Imperative integration script",
+      "responsibility": "[fato observado] Script de integração exige dado real e diretório de saída; não é suite pytest nem determina outra public API.",
+      "visibility": "internal",
+      "source_files": [
+        "teste_pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:scaffold:tests"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "type-itp-error",
+      "symbol": "ItpError",
+      "kind": "type",
+      "signature": "class ItpError(RuntimeError)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:type-itp-error"
+      ]
+    },
+    {
+      "api_id": "type-trace",
+      "symbol": "Trace",
+      "kind": "type",
+      "signature": "class Trace; Python owner of header/samples, borrowed ITP descriptor",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:type-trace"
+      ]
+    },
+    {
+      "api_id": "method-trace-init",
+      "symbol": "Trace.__init__",
+      "kind": "function",
+      "signature": "def __init__(self, header: bytes, samples: np.ndarray, descriptor=None)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-init"
+      ]
+    },
+    {
+      "api_id": "method-trace-get-header",
+      "symbol": "Trace.get_header",
+      "kind": "function",
+      "signature": "def get_header(self, word_key: str)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-get-header"
+      ]
+    },
+    {
+      "api_id": "method-trace-set-header",
+      "symbol": "Trace.set_header",
+      "kind": "function",
+      "signature": "def set_header(self, word_key: str, value) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-set-header"
+      ]
+    },
+    {
+      "api_id": "method-trace-header-bytes",
+      "symbol": "Trace.header_bytes",
+      "kind": "function",
+      "signature": "@property def header_bytes(self) -> bytes",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-header-bytes"
+      ]
+    },
+    {
+      "api_id": "method-trace-samples-bytes",
+      "symbol": "Trace.samples_bytes",
+      "kind": "function",
+      "signature": "@property def samples_bytes(self) -> bytes",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-samples-bytes"
+      ]
+    },
+    {
+      "api_id": "method-trace-num-samples",
+      "symbol": "Trace.num_samples",
+      "kind": "function",
+      "signature": "@property def num_samples(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-num-samples"
+      ]
+    },
+    {
+      "api_id": "method-trace-repr",
+      "symbol": "Trace.__repr__",
+      "kind": "function",
+      "signature": "def __repr__(self) -> str",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-trace-repr"
+      ]
+    },
+    {
+      "api_id": "type-partition-writer",
+      "symbol": "PartitionWriter",
+      "kind": "type",
+      "signature": "class PartitionWriter; native partition writer owner, borrowed ItpData",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:type-partition-writer"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-init",
+      "symbol": "PartitionWriter.__init__",
+      "kind": "function",
+      "signature": "def __init__(self, data: 'ItpData', partition_num: int, max_traces_per_segment: int=10000, max_segments_per_partition: int=0)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-init"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-write-trace",
+      "symbol": "PartitionWriter.write_trace",
+      "kind": "function",
+      "signature": "def write_trace(self, trace: Trace) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-write-trace"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-is-full",
+      "symbol": "PartitionWriter.is_full",
+      "kind": "function",
+      "signature": "@property def is_full(self) -> bool",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-is-full"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-close",
+      "symbol": "PartitionWriter.close",
+      "kind": "function",
+      "signature": "def close(self, *, last_partition: bool=False) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-close"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-enter",
+      "symbol": "PartitionWriter.__enter__",
+      "kind": "function",
+      "signature": "def __enter__(self) -> 'PartitionWriter'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-enter"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-exit",
+      "symbol": "PartitionWriter.__exit__",
+      "kind": "function",
+      "signature": "def __exit__(self, *exc) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-exit"
+      ]
+    },
+    {
+      "api_id": "method-partition-writer-repr",
+      "symbol": "PartitionWriter.__repr__",
+      "kind": "function",
+      "signature": "def __repr__(self) -> str",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-partition-writer-repr"
+      ]
+    },
+    {
+      "api_id": "type-itp-data",
+      "symbol": "ItpData",
+      "kind": "type",
+      "signature": "class ItpData; Python facade owning ITP data handle and writer state",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:type-itp-data"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-init",
+      "symbol": "ItpData.__init__",
+      "kind": "function",
+      "signature": "def __init__(self); private construction, use factories",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-init"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-open-read",
+      "symbol": "ItpData.open_read",
+      "kind": "function",
+      "signature": "@classmethod def open_read(cls, path: str, *, offline: bool=True, access: _itp.itp_config_access_mode_t=_itp.ACCESS_SEQUENTIAL) -> 'ItpData'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-open-read"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-open-read-partition",
+      "symbol": "ItpData.open_read_partition",
+      "kind": "function",
+      "signature": "@classmethod def open_read_partition(cls, path: str, partition: int=1, *, offline: bool=True, access: _itp.itp_config_access_mode_t=_itp.ACCESS_SEQUENTIAL) -> 'ItpData'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-open-read-partition"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-create-from",
+      "symbol": "ItpData.create_from",
+      "kind": "function",
+      "signature": "@classmethod def create_from(cls, path: str, reference: 'ItpData', *, overwrite: bool=True, max_traces_per_segment: int=0, max_segments_per_partition: int=0) -> 'ItpData'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-create-from"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-create-new",
+      "symbol": "ItpData.create_new",
+      "kind": "function",
+      "signature": "@classmethod def create_new(cls, path: str, *, num_samples: int, sample_rate: float, dimension: int=3, header_words: Optional[Sequence[str]]=None, overwrite: bool=True, max_traces_per_segment: int=0, max_segments_per_partition: int=0) -> 'ItpData'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-create-new"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-enter",
+      "symbol": "ItpData.__enter__",
+      "kind": "function",
+      "signature": "def __enter__(self) -> 'ItpData'",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-enter"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-exit",
+      "symbol": "ItpData.__exit__",
+      "kind": "function",
+      "signature": "def __exit__(self, *exc) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-exit"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-descriptor",
+      "symbol": "ItpData.descriptor",
+      "kind": "function",
+      "signature": "@property def descriptor(self)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-descriptor"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-path",
+      "symbol": "ItpData.path",
+      "kind": "function",
+      "signature": "@property def path(self) -> Optional[str]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-path"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-mode",
+      "symbol": "ItpData.mode",
+      "kind": "function",
+      "signature": "@property def mode(self) -> Optional[str]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-mode"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-num-samples",
+      "symbol": "ItpData.num_samples",
+      "kind": "function",
+      "signature": "@property def num_samples(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-num-samples"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-sample-rate",
+      "symbol": "ItpData.sample_rate",
+      "kind": "function",
+      "signature": "@property def sample_rate(self) -> float",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-sample-rate"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-dimension",
+      "symbol": "ItpData.dimension",
+      "kind": "function",
+      "signature": "@property def dimension(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-dimension"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-is-pipe",
+      "symbol": "ItpData.is_pipe",
+      "kind": "function",
+      "signature": "@property def is_pipe(self) -> bool",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-is-pipe"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-num-partitions",
+      "symbol": "ItpData.num_partitions",
+      "kind": "function",
+      "signature": "@property def num_partitions(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-num-partitions"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-header-size",
+      "symbol": "ItpData.header_size",
+      "kind": "function",
+      "signature": "@property def header_size(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-header-size"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-samples-size",
+      "symbol": "ItpData.samples_size",
+      "kind": "function",
+      "signature": "@property def samples_size(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-samples-size"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-is-empty",
+      "symbol": "ItpData.is_empty",
+      "kind": "function",
+      "signature": "@property def is_empty(self) -> bool",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-is-empty"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-is-complete",
+      "symbol": "ItpData.is_complete",
+      "kind": "function",
+      "signature": "@property def is_complete(self) -> bool",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-is-complete"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-version",
+      "symbol": "ItpData.version",
+      "kind": "function",
+      "signature": "@property def version(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-version"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-revision",
+      "symbol": "ItpData.revision",
+      "kind": "function",
+      "signature": "@property def revision(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-revision"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-get-global",
+      "symbol": "ItpData.get_global",
+      "kind": "function",
+      "signature": "def get_global(self, word_key: str)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-get-global"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-set-global",
+      "symbol": "ItpData.set_global",
+      "kind": "function",
+      "signature": "def set_global(self, word_key: str, value) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-set-global"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-global-word-count",
+      "symbol": "ItpData.global_word_count",
+      "kind": "function",
+      "signature": "@property def global_word_count(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-global-word-count"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-header-word-count",
+      "symbol": "ItpData.header_word_count",
+      "kind": "function",
+      "signature": "@property def header_word_count(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-header-word-count"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-sort-word-count",
+      "symbol": "ItpData.sort_word_count",
+      "kind": "function",
+      "signature": "@property def sort_word_count(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-sort-word-count"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-global-words",
+      "symbol": "ItpData.global_words",
+      "kind": "function",
+      "signature": "def global_words(self) -> list",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-global-words"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-header-words",
+      "symbol": "ItpData.header_words",
+      "kind": "function",
+      "signature": "def header_words(self) -> list",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-header-words"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-sort-words",
+      "symbol": "ItpData.sort_words",
+      "kind": "function",
+      "signature": "def sort_words(self) -> list",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-sort-words"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-find-header-word",
+      "symbol": "ItpData.find_header_word",
+      "kind": "function",
+      "signature": "def find_header_word(self, key: str)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-find-header-word"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-find-global-word",
+      "symbol": "ItpData.find_global_word",
+      "kind": "function",
+      "signature": "def find_global_word(self, key: str)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-find-global-word"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-traces",
+      "symbol": "ItpData.traces",
+      "kind": "function",
+      "signature": "def traces(self, *, copy: bool=True) -> Iterator[Trace]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-traces"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-pipe-traces",
+      "symbol": "ItpData.pipe_traces",
+      "kind": "function",
+      "signature": "def pipe_traces(self, *, copy: bool=True) -> Iterator[Trace]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-pipe-traces"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-partition-traces",
+      "symbol": "ItpData.partition_traces",
+      "kind": "function",
+      "signature": "def partition_traces(self, partition: int=1, *, copy: bool=True) -> Iterator[Trace]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-partition-traces"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-gathers",
+      "symbol": "ItpData.gathers",
+      "kind": "function",
+      "signature": "def gathers(self, key: str='CDP', *, materialize: bool=False) -> Iterator[Iterable[Trace]]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-gathers"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-headers",
+      "symbol": "ItpData.headers",
+      "kind": "function",
+      "signature": "def headers(self, keys: Optional[Sequence[str]]=None, *, partition: Optional[int]=None) -> Iterator[Dict[str, object]]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-headers"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-sample-stats",
+      "symbol": "ItpData.sample_stats",
+      "kind": "function",
+      "signature": "def sample_stats(self, *, partition: Optional[int]=None) -> Dict[str, float]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-sample-stats"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-read-trace-count",
+      "symbol": "ItpData.read_trace_count",
+      "kind": "function",
+      "signature": "def read_trace_count(self) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-read-trace-count"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-partition-trace-count",
+      "symbol": "ItpData.partition_trace_count",
+      "kind": "function",
+      "signature": "def partition_trace_count(self, partition: int) -> int",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-partition-trace-count"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-sample-min-max",
+      "symbol": "ItpData.sample_min_max",
+      "kind": "function",
+      "signature": "def sample_min_max(self, *, partition: Optional[int]=None) -> Dict[str, float]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-sample-min-max"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-header-min-max",
+      "symbol": "ItpData.header_min_max",
+      "kind": "function",
+      "signature": "def header_min_max(self, word_key: str, *, partition: Optional[int]=None) -> Dict[str, object]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-header-min-max"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-all-partition-trace-counts",
+      "symbol": "ItpData.all_partition_trace_counts",
+      "kind": "function",
+      "signature": "def all_partition_trace_counts(self) -> Dict[int, int]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-all-partition-trace-counts"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-write-trace",
+      "symbol": "ItpData.write_trace",
+      "kind": "function",
+      "signature": "def write_trace(self, trace: Trace) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-write-trace"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-new-trace",
+      "symbol": "ItpData.new_trace",
+      "kind": "function",
+      "signature": "def new_trace(self, samples: Optional[np.ndarray]=None) -> Trace",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-new-trace"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-partition-writer",
+      "symbol": "ItpData.partition_writer",
+      "kind": "function",
+      "signature": "def partition_writer(self, partition: int, *, max_traces_per_segment: int=10000, max_segments_per_partition: int=0) -> PartitionWriter",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-partition-writer"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-close",
+      "symbol": "ItpData.close",
+      "kind": "function",
+      "signature": "def close(self) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-close"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-repr",
+      "symbol": "ItpData.__repr__",
+      "kind": "function",
+      "signature": "def __repr__(self) -> str",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-repr"
+      ]
+    },
+    {
+      "api_id": "method-itp-data-del",
+      "symbol": "ItpData.__del__",
+      "kind": "function",
+      "signature": "def __del__(self)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-del"
+      ]
+    },
+    {
+      "api_id": "function-read-all-traces",
+      "symbol": "read_all_traces",
+      "kind": "function",
+      "signature": "def read_all_traces(path: str) -> tuple[list[Trace], 'ItpData']; public in source module, not re-exported by generated wheel __init__",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:function-read-all-traces"
+      ]
+    },
+    {
+      "api_id": "function-merge-traces",
+      "symbol": "merge_traces",
+      "kind": "function",
+      "signature": "def merge_traces(*datasets: ItpData) -> Iterator[Trace]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:function-merge-traces"
+      ]
+    },
+    {
+      "api_id": "function-stack-gather",
+      "symbol": "stack_gather",
+      "kind": "function",
+      "signature": "def stack_gather(gather: List[Trace]) -> Trace",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:function-stack-gather"
+      ]
+    },
+    {
+      "api_id": "function-summary",
+      "symbol": "summary",
+      "kind": "function",
+      "signature": "def summary(path: str) -> dict",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:api:function-summary"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "ItpData",
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_path",
+        "_mode",
+        "_reader_iter",
+        "_writer_iter",
+        "_header_size",
+        "_samples_size",
+        "_is_pipe",
+        "_partition_num",
+        "_max_tps",
+        "_max_spp",
+        "_closed"
+      ],
+      "owner": "A instância Python possui o state; o handle C é fechado por ela.",
+      "create_operation": "open_read/open_read_partition/create_from/create_new + itp_data_open",
+      "destroy_operation": "close + itp_data_close; __del__ como fallback",
+      "lifetime": "Descriptor é obtido do handle e invalidado no close. _reader_iter permanece sem uso no HEAD; writers e escopo de partition ficam no objeto. Trace não deve usar o descriptor após esse fechamento.",
+      "evidence_refs": [
+        "evidence:pyitp:state:data-fields",
+        "evidence:pyitp:bindings:descriptor",
+        "evidence:pyitp:state:data-close",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_name": "Trace",
+      "mutable_fields": [
+        "_header",
+        "samples",
+        "_descriptor"
+      ],
+      "owner": "Python Trace possui bytearray e ndarray; descriptor nativo é emprestado do ItpData.",
+      "create_operation": "Trace(...)",
+      "destroy_operation": null,
+      "lifetime": "header_bytes devolve cópia imutável. copy=True copia samples para array modificável; copy=False mantém view read-only sobre os bytes já copiados pelo binding. O descriptor exige que o dataset de origem permaneça aberto durante get/set_header.",
+      "evidence_refs": [
+        "evidence:pyitp:state:trace-fields",
+        "evidence:pyitp:state:trace-copy",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_name": "PartitionWriter",
+      "mutable_fields": [
+        "_data",
+        "_partition_num",
+        "_partition",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "PartitionWriter possui partition e writer nativos; ItpData é referência emprestada.",
+      "create_operation": "__init__ + itp_partition_open + itp_part_trace_writer_iter_new",
+      "destroy_operation": "close + iterator free + partition close",
+      "lifetime": "A factory não registra o writer no ItpData. Close é idempotente e seleciona marcador PART/DATA; não fecha o dataset emprestado.",
+      "evidence_refs": [
+        "evidence:pyitp:state:partition-writer",
+        "evidence:pyitp:state:partition-close",
+        "evidence:pyitp:api:method-itp-data-partition-writer"
+      ]
+    },
+    {
+      "object_name": "native read iterators",
+      "mutable_fields": [
+        "iterator native",
+        "samples_bytes",
+        "header_bytes"
+      ],
+      "owner": "O generator possui o iterator durante a iteração; Trace resultante é independente do iterator, mas retém descriptor.",
+      "create_operation": "itp_data_trace_reader_iter_new/itp_part_trace_reader_iter_new",
+      "destroy_operation": "iterator free em finally; partition close quando aplicável",
+      "lifetime": "Generators são lazy trace a trace. Em leitura por partition, iterator e partition são liberados mesmo ao abandonar o generator.",
+      "evidence_refs": [
+        "evidence:pyitp:state:reader-finally",
+        "evidence:pyitp:state:partition-reader-finally",
+        "evidence:pyitp:state:trace-descriptor"
+      ]
+    },
+    {
+      "object_name": "_TracePushbackCursor e gather",
+      "mutable_fields": [
+        "_traces",
+        "_pending",
+        "current_key_val",
+        "materialize"
+      ],
+      "owner": "Cursor e generator descartam/reentregam no máximo um trace de lookahead.",
+      "create_operation": "_TracePushbackCursor(self.traces())",
+      "destroy_operation": null,
+      "lifetime": "Cada família lazy deve ser consumida antes da próxima; ao abandoná-la, o restante é descartado. materialize=True acumula a família inteira em lista.",
+      "evidence_refs": [
+        "evidence:pyitp:state:cursor",
+        "evidence:pyitp:state:gather",
+        "evidence:pyitp:state:gather-skip"
+      ]
+    },
+    {
+      "object_name": "temporary numeric buffers",
+      "mutable_fields": [
+        "flat",
+        "global_min_arr",
+        "global_max_arr",
+        "all_samples"
+      ],
+      "owner": "Locals do chamador/gestor do método.",
+      "create_operation": "headers/sample_min_max/stack_gather",
+      "destroy_operation": "retorno ou fim do método",
+      "lifetime": "headers materializa todos os headers de um segment; sample_min_max copia arrays NumPy; stack_gather monta matriz 2D de toda a família e retorna somente a média e o header do primeiro trace.",
+      "evidence_refs": [
+        "evidence:pyitp:io:batch-headers-memory",
+        "evidence:pyitp:io:minmax",
+        "evidence:pyitp:state:stack-buffer"
+      ]
+    },
+    {
+      "object_name": "read_all_traces result",
+      "mutable_fields": [
+        "traces list",
+        "data handle"
+      ],
+      "owner": "Caller possui a lista e deve fechar explicitamente o ItpData retornado.",
+      "create_operation": "read_all_traces",
+      "destroy_operation": "ItpData.close pelo caller",
+      "lifetime": "A função materializa todos os traces e retorna o dataset aberto para preservar os descriptors emprestados e consultar metadata.",
+      "evidence_refs": [
+        "evidence:pyitp:state:all-traces",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "object_name": "itp_bindings / native runtime",
+      "mutable_fields": [
+        "native handles e estado de runtime externos"
+      ],
+      "owner": "Provider externo; o repositório pyitp não contém a implementação.",
+      "create_operation": "import itp_bindings registra itp em sys.modules",
+      "destroy_operation": "não estabelecido neste checkout",
+      "lifetime": "A superfície nanobind efetivamente usada é externa ao mapa de código; a wrapper não declara threads nem garante thread safety dos objetos nativos.",
+      "evidence_refs": [
+        "evidence:pyitp:build:bindings-loader",
+        "evidence:pyitp:bindings:nanobind",
+        "evidence:pyitp:limits:no-threading"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "native-abi",
+      "topic": "public-type",
+      "claim": "[fato observado] A facade importa itp como módulo nanobind externo e passa pointers de data, descriptor, partition, segment e iterators; não contém fonte C/C++ nem SWIG.",
+      "evidence_refs": [
+        "evidence:pyitp:bindings:nanobind",
+        "evidence:pyitp:bindings:itp-handle",
+        "evidence:pyitp:bindings:native-read"
+      ]
+    },
+    {
+      "coupling_id": "descriptor-borrowing",
+      "topic": "shared-state",
+      "claim": "[fato observado] Traces carregam o descriptor do dataset para get/set_header; fechar ItpData zera o descriptor no wrapper e invalida esse caminho.",
+      "evidence_refs": [
+        "evidence:pyitp:state:trace-descriptor",
+        "evidence:pyitp:state:data-close",
+        "evidence:pyitp:limits:descriptor-comment"
+      ]
+    },
+    {
+      "coupling_id": "copy-semantics",
+      "topic": "public-type",
+      "claim": "[fato observado] copy=False evita apenas a cópia NumPy adicional: o docstring registra que cada helper binding ainda devolve bytes novos por leitura; portanto não há zero-copy C comprovado.",
+      "evidence_refs": [
+        "evidence:pyitp:state:trace-copy",
+        "evidence:pyitp:api:method-itp-data-traces"
+      ]
+    },
+    {
+      "coupling_id": "record-partition-one-based",
+      "topic": "format",
+      "claim": "[fato observado] open_read_partition/partition_traces/partition_writer recebem partition base 1 e headers abre segments em range(1, seg_count+1).",
+      "evidence_refs": [
+        "evidence:pyitp:io:partition-index",
+        "evidence:pyitp:api:method-itp-data-partition-traces",
+        "evidence:pyitp:api:method-itp-data-headers"
+      ]
+    },
+    {
+      "coupling_id": "pipe-access-retry",
+      "topic": "io",
+      "claim": "[fato observado] Leitura aceita SEQUENTIAL/RANDOM/STREAM; retry offline de pipe degrada RANDOM para SEQUENTIAL, e leitura/escrita pipe usa helpers próprios.",
+      "evidence_refs": [
+        "evidence:pyitp:io:read-access",
+        "evidence:pyitp:io:pipe-retry",
+        "evidence:pyitp:io:pipe-read",
+        "evidence:pyitp:io:pipe-write"
+      ]
+    },
+    {
+      "coupling_id": "gather-contiguity",
+      "topic": "format",
+      "claim": "[fato observado] gathers agrupa por mudança de valor contíguo, sem prova de ordenação global; famílias lazy têm consumo serial e materialize=True muda ownership/memória.",
+      "evidence_refs": [
+        "evidence:pyitp:api:method-itp-data-gathers",
+        "evidence:pyitp:state:gather",
+        "evidence:pyitp:state:gather-skip"
+      ]
+    },
+    {
+      "coupling_id": "memory-forms",
+      "topic": "io",
+      "claim": "[fato observado] traces/partition_traces são lazy, headers materializa um segment, materialize=True e stack_gather materializam a família, e read_all_traces materializa o dataset.",
+      "evidence_refs": [
+        "evidence:pyitp:state:reader-finally",
+        "evidence:pyitp:io:batch-headers-memory",
+        "evidence:pyitp:state:stack-buffer",
+        "evidence:pyitp:state:all-traces"
+      ]
+    },
+    {
+      "coupling_id": "errors-mixed",
+      "topic": "other",
+      "claim": "[fato observado] Python usa ItpError e ValueError, enquanto erros de retorno C são convertidos em alguns pontos e exceções do binding podem propagar; close marca _closed em finally.",
+      "evidence_refs": [
+        "evidence:pyitp:errors:type",
+        "evidence:pyitp:errors:access",
+        "evidence:pyitp:errors:close-finally"
+      ]
+    },
+    {
+      "coupling_id": "wheel-native-boundary",
+      "topic": "build",
+      "claim": "[fato observado] O pacote publicado é Python puro e importa itp_bindings antes de reexportar a facade; desenvolvimento impõe cp311 porque o wheel nativo é cp311, embora setup declare Python >=3.9.",
+      "evidence_refs": [
+        "evidence:pyitp:build:pure-wheel",
+        "evidence:pyitp:build:bindings-loader",
+        "evidence:pyitp:build:dependency",
+        "evidence:pyitp:build:development-python"
+      ]
+    },
+    {
+      "coupling_id": "source-wheel-surface",
+      "topic": "build",
+      "claim": "[fato observado] O __init__ gerado reexporta ItpError, ItpData, PartitionWriter, Trace, merge_traces, stack_gather e summary; read_all_traces existe no módulo-fonte mas não nessa lista.",
+      "evidence_refs": [
+        "evidence:pyitp:build:exports",
+        "evidence:pyitp:api:function-read-all-traces"
+      ]
+    },
+    {
+      "coupling_id": "no-local-thread-contract",
+      "topic": "threading",
+      "claim": "[fato observado] O wrapper não cria threads nem sincronização; compartilhar ItpData, descriptors ou writers entre threads não tem contrato estabelecido no checkout.",
+      "evidence_refs": [
+        "evidence:pyitp:limits:no-threading",
+        "evidence:pyitp:state:data-fields",
+        "evidence:pyitp:bindings:nanobind"
+      ]
+    }
+  ],
+  "limitations": [
+    "Não houve build, import, execução de testes nem inspeção binária. O código-fonte da extensão nanobind e a wheel publicada não estão neste checkout; exports nativos, GIL e ownership interno C permanecem fora da evidência.",
+    "A working tree tem somente docs/resumo_técnico/ untracked; não há modificações rastreadas. O mapa usa os arquivos do HEAD 306c1e7bed9851f319a0b9cf348a6791d6e54cc6 e não usa os documentos untracked.",
+    "O README não descreve fielmente todo o HEAD: traces_batched está ausente; gathers devolve somente a família, não tupla (chave, família); stack_gather exige objeto com len e monta np.stack, não média incremental de iterator. As entradas do mapa seguem pyitp.py, não essas promessas.",
+    "A wheel gerada reexporta sete nomes; read_all_traces é pública no módulo-fonte mas não no __init__ gerado. A contagem de public API separa essa diferença, sem afirmar compatibilidade com versões anteriores.",
+    "Ownership dos descriptors temporários desc_copy/desc em falhas parciais de create_from/create_new não é determinável somente pelo wrapper; não foi inferido um destructor inexistente no fonte.",
+    "Não se mediu consumo de memória, desempenho, comportamento de pipe nem thread safety. Comentários sobre buffer/cópia são registrados como contrato do código, não como benchmark."
+  ],
+  "evidence_refs": [
+    "evidence:pyitp:api:function-merge-traces",
+    "evidence:pyitp:api:function-read-all-traces",
+    "evidence:pyitp:api:function-stack-gather",
+    "evidence:pyitp:api:function-summary",
+    "evidence:pyitp:api:method-itp-data-all-partition-trace-counts",
+    "evidence:pyitp:api:method-itp-data-close",
+    "evidence:pyitp:api:method-itp-data-create-from",
+    "evidence:pyitp:api:method-itp-data-create-new",
+    "evidence:pyitp:api:method-itp-data-del",
+    "evidence:pyitp:api:method-itp-data-descriptor",
+    "evidence:pyitp:api:method-itp-data-dimension",
+    "evidence:pyitp:api:method-itp-data-enter",
+    "evidence:pyitp:api:method-itp-data-exit",
+    "evidence:pyitp:api:method-itp-data-find-global-word",
+    "evidence:pyitp:api:method-itp-data-find-header-word",
+    "evidence:pyitp:api:method-itp-data-gathers",
+    "evidence:pyitp:api:method-itp-data-get-global",
+    "evidence:pyitp:api:method-itp-data-global-word-count",
+    "evidence:pyitp:api:method-itp-data-global-words",
+    "evidence:pyitp:api:method-itp-data-header-min-max",
+    "evidence:pyitp:api:method-itp-data-header-size",
+    "evidence:pyitp:api:method-itp-data-header-word-count",
+    "evidence:pyitp:api:method-itp-data-header-words",
+    "evidence:pyitp:api:method-itp-data-headers",
+    "evidence:pyitp:api:method-itp-data-init",
+    "evidence:pyitp:api:method-itp-data-is-complete",
+    "evidence:pyitp:api:method-itp-data-is-empty",
+    "evidence:pyitp:api:method-itp-data-is-pipe",
+    "evidence:pyitp:api:method-itp-data-mode",
+    "evidence:pyitp:api:method-itp-data-new-trace",
+    "evidence:pyitp:api:method-itp-data-num-partitions",
+    "evidence:pyitp:api:method-itp-data-num-samples",
+    "evidence:pyitp:api:method-itp-data-open-read",
+    "evidence:pyitp:api:method-itp-data-open-read-partition",
+    "evidence:pyitp:api:method-itp-data-partition-trace-count",
+    "evidence:pyitp:api:method-itp-data-partition-traces",
+    "evidence:pyitp:api:method-itp-data-partition-writer",
+    "evidence:pyitp:api:method-itp-data-path",
+    "evidence:pyitp:api:method-itp-data-pipe-traces",
+    "evidence:pyitp:api:method-itp-data-read-trace-count",
+    "evidence:pyitp:api:method-itp-data-repr",
+    "evidence:pyitp:api:method-itp-data-revision",
+    "evidence:pyitp:api:method-itp-data-sample-min-max",
+    "evidence:pyitp:api:method-itp-data-sample-rate",
+    "evidence:pyitp:api:method-itp-data-sample-stats",
+    "evidence:pyitp:api:method-itp-data-samples-size",
+    "evidence:pyitp:api:method-itp-data-set-global",
+    "evidence:pyitp:api:method-itp-data-sort-word-count",
+    "evidence:pyitp:api:method-itp-data-sort-words",
+    "evidence:pyitp:api:method-itp-data-traces",
+    "evidence:pyitp:api:method-itp-data-version",
+    "evidence:pyitp:api:method-itp-data-write-trace",
+    "evidence:pyitp:api:method-partition-writer-close",
+    "evidence:pyitp:api:method-partition-writer-enter",
+    "evidence:pyitp:api:method-partition-writer-exit",
+    "evidence:pyitp:api:method-partition-writer-init",
+    "evidence:pyitp:api:method-partition-writer-is-full",
+    "evidence:pyitp:api:method-partition-writer-repr",
+    "evidence:pyitp:api:method-partition-writer-write-trace",
+    "evidence:pyitp:api:method-trace-get-header",
+    "evidence:pyitp:api:method-trace-header-bytes",
+    "evidence:pyitp:api:method-trace-init",
+    "evidence:pyitp:api:method-trace-num-samples",
+    "evidence:pyitp:api:method-trace-repr",
+    "evidence:pyitp:api:method-trace-samples-bytes",
+    "evidence:pyitp:api:method-trace-set-header",
+    "evidence:pyitp:api:type-itp-data",
+    "evidence:pyitp:api:type-itp-error",
+    "evidence:pyitp:api:type-partition-writer",
+    "evidence:pyitp:api:type-trace",
+    "evidence:pyitp:bindings:descriptor",
+    "evidence:pyitp:bindings:itp-handle",
+    "evidence:pyitp:bindings:nanobind",
+    "evidence:pyitp:bindings:native-read",
+    "evidence:pyitp:bindings:native-write",
+    "evidence:pyitp:build:bindings-loader",
+    "evidence:pyitp:build:container",
+    "evidence:pyitp:build:dependency",
+    "evidence:pyitp:build:development-python",
+    "evidence:pyitp:build:exports",
+    "evidence:pyitp:build:pure-wheel",
+    "evidence:pyitp:errors:access",
+    "evidence:pyitp:errors:close-finally",
+    "evidence:pyitp:errors:type",
+    "evidence:pyitp:io:batch-headers-memory",
+    "evidence:pyitp:io:headers",
+    "evidence:pyitp:io:minmax",
+    "evidence:pyitp:io:partition-index",
+    "evidence:pyitp:io:pipe-read",
+    "evidence:pyitp:io:pipe-retry",
+    "evidence:pyitp:io:pipe-write",
+    "evidence:pyitp:io:read-access",
+    "evidence:pyitp:io:stats",
+    "evidence:pyitp:limits:descriptor-comment",
+    "evidence:pyitp:limits:no-threading",
+    "evidence:pyitp:scaffold:tests",
+    "evidence:pyitp:state:all-traces",
+    "evidence:pyitp:state:cursor",
+    "evidence:pyitp:state:data-close",
+    "evidence:pyitp:state:data-fields",
+    "evidence:pyitp:state:gather",
+    "evidence:pyitp:state:gather-skip",
+    "evidence:pyitp:state:partition-close",
+    "evidence:pyitp:state:partition-reader-finally",
+    "evidence:pyitp:state:partition-writer",
+    "evidence:pyitp:state:reader-finally",
+    "evidence:pyitp:state:stack-buffer",
+    "evidence:pyitp:state:trace-copy",
+    "evidence:pyitp:state:trace-descriptor",
+    "evidence:pyitp:state:trace-fields",
+    "evidence:pyitp:state:work-buffer"
+  ]
+}

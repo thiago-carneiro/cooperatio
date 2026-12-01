@@ -1,0 +1,815 @@
+{
+  "contract_version": "2",
+  "verdict": "pass",
+  "checks": {
+    "baseline_diff_qr": "no differences verified before and after snapshot copying; baseline not edited during compaction",
+    "all_embedded_integral_sources_reconstructed_byte_equal": true,
+    "all_embedded_source_sha256_match": true,
+    "all_literal_excerpts_match_original_lines": true,
+    "ten_guides_present_in_round1": true,
+    "required_round2_production_reports_present": true,
+    "required_round2_priority_sources_integral": true,
+    "round2_gate_semantics_absence_documented": true,
+    "round1_byte_budget_850000": true,
+    "round2_byte_budget_780000": true,
+    "compact_manifest_data_equal": true,
+    "persona_copies_byte_identical": true
+  },
+  "round2_compaction": {
+    "previous_bytes": 1106152,
+    "current_bytes": 752983,
+    "byte_limit": 780000,
+    "bytes_below_limit": 27017,
+    "previous_integral_sources": 90,
+    "current_integral_sources": 73,
+    "previous_sections_including_compact_manifest": 91,
+    "current_sections_including_excerpts_and_compact_manifest": 76,
+    "literal_excerpt_sources": [
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/validator.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/perturbation_set.py"
+    ],
+    "test_implementations_excluded": [
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/test_check_inventory.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/test_check_mapping.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/test_contracts.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/test_sensitivity_notes.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/09-engine/test_assembly.py",
+      "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/09-engine/test_check_diagrams.py"
+    ],
+    "gate_semantics_file": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/06-gate-semantics.md",
+    "gate_semantics_file_exists": false
+  },
+  "dossiers": [
+    {
+      "dossier": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/redteam-v1/round1-results-context.md",
+      "bytes": 849451,
+      "sha256": "05fd929120ac21936a2e95c69030d4b2294fd2eeaa4b1e5625e54c60be030126",
+      "integral_source_count": 26,
+      "compact_manifest_data_equal": true,
+      "sources": [
+        {
+          "title": "Célula — 00-brief.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/00-brief.md",
+          "lines": 66,
+          "sha256": "be8dd7b247820ce332f7b890e52c6d67d1ac1f95cfdf75307a2b294995a788d6",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula — 01-sources-of-truth.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/01-sources-of-truth.md",
+          "lines": 32,
+          "sha256": "dece75526d66758b76be92b6c03878d77ba93b54ce6bba6dce74bcf69ec115c8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula — 02-canon.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/02-canon.json",
+          "lines": 299,
+          "sha256": "5f659c20cb085231e6400b15f1ec51a65e03543f4924110fd0a02aeeeb99cead",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Inventário — inventario/README.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/inventario/README.md",
+          "lines": 46,
+          "sha256": "d34bf2834f8f5f00dfe46bb96a090316ff60447265c07f88c895cc5b4c2fa3b8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Inventário — inventario/bibliotecas.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/inventario/bibliotecas.json",
+          "lines": 426,
+          "sha256": "eefe69eb6e31be9e1b12451052f177c427df6b61e6bb49c7fdbf86d71b470ebd",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — ent_geovation_sai_geovation",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/ent_geovation_sai_geovation.md",
+          "lines": 153,
+          "sha256": "87703bbaccc35d48421687935292af549e1ba2f546406b7ac10436f60af40859",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — ent_itp",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/ent_itp.md",
+          "lines": 166,
+          "sha256": "29b45c1fc9ddc02ced894a4286238ff87acdc75a4e1d0f8089015b77450cf49f",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — itp-external",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/itp-external.md",
+          "lines": 758,
+          "sha256": "7f04b3f6de101f4f20288e223c9a85df3963973dc576e79fdc9580a0b51a312b",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — itp",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/itp.md",
+          "lines": 599,
+          "sha256": "aecffa9c75a2cfcd29b07e5f09225ec52a3d63f9849ebe11b99a91a08ec2b1c7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — pyitp",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/pyitp.md",
+          "lines": 184,
+          "sha256": "ee756ba5d38a29343a080192a49eaf81767b5e8fea1eabb24ac7d80b9360242e",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — sai_itp",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/sai_itp.md",
+          "lines": 134,
+          "sha256": "bf484beab7f14541157528fe7514c7f73a958b1425d8f4c9f46cb86417fe207c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — templates",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/templates.md",
+          "lines": 365,
+          "sha256": "bde8ce173d131e10915c7fbde4f335e3e2957e99002565fb5d5425532fe06260",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — tupi",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/tupi.md",
+          "lines": 485,
+          "sha256": "49a7291221b68f124f713a185ad0c3938d77ecd3e12cbd3efd307d008bf7a5c9",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — uitp_indexer",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/uitp_indexer.md",
+          "lines": 365,
+          "sha256": "bf3e1326a0d73dccec086d821afea44963c047d536666da7e6d6e92948aff185",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Guia completo — xtplib_c",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/bibliotecas/xtplib_c.md",
+          "lines": 303,
+          "sha256": "139564adbe22d0114caace37987afaa6163b69edf755bf36297b9b161b08cd49",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Consolidado — consolidado/index.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/consolidado/index.md",
+          "lines": 218,
+          "sha256": "75d70be209706528b267476dd8b0e2deb00098d9eb5df7843918f5f0996172d7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Consolidado — consolidado/acoplamento.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/consolidado/acoplamento.md",
+          "lines": 295,
+          "sha256": "81dde9972f891223e5cfb52ad75f1d4c1113c80eb9261e4bd011ed07bc6c4b62",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Dependency graph — fonte estruturada integral",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/dependencias/dependency-graph.json",
+          "lines": 1338,
+          "sha256": "1f30f1fd13e106ef6c378a7da4921451f21a59d2b46f0e64c98880ce9e0d9000",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado de domínio — citation-resolution.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/citation-resolution.json",
+          "lines": 169,
+          "sha256": "f05ca8fbc7c74ca338fd42f9f29f421ede2f497981a50f1d4b25e8f68237426c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado de domínio — coverage.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/coverage.json",
+          "lines": 69,
+          "sha256": "7acde7d08cbc3f1416661fa9000e75dff84a3ca8e9aafd665c3acf9a9141207f",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado de domínio — dependency-evidence.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/dependency-evidence.json",
+          "lines": 357,
+          "sha256": "57806383c9b91a58358ae27c82f1130d1a54959fbe88590fdc663fe1fac960e4",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado de domínio — diagram-consistency.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/diagram-consistency.json",
+          "lines": 29,
+          "sha256": "29b7cb301b546f46cab0b50ea20a44481c0513fd675e84f60c00a9e722cf4fab",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado de domínio — schema-validation.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/schema-validation.json",
+          "lines": 101,
+          "sha256": "5f8d048993e79fe994da7d5440e1323afeadb4208023574e37b742cd8f33dc7a",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Último validator integral — validator-round3-final.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.md",
+          "lines": 135,
+          "sha256": "73d3c18ddd4165ee73d64e4af84445c476a3ac473073d6ffe00f6c96c5423918",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Último validator — exit code registrado",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.txt",
+          "lines": 1,
+          "sha256": "d68243f5d671380d5e6c69cee50193e5fc0317a9ca6bd99422d0a38a5671b85c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Evidence report — guia de leitura",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/evidencias/README.md",
+          "lines": 34,
+          "sha256": "37a8931fc26d39ca2a9153f91371aafd25cf8f6e4581ac2659cc4fc0907bf7c4",
+          "verdict": "integral-text-match"
+        }
+      ]
+    },
+    {
+      "dossier": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/redteam-v1/round2-cell-context-base.md",
+      "bytes": 752983,
+      "sha256": "c5896de609916569a67bfdaa337374452e8883bf13d3778cde3b04b0a944f35a",
+      "integral_source_count": 73,
+      "compact_manifest_data_equal": true,
+      "sources": [
+        {
+          "title": "Célula/contrato/papel — 00-brief.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/00-brief.md",
+          "lines": 66,
+          "sha256": "be8dd7b247820ce332f7b890e52c6d67d1ac1f95cfdf75307a2b294995a788d6",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 01-sources-of-truth.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/01-sources-of-truth.md",
+          "lines": 32,
+          "sha256": "dece75526d66758b76be92b6c03878d77ba93b54ce6bba6dce74bcf69ec115c8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 02-canon.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/02-canon.json",
+          "lines": 299,
+          "sha256": "5f659c20cb085231e6400b15f1ec51a65e03543f4924110fd0a02aeeeb99cead",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 03-artifacts.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/03-artifacts.json",
+          "lines": 321,
+          "sha256": "082d1d4dca5e8acd90b7cbe303d9356f446496ddca3a59319fb06c8da7d2b7b7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 06-gates.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/06-gates.md",
+          "lines": 66,
+          "sha256": "018b8ddbb1d2d415c19a563260cc07aa347e90bc249b272f31783ee0748e2c6a",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 07-rubric.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/07-rubric.md",
+          "lines": 53,
+          "sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 07-rubric.sha256",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/07-rubric.sha256",
+          "lines": 1,
+          "sha256": "735267b9d271cc4daae1988a36066d1b41cd2d892c50df71a7705da5490351b4",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — layout.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/layout.json",
+          "lines": 43,
+          "sha256": "7144c9ad08a6b6fa5e425f4202a70c356a9ecb4530f979a7602adf6b482c73dc",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — lessons.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/lessons.md",
+          "lines": 11,
+          "sha256": "dcd989f45f5168226edf42e87df148a2b7c4cb94532d972f901b5155211f72f3",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — priors.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/priors.json",
+          "lines": 3,
+          "sha256": "844c28124889f360fd781efd2a2d950a8c1780c687521da2a68994dd4628ca96",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/dependency-analyst.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/dependency-analyst.md",
+          "lines": 36,
+          "sha256": "e4649657dbc9b4425410da6ab3721e79f53e949d3a027d7596264c8128354b7a",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/evidence-verifier.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/evidence-verifier.md",
+          "lines": 37,
+          "sha256": "554b1effed9d33d095451ff62ab72eeac2cb063bbf0023a0000bc24bdafe5484",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/independent-reviewer.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/independent-reviewer.md",
+          "lines": 36,
+          "sha256": "72016591f0e80f63e084128cd3128eb70d5961996999fae7e2a32e249bfe3700",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/integrator.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/integrator.md",
+          "lines": 37,
+          "sha256": "6568482d6ab6eaaf982bbb6fcbcc5702e4f51a23eea739b61f4c50b7cb9db477",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/inventory-cartographer.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/inventory-cartographer.md",
+          "lines": 36,
+          "sha256": "70c335f4b867f7eaa6d2e082788a2abb971ced4fdf9c3422a427ebe2ef095be7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 04-roles/library-mapper.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/04-roles/library-mapper.md",
+          "lines": 36,
+          "sha256": "ce6b7263a640a523b2b1e5a4ee4cc5b0bdec6f0518757b1ac91caffaaf1dab58",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/acceptance-record.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/acceptance-record.schema.json",
+          "lines": 18,
+          "sha256": "b88fbd6010db2c1331ff39895585bc368ed70b3593132ee6e331777897317ec7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/assembly-manifest.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/assembly-manifest.schema.json",
+          "lines": 42,
+          "sha256": "4986bce04a4f76db195787799e2d7ce1807410e3b8d2525878d7ad33c719ce4e",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/domain-result.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/domain-result.schema.json",
+          "lines": 63,
+          "sha256": "a0a6866a9a5e60c9a80b7ed735ef6e80c3b4bcae62a1444b3cbcf732e3aae42f",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/evidence-report.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/evidence-report.schema.json",
+          "lines": 57,
+          "sha256": "8358371086e1792b51cac07e600ce42e4ab0918352cb18bd9d2319e7bf602347",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/evidence.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/evidence.schema.json",
+          "lines": 25,
+          "sha256": "68441e942779eda9469e7d553eb970e58cc2340374d6df12b1ef09b6320d269e",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/notes-status.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/notes-status.schema.json",
+          "lines": 88,
+          "sha256": "8ccdfcd864b7fea3893c1a13cc7684a6d918fe9f52b68b63bd942e422a5b9edd",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/notes.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/notes.schema.json",
+          "lines": 49,
+          "sha256": "6bfac9aedd7de23a3557c88f8ab948667d83f85e7ca2c8d0e860c965afd60f18",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/owner-decisions.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/owner-decisions.schema.json",
+          "lines": 53,
+          "sha256": "d3749774abdcb5babac7ed1f0db3ba02ceebfbedf00ce890360667e6b7a84065",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Célula/contrato/papel — 05-contracts/round-record.schema.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/05-contracts/round-record.schema.json",
+          "lines": 149,
+          "sha256": "7a669e27b1540db2235179c0bc3b8c7df113fe551bb8e72bbda258fa6e4841a8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/report.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/report.md",
+          "lines": 130,
+          "sha256": "4f58d7cc41d88dda544128957847269e0fd1a1ff8452ec6702978188313efadb",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/sensitivity.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/sensitivity.md",
+          "lines": 55,
+          "sha256": "f63937ccb632ce974b92db243beeb82626db178d9878243496995183c4bd2e20",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/perturbations.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/perturbations.json",
+          "lines": 38,
+          "sha256": "8c0d81c5233e0cc1ace4623afe539318e5484c7d97a7d5b765bfad4c603dc6ac",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/check_inventory.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/check_inventory.py",
+          "lines": 426,
+          "sha256": "a2b4df58791fba7450db6f86e03e2dc3fb5a53d408a6282afda05fc0bbcedd7e",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/check_mapping.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/check_mapping.py",
+          "lines": 1436,
+          "sha256": "e30cec3dbe47cde733e8ddec4571c7082b207f5ea8e29dcef961047285cc6e3e",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 08-validator/sensitivity.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/sensitivity.py",
+          "lines": 614,
+          "sha256": "975852e2278d1bf29860196f09384fb9426f32458ef19550f9109ada21d0562c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 09-engine/README.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/09-engine/README.md",
+          "lines": 83,
+          "sha256": "443c4f04f389423194926f41e1eaef8fc1e8cbae5a5dd02b4f825bad3fbde530",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 09-engine/assembly.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/09-engine/assembly.py",
+          "lines": 891,
+          "sha256": "bafaaf04665a994b348434b13e1a82611624394bd9ef3a8f25cfab93c362420c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Instrumento — 09-engine/check_diagrams.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/09-engine/check_diagrams.py",
+          "lines": 219,
+          "sha256": "dbfe02e036ecb559a38b377be2c28a10f96acd6f1252aac0a4f5cf1ad949eca9",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Ledger/notas — open-notes.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/open-notes.json",
+          "lines": 154,
+          "sha256": "040cd94430ae39b6474f7229a0dd05ec703a78755755cccf473e4c702ad06d16",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Ledger/notas — state/notes-status.jsonl",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/state/notes-status.jsonl",
+          "lines": 38,
+          "sha256": "445654fd84d067c490d2f747d10e2e4c4969497cde330416fa13f3030765a6d4",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Ledger/notas — state/owner-decisions.jsonl",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/state/owner-decisions.jsonl",
+          "lines": 4,
+          "sha256": "cf2b104d3df0c7322f595ae0a85618643d0f7845ce430f95968b7af4052cdee3",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Ledger/notas — state/round-record.jsonl",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/state/round-record.jsonl",
+          "lines": 2,
+          "sha256": "7ddda48ec660299112795b9507e4ee24472aa9b76e72aa2391958a402f9bf248",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado final congelado — citation-resolution.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/citation-resolution.json",
+          "lines": 169,
+          "sha256": "f05ca8fbc7c74ca338fd42f9f29f421ede2f497981a50f1d4b25e8f68237426c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado final congelado — coverage.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/coverage.json",
+          "lines": 69,
+          "sha256": "7acde7d08cbc3f1416661fa9000e75dff84a3ca8e9aafd665c3acf9a9141207f",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado final congelado — dependency-evidence.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/dependency-evidence.json",
+          "lines": 357,
+          "sha256": "57806383c9b91a58358ae27c82f1130d1a54959fbe88590fdc663fe1fac960e4",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado final congelado — diagram-consistency.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/diagram-consistency.json",
+          "lines": 29,
+          "sha256": "29b7cb301b546f46cab0b50ea20a44481c0513fd675e84f60c00a9e722cf4fab",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Resultado final congelado — schema-validation.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/map/checks/schema-validation.json",
+          "lines": 101,
+          "sha256": "5f8d048993e79fe994da7d5440e1323afeadb4208023574e37b742cd8f33dc7a",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — onda-1-relatorio.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/onda-1-relatorio.md",
+          "lines": 77,
+          "sha256": "0655e97255b8d396470381ee32206dfebdcd6ed010eb0c0b1fe7892a7415e5c7",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — onda-3-relatorio.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/onda-3-relatorio.md",
+          "lines": 125,
+          "sha256": "319daf5c4111cbbb6d352888a26b5e1e6c724e3aeaf91392b8fbed41632d9087",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-ent-sai-itp.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-ent-sai-itp.md",
+          "lines": 75,
+          "sha256": "5832043e9555ebe5c5fd9054ee37a6281ec18fa1f9a8cb3db6e11abef605f41b",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-geovation-fix-1.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-geovation-fix-1.md",
+          "lines": 37,
+          "sha256": "47b67e5cbf25b395d91029624675a19ac84faaeef8c50106923979c0064b30e6",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-geovation.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-geovation.md",
+          "lines": 42,
+          "sha256": "e59ddb9e216980f59af1603637edc8e7ac6a43f5a47a0e46a79f0cf4cb057c75",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-itp-external.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-itp-external.md",
+          "lines": 210,
+          "sha256": "38ee766c898f937df55d5c3dc0040c4e8958c58843765b811f42faa07f57a744",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-itp-fix-1.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-itp-fix-1.md",
+          "lines": 137,
+          "sha256": "25b0bc275faa269cc53200bba89911fed6ad5e3039b7deb0ba24f2c35d9657dc",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-itp.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-itp.md",
+          "lines": 97,
+          "sha256": "12fa3110dd15fc00f19be036ea0a784e97d54e2084a81fdccddb7d498c59a31b",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-pyitp-templates.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-pyitp-templates.md",
+          "lines": 95,
+          "sha256": "f7d6d4e2ab133721809faee9bdb002f90018999db693dc40b2d3b8e7f5bec0b8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-tupi-fix-1.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-tupi-fix-1.md",
+          "lines": 45,
+          "sha256": "dc9c7b2476b1745eef57c41e6c53f3bd067a57612ce20186d710b348d7086eae",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-tupi.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-tupi.md",
+          "lines": 106,
+          "sha256": "0bc1f40d7aaf5b8c782cc8f4819f5433b91e2fb2b3c956d311ef4d630deeb143",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-uitp-indexer-fix-1.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-uitp-indexer-fix-1.md",
+          "lines": 49,
+          "sha256": "469be870c40daf8d8087a8209515ec036abe7227f879e117dee54844c7c9c9f2",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-uitp-indexer.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-uitp-indexer.md",
+          "lines": 196,
+          "sha256": "fbc57aa3680e9491cfdffc4cc99844edf94e7e1eb8e2772225de5a88ebdd80f1",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-xtplib-c-fix-1.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-xtplib-c-fix-1.md",
+          "lines": 59,
+          "sha256": "4ba34c76b8f1f01ad8c842fc4c281ac6e31f35f268f3f56d83c5fcc4990dcedf",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — mapper-xtplib-c.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapper-xtplib-c.md",
+          "lines": 236,
+          "sha256": "16b3e5fbe8e6eb271817311f04991a0dde86450444c837adb3be4f683938d4c4",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — evidence-verifier.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/evidence-verifier.md",
+          "lines": 229,
+          "sha256": "19914bbcdc551fc2905eab20ef121a671a87071823c96ff88c37cd6027aa8ee1",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — integrator.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/integrator.md",
+          "lines": 160,
+          "sha256": "2ba8e7f5b7143efabc6560497bd02ddf11a32d564934111b1c5973acdbd31ab0",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Relatório de produção/correção — dependency-analyst.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/dependency-analyst.md",
+          "lines": 164,
+          "sha256": "d2ae4c085611dc9e3e6b2045f984fe28fd032160056462017b12b0ca5caa8da9",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — final-validation.txt",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/final-validation.txt",
+          "lines": 10,
+          "sha256": "de627f89fb54383fe7f83e86d247d883bcbc1c1677bc76fe6e51e78b8dc994b8",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — check-mapping-local-final.log",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/check-mapping-local-final.log",
+          "lines": 7,
+          "sha256": "067a785ab76a42018b33e203c347c879a882717139b4272ee636e5ac1b1f01f5",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — check-diagrams-local-final.log",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/check-diagrams-local-final.log",
+          "lines": 2,
+          "sha256": "ca7b74f051b40e4532394d5d466fce6ecb330ddddc78fbbc52e51de5b82acde1",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — dependency-freshness-final.log",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/dependency-freshness-final.log",
+          "lines": 4,
+          "sha256": "f0d5658b328471d0c51b394bd004acb0a7664d69d8e9bc78ca1b563c598cf005",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — form-correction.log",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/form-correction.log",
+          "lines": 2,
+          "sha256": "04e95b51826987eb2746bc5f081de6a2fc2135aa0fd7d2bea57c23ef5de3adfa",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — integrator-correction-final-noop.log",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/integrator-correction-final-noop.log",
+          "lines": 1,
+          "sha256": "4224bd13cd42d1ddc6d692d9114d8f30dbf803ab3a893bede3fcc24770856086",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — test-evidence-verifier-round3.txt",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/test-evidence-verifier-round3.txt",
+          "lines": 3,
+          "sha256": "b190f19093c7d89c71ab6cc2a03b18a77afba6d635e9d92df3cda782f99f2781",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — sensitivity-evidence-round3-final.txt",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/sensitivity-evidence-round3-final.txt",
+          "lines": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — local-validation.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/local-validation.json",
+          "lines": 48,
+          "sha256": "93292f6cc94b547929e862784237ed2b2445af85f832a6a94904d8d1d15d73e9",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — mapping-correction-summary.json",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/mapping-correction-summary.json",
+          "lines": 129,
+          "sha256": "9a69705a7e4ae67f32c2291b4c4480b245ff6c01fc42dabcea7fb3ad1aef1a0b",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — validator-round3-final.txt",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.txt",
+          "lines": 1,
+          "sha256": "d68243f5d671380d5e6c69cee50193e5fc0317a9ca6bd99422d0a38a5671b85c",
+          "verdict": "integral-text-match"
+        },
+        {
+          "title": "Validação/correção final — validator-round3-final.md",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/mapeamento-arquitetural/validator-round3-final.md",
+          "lines": 135,
+          "sha256": "73d3c18ddd4165ee73d64e4af84445c476a3ac473073d6ffe00f6c96c5423918",
+          "verdict": "integral-text-match"
+        }
+      ],
+      "literal_excerpts": [
+        {
+          "title": "Instrumento compactado — 08-validator/validator.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/validator.py",
+          "sha256": "30ec719ed250cd70922f6e99284add165f715e1d106f73410c1ab0f4b46cb32f",
+          "ranges": [
+            {
+              "first": 190,
+              "last": 280,
+              "lines": 91,
+              "verdict": "literal-match"
+            },
+            {
+              "first": 2284,
+              "last": 2336,
+              "lines": 53,
+              "verdict": "literal-match"
+            },
+            {
+              "first": 2620,
+              "last": 2860,
+              "lines": 241,
+              "verdict": "literal-match"
+            },
+            {
+              "first": 3727,
+              "last": 3787,
+              "lines": 61,
+              "verdict": "literal-match"
+            },
+            {
+              "first": 3999,
+              "last": 4025,
+              "lines": 27,
+              "verdict": "literal-match"
+            },
+            {
+              "first": 4645,
+              "last": 4710,
+              "lines": 66,
+              "verdict": "literal-match"
+            }
+          ]
+        },
+        {
+          "title": "Instrumento compactado — 08-validator/perturbation_set.py",
+          "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/baseline-v1/cell/08-validator/perturbation_set.py",
+          "sha256": "575e479eef0e87721bf8e6eda002a1b55a441141c8ec4fc704d0e6c228865e0f",
+          "ranges": [
+            {
+              "first": 285,
+              "last": 336,
+              "lines": 52,
+              "verdict": "literal-match"
+            }
+          ]
+        }
+      ],
+      "literal_excerpt_source_count": 2,
+      "literal_excerpt_range_count": 7
+    }
+  ]
+}

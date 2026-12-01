@@ -1,0 +1,426 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "projects": [
+    {
+      "library_id": "docs",
+      "canonical_name": "docs",
+      "root_commit": "9fefd2b511e7f6265f6b3cecc583e9829253cfb8",
+      "checkouts": [
+        {
+          "path": "docs",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "not-library",
+      "coverage_status": "excluded-by-not-library",
+      "map_path": null,
+      "exclusion_kind": "not-library",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "arquitetura/production-cell-mapeamento/08-validator/validator.py:4809",
+          "symbol": "main",
+          "source_kind": "code-source",
+          "root_commit": "9fefd2b511e7f6265f6b3cecc583e9829253cfb8"
+        }
+      ]
+    },
+    {
+      "library_id": "ent_geovation_sai_geovation",
+      "canonical_name": "ent_geovation / sai_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "checkouts": [
+        {
+          "path": "ent_geovation",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "sai_geovation",
+          "worktree": false,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "Comum/Makefile:36",
+          "symbol": "COMUM_PRODUTO",
+          "source_kind": "build",
+          "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab"
+        }
+      ]
+    },
+    {
+      "library_id": "ent_itp",
+      "canonical_name": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "checkouts": [
+        {
+          "path": "ent_itp",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "ent_itp__ent_itp-opaque-feed_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/ent_itp.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "Comum/itp_grid.h:54",
+          "symbol": "mod_ini_grid_manual",
+          "source_kind": "code-header",
+          "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773"
+        }
+      ]
+    },
+    {
+      "library_id": "itp",
+      "canonical_name": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "checkouts": [
+        {
+          "path": "itp",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "itp__itp_base_wt_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "itp__itp_fix_worktree_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "itp__itp-pr77-preserve-assert_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/itp.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:3",
+          "symbol": "itp",
+          "source_kind": "build",
+          "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e"
+        }
+      ]
+    },
+    {
+      "library_id": "itp-cli-tools",
+      "canonical_name": "itp-cli-tools",
+      "root_commit": "f17ae1efc020a63a9faf7d92803c332a87ca8c14",
+      "checkouts": [
+        {
+          "path": "itp-cli-tools",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "not-library",
+      "coverage_status": "excluded-by-not-library",
+      "map_path": null,
+      "exclusion_kind": "not-library",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "Makefile:1",
+          "symbol": "TOOLS",
+          "source_kind": "build",
+          "root_commit": "f17ae1efc020a63a9faf7d92803c332a87ca8c14"
+        },
+        {
+          "citation": "itpdiff/src/CMakeLists.txt:7",
+          "symbol": "itpdiff",
+          "source_kind": "build",
+          "root_commit": "f17ae1efc020a63a9faf7d92803c332a87ca8c14"
+        }
+      ]
+    },
+    {
+      "library_id": "itp-external",
+      "canonical_name": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "checkouts": [
+        {
+          "path": "itp-external",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/itp-external.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "libitp/Makefile:8",
+          "symbol": "libitp.a",
+          "source_kind": "build",
+          "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7"
+        },
+        {
+          "citation": "libtupi/Makefile:8",
+          "symbol": "libtupi.a",
+          "source_kind": "build",
+          "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7"
+        },
+        {
+          "citation": "libuitp_indexer/Makefile:8",
+          "symbol": "libuitp_indexer.a",
+          "source_kind": "build",
+          "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7"
+        },
+        {
+          "citation": "libxtplib_c/Makefile:8",
+          "symbol": "libxtplib_c.a",
+          "source_kind": "build",
+          "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7"
+        }
+      ]
+    },
+    {
+      "library_id": "makeover",
+      "canonical_name": "makeover",
+      "root_commit": "a53c9357ea2be5abad63b14f83aaebf3ebd9173c",
+      "checkouts": [
+        {
+          "path": "makeover",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "not-library",
+      "coverage_status": "excluded-by-not-library",
+      "map_path": null,
+      "exclusion_kind": "not-library",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:44",
+          "symbol": "prepoc",
+          "source_kind": "build",
+          "root_commit": "a53c9357ea2be5abad63b14f83aaebf3ebd9173c"
+        }
+      ]
+    },
+    {
+      "library_id": "pyitp",
+      "canonical_name": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "checkouts": [
+        {
+          "path": "pyitp",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/pyitp.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "pyitp.py:224",
+          "symbol": "ItpData",
+          "source_kind": "code-source",
+          "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"
+        }
+      ]
+    },
+    {
+      "library_id": "sai_itp",
+      "canonical_name": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "checkouts": [
+        {
+          "path": "sai_itp",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "sai_itp__sai_itp-opaque-feed_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/sai_itp.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "Comum/sai_itp.h:20",
+          "symbol": "check_itp_directory",
+          "source_kind": "code-header",
+          "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492"
+        }
+      ]
+    },
+    {
+      "library_id": "templates",
+      "canonical_name": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "checkouts": [
+        {
+          "path": "templates",
+          "worktree": false,
+          "selected": true
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/templates.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": ".tgproj/tgproj.conf:25",
+          "symbol": "project.type",
+          "source_kind": "build",
+          "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8"
+        },
+        {
+          "citation": ".tgproj/templates.pc:22",
+          "symbol": "-ltemplates",
+          "source_kind": "build",
+          "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8"
+        }
+      ]
+    },
+    {
+      "library_id": "tupi",
+      "canonical_name": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "checkouts": [
+        {
+          "path": "tupi",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "tupi__tupi-pr28-lote_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/tupi.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:3",
+          "symbol": "tupi",
+          "source_kind": "build",
+          "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5"
+        }
+      ]
+    },
+    {
+      "library_id": "uitp_indexer",
+      "canonical_name": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "checkouts": [
+        {
+          "path": "uitp_indexer",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "uitp_indexer__uitp_indexer-bench_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "uitp_indexer__uitp_indexer-dev_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "uitp_indexer__uitp_indexer-master-medicao_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "uitp_indexer__uitp_indexer-pr28_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/uitp_indexer.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:6",
+          "symbol": "uitp_indexer",
+          "source_kind": "build",
+          "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c"
+        }
+      ]
+    },
+    {
+      "library_id": "xtplib_c",
+      "canonical_name": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "checkouts": [
+        {
+          "path": "xtplib_c",
+          "worktree": false,
+          "selected": true
+        },
+        {
+          "path": "xtplib_c__xtplib_c-bench-ef1dc33_worktree",
+          "worktree": true,
+          "selected": false
+        },
+        {
+          "path": "xtplib_c__xtplib_c-pr11_worktree",
+          "worktree": true,
+          "selected": false
+        }
+      ],
+      "eligibility": "eligible",
+      "coverage_status": "mapped",
+      "map_path": "bibliotecas/xtplib_c.map.json",
+      "exclusion_kind": "none",
+      "owner_decision": null,
+      "evidence": [
+        {
+          "citation": "CMakeLists.txt:6",
+          "symbol": "xtplib_c",
+          "source_kind": "build",
+          "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad"
+        }
+      ]
+    }
+  ]
+}

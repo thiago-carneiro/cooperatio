@@ -1,0 +1,29 @@
+{
+  "contract_version": "1",
+  "gate": "d-diagram-consistency",
+  "magnitude": "0 divergent IDs; 0 divergent edges; 0 stale images; scope: 27 nodes/99 edges across 4 artifacts",
+  "limit": "0 divergent ids or edges; 0 stale images",
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "../mapeamento/v1/dependencias/dependency-graph.json",
+      "sha256": "1f30f1fd13e106ef6c378a7da4921451f21a59d2b46f0e64c98880ce9e0d9000"
+    },
+    {
+      "path": "../mapeamento/v1/diagramas/camadas.mmd",
+      "sha256": "7645f9d03811257fcb04cafc9c5a0bd026e88c2e24b2cf18c0a9106d1d7d48b4"
+    },
+    {
+      "path": "../mapeamento/v1/diagramas/camadas.svg",
+      "sha256": "bac0b34c67a2e0f5c878f23b17106e977343498db80594f3a1ff7af6abb28533"
+    },
+    {
+      "path": "../mapeamento/v1/diagramas/dependencias.mmd",
+      "sha256": "89b97bc633e284b9d7e57ac3f3bb532f05aaa2b6041e0576b4d25b12d6da5ffd"
+    },
+    {
+      "path": "../mapeamento/v1/diagramas/dependencias.svg",
+      "sha256": "b46448e2fa438514b0d0b5686d3c29a36cd59a8b0e8db16183ca6a9fa0cfa59b"
+    }
+  ]
+}

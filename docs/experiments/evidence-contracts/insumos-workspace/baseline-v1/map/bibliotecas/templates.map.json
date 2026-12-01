@@ -1,0 +1,3072 @@
+{
+  "contract_version": "1",
+  "version": "v1",
+  "library_id": "templates",
+  "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+  "layers": [
+    {
+      "layer_id": "extension-contracts",
+      "responsibility": "[fato observado] Classes base e hooks C++ definem parâmetros, algoritmo, I/O e ambientes a serem especializados pelas funções sísmicas.",
+      "module_ids": [
+        "base-contracts",
+        "function-framework"
+      ],
+      "evidence_refs": [
+        "evidence:templates:api:type-base-function",
+        "evidence:templates:api:type-base-reader-writer",
+        "evidence:templates:api:type-seismic-function"
+      ]
+    },
+    {
+      "layer_id": "seismic-io",
+      "responsibility": "[fato observado] I/O Tupi/ITP cobre traces sequenciais, gathers iterados/random, layout, pipes, índices, remote transfer e partitions físicas/lógicas.",
+      "module_ids": [
+        "io-orchestration",
+        "tupi-base-io",
+        "indexed-io",
+        "sequential-strategy",
+        "gather-strategy",
+        "random-strategy"
+      ],
+      "evidence_refs": [
+        "evidence:templates:dep:tupi-symbol",
+        "evidence:templates:io:seq-read",
+        "evidence:templates:io:gather-read",
+        "evidence:templates:io:index-write"
+      ]
+    },
+    {
+      "layer_id": "local-execution",
+      "responsibility": "[fato observado] LocalEnvironment executa serialmente read_inputs → processing_function → write_outputs com progresso.",
+      "module_ids": [
+        "local-environment"
+      ],
+      "evidence_refs": [
+        "evidence:templates:io:read-process-write",
+        "evidence:templates:thread:local-serial"
+      ]
+    },
+    {
+      "layer_id": "distributed-execution",
+      "responsibility": "[fato observado] BaseParallelEnvironment escolhe local/remoto, fatia works, sobrepõe I/O com std::thread e especializa execução por LibEngine ou Work Queue.",
+      "module_ids": [
+        "parallel-environment"
+      ],
+      "evidence_refs": [
+        "evidence:templates:io:parallel-read-process-write",
+        "evidence:templates:dep:libengine-create",
+        "evidence:templates:dep:workqueue-create",
+        "evidence:templates:thread:write-overlap"
+      ]
+    },
+    {
+      "layer_id": "distribution-and-scaffolding",
+      "responsibility": "[fato observado] Build produz libtemplates estática e instala interface por pkg-config; exemplos e newproj distribuem consumidores, sem compor a biblioteca.",
+      "module_ids": [
+        "build-metadata",
+        "vendored-cli11",
+        "project-scaffolding",
+        "consumer-examples"
+      ],
+      "evidence_refs": [
+        "evidence:templates:build:archive-rule",
+        "evidence:templates:build:pc-link",
+        "evidence:templates:scaffold:newproj-copy",
+        "evidence:templates:scaffold:example-manual"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "base-contracts",
+      "name": "Base extension contracts",
+      "responsibility": "[fato observado] BaseEnvironment vazio, BaseFunction, BaseParameter, BaseIO e BaseReaderWriter definem contratos abstratos e data fields públicos.",
+      "visibility": "public",
+      "source_files": [
+        "includes/environment/BaseEnvironment.h",
+        "includes/function/BaseFunction.h",
+        "includes/parameter/BaseParameter.h",
+        "includes/io/BaseIO.h",
+        "includes/io/BaseReaderWriter.h"
+      ],
+      "evidence_refs": [
+        "evidence:templates:api:type-base-environment",
+        "evidence:templates:api:type-base-function",
+        "evidence:templates:api:type-base-reader-writer"
+      ]
+    },
+    {
+      "module_id": "function-framework",
+      "name": "Function and parameter framework",
+      "responsibility": "[fato observado] SeismicFunction obtém n_tasks do ref_reader e oferece hooks; parâmetros usam CLI11 e ParallelParameter adiciona opções de execução remota.",
+      "visibility": "public",
+      "source_files": [
+        "includes/function/SeismicFunction.h",
+        "includes/parameter/CmdLineParameterSeismicFunction.h",
+        "src/parameter/CmdLineParameterSeismicFunction.cpp",
+        "includes/parameter/ParallelParameter.h"
+      ],
+      "evidence_refs": [
+        "evidence:templates:api:type-seismic-function",
+        "evidence:templates:dep:cli11",
+        "evidence:templates:state:parameter"
+      ]
+    },
+    {
+      "module_id": "local-environment",
+      "name": "Sequential local environment",
+      "responsibility": "[fato observado] Configura refs emprestadas, abre I/O e executa o laço local serial com tempProgress por valor.",
+      "visibility": "public",
+      "source_files": [
+        "includes/environment/LocalEnvironment.h",
+        "src/environment/LocalEnvironment.cpp",
+        "includes/tempUtils/tempUtils.hpp",
+        "src/utils/tempUtils.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:thread:local-serial",
+        "evidence:templates:state:progress"
+      ]
+    },
+    {
+      "module_id": "parallel-environment",
+      "name": "Local/remote parallel environments",
+      "responsibility": "[fato observado] Coordenação de works e resources, implementação default LibEngine e alternativa Work Queue com requests POSIX e CCTools.",
+      "visibility": "public",
+      "source_files": [
+        "includes/environment/BaseParallelEnvironment.h",
+        "src/environment/BaseParallelEnvironment.cpp",
+        "includes/environment/ParallelEnvironment.h",
+        "includes/environment/ParallelEnvironmentLibEngine.h",
+        "src/environment/ParallelEnvironmentLibEngine.cpp",
+        "includes/environment/ParallelEnvironmentWorkQueue.h",
+        "src/environment/ParallelEnvironmentWorkQueue.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:bindings:default-environment",
+        "evidence:templates:dep:libengine-create",
+        "evidence:templates:dep:workqueue-create"
+      ]
+    },
+    {
+      "module_id": "io-orchestration",
+      "name": "Input/output orchestration",
+      "responsibility": "[fato observado] IOSeismicFunction prepara inputs/outputs e referências, chama change_header, fecha/deleta readers/writers e carrega grid.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/IOSeismicFunction.h",
+        "src/io/IOSeismicFunction.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:state:io-close",
+        "evidence:templates:dep:grid-symbol"
+      ]
+    },
+    {
+      "module_id": "tupi-base-io",
+      "name": "Tupi base I/O and utilities",
+      "responsibility": "[fato observado] Possui data_read/data_write e traces, aplica open/close/change partition, pipes e transfer; utilitários manipulam words e sorting ids.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/BaseReaderWriterTupi.h",
+        "src/io/BaseReaderWriterTupi.cpp",
+        "includes/tempUtils/tupiUtils.hpp",
+        "src/utils/tupiUtils.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:state:rw-cleanup",
+        "evidence:templates:api:function-tupiutils-set-header-keys"
+      ]
+    },
+    {
+      "module_id": "indexed-io",
+      "name": "Indexed I/O base",
+      "responsibility": "[fato observado] Configura words de índice, cria/consulta XTP provider via uitp_indexer, grava traces + índice e finaliza indexer no close.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/BaseReaderWriterIndexedTupi.h",
+        "src/io/BaseReaderWriterIndexedTupi.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:dep:indexer-symbol",
+        "evidence:templates:io:index-write",
+        "evidence:templates:state:indexer-close"
+      ]
+    },
+    {
+      "module_id": "sequential-strategy",
+      "name": "Sequential trace strategy",
+      "responsibility": "[fato observado] ReaderWriterTupiSeqTrace mantém um trace e deriva trabalho lógico por uniques_per_partition.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/ReaderWriterTupiSeqTrace.h",
+        "src/io/ReaderWriterTupiSeqTrace.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:io:seq-read",
+        "evidence:templates:api:type-reader-writer-tupi-seq-trace"
+      ]
+    },
+    {
+      "module_id": "gather-strategy",
+      "name": "Indexed gather iterator strategy",
+      "responsibility": "[fato observado] Iterator por índice ou pipe ordenado mantém aux_trace e agrupa valores contíguos em traces; XTP values distribuem logical works.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/ReaderWriterTupiIndexedGatherIterator.h",
+        "src/io/ReaderWriterTupiIndexedGatherIterator.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:io:gather-read",
+        "evidence:templates:io:unique-flat-range"
+      ]
+    },
+    {
+      "module_id": "random-strategy",
+      "name": "Indexed random gather strategy",
+      "responsibility": "[fato observado] read(min,max) cria filtros e coleta qualquer gather por índice; iterator initialization tem omp critical.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/ReaderWriterTupiIndexedRandomGather.h",
+        "src/io/ReaderWriterTupiIndexedRandomGather.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:io:random-read",
+        "evidence:templates:thread:omp-critical"
+      ]
+    },
+    {
+      "module_id": "build-metadata",
+      "name": "tgmake and pkg-config metadata",
+      "responsibility": "[fato observado] Todos os 13 .cpp de src viram libtemplates.a; includes são interface C++ instalada e pc declara link + requires.",
+      "visibility": "internal",
+      "source_files": [
+        ".tgproj/tgproj.conf",
+        ".tgproj/set_ambiente.sh",
+        ".tgproj/templates.pc",
+        "src/set_ambiente.sh",
+        "src/tgmake_gera.sh",
+        "src/Makefile"
+      ],
+      "evidence_refs": [
+        "evidence:templates:build:sources",
+        "evidence:templates:build:archive-rule",
+        "evidence:templates:build:pc-link"
+      ]
+    },
+    {
+      "module_id": "vendored-cli11",
+      "name": "Vendored CLI11",
+      "responsibility": "[fato observado] CLI11.hpp é dependência header-only incorporada, usada pela API de parâmetros; seus tipos não são API autoral de templates.",
+      "visibility": "internal",
+      "source_files": [
+        "includes/parameter/CLI11.hpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:dep:cli11"
+      ]
+    },
+    {
+      "module_id": "project-scaffolding",
+      "name": "newproj model copier",
+      "responsibility": "[fato observado] Script copia modelos pré-escritos e substitui placeholders por sed; o algoritmo do consumidor continua manual no modelo e depois no checkout gerado.",
+      "visibility": "internal",
+      "source_files": [
+        "tools/newproj/newproj.sh",
+        "tools/newproj/models"
+      ],
+      "evidence_refs": [
+        "evidence:templates:scaffold:newproj-copy",
+        "evidence:templates:scaffold:newproj-substitute",
+        "evidence:templates:scaffold:model-function"
+      ]
+    },
+    {
+      "module_id": "consumer-examples",
+      "name": "Handwritten consumer examples",
+      "responsibility": "[fato observado] Exemplos derivam Function/Io/Parameters e chamam local/LibEngine/WorkQueue; são entradas de aprendizado/teste, não fontes de libtemplates.",
+      "visibility": "internal",
+      "source_files": [
+        "examples"
+      ],
+      "evidence_refs": [
+        "evidence:templates:scaffold:example-manual",
+        "evidence:templates:scaffold:example-wq",
+        "evidence:templates:build:sources"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "type-base-environment",
+      "symbol": "BaseEnvironment",
+      "kind": "type",
+      "signature": "class BaseEnvironment; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-environment"
+      ]
+    },
+    {
+      "api_id": "type-base-parallel-environment",
+      "symbol": "BaseParallelEnvironment",
+      "kind": "type",
+      "signature": "class BaseParallelEnvironment; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-parallel-environment"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-base-parallel-environment",
+      "symbol": "BaseParallelEnvironment::BaseParallelEnvironment",
+      "kind": "function",
+      "signature": "BaseParallelEnvironment()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-base-parallel-environment"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-base-parallel-environment-2",
+      "symbol": "BaseParallelEnvironment::BaseParallelEnvironment",
+      "kind": "function",
+      "signature": "BaseParallelEnvironment(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, enum resource_type resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-base-parallel-environment-2"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-base-parallel-environment-3",
+      "symbol": "BaseParallelEnvironment::~BaseParallelEnvironment",
+      "kind": "function",
+      "signature": "virtual ~BaseParallelEnvironment()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-base-parallel-environment-3"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-configure",
+      "symbol": "BaseParallelEnvironment::configure",
+      "kind": "function",
+      "signature": "virtual int configure(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, size_t max_tasks_per_remote_work = 1e12, resource_type resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-configure"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-prepare",
+      "symbol": "BaseParallelEnvironment::prepare",
+      "kind": "function",
+      "signature": "virtual int prepare()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-prepare"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-process",
+      "symbol": "BaseParallelEnvironment::process",
+      "kind": "function",
+      "signature": "virtual int process()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-process"
+      ]
+    },
+    {
+      "api_id": "method-base-parallel-environment-close",
+      "symbol": "BaseParallelEnvironment::close",
+      "kind": "function",
+      "signature": "virtual int close()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parallel-environment-close"
+      ]
+    },
+    {
+      "api_id": "type-local-environment",
+      "symbol": "LocalEnvironment",
+      "kind": "type",
+      "signature": "class LocalEnvironment; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-local-environment"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-local-environment",
+      "symbol": "LocalEnvironment::LocalEnvironment",
+      "kind": "function",
+      "signature": "LocalEnvironment()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-local-environment"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-local-environment-2",
+      "symbol": "LocalEnvironment::LocalEnvironment",
+      "kind": "function",
+      "signature": "LocalEnvironment(CmdLineParameterSeismicFunction *params, IOSeismicFunction *io, SeismicFunction *func, std::string progressElemName = \"tasks\")",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-local-environment-2"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-local-environment-3",
+      "symbol": "LocalEnvironment::~LocalEnvironment",
+      "kind": "function",
+      "signature": "~LocalEnvironment()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-local-environment-3"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-configure",
+      "symbol": "LocalEnvironment::configure",
+      "kind": "function",
+      "signature": "int configure(CmdLineParameterSeismicFunction *params, IOSeismicFunction *io, SeismicFunction *func, std::string progressElemName = \"tasks\")",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-configure"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-prepare",
+      "symbol": "LocalEnvironment::prepare",
+      "kind": "function",
+      "signature": "int prepare()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-prepare"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-process",
+      "symbol": "LocalEnvironment::process",
+      "kind": "function",
+      "signature": "int process()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-process"
+      ]
+    },
+    {
+      "api_id": "method-local-environment-close",
+      "symbol": "LocalEnvironment::close",
+      "kind": "function",
+      "signature": "int close()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-local-environment-close"
+      ]
+    },
+    {
+      "api_id": "type-parallel-environment-lib-engine",
+      "symbol": "ParallelEnvironmentLibEngine",
+      "kind": "type",
+      "signature": "class ParallelEnvironmentLibEngine; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-parallel-environment-lib-engine"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-lib-engine-parallel-environment-lib-engine",
+      "symbol": "ParallelEnvironmentLibEngine::ParallelEnvironmentLibEngine",
+      "kind": "function",
+      "signature": "ParallelEnvironmentLibEngine()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-lib-engine-parallel-environment-lib-engine-2",
+      "symbol": "ParallelEnvironmentLibEngine::ParallelEnvironmentLibEngine",
+      "kind": "function",
+      "signature": "ParallelEnvironmentLibEngine(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, enum resource_type resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine-2"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-lib-engine-parallel-environment-lib-engine-3",
+      "symbol": "ParallelEnvironmentLibEngine::~ParallelEnvironmentLibEngine",
+      "kind": "function",
+      "signature": "~ParallelEnvironmentLibEngine()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine-3"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-lib-engine-configure",
+      "symbol": "ParallelEnvironmentLibEngine::configure",
+      "kind": "function",
+      "signature": "virtual int configure(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, size_t max_tasks_per_remote_work = 1e12, enum resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-lib-engine-configure"
+      ]
+    },
+    {
+      "api_id": "type-parallel-environment-work-queue",
+      "symbol": "ParallelEnvironmentWorkQueue",
+      "kind": "type",
+      "signature": "class ParallelEnvironmentWorkQueue; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-parallel-environment-work-queue"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-work-queue-parallel-environment-work-queue",
+      "symbol": "ParallelEnvironmentWorkQueue::ParallelEnvironmentWorkQueue",
+      "kind": "function",
+      "signature": "ParallelEnvironmentWorkQueue()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-work-queue-parallel-environment-work-queue-2",
+      "symbol": "ParallelEnvironmentWorkQueue::ParallelEnvironmentWorkQueue",
+      "kind": "function",
+      "signature": "ParallelEnvironmentWorkQueue(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, enum resource_type resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue-2"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-work-queue-parallel-environment-work-queue-3",
+      "symbol": "ParallelEnvironmentWorkQueue::~ParallelEnvironmentWorkQueue",
+      "kind": "function",
+      "signature": "~ParallelEnvironmentWorkQueue()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue-3"
+      ]
+    },
+    {
+      "api_id": "method-parallel-environment-work-queue-configure",
+      "symbol": "ParallelEnvironmentWorkQueue::configure",
+      "kind": "function",
+      "signature": "virtual int configure(CmdLineParameterSeismicFunction *menu_params, IOSeismicFunction *io, SeismicFunction *func, const char *JobAbbr_const, int resources_per_worker, const char *TGPROJ_DIRPROGREM_DEF, const char *remote_exec, size_t max_tasks_per_remote_work = 1e12, enum resource_type = CPU)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-parallel-environment-work-queue-configure"
+      ]
+    },
+    {
+      "api_id": "type-base-function",
+      "symbol": "BaseFunction",
+      "kind": "type",
+      "signature": "class BaseFunction; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-function"
+      ]
+    },
+    {
+      "api_id": "method-base-function-prepare",
+      "symbol": "BaseFunction::prepare",
+      "kind": "function",
+      "signature": "virtual int prepare()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-function-prepare"
+      ]
+    },
+    {
+      "api_id": "method-base-function-get-ntasks",
+      "symbol": "BaseFunction::get_ntasks",
+      "kind": "function",
+      "signature": "virtual int get_ntasks(size_t *n_tasks, bool *is_final)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-function-get-ntasks"
+      ]
+    },
+    {
+      "api_id": "method-base-function-processing-function",
+      "symbol": "BaseFunction::processing_function",
+      "kind": "function",
+      "signature": "virtual int processing_function(size_t task = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-function-processing-function"
+      ]
+    },
+    {
+      "api_id": "method-base-function-close",
+      "symbol": "BaseFunction::close",
+      "kind": "function",
+      "signature": "virtual int close()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-function-close"
+      ]
+    },
+    {
+      "api_id": "method-base-function-base-function",
+      "symbol": "BaseFunction::~BaseFunction",
+      "kind": "function",
+      "signature": "virtual ~BaseFunction()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-function-base-function"
+      ]
+    },
+    {
+      "api_id": "type-seismic-function",
+      "symbol": "SeismicFunction",
+      "kind": "type",
+      "signature": "class SeismicFunction; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-seismic-function"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-seismic-function",
+      "symbol": "SeismicFunction::SeismicFunction",
+      "kind": "function",
+      "signature": "SeismicFunction()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-seismic-function"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-seismic-function-2",
+      "symbol": "SeismicFunction::SeismicFunction",
+      "kind": "function",
+      "signature": "SeismicFunction(CmdLineParameterSeismicFunction *_params, IOSeismicFunction *_io)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-seismic-function-2"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-configure",
+      "symbol": "SeismicFunction::configure",
+      "kind": "function",
+      "signature": "virtual int configure(CmdLineParameterSeismicFunction *_params, IOSeismicFunction *_io)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-configure"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-prepare",
+      "symbol": "SeismicFunction::prepare",
+      "kind": "function",
+      "signature": "virtual int prepare()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-prepare"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-get-ntasks",
+      "symbol": "SeismicFunction::get_ntasks",
+      "kind": "function",
+      "signature": "virtual int get_ntasks(size_t *n_tasks, bool *is_final)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-get-ntasks"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-close",
+      "symbol": "SeismicFunction::close",
+      "kind": "function",
+      "signature": "virtual int close()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-close"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-processing-function",
+      "symbol": "SeismicFunction::processing_function",
+      "kind": "function",
+      "signature": "virtual int processing_function(size_t task)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-processing-function"
+      ]
+    },
+    {
+      "api_id": "method-seismic-function-processing-function-2",
+      "symbol": "SeismicFunction::processing_function",
+      "kind": "function",
+      "signature": "virtual int processing_function()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-seismic-function-processing-function-2"
+      ]
+    },
+    {
+      "api_id": "type-base-io",
+      "symbol": "BaseIO",
+      "kind": "type",
+      "signature": "class BaseIO; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-io"
+      ]
+    },
+    {
+      "api_id": "method-base-io-base-io",
+      "symbol": "BaseIO::~BaseIO",
+      "kind": "function",
+      "signature": "virtual ~BaseIO()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-io-base-io"
+      ]
+    },
+    {
+      "api_id": "type-base-reader-writer",
+      "symbol": "BaseReaderWriter",
+      "kind": "type",
+      "signature": "class BaseReaderWriter; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-reader-writer"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-prepare-read",
+      "symbol": "BaseReaderWriter::prepare_read",
+      "kind": "function",
+      "signature": "virtual int prepare_read(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-prepare-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-prepare-write",
+      "symbol": "BaseReaderWriter::prepare_write",
+      "kind": "function",
+      "signature": "virtual int prepare_write(std::string filename, BaseReaderWriter *data_ref)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-prepare-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-open-read",
+      "symbol": "BaseReaderWriter::open_read",
+      "kind": "function",
+      "signature": "virtual int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-open-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-open-write",
+      "symbol": "BaseReaderWriter::open_write",
+      "kind": "function",
+      "signature": "virtual int open_write(int part, int last_part = 0, BaseReaderWriter *data_ref = nullptr)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-open-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-open-read-ref",
+      "symbol": "BaseReaderWriter::open_read_ref",
+      "kind": "function",
+      "signature": "virtual int open_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-open-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-close-read-ref",
+      "symbol": "BaseReaderWriter::close_read_ref",
+      "kind": "function",
+      "signature": "virtual int close_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-close-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-change-part-read",
+      "symbol": "BaseReaderWriter::change_part_read",
+      "kind": "function",
+      "signature": "virtual int change_part_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-change-part-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-change-part-write",
+      "symbol": "BaseReaderWriter::change_part_write",
+      "kind": "function",
+      "signature": "virtual int change_part_write(int part, int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-change-part-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-close-read",
+      "symbol": "BaseReaderWriter::close_read",
+      "kind": "function",
+      "signature": "virtual int close_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-close-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-close-write",
+      "symbol": "BaseReaderWriter::close_write",
+      "kind": "function",
+      "signature": "virtual int close_write(int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-close-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-has-data",
+      "symbol": "BaseReaderWriter::has_data",
+      "kind": "function",
+      "signature": "virtual bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-has-data"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-get-num-uniques",
+      "symbol": "BaseReaderWriter::get_num_uniques",
+      "kind": "function",
+      "signature": "virtual int get_num_uniques(size_t *n_uniques)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-get-num-uniques"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-is-pipe-read",
+      "symbol": "BaseReaderWriter::is_pipe_read",
+      "kind": "function",
+      "signature": "virtual bool is_pipe_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-is-pipe-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-is-open-read",
+      "symbol": "BaseReaderWriter::is_open_read",
+      "kind": "function",
+      "signature": "virtual bool is_open_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-is-open-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-is-open-write",
+      "symbol": "BaseReaderWriter::is_open_write",
+      "kind": "function",
+      "signature": "virtual bool is_open_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-is-open-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-is-complete-read",
+      "symbol": "BaseReaderWriter::is_complete_read",
+      "kind": "function",
+      "signature": "virtual bool is_complete_read(int part = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-is-complete-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-is-complete-write",
+      "symbol": "BaseReaderWriter::is_complete_write",
+      "kind": "function",
+      "signature": "virtual bool is_complete_write(int part = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-is-complete-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-get-part-count-read",
+      "symbol": "BaseReaderWriter::get_part_count_read",
+      "kind": "function",
+      "signature": "virtual int get_part_count_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-get-part-count-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-get-part-count-write",
+      "symbol": "BaseReaderWriter::get_part_count_write",
+      "kind": "function",
+      "signature": "virtual int get_part_count_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-get-part-count-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-data-read-transfer-to-remote",
+      "symbol": "BaseReaderWriter::data_read_transfer_to_remote",
+      "kind": "function",
+      "signature": "virtual int data_read_transfer_to_remote(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-data-read-transfer-to-remote"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-data-write-transfer-from-remote",
+      "symbol": "BaseReaderWriter::data_write_transfer_from_remote",
+      "kind": "function",
+      "signature": "virtual int data_write_transfer_from_remote(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-data-write-transfer-from-remote"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-exist-read",
+      "symbol": "BaseReaderWriter::exist_read",
+      "kind": "function",
+      "signature": "virtual bool exist_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-exist-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-exist-write",
+      "symbol": "BaseReaderWriter::exist_write",
+      "kind": "function",
+      "signature": "virtual bool exist_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-exist-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-remove-file-read",
+      "symbol": "BaseReaderWriter::remove_file_read",
+      "kind": "function",
+      "signature": "virtual int remove_file_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-remove-file-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-remove-file-write",
+      "symbol": "BaseReaderWriter::remove_file_write",
+      "kind": "function",
+      "signature": "virtual int remove_file_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-remove-file-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-read",
+      "symbol": "BaseReaderWriter::read",
+      "kind": "function",
+      "signature": "virtual int read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-write",
+      "symbol": "BaseReaderWriter::write",
+      "kind": "function",
+      "signature": "virtual int write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-close",
+      "symbol": "BaseReaderWriter::close",
+      "kind": "function",
+      "signature": "virtual int close(int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-close"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-base-reader-writer",
+      "symbol": "BaseReaderWriter::~BaseReaderWriter",
+      "kind": "function",
+      "signature": "virtual ~BaseReaderWriter()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-base-reader-writer"
+      ]
+    },
+    {
+      "api_id": "type-base-reader-writer-indexed-tupi",
+      "symbol": "BaseReaderWriterIndexedTupi",
+      "kind": "type",
+      "signature": "class BaseReaderWriterIndexedTupi; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-reader-writer-indexed-tupi"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi",
+      "symbol": "BaseReaderWriterIndexedTupi::BaseReaderWriterIndexedTupi",
+      "kind": "function",
+      "signature": "BaseReaderWriterIndexedTupi()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi-2",
+      "symbol": "BaseReaderWriterIndexedTupi::~BaseReaderWriterIndexedTupi",
+      "kind": "function",
+      "signature": "~BaseReaderWriterIndexedTupi()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi-2"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-configure",
+      "symbol": "BaseReaderWriterIndexedTupi::configure",
+      "kind": "function",
+      "signature": "virtual int configure(std::vector<std::string> header_name_index, int force_remote_transfer = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-configure"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-open-read",
+      "symbol": "BaseReaderWriterIndexedTupi::open_read",
+      "kind": "function",
+      "signature": "virtual int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-open-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-open-write",
+      "symbol": "BaseReaderWriterIndexedTupi::open_write",
+      "kind": "function",
+      "signature": "virtual int open_write(int part, int last_part = 0, BaseReaderWriter *data_ref = nullptr)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-open-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-read",
+      "symbol": "BaseReaderWriterIndexedTupi::read",
+      "kind": "function",
+      "signature": "int read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-write",
+      "symbol": "BaseReaderWriterIndexedTupi::write",
+      "kind": "function",
+      "signature": "virtual int write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-close-write",
+      "symbol": "BaseReaderWriterIndexedTupi::close_write",
+      "kind": "function",
+      "signature": "virtual int close_write(int last_partition)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-close-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-close",
+      "symbol": "BaseReaderWriterIndexedTupi::close",
+      "kind": "function",
+      "signature": "virtual int close(int last_partition)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-close"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-has-data",
+      "symbol": "BaseReaderWriterIndexedTupi::has_data",
+      "kind": "function",
+      "signature": "virtual bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-has-data"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-is-complete-read",
+      "symbol": "BaseReaderWriterIndexedTupi::is_complete_read",
+      "kind": "function",
+      "signature": "virtual bool is_complete_read(int part=0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-is-complete-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-copy-dir",
+      "symbol": "BaseReaderWriterIndexedTupi::copyDir",
+      "kind": "function",
+      "signature": "bool copyDir(boost::filesystem::path const & source, boost::filesystem::path const & destination)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-copy-dir"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-indexed-tupi-data-read-transfer-to-remote",
+      "symbol": "BaseReaderWriterIndexedTupi::data_read_transfer_to_remote",
+      "kind": "function",
+      "signature": "int data_read_transfer_to_remote(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-indexed-tupi-data-read-transfer-to-remote"
+      ]
+    },
+    {
+      "api_id": "type-base-reader-writer-tupi",
+      "symbol": "BaseReaderWriterTupi",
+      "kind": "type",
+      "signature": "class BaseReaderWriterTupi; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-reader-writer-tupi"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-base-reader-writer-tupi",
+      "symbol": "BaseReaderWriterTupi::BaseReaderWriterTupi",
+      "kind": "function",
+      "signature": "BaseReaderWriterTupi()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-base-reader-writer-tupi"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-base-reader-writer-tupi-2",
+      "symbol": "BaseReaderWriterTupi::~BaseReaderWriterTupi",
+      "kind": "function",
+      "signature": "~BaseReaderWriterTupi()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-base-reader-writer-tupi-2"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-prepare-read",
+      "symbol": "BaseReaderWriterTupi::prepare_read",
+      "kind": "function",
+      "signature": "virtual int prepare_read(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-prepare-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-prepare-write",
+      "symbol": "BaseReaderWriterTupi::prepare_write",
+      "kind": "function",
+      "signature": "virtual int prepare_write(std::string filename, BaseReaderWriter *data_ref)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-prepare-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-open-read",
+      "symbol": "BaseReaderWriterTupi::open_read",
+      "kind": "function",
+      "signature": "virtual int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-open-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-open-write",
+      "symbol": "BaseReaderWriterTupi::open_write",
+      "kind": "function",
+      "signature": "virtual int open_write(int part, int last_part = 0, BaseReaderWriter *data_ref = nullptr)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-open-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-open-read-ref",
+      "symbol": "BaseReaderWriterTupi::open_read_ref",
+      "kind": "function",
+      "signature": "int open_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-open-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-close-read-ref",
+      "symbol": "BaseReaderWriterTupi::close_read_ref",
+      "kind": "function",
+      "signature": "int close_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-close-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-change-part-read",
+      "symbol": "BaseReaderWriterTupi::change_part_read",
+      "kind": "function",
+      "signature": "virtual int change_part_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-change-part-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-change-part-write",
+      "symbol": "BaseReaderWriterTupi::change_part_write",
+      "kind": "function",
+      "signature": "virtual int change_part_write(int part, int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-change-part-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-close-read",
+      "symbol": "BaseReaderWriterTupi::close_read",
+      "kind": "function",
+      "signature": "virtual int close_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-close-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-close-write",
+      "symbol": "BaseReaderWriterTupi::close_write",
+      "kind": "function",
+      "signature": "virtual int close_write(int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-close-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-close",
+      "symbol": "BaseReaderWriterTupi::close",
+      "kind": "function",
+      "signature": "virtual int close(int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-close"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-clean-traces",
+      "symbol": "BaseReaderWriterTupi::clean_traces",
+      "kind": "function",
+      "signature": "int clean_traces()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-clean-traces"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-is-pipe-read",
+      "symbol": "BaseReaderWriterTupi::is_pipe_read",
+      "kind": "function",
+      "signature": "bool is_pipe_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-is-pipe-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-is-open-read",
+      "symbol": "BaseReaderWriterTupi::is_open_read",
+      "kind": "function",
+      "signature": "bool is_open_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-is-open-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-is-open-write",
+      "symbol": "BaseReaderWriterTupi::is_open_write",
+      "kind": "function",
+      "signature": "bool is_open_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-is-open-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-is-complete-read",
+      "symbol": "BaseReaderWriterTupi::is_complete_read",
+      "kind": "function",
+      "signature": "bool is_complete_read(int part = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-is-complete-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-is-complete-write",
+      "symbol": "BaseReaderWriterTupi::is_complete_write",
+      "kind": "function",
+      "signature": "bool is_complete_write(int part = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-is-complete-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-get-part-count-read",
+      "symbol": "BaseReaderWriterTupi::get_part_count_read",
+      "kind": "function",
+      "signature": "virtual int get_part_count_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-get-part-count-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-get-part-count-write",
+      "symbol": "BaseReaderWriterTupi::get_part_count_write",
+      "kind": "function",
+      "signature": "virtual int get_part_count_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-get-part-count-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-data-read-transfer-to-remote",
+      "symbol": "BaseReaderWriterTupi::data_read_transfer_to_remote",
+      "kind": "function",
+      "signature": "virtual int data_read_transfer_to_remote(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-data-read-transfer-to-remote"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-data-write-transfer-from-remote",
+      "symbol": "BaseReaderWriterTupi::data_write_transfer_from_remote",
+      "kind": "function",
+      "signature": "virtual int data_write_transfer_from_remote(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-data-write-transfer-from-remote"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-has-data",
+      "symbol": "BaseReaderWriterTupi::has_data",
+      "kind": "function",
+      "signature": "virtual bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-has-data"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-prepare-traces-read",
+      "symbol": "BaseReaderWriterTupi::prepare_traces_read",
+      "kind": "function",
+      "signature": "virtual int prepare_traces_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-prepare-traces-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-prepare-traces-write",
+      "symbol": "BaseReaderWriterTupi::prepare_traces_write",
+      "kind": "function",
+      "signature": "virtual int prepare_traces_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-prepare-traces-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-exist-read",
+      "symbol": "BaseReaderWriterTupi::exist_read",
+      "kind": "function",
+      "signature": "virtual bool exist_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-exist-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-exist-write",
+      "symbol": "BaseReaderWriterTupi::exist_write",
+      "kind": "function",
+      "signature": "virtual bool exist_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-exist-write"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-remove-file-read",
+      "symbol": "BaseReaderWriterTupi::remove_file_read",
+      "kind": "function",
+      "signature": "virtual int remove_file_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-remove-file-read"
+      ]
+    },
+    {
+      "api_id": "method-base-reader-writer-tupi-remove-file-write",
+      "symbol": "BaseReaderWriterTupi::remove_file_write",
+      "kind": "function",
+      "signature": "virtual int remove_file_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-reader-writer-tupi-remove-file-write"
+      ]
+    },
+    {
+      "api_id": "type-ioseismic-function",
+      "symbol": "IOSeismicFunction",
+      "kind": "type",
+      "signature": "class IOSeismicFunction; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-ioseismic-function"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-ioseismic-function",
+      "symbol": "IOSeismicFunction::IOSeismicFunction",
+      "kind": "function",
+      "signature": "IOSeismicFunction()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-ioseismic-function"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-prepare",
+      "symbol": "IOSeismicFunction::prepare",
+      "kind": "function",
+      "signature": "virtual int prepare(CmdLineParameterSeismicFunction *params, int call_change_header = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-prepare"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-read-inputs",
+      "symbol": "IOSeismicFunction::read_inputs",
+      "kind": "function",
+      "signature": "virtual int read_inputs()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-read-inputs"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-change-inputs-uniques-per-partition",
+      "symbol": "IOSeismicFunction::change_inputs_uniques_per_partition",
+      "kind": "function",
+      "signature": "virtual int change_inputs_uniques_per_partition(size_t n_uniques)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-change-inputs-uniques-per-partition"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-write-outputs",
+      "symbol": "IOSeismicFunction::write_outputs",
+      "kind": "function",
+      "signature": "virtual int write_outputs()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-write-outputs"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-close",
+      "symbol": "IOSeismicFunction::close",
+      "kind": "function",
+      "signature": "virtual int close(int last_part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-close"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-configure",
+      "symbol": "IOSeismicFunction::configure",
+      "kind": "function",
+      "signature": "virtual int configure()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-configure"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-trace-consistency-check",
+      "symbol": "IOSeismicFunction::trace_consistency_check",
+      "kind": "function",
+      "signature": "virtual int trace_consistency_check(int *skip = nullptr)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-trace-consistency-check"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-change-header",
+      "symbol": "IOSeismicFunction::change_header",
+      "kind": "function",
+      "signature": "virtual int change_header()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-change-header"
+      ]
+    },
+    {
+      "api_id": "method-ioseismic-function-load-grid",
+      "symbol": "IOSeismicFunction::load_grid",
+      "kind": "function",
+      "signature": "virtual int load_grid(std::string gridFileName)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-ioseismic-function-load-grid"
+      ]
+    },
+    {
+      "api_id": "type-reader-writer-tupi-indexed-gather-iterator",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator",
+      "kind": "type",
+      "signature": "class ReaderWriterTupiIndexedGatherIterator; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-reader-writer-tupi-indexed-gather-iterator"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-configure",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::configure",
+      "kind": "function",
+      "signature": "int configure(std::vector<std::string> header_name_index, size_t max_uniques_per_partition=1e6, int force_remote_transfer=0, int try_pipe_write=1)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-configure"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-open-read",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::open_read",
+      "kind": "function",
+      "signature": "int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-open-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-open-read-ref",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::open_read_ref",
+      "kind": "function",
+      "signature": "int open_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-open-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-read",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::read",
+      "kind": "function",
+      "signature": "int read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-close-read",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::close_read",
+      "kind": "function",
+      "signature": "int close_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-close-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-has-data",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::has_data",
+      "kind": "function",
+      "signature": "bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-has-data"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-get-num-uniques",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::get_num_uniques",
+      "kind": "function",
+      "signature": "int get_num_uniques(size_t *n_uniques)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-get-num-uniques"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-gather-iterator-get-part-count-read",
+      "symbol": "ReaderWriterTupiIndexedGatherIterator::get_part_count_read",
+      "kind": "function",
+      "signature": "int get_part_count_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-get-part-count-read"
+      ]
+    },
+    {
+      "api_id": "type-reader-writer-tupi-indexed-random-gather",
+      "symbol": "ReaderWriterTupiIndexedRandomGather",
+      "kind": "type",
+      "signature": "class ReaderWriterTupiIndexedRandomGather; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-reader-writer-tupi-indexed-random-gather"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-configure",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::configure",
+      "kind": "function",
+      "signature": "int configure(std::vector<std::string> header_name_index, int force_remote_transfer = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-configure"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-open-read",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::open_read",
+      "kind": "function",
+      "signature": "int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-open-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-read",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::read",
+      "kind": "function",
+      "signature": "int read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-read-2",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::read",
+      "kind": "function",
+      "signature": "int read(std::vector<double> gather_ids_min, std::vector<double> gather_ids_max = std::vector<double>())",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-read-2"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-close-read",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::close_read",
+      "kind": "function",
+      "signature": "int close_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-close-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-has-data",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::has_data",
+      "kind": "function",
+      "signature": "bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-has-data"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-open-read-ref",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::open_read_ref",
+      "kind": "function",
+      "signature": "int open_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-open-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-indexed-random-gather-get-num-uniques",
+      "symbol": "ReaderWriterTupiIndexedRandomGather::get_num_uniques",
+      "kind": "function",
+      "signature": "int get_num_uniques(size_t *n_uniques)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-get-num-uniques"
+      ]
+    },
+    {
+      "api_id": "type-reader-writer-tupi-seq-trace",
+      "symbol": "ReaderWriterTupiSeqTrace",
+      "kind": "type",
+      "signature": "class ReaderWriterTupiSeqTrace; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-reader-writer-tupi-seq-trace"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-configure",
+      "symbol": "ReaderWriterTupiSeqTrace::configure",
+      "kind": "function",
+      "signature": "int configure(bool try_pipe_write=true, size_t max_traces_per_partition=1e9, int force_remote_transfer=0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-configure"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-prepare-traces-read",
+      "symbol": "ReaderWriterTupiSeqTrace::prepare_traces_read",
+      "kind": "function",
+      "signature": "int prepare_traces_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-prepare-traces-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-prepare-traces-write",
+      "symbol": "ReaderWriterTupiSeqTrace::prepare_traces_write",
+      "kind": "function",
+      "signature": "int prepare_traces_write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-prepare-traces-write"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-open-read",
+      "symbol": "ReaderWriterTupiSeqTrace::open_read",
+      "kind": "function",
+      "signature": "int open_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-open-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-open-read-ref",
+      "symbol": "ReaderWriterTupiSeqTrace::open_read_ref",
+      "kind": "function",
+      "signature": "int open_read_ref()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-open-read-ref"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-has-data",
+      "symbol": "ReaderWriterTupiSeqTrace::has_data",
+      "kind": "function",
+      "signature": "bool has_data(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-has-data"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-get-num-uniques",
+      "symbol": "ReaderWriterTupiSeqTrace::get_num_uniques",
+      "kind": "function",
+      "signature": "int get_num_uniques(size_t *n_uniques)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-get-num-uniques"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-get-part-count-read",
+      "symbol": "ReaderWriterTupiSeqTrace::get_part_count_read",
+      "kind": "function",
+      "signature": "int get_part_count_read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-get-part-count-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-is-complete-read",
+      "symbol": "ReaderWriterTupiSeqTrace::is_complete_read",
+      "kind": "function",
+      "signature": "bool is_complete_read(int part)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-is-complete-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-read",
+      "symbol": "ReaderWriterTupiSeqTrace::read",
+      "kind": "function",
+      "signature": "int read()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-read"
+      ]
+    },
+    {
+      "api_id": "method-reader-writer-tupi-seq-trace-write",
+      "symbol": "ReaderWriterTupiSeqTrace::write",
+      "kind": "function",
+      "signature": "int write()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-reader-writer-tupi-seq-trace-write"
+      ]
+    },
+    {
+      "api_id": "type-base-parameter",
+      "symbol": "BaseParameter",
+      "kind": "type",
+      "signature": "class BaseParameter; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-base-parameter"
+      ]
+    },
+    {
+      "api_id": "method-base-parameter-base-parameter",
+      "symbol": "BaseParameter::BaseParameter",
+      "kind": "function",
+      "signature": "BaseParameter()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parameter-base-parameter"
+      ]
+    },
+    {
+      "api_id": "method-base-parameter-base-parameter-2",
+      "symbol": "BaseParameter::~BaseParameter",
+      "kind": "function",
+      "signature": "virtual ~BaseParameter()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parameter-base-parameter-2"
+      ]
+    },
+    {
+      "api_id": "method-base-parameter-read",
+      "symbol": "BaseParameter::read",
+      "kind": "function",
+      "signature": "virtual int read(std::string filename = \"\")",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parameter-read"
+      ]
+    },
+    {
+      "api_id": "method-base-parameter-write-file",
+      "symbol": "BaseParameter::write_file",
+      "kind": "function",
+      "signature": "virtual int write_file(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-base-parameter-write-file"
+      ]
+    },
+    {
+      "api_id": "type-cmd-line-parameter-seismic-function",
+      "symbol": "CmdLineParameterSeismicFunction",
+      "kind": "type",
+      "signature": "class CmdLineParameterSeismicFunction; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-cmd-line-parameter-seismic-function"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function",
+      "symbol": "CmdLineParameterSeismicFunction::CmdLineParameterSeismicFunction",
+      "kind": "function",
+      "signature": "CmdLineParameterSeismicFunction()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function-2",
+      "symbol": "CmdLineParameterSeismicFunction::~CmdLineParameterSeismicFunction",
+      "kind": "function",
+      "signature": "~CmdLineParameterSeismicFunction()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function-2"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-close",
+      "symbol": "CmdLineParameterSeismicFunction::close",
+      "kind": "function",
+      "signature": "virtual int close()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-close"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-show-parameters",
+      "symbol": "CmdLineParameterSeismicFunction::showParameters",
+      "kind": "function",
+      "signature": "virtual void showParameters(std::ostream *stream)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-parameters"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-show-parameters-2",
+      "symbol": "CmdLineParameterSeismicFunction::showParameters",
+      "kind": "function",
+      "signature": "void showParameters()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-parameters-2"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-parse",
+      "symbol": "CmdLineParameterSeismicFunction::parse",
+      "kind": "function",
+      "signature": "virtual int parse(int argc, char const *argv[])",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-parse"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-read",
+      "symbol": "CmdLineParameterSeismicFunction::read",
+      "kind": "function",
+      "signature": "virtual int read(std::string filename = fname_parameters)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-read"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-change-option-values",
+      "symbol": "CmdLineParameterSeismicFunction::change_option_values",
+      "kind": "function",
+      "signature": "virtual int change_option_values(std::string option_name, std::vector<std::string> values_vec)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-change-option-values"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-get-option-value",
+      "symbol": "CmdLineParameterSeismicFunction::get_option_value",
+      "kind": "function",
+      "signature": "template <typename T = std::string> T get_option_value(std::string option_name)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-get-option-value"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-write-file",
+      "symbol": "CmdLineParameterSeismicFunction::write_file",
+      "kind": "function",
+      "signature": "virtual int write_file(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-write-file"
+      ]
+    },
+    {
+      "api_id": "method-cmd-line-parameter-seismic-function-show-help",
+      "symbol": "CmdLineParameterSeismicFunction::showHelp",
+      "kind": "function",
+      "signature": "bool showHelp()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-help"
+      ]
+    },
+    {
+      "api_id": "type-parallel-parameter",
+      "symbol": "parallelParameter",
+      "kind": "type",
+      "signature": "class parallelParameter; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-parallel-parameter"
+      ]
+    },
+    {
+      "api_id": "type-temp-utils-temp-progress",
+      "symbol": "tempUtils::tempProgress",
+      "kind": "type",
+      "signature": "class tempUtils::tempProgress; installed public C++ header",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-temp-utils-temp-progress"
+      ]
+    },
+    {
+      "api_id": "method-temp-utils-temp-progress-temp-progress",
+      "symbol": "tempUtils::tempProgress::tempProgress",
+      "kind": "function",
+      "signature": "tempProgress(std::string elemName = \"traces\", unsigned int percStepShow = 10, bool wsProgBar = false)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-temp-utils-temp-progress-temp-progress"
+      ]
+    },
+    {
+      "api_id": "method-temp-utils-temp-progress-temp-progress-2",
+      "symbol": "tempUtils::tempProgress::~tempProgress",
+      "kind": "function",
+      "signature": "~tempProgress()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-temp-utils-temp-progress-temp-progress-2"
+      ]
+    },
+    {
+      "api_id": "method-temp-utils-temp-progress-print-perc",
+      "symbol": "tempUtils::tempProgress::printPerc",
+      "kind": "function",
+      "signature": "void printPerc(size_t nElemTotal, size_t nElemDone, size_t noPercStep = 1e3)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-temp-utils-temp-progress-print-perc"
+      ]
+    },
+    {
+      "api_id": "method-temp-utils-temp-progress-define-remotedir",
+      "symbol": "tempUtils::tempProgress::define_remotedir",
+      "kind": "function",
+      "signature": "void define_remotedir(std::string remoteDir)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-temp-utils-temp-progress-define-remotedir"
+      ]
+    },
+    {
+      "api_id": "method-temp-utils-temp-progress-setelem-name",
+      "symbol": "tempUtils::tempProgress::setelemName",
+      "kind": "function",
+      "signature": "void setelemName(std::string elemName)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:method-temp-utils-temp-progress-setelem-name"
+      ]
+    },
+    {
+      "api_id": "type-parallel-environment-alias",
+      "symbol": "ParallelEnvironment",
+      "kind": "type",
+      "signature": "using ParallelEnvironment = ParallelEnvironmentLibEngine; default alias selected by macro",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-parallel-environment-alias"
+      ]
+    },
+    {
+      "api_id": "type-resource-type",
+      "symbol": "resource_type_t",
+      "kind": "type",
+      "signature": "typedef enum resource_type { CPU = 0, GPU = 1 } resource_type_t;",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-resource-type"
+      ]
+    },
+    {
+      "api_id": "type-remote-machine-specs",
+      "symbol": "remote_machine_specs_t",
+      "kind": "type",
+      "signature": "typedef struct remote_machine_specs { host/resources/scratch/type/memory } remote_machine_specs_t;",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-remote-machine-specs"
+      ]
+    },
+    {
+      "api_id": "type-input",
+      "symbol": "input_t",
+      "kind": "type",
+      "signature": "struct input_t { BaseReaderWriter *reader; menu option metadata; std::string filename; };",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-input"
+      ]
+    },
+    {
+      "api_id": "type-output",
+      "symbol": "output_t",
+      "kind": "type",
+      "signature": "struct output_t { BaseReaderWriter *writer; menu option metadata; std::string filename; };",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:type-output"
+      ]
+    },
+    {
+      "api_id": "constant-use-libengine",
+      "symbol": "USE_LIBENGINE_PARALLEL_ENVIRONMENT",
+      "kind": "constant",
+      "signature": "#define USE_LIBENGINE_PARALLEL_ENVIRONMENT",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-use-libengine"
+      ]
+    },
+    {
+      "api_id": "constant-fname-remote-input",
+      "symbol": "fname_remote_input",
+      "kind": "constant",
+      "signature": "#define fname_remote_input \"input\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-fname-remote-input"
+      ]
+    },
+    {
+      "api_id": "constant-fname-remote-output",
+      "symbol": "fname_remote_output",
+      "kind": "constant",
+      "signature": "#define fname_remote_output \"output\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-fname-remote-output"
+      ]
+    },
+    {
+      "api_id": "constant-fname-log-file",
+      "symbol": "fname_log_file",
+      "kind": "constant",
+      "signature": "#define fname_log_file \"remote_log_file\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-fname-log-file"
+      ]
+    },
+    {
+      "api_id": "constant-fname-machine-specs",
+      "symbol": "fname_tg_machine_specs",
+      "kind": "constant",
+      "signature": "#define fname_tg_machine_specs <platform machine-spec file>",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-fname-machine-specs"
+      ]
+    },
+    {
+      "api_id": "constant-cpu",
+      "symbol": "CPU",
+      "kind": "constant",
+      "signature": "enum value CPU = 0",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-cpu"
+      ]
+    },
+    {
+      "api_id": "constant-gpu",
+      "symbol": "GPU",
+      "kind": "constant",
+      "signature": "enum value GPU = 1",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-gpu"
+      ]
+    },
+    {
+      "api_id": "constant-open-read-max-tries",
+      "symbol": "BaseReaderWriterTupi_OPEN_READ_MAX_TRIES",
+      "kind": "constant",
+      "signature": "#define BaseReaderWriterTupi_OPEN_READ_MAX_TRIES 10",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-open-read-max-tries"
+      ]
+    },
+    {
+      "api_id": "constant-fname-parameters",
+      "symbol": "fname_parameters",
+      "kind": "constant",
+      "signature": "#define fname_parameters \"parameters.ini\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-fname-parameters"
+      ]
+    },
+    {
+      "api_id": "constant-teste-define",
+      "symbol": "teste_define",
+      "kind": "constant",
+      "signature": "#define teste_define 1",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-teste-define"
+      ]
+    },
+    {
+      "api_id": "constant-ws-prog-file",
+      "symbol": "ws_prog_file",
+      "kind": "constant",
+      "signature": "#define ws_prog_file \"collect_execution_data.log\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-ws-prog-file"
+      ]
+    },
+    {
+      "api_id": "constant-remote-prog-file",
+      "symbol": "remote_prog_file",
+      "kind": "constant",
+      "signature": "#define remote_prog_file \".progress\"",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:constant-remote-prog-file"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-get-header-value",
+      "symbol": "tupiUtils::get_header_value",
+      "kind": "function",
+      "signature": "int get_header_value(tupi_trace *trace, tupi_data *data_in, const char *header_key, tupi_attr_val *val)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-get-header-value"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-set-header-value",
+      "symbol": "tupiUtils::set_header_value",
+      "kind": "function",
+      "signature": "int set_header_value(tupi_trace *trace, tupi_data *data_out, const char *header_key, tupi_attr_val val)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-set-header-value"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-new-header-word",
+      "symbol": "tupiUtils::new_header_word",
+      "kind": "function",
+      "signature": "int new_header_word(tupi_data *data_in, const char *header_key, const char *header_desc, tupi_word_type header_type)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-new-header-word"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-new-std-header-word",
+      "symbol": "tupiUtils::new_std_header_word",
+      "kind": "function",
+      "signature": "int new_std_header_word(tupi_data *data_in, const char *header_key)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-new-std-header-word"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-get-samprat",
+      "symbol": "tupiUtils::get_samprat",
+      "kind": "function",
+      "signature": "int get_samprat(tupi_data *data_tupi, float *dt)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-get-samprat"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-set-samprat",
+      "symbol": "tupiUtils::set_samprat",
+      "kind": "function",
+      "signature": "int set_samprat(tupi_data *data_tupi, float dt)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-set-samprat"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-get-numsmp",
+      "symbol": "tupiUtils::get_numsmp",
+      "kind": "function",
+      "signature": "int get_numsmp(tupi_data *data_tupi, int *numsmp)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-get-numsmp"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-set-numsmp",
+      "symbol": "tupiUtils::set_numsmp",
+      "kind": "function",
+      "signature": "int set_numsmp(tupi_data *data_tupi, int numsmp)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-set-numsmp"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-input-filename-is-pipe",
+      "symbol": "tupiUtils::input_filename_is_pipe",
+      "kind": "function",
+      "signature": "bool input_filename_is_pipe(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-input-filename-is-pipe"
+      ]
+    },
+    {
+      "api_id": "function-tupiutils-set-header-keys",
+      "symbol": "tupiUtils::set_header_keys",
+      "kind": "function",
+      "signature": "int set_header_keys(tupi_data *data, std::vector<std::string> header_keys)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:api:function-tupiutils-set-header-keys"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "BaseReaderWriterTupi",
+      "mutable_fields": [
+        "data_read",
+        "data_write",
+        "traces",
+        "part",
+        "last_part",
+        "pipe_read",
+        "pipe_write",
+        "num_traces",
+        "uniques_per_partition"
+      ],
+      "owner": "A instância possui os structs tupi_data e todos os tupi_trace* em traces; data_ref e state de configuração são referências/valores externos.",
+      "create_operation": "prepare_read/prepare_write + new tupi_data; prepare_traces_* + new tupi_trace",
+      "destroy_operation": "close/clean_traces + tupi_delete_data/tupi_delete_trace/delete",
+      "lifetime": "Handles permanecem até close e podem ser reabertos por change_part. close destrói reader e writer e zera os ponteiros. clean_traces percorre a lista, libera buffers nativos e structs; portanto consumers não podem manter esses traces após cleanup.",
+      "evidence_refs": [
+        "evidence:templates:state:rw-fields",
+        "evidence:templates:state:rw-cleanup",
+        "evidence:templates:state:trace-cleanup"
+      ]
+    },
+    {
+      "object_name": "IOSeismicFunction",
+      "mutable_fields": [
+        "inputs",
+        "outputs",
+        "ref_reader",
+        "grid_grid3d",
+        "grid_proj",
+        "grid_tpIdioma",
+        "grid_unidMedid"
+      ],
+      "owner": "IOSeismicFunction possui os reader/writer pointers adicionados aos vetores; ref_reader é alias não possuído de um input.",
+      "create_operation": "consumer configure aloca readers/writers; prepare inicializa handles",
+      "destroy_operation": "close + close/delete de cada reader/writer e pop dos vetores",
+      "lifetime": "Inputs são preparados/abertos para referência e fechados após escritores serem preparados. ref_reader continua apontando para o primeiro input, sem delete próprio; o input é destruído uma vez no close.",
+      "evidence_refs": [
+        "evidence:templates:state:io-fields",
+        "evidence:templates:state:io-close",
+        "evidence:templates:state:ref-alias",
+        "evidence:templates:dep:grid-symbol"
+      ]
+    },
+    {
+      "object_name": "BaseReaderWriterIndexedTupi",
+      "mutable_fields": [
+        "words_index",
+        "indexer"
+      ],
+      "owner": "A instância possui words e o objeto uitp_indexer embutido, além do state herdado.",
+      "create_operation": "configure/open_read/open_write + uitp_indexer_init ou init_partition",
+      "destroy_operation": "close_write + uitp_indexer_finish; close limpa words e delega ao base",
+      "lifetime": "Escrita indexada adiciona cada header depois de tupi_write, fora de pipe. Indexer deve sobreviver aos writes de sua partition e ser finalizado antes da limpeza final.",
+      "evidence_refs": [
+        "evidence:templates:state:indexer-fields",
+        "evidence:templates:io:index-write",
+        "evidence:templates:state:indexer-close"
+      ]
+    },
+    {
+      "object_name": "ReaderWriterTupiIndexedGatherIterator",
+      "mutable_fields": [
+        "iterator",
+        "aux_trace",
+        "uniques",
+        "next_uniques",
+        "num_prim_uniques",
+        "has_next_data",
+        "curr_unique"
+      ],
+      "owner": "A instância possui iterator e aux_trace; ao entrar em traces, o trace passa ao cleanup herdado.",
+      "create_operation": "open_read/calc_iterator + first read",
+      "destroy_operation": "close_read + uitp_indexed_iterator_finish e BaseReaderWriterTupi::close_read",
+      "lifetime": "Cada read empurra aux_trace para traces e aloca o próximo lookahead. No último trace da família, aux_trace também entra em traces e vira null. Finalizar iterator não é um destructor dos traces, que seguem ownership herdado.",
+      "evidence_refs": [
+        "evidence:templates:state:gather-aux",
+        "evidence:templates:state:gather-iterator-close",
+        "evidence:templates:state:trace-cleanup"
+      ]
+    },
+    {
+      "object_name": "BaseParallelEnvironment",
+      "mutable_fields": [
+        "actual_environment",
+        "process_environment",
+        "parallelParameter params",
+        "menu_params/io/func pointers",
+        "curr_work/n_work/n_work_final",
+        "resources_per_worker/processes_per_node/n_req_nodes",
+        "temp_dir",
+        "tp",
+        "is_closed"
+      ],
+      "owner": "O environment possui params e tp; menu_params, io e func são referências emprestadas. IO possui seus readers/writers.",
+      "create_operation": "configure + prepare; tp = new tempProgress",
+      "destroy_operation": "close fecha io/func/params e remove tempdir quando configurado; tp delete está comentado no caminho comum",
+      "lifetime": "O close é idempotente por is_closed, mas o destructor base não chama close e `delete(tp)` está comentado: lifetime de tp requer atenção do owner. O caller deve manter io/func/menu vivos por todo o process.",
+      "evidence_refs": [
+        "evidence:templates:state:env-fields",
+        "evidence:templates:state:env-prepare",
+        "evidence:templates:state:env-close"
+      ]
+    },
+    {
+      "object_name": "ParallelEnvironmentWorkQueue",
+      "mutable_fields": [
+        "queue",
+        "tasks",
+        "task_ids",
+        "managerName",
+        "launch_thread detached",
+        "n_work/n_work_final"
+      ],
+      "owner": "O environment possui queue e task pointers; o launcher thread captura this sem ownership next.",
+      "create_operation": "remote_launch + work_queue_create/task_create/submit",
+      "destroy_operation": "wait_remote_finish: task_delete em loop e work_queue_delete em sucesso",
+      "lifetime": "Queue é instalada antes da distribuição. Em sucesso, tasks e queue são liberados. Em falha de configuração ou tarefa há early returns/cancelamento que não seguem o mesmo cleanup. O thread de lançamento é detached e não tem join no fluxo.",
+      "evidence_refs": [
+        "evidence:templates:state:wq-fields",
+        "evidence:templates:state:wq-cleanup",
+        "evidence:templates:thread:wq-detach",
+        "evidence:templates:dep:workqueue-create"
+      ]
+    },
+    {
+      "object_name": "CmdLineParameterSeismicFunction",
+      "mutable_fields": [
+        "cmdId",
+        "cliParams",
+        "option values"
+      ],
+      "owner": "O objeto possui std::unique_ptr<CLI::App>; ParallelParameter adiciona campos por valor.",
+      "create_operation": "constructor + unique_ptr<CLI::App>; parse/read",
+      "destroy_operation": "destructor default automatic; close é no-op",
+      "lifetime": "CLI::App persiste com o objeto de parâmetros e é usado por IO/Environment para nomes, listas e alteração de opções. Arquivos parameters.ini são efeitos laterais, não objetos possuídos.",
+      "evidence_refs": [
+        "evidence:templates:state:parameter",
+        "evidence:templates:errors:cli"
+      ]
+    },
+    {
+      "object_name": "tempUtils::tempProgress",
+      "mutable_fields": [
+        "elemName",
+        "percStepShow",
+        "nextPrintedPerc",
+        "ws_prog_filename_with_path",
+        "output_fs"
+      ],
+      "owner": "Objeto possui seu std::ofstream.",
+      "create_operation": "constructor; define_remotedir cria symlink",
+      "destroy_operation": "destructor fecha output_fs",
+      "lifetime": "Environment local mantém progresso por valor; ambientes paralelos alocam por new. Arquivos/symlinks de progresso podem persistir além do objeto.",
+      "evidence_refs": [
+        "evidence:templates:state:progress",
+        "evidence:templates:state:env-prepare"
+      ]
+    },
+    {
+      "object_name": "trace_filter, indexed filters e XTP values",
+      "mutable_fields": [
+        "filter.words",
+        "word_filter*",
+        "xtp_uniques",
+        "word_ids"
+      ],
+      "owner": "Caller local aloca/libera buffers; filtros são usados pelo iterator durante init e depois descartados.",
+      "create_operation": "calloc/new por read/filters; xtp_get_word_values e tupi_get_sorting_ids alocam buffers",
+      "destroy_operation": "free dos elementos word_filter/xtp_uniques/word_ids nos caminhos mostrados",
+      "lifetime": "A leitura random libera cada word_filter após iterator_finish, mas o outer filter.words não tem free no caminho mostrado. Calculate_number_of_uniques copia valores e libera xtp_uniques; get_part_count abre XTP_Data sem finalização visível, então cleanup desse handle não é estabelecido.",
+      "evidence_refs": [
+        "evidence:templates:state:filter-memory",
+        "evidence:templates:state:xtp-buffers",
+        "evidence:templates:dep:xtp-symbol",
+        "evidence:templates:io:logical-parts"
+      ]
+    },
+    {
+      "object_name": "Native remote and I/O runtime",
+      "mutable_fields": [
+        "LibEngine manager/worker state",
+        "AIP_PLATFORM",
+        "WEBSINTESI_* environment",
+        "Work Queue process/network state",
+        "tupi/ITP data flags"
+      ],
+      "owner": "Providers externos mantêm estado por processo; templates o configura/consome.",
+      "create_operation": "elr_prl_cria_paralelismo_c/elr_manwrk_cria_c e providers open",
+      "destroy_operation": "elr_manwrk_destroi_c/elr_prl_destroi_paralelismo_c e close apropriados",
+      "lifetime": "A criação default LibEngine ocorre só no ramo remoto compilado. Runtime global e tupi_data concreto vazam para a API C++; thread safety global permanece não estabelecida.",
+      "evidence_refs": [
+        "evidence:templates:dep:libengine-create",
+        "evidence:templates:dep:libengine-destroy",
+        "evidence:templates:dep:adaptador",
+        "evidence:templates:dep:tupi-include"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "public-concrete-abi",
+      "topic": "public-type",
+      "claim": "[fato observado] A public ABI C++ expõe tupi_data/tupi_trace, uitp_indexer/iterator, GRID_TP_*, CLI::App, work_queue e Boost. Consumidores compilam com esses layouts e precisam dos includes correspondentes.",
+      "evidence_refs": [
+        "evidence:templates:dep:tupi-include",
+        "evidence:templates:dep:indexer-include",
+        "evidence:templates:dep:grid-include",
+        "evidence:templates:dep:cli11",
+        "evidence:templates:dep:workqueue-header",
+        "evidence:templates:bindings:cpp-abi"
+      ]
+    },
+    {
+      "coupling_id": "static-library",
+      "topic": "build",
+      "claim": "[fato observado] O produto é libtemplates.a de 13 implementações .cpp; src não tem Fortran nem bindings C/SWIG autorais. O único extern \"C\" envolve o header de CCTools.",
+      "evidence_refs": [
+        "evidence:templates:build:archive-rule",
+        "evidence:templates:build:sources",
+        "evidence:templates:bindings:workqueue-c",
+        "evidence:templates:build:no-fortran"
+      ]
+    },
+    {
+      "coupling_id": "pc-not-whole-dependency-set",
+      "topic": "build",
+      "claim": "[fato observado] Requires declara adaptador_itp, BaseGeof, grid, LibEngine e uitp_indexer, mas tupi/itp includes, xtp_* symbols e work_queue/Boost também são dependências diretas de código; metadados e uso devem ser analisados separadamente.",
+      "evidence_refs": [
+        "evidence:templates:build:pc-requires",
+        "evidence:templates:dep:tupi-include",
+        "evidence:templates:dep:itp-include",
+        "evidence:templates:dep:xtp-symbol",
+        "evidence:templates:dep:workqueue-header",
+        "evidence:templates:dep:boost"
+      ]
+    },
+    {
+      "coupling_id": "default-backend",
+      "topic": "build",
+      "claim": "[fato observado] USE_LIBENGINE_PARALLEL_ENVIRONMENT faz ParallelEnvironment ser alias de ParallelEnvironmentLibEngine; WorkQueue continua implementação pública explícita e os dois backends são compilados no arquivo.",
+      "evidence_refs": [
+        "evidence:templates:bindings:default-environment",
+        "evidence:templates:dep:libengine-create",
+        "evidence:templates:dep:workqueue-create"
+      ]
+    },
+    {
+      "coupling_id": "partitions-two-models",
+      "topic": "format",
+      "claim": "[fato observado] BaseReaderWriterTupi traduz part=0 para partition física 1, enquanto sequential/indexed strategies constroem logical parts por uniques e XTP values; part não é sempre diretório físico.",
+      "evidence_refs": [
+        "evidence:templates:io:physical-partition",
+        "evidence:templates:io:logical-parts",
+        "evidence:templates:io:unique-flat-range",
+        "evidence:templates:io:seq-read"
+      ]
+    },
+    {
+      "coupling_id": "index-write-order",
+      "topic": "format",
+      "claim": "[fato observado] Escrita indexada chama tupi_write antes de uitp_indexer_add por trace e finaliza indexer no close; pipe suprime a indexação.",
+      "evidence_refs": [
+        "evidence:templates:io:index-write",
+        "evidence:templates:state:indexer-close"
+      ]
+    },
+    {
+      "coupling_id": "gather-contiguity-and-flat-space",
+      "topic": "format",
+      "claim": "[fato observado] Gather lazy/iterator compara words do lookahead; logical work usa espaço cartesiano de XTP values e divisores por chave. Pipe exige ordenação, arquivo indexado usa iterator.",
+      "evidence_refs": [
+        "evidence:templates:io:gather-read",
+        "evidence:templates:io:unique-flat-range",
+        "evidence:templates:dep:indexer-symbol"
+      ]
+    },
+    {
+      "coupling_id": "local-read-process-write",
+      "topic": "io",
+      "claim": "[fato observado] LocalEnvironment executa serialmente leitura, consistency, process, escrita e progresso; BaseParallelEnvironment preserva a mesma composição dentro de cada work.",
+      "evidence_refs": [
+        "evidence:templates:io:read-process-write",
+        "evidence:templates:io:parallel-read-process-write"
+      ]
+    },
+    {
+      "coupling_id": "overlap-writes",
+      "topic": "threading",
+      "claim": "[fato observado] BaseParallelEnvironment inicia write_data em std::thread e lê/processa a próxima task antes do join, que ocorre antes do próximo do_task e no fim; isto não prova thread safety de reader/writer compartilhados.",
+      "evidence_refs": [
+        "evidence:templates:thread:write-overlap",
+        "evidence:templates:thread:write-join"
+      ]
+    },
+    {
+      "coupling_id": "remote-read-and-detach",
+      "topic": "threading",
+      "claim": "[fato observado] Remote output é lido num std::thread joined após wait_remote_finish; WorkQueue worker launch usa thread detached sem join, criando lifetime adicional para this.",
+      "evidence_refs": [
+        "evidence:templates:thread:remote-read",
+        "evidence:templates:thread:wq-detach"
+      ]
+    },
+    {
+      "coupling_id": "omp-only-init",
+      "topic": "threading",
+      "claim": "[fato observado] RandomGather protege somente uitp_indexed_iterator_init com omp critical; o build inclui OPENMPFLAG, mas isso não cobre leitura de this->traces nem providers em geral.",
+      "evidence_refs": [
+        "evidence:templates:thread:omp-critical",
+        "evidence:templates:io:random-read",
+        "evidence:templates:build:openmp"
+      ]
+    },
+    {
+      "coupling_id": "busy-waits",
+      "topic": "threading",
+      "claim": "[fato observado] open índex inexistente e input_filename_is_pipe usam busy waits; outras esperas remotas usam sleep. Não há cancellation/thread-safety contract nesses loops.",
+      "evidence_refs": [
+        "evidence:templates:thread:poll-index",
+        "evidence:templates:io:read-open",
+        "evidence:templates:thread:remote-read"
+      ]
+    },
+    {
+      "coupling_id": "mixed-errors",
+      "topic": "other",
+      "claim": "[fato observado] A maioria das operações retorna int com bsg_msg_OcorreErro; constructors de environments convertem configure failure em std::runtime_error, e threads também lançam runtime_error. CLI11 tem conversão própria para exit status.",
+      "evidence_refs": [
+        "evidence:templates:errors:constructor",
+        "evidence:templates:errors:bsg-return",
+        "evidence:templates:errors:cli"
+      ]
+    },
+    {
+      "coupling_id": "shell-and-platform-io",
+      "topic": "io",
+      "claim": "[fato observado] Remote backends usam popen/ssh/sbatch/srun/sacct, arquivos temporários, FIFO ITP, links e Boost.Filesystem; parâmetros e progresso também viram arquivos compartilhados entre processos.",
+      "evidence_refs": [
+        "evidence:templates:dep:shell",
+        "evidence:templates:io:pipe-reference",
+        "evidence:templates:state:progress"
+      ]
+    },
+    {
+      "coupling_id": "manual-vs-generated-code",
+      "topic": "other",
+      "claim": "[fato observado] libtemplates é implementação C++ manual. newproj copia modelos e substitui placeholders; exemplos e métodos geofísicos dos consumidores não são geração da biblioteca nem fazem parte dos 13 objetos arquivados.",
+      "evidence_refs": [
+        "evidence:templates:scaffold:newproj-copy",
+        "evidence:templates:scaffold:model-function",
+        "evidence:templates:scaffold:example-manual",
+        "evidence:templates:build:sources"
+      ]
+    }
+  ],
+  "limitations": [
+    "Não houve build, testes, nm nem inspeção de libtemplates.a: não existe diretório lib/ neste checkout. Exportação ABI decorre de lib.inc/includes, -ltemplates e definições/declarações C++; não se mediu symbol table nem compatibilidade binária.",
+    "A working tree tem docs/resumo_técnico/ e obs_u4w7.md untracked, e master está 47 commits atrás de origin/master. Não há modificações rastreadas. O mapa descreve somente o HEAD 888a07903ba3a369ef0928036ebb19a4114fd0d2, sem consultar a rede nem as revisões posteriores.",
+    "As 13 fontes C++ de src foram lidas por responsabilidade e por todos os pontos usados nas alegações; não se executou call graph dinâmico. Os 228 arquivos fonte/script de examples/newproj foram classificados como consumer code/scaffolding por manifesto e amostras ancoradas, não mapeados como implementação da biblioteca.",
+    "Protected virtual methods não foram contados como public API; eles permanecem extension surface para subclasses, mas esta contagem cobre tipos e métodos públicos, mais macros/enums e funções de namespace. Campos públicos são cobertos por state/coupling.",
+    "Cleanup de XTP_Data em get_part_count, outer filter.words e alguns early returns não está demonstrado pelos pares vistos; o mapa registra essas lacunas sem declarar que os providers não liberam recursos indiretamente.",
+    "Thread safety não foi estabelecida para um mesmo environment/reader/writer nem para providers. std::thread, detached thread e omp critical foram descritos pelo que protegem no código, sem benchmark nem execução concorrente.",
+    "pkg-config não resolve @VERSION@ no template-fonte e nenhum pack_lib foi executado. Dependências transitivas no ambiente final não foram resolvidas; somente include/link/symbol observados são afirmados."
+  ],
+  "evidence_refs": [
+    "evidence:templates:api:constant-cpu",
+    "evidence:templates:api:constant-fname-log-file",
+    "evidence:templates:api:constant-fname-machine-specs",
+    "evidence:templates:api:constant-fname-parameters",
+    "evidence:templates:api:constant-fname-remote-input",
+    "evidence:templates:api:constant-fname-remote-output",
+    "evidence:templates:api:constant-gpu",
+    "evidence:templates:api:constant-open-read-max-tries",
+    "evidence:templates:api:constant-remote-prog-file",
+    "evidence:templates:api:constant-teste-define",
+    "evidence:templates:api:constant-use-libengine",
+    "evidence:templates:api:constant-ws-prog-file",
+    "evidence:templates:api:function-tupiutils-get-header-value",
+    "evidence:templates:api:function-tupiutils-get-numsmp",
+    "evidence:templates:api:function-tupiutils-get-samprat",
+    "evidence:templates:api:function-tupiutils-input-filename-is-pipe",
+    "evidence:templates:api:function-tupiutils-new-header-word",
+    "evidence:templates:api:function-tupiutils-new-std-header-word",
+    "evidence:templates:api:function-tupiutils-set-header-keys",
+    "evidence:templates:api:function-tupiutils-set-header-value",
+    "evidence:templates:api:function-tupiutils-set-numsmp",
+    "evidence:templates:api:function-tupiutils-set-samprat",
+    "evidence:templates:api:method-base-function-base-function",
+    "evidence:templates:api:method-base-function-close",
+    "evidence:templates:api:method-base-function-get-ntasks",
+    "evidence:templates:api:method-base-function-prepare",
+    "evidence:templates:api:method-base-function-processing-function",
+    "evidence:templates:api:method-base-io-base-io",
+    "evidence:templates:api:method-base-parallel-environment-base-parallel-environment",
+    "evidence:templates:api:method-base-parallel-environment-base-parallel-environment-2",
+    "evidence:templates:api:method-base-parallel-environment-base-parallel-environment-3",
+    "evidence:templates:api:method-base-parallel-environment-close",
+    "evidence:templates:api:method-base-parallel-environment-configure",
+    "evidence:templates:api:method-base-parallel-environment-prepare",
+    "evidence:templates:api:method-base-parallel-environment-process",
+    "evidence:templates:api:method-base-parameter-base-parameter",
+    "evidence:templates:api:method-base-parameter-base-parameter-2",
+    "evidence:templates:api:method-base-parameter-read",
+    "evidence:templates:api:method-base-parameter-write-file",
+    "evidence:templates:api:method-base-reader-writer-base-reader-writer",
+    "evidence:templates:api:method-base-reader-writer-change-part-read",
+    "evidence:templates:api:method-base-reader-writer-change-part-write",
+    "evidence:templates:api:method-base-reader-writer-close",
+    "evidence:templates:api:method-base-reader-writer-close-read",
+    "evidence:templates:api:method-base-reader-writer-close-read-ref",
+    "evidence:templates:api:method-base-reader-writer-close-write",
+    "evidence:templates:api:method-base-reader-writer-data-read-transfer-to-remote",
+    "evidence:templates:api:method-base-reader-writer-data-write-transfer-from-remote",
+    "evidence:templates:api:method-base-reader-writer-exist-read",
+    "evidence:templates:api:method-base-reader-writer-exist-write",
+    "evidence:templates:api:method-base-reader-writer-get-num-uniques",
+    "evidence:templates:api:method-base-reader-writer-get-part-count-read",
+    "evidence:templates:api:method-base-reader-writer-get-part-count-write",
+    "evidence:templates:api:method-base-reader-writer-has-data",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-base-reader-writer-indexed-tupi-2",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-close",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-close-write",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-configure",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-copy-dir",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-data-read-transfer-to-remote",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-has-data",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-is-complete-read",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-open-read",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-open-write",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-read",
+    "evidence:templates:api:method-base-reader-writer-indexed-tupi-write",
+    "evidence:templates:api:method-base-reader-writer-is-complete-read",
+    "evidence:templates:api:method-base-reader-writer-is-complete-write",
+    "evidence:templates:api:method-base-reader-writer-is-open-read",
+    "evidence:templates:api:method-base-reader-writer-is-open-write",
+    "evidence:templates:api:method-base-reader-writer-is-pipe-read",
+    "evidence:templates:api:method-base-reader-writer-open-read",
+    "evidence:templates:api:method-base-reader-writer-open-read-ref",
+    "evidence:templates:api:method-base-reader-writer-open-write",
+    "evidence:templates:api:method-base-reader-writer-prepare-read",
+    "evidence:templates:api:method-base-reader-writer-prepare-write",
+    "evidence:templates:api:method-base-reader-writer-read",
+    "evidence:templates:api:method-base-reader-writer-remove-file-read",
+    "evidence:templates:api:method-base-reader-writer-remove-file-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-base-reader-writer-tupi",
+    "evidence:templates:api:method-base-reader-writer-tupi-base-reader-writer-tupi-2",
+    "evidence:templates:api:method-base-reader-writer-tupi-change-part-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-change-part-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-clean-traces",
+    "evidence:templates:api:method-base-reader-writer-tupi-close",
+    "evidence:templates:api:method-base-reader-writer-tupi-close-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-close-read-ref",
+    "evidence:templates:api:method-base-reader-writer-tupi-close-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-data-read-transfer-to-remote",
+    "evidence:templates:api:method-base-reader-writer-tupi-data-write-transfer-from-remote",
+    "evidence:templates:api:method-base-reader-writer-tupi-exist-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-exist-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-get-part-count-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-get-part-count-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-has-data",
+    "evidence:templates:api:method-base-reader-writer-tupi-is-complete-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-is-complete-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-is-open-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-is-open-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-is-pipe-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-open-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-open-read-ref",
+    "evidence:templates:api:method-base-reader-writer-tupi-open-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-prepare-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-prepare-traces-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-prepare-traces-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-prepare-write",
+    "evidence:templates:api:method-base-reader-writer-tupi-remove-file-read",
+    "evidence:templates:api:method-base-reader-writer-tupi-remove-file-write",
+    "evidence:templates:api:method-base-reader-writer-write",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-change-option-values",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-close",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-cmd-line-parameter-seismic-function-2",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-get-option-value",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-parse",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-read",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-help",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-parameters",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-show-parameters-2",
+    "evidence:templates:api:method-cmd-line-parameter-seismic-function-write-file",
+    "evidence:templates:api:method-ioseismic-function-change-header",
+    "evidence:templates:api:method-ioseismic-function-change-inputs-uniques-per-partition",
+    "evidence:templates:api:method-ioseismic-function-close",
+    "evidence:templates:api:method-ioseismic-function-configure",
+    "evidence:templates:api:method-ioseismic-function-ioseismic-function",
+    "evidence:templates:api:method-ioseismic-function-load-grid",
+    "evidence:templates:api:method-ioseismic-function-prepare",
+    "evidence:templates:api:method-ioseismic-function-read-inputs",
+    "evidence:templates:api:method-ioseismic-function-trace-consistency-check",
+    "evidence:templates:api:method-ioseismic-function-write-outputs",
+    "evidence:templates:api:method-local-environment-close",
+    "evidence:templates:api:method-local-environment-configure",
+    "evidence:templates:api:method-local-environment-local-environment",
+    "evidence:templates:api:method-local-environment-local-environment-2",
+    "evidence:templates:api:method-local-environment-local-environment-3",
+    "evidence:templates:api:method-local-environment-prepare",
+    "evidence:templates:api:method-local-environment-process",
+    "evidence:templates:api:method-parallel-environment-lib-engine-configure",
+    "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine",
+    "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine-2",
+    "evidence:templates:api:method-parallel-environment-lib-engine-parallel-environment-lib-engine-3",
+    "evidence:templates:api:method-parallel-environment-work-queue-configure",
+    "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue",
+    "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue-2",
+    "evidence:templates:api:method-parallel-environment-work-queue-parallel-environment-work-queue-3",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-close-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-configure",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-get-num-uniques",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-get-part-count-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-has-data",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-open-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-open-read-ref",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-gather-iterator-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-close-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-configure",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-get-num-uniques",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-has-data",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-open-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-open-read-ref",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-read",
+    "evidence:templates:api:method-reader-writer-tupi-indexed-random-gather-read-2",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-configure",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-get-num-uniques",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-get-part-count-read",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-has-data",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-is-complete-read",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-open-read",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-open-read-ref",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-prepare-traces-read",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-prepare-traces-write",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-read",
+    "evidence:templates:api:method-reader-writer-tupi-seq-trace-write",
+    "evidence:templates:api:method-seismic-function-close",
+    "evidence:templates:api:method-seismic-function-configure",
+    "evidence:templates:api:method-seismic-function-get-ntasks",
+    "evidence:templates:api:method-seismic-function-prepare",
+    "evidence:templates:api:method-seismic-function-processing-function",
+    "evidence:templates:api:method-seismic-function-processing-function-2",
+    "evidence:templates:api:method-seismic-function-seismic-function",
+    "evidence:templates:api:method-seismic-function-seismic-function-2",
+    "evidence:templates:api:method-temp-utils-temp-progress-define-remotedir",
+    "evidence:templates:api:method-temp-utils-temp-progress-print-perc",
+    "evidence:templates:api:method-temp-utils-temp-progress-setelem-name",
+    "evidence:templates:api:method-temp-utils-temp-progress-temp-progress",
+    "evidence:templates:api:method-temp-utils-temp-progress-temp-progress-2",
+    "evidence:templates:api:type-base-environment",
+    "evidence:templates:api:type-base-function",
+    "evidence:templates:api:type-base-io",
+    "evidence:templates:api:type-base-parallel-environment",
+    "evidence:templates:api:type-base-parameter",
+    "evidence:templates:api:type-base-reader-writer",
+    "evidence:templates:api:type-base-reader-writer-indexed-tupi",
+    "evidence:templates:api:type-base-reader-writer-tupi",
+    "evidence:templates:api:type-cmd-line-parameter-seismic-function",
+    "evidence:templates:api:type-input",
+    "evidence:templates:api:type-ioseismic-function",
+    "evidence:templates:api:type-local-environment",
+    "evidence:templates:api:type-output",
+    "evidence:templates:api:type-parallel-environment-alias",
+    "evidence:templates:api:type-parallel-environment-lib-engine",
+    "evidence:templates:api:type-parallel-environment-work-queue",
+    "evidence:templates:api:type-parallel-parameter",
+    "evidence:templates:api:type-reader-writer-tupi-indexed-gather-iterator",
+    "evidence:templates:api:type-reader-writer-tupi-indexed-random-gather",
+    "evidence:templates:api:type-reader-writer-tupi-seq-trace",
+    "evidence:templates:api:type-remote-machine-specs",
+    "evidence:templates:api:type-resource-type",
+    "evidence:templates:api:type-seismic-function",
+    "evidence:templates:api:type-temp-utils-temp-progress",
+    "evidence:templates:bindings:cpp-abi",
+    "evidence:templates:bindings:default-environment",
+    "evidence:templates:bindings:workqueue-c",
+    "evidence:templates:build:archive",
+    "evidence:templates:build:archive-rule",
+    "evidence:templates:build:cxx",
+    "evidence:templates:build:no-fortran",
+    "evidence:templates:build:openmp",
+    "evidence:templates:build:pc-includes",
+    "evidence:templates:build:pc-link",
+    "evidence:templates:build:pc-requires",
+    "evidence:templates:build:sources",
+    "evidence:templates:build:type",
+    "evidence:templates:dep:adaptador",
+    "evidence:templates:dep:boost",
+    "evidence:templates:dep:bsg",
+    "evidence:templates:dep:cli11",
+    "evidence:templates:dep:grid-include",
+    "evidence:templates:dep:grid-symbol",
+    "evidence:templates:dep:indexer-include",
+    "evidence:templates:dep:indexer-symbol",
+    "evidence:templates:dep:itp-include",
+    "evidence:templates:dep:itp-symbol",
+    "evidence:templates:dep:libengine-create",
+    "evidence:templates:dep:libengine-destroy",
+    "evidence:templates:dep:libengine-include",
+    "evidence:templates:dep:shell",
+    "evidence:templates:dep:tupi-include",
+    "evidence:templates:dep:tupi-symbol",
+    "evidence:templates:dep:workqueue-create",
+    "evidence:templates:dep:workqueue-header",
+    "evidence:templates:dep:xtp-symbol",
+    "evidence:templates:errors:bsg-return",
+    "evidence:templates:errors:cli",
+    "evidence:templates:errors:constructor",
+    "evidence:templates:headers:public-root",
+    "evidence:templates:io:gather-read",
+    "evidence:templates:io:index-create",
+    "evidence:templates:io:index-write",
+    "evidence:templates:io:logical-parts",
+    "evidence:templates:io:parallel-read-process-write",
+    "evidence:templates:io:physical-partition",
+    "evidence:templates:io:pipe-reference",
+    "evidence:templates:io:random-read",
+    "evidence:templates:io:read-open",
+    "evidence:templates:io:read-process-write",
+    "evidence:templates:io:seq-read",
+    "evidence:templates:io:unique-flat-range",
+    "evidence:templates:io:write-open",
+    "evidence:templates:scaffold:example-manual",
+    "evidence:templates:scaffold:example-wq",
+    "evidence:templates:scaffold:model-consumer",
+    "evidence:templates:scaffold:model-function",
+    "evidence:templates:scaffold:newproj-copy",
+    "evidence:templates:scaffold:newproj-substitute",
+    "evidence:templates:state:env-close",
+    "evidence:templates:state:env-fields",
+    "evidence:templates:state:env-prepare",
+    "evidence:templates:state:filter-memory",
+    "evidence:templates:state:gather-aux",
+    "evidence:templates:state:gather-iterator-close",
+    "evidence:templates:state:indexer-close",
+    "evidence:templates:state:indexer-fields",
+    "evidence:templates:state:io-close",
+    "evidence:templates:state:io-fields",
+    "evidence:templates:state:parameter",
+    "evidence:templates:state:progress",
+    "evidence:templates:state:ref-alias",
+    "evidence:templates:state:rw-cleanup",
+    "evidence:templates:state:rw-fields",
+    "evidence:templates:state:trace-cleanup",
+    "evidence:templates:state:wq-cleanup",
+    "evidence:templates:state:wq-fields",
+    "evidence:templates:state:xtp-buffers",
+    "evidence:templates:thread:local-serial",
+    "evidence:templates:thread:omp-critical",
+    "evidence:templates:thread:poll-index",
+    "evidence:templates:thread:remote-read",
+    "evidence:templates:thread:wq-detach",
+    "evidence:templates:thread:write-join",
+    "evidence:templates:thread:write-overlap"
+  ]
+}

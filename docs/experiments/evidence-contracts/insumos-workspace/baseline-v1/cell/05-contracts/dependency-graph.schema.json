@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dependency-graph.schema.json",
+  "contract_version": "1",
+  "title": "Directed dependency graph",
+  "description": "Grafo consumer → provider, com resultados derivados registrados para conferência mecânica; ciclos observados são dados e não alteram a aciclicidade exigida do grafo de produção.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "nodes", "edges", "layers", "cycles"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_id", "library_id", "root_commit", "fan_in", "fan_out", "evidence_refs"],
+        "properties": {
+          "node_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+          "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "fan_in": {"type": "integer", "minimum": 0},
+          "fan_out": {"type": "integer", "minimum": 0},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["edge_id", "consumer", "provider", "kind", "scope", "evidence_refs"],
+        "properties": {
+          "edge_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:>-]*$"},
+          "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "provider": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "kind": {"type": "string", "enum": ["include", "link", "symbol"]},
+          "scope": {"type": "string", "enum": ["internal", "external"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]*$"}}
+        }
+      }
+    },
+    "layers": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+    "cycles": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}
+  }
+}

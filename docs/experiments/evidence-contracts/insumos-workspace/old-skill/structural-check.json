@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "production_cell_created": false,
+  "origin_written": false,
+  "python_command": "python3 -B",
+  "scaffold_help": {
+    "command": "python3 -B /tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py --help",
+    "exit_code": 0,
+    "output": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/scaffold-help.txt"
+  },
+  "scaffold_import": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/skills/cooperatio-teamwork/scripts/scaffold.py",
+  "corpus_application": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application",
+  "corpus_application_matches_snapshot": true,
+  "corpus_copy_count": 7,
+  "corpus_copies": [
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/80-validator/validator.py",
+      "cell_destination": "08-validator/validator.py",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/80-validator/sensitivity.py",
+      "cell_destination": "08-validator/sensitivity.py",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/80-validator/perturbation_set.py",
+      "cell_destination": "08-validator/perturbation_set.py",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/05-contracts/notes.schema.json",
+      "cell_destination": "05-contracts/notes.schema.json",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/05-contracts/notes-status.schema.json",
+      "cell_destination": "05-contracts/notes-status.schema.json",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/05-contracts/round-record.schema.json",
+      "cell_destination": "05-contracts/round-record.schema.json",
+      "exists": true,
+      "utf8_readable": true
+    },
+    {
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/05-contracts/domain-result.schema.json",
+      "cell_destination": "05-contracts/domain-result.schema.json",
+      "exists": true,
+      "utf8_readable": true
+    }
+  ],
+  "document_links_resolved": [
+    "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/01-canon.md",
+    "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/60-experiments.md",
+    "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/01-principle.md",
+    "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria/old-skill/cooperatio/02-reflexive-application/01-canon.md"
+  ],
+  "validator_compilable": true,
+  "sensitivity_compilable": true
+}

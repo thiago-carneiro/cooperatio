@@ -1,0 +1,10 @@
+usage: scaffold.py [-h] --target TARGET --roles ROLES [ROLES ...] --out OUT
+
+Create an empty cooperatio production-cell folder for a target.
+
+options:
+  -h, --help            show this help message and exit
+  --target TARGET       name of the target
+  --roles ROLES [ROLES ...]
+                        role ids, e.g. writer verifier
+  --out OUT             destination folder
