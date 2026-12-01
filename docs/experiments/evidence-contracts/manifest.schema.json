@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Contracts preservation manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "best_current_candidate",
+    "complete_consistent",
+    "copies",
+    "totals",
+    "digest_algorithm",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "status": {"const": "PRESERVED_INCOMPLETE_P8_UNMEASURED"},
+    "best_current_candidate": {"const": true},
+    "complete_consistent": {"const": false},
+    "improvement_proven": {"const": false},
+    "copies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "destination",
+          "source",
+          "file_count",
+          "regular_files",
+          "bytes",
+          "symlinks",
+          "source_global_sha256",
+          "destination_global_sha256",
+          "global_digest_match",
+          "per_file_content_match",
+          "checksum_manifest"
+        ],
+        "properties": {
+          "destination": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "file_count": {"type": "integer", "minimum": 0},
+          "regular_files": {"type": "integer", "minimum": 0},
+          "bytes": {"type": "integer", "minimum": 0},
+          "symlinks": {"type": "integer", "minimum": 0},
+          "source_global_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "destination_global_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "global_digest_match": {"const": true},
+          "per_file_content_match": {"const": true},
+          "checksum_manifest": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["file_count", "regular_files", "bytes", "symlinks"]
+    },
+    "digest_algorithm": {"type": "string", "minLength": 1},
+    "symlink_normalization": {"type": "array"},
+    "external_symlinks": {"type": "array"},
+    "p8": {
+      "type": "object",
+      "required": ["coverage", "citation_resolution", "state"],
+      "properties": {
+        "coverage": {"const": "unmeasured"},
+        "citation_resolution": {"const": "unmeasured"},
+        "state": {"const": "pending"}
+      }
+    },
+    "verification": {"type": "object"}
+  }
+}

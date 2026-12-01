@@ -1,0 +1,210 @@
+{
+  "schema_version": "1",
+  "status": "PRESERVED_INCOMPLETE_P8_UNMEASURED",
+  "best_current_candidate": true,
+  "complete_consistent": false,
+  "improvement_proven": false,
+  "production_counts": {
+    "maps": 0,
+    "guides": 0,
+    "catalogs": 0,
+    "eligible_targets": 10
+  },
+  "mapper_gate": {
+    "passed": 34,
+    "failed": 0
+  },
+  "p8": {
+    "coverage": "unmeasured",
+    "citation_resolution": "unmeasured",
+    "state": "pending"
+  },
+  "copies": [
+    {
+      "name": "insumos-workspace",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/insumos-workspace",
+      "source": "/tgdesenv/src/proj0/u4w7/home2/tmp/cooperatio-melhoria",
+      "selection": "Complete source tree.",
+      "file_count": 495,
+      "regular_files": 495,
+      "bytes": 13763983,
+      "symlinks": 0,
+      "source_global_sha256": "09316c1b0483d0c2c25f68cd81d279099b1ea2077b50b080019fd4be27810761",
+      "destination_global_sha256": "09316c1b0483d0c2c25f68cd81d279099b1ea2077b50b080019fd4be27810761",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/insumos-workspace.jsonl"
+    },
+    {
+      "name": "team-current",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/team-current",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "selection": "Complete current cell, including existing caches.",
+      "file_count": 251,
+      "regular_files": 251,
+      "bytes": 3635337,
+      "symlinks": 0,
+      "source_global_sha256": "a9d85a69c98f5119ff6009601f19aa0051335ac999039870059670a4fbab3477",
+      "destination_global_sha256": "a9d85a69c98f5119ff6009601f19aa0051335ac999039870059670a4fbab3477",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/team-current.jsonl"
+    },
+    {
+      "name": "production-v2",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2",
+      "selection": "Complete actual v2 production/evaluation tree.",
+      "file_count": 6109,
+      "regular_files": 6109,
+      "bytes": 55792646,
+      "symlinks": 0,
+      "source_global_sha256": "33741c8ef3b5084738ea94e5ba1715e8a5d1bb5f020a419e268eb2c2d9b33cd1",
+      "destination_global_sha256": "33741c8ef3b5084738ea94e5ba1715e8a5d1bb5f020a419e268eb2c2d9b33cd1",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/production-v2.jsonl"
+    },
+    {
+      "name": "source-current",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/source-current",
+      "source": "/tgdesenv/src/proj0/u4w7/src/cooperatio",
+      "selection": "Worktree excluding .git, this output, caches and transient directories.",
+      "file_count": 255,
+      "regular_files": 255,
+      "bytes": 5183286,
+      "symlinks": 0,
+      "source_global_sha256": "a51c512386d48160c8f02e649166c9858eedebffa828d4d045525c55155ff979",
+      "destination_global_sha256": "a51c512386d48160c8f02e649166c9858eedebffa828d4d045525c55155ff979",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/source-current.jsonl"
+    },
+    {
+      "name": "pipeline-sdd-sdd",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/sdd",
+      "source": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/sdd",
+      "selection": "Only task-A*-report.md operational reports plus task-mapper-hotfix-report.md.",
+      "file_count": 26,
+      "regular_files": 26,
+      "bytes": 153044,
+      "symlinks": 0,
+      "source_global_sha256": "b7e0fdb422d95c3dd35de313638f0d635dbecae2ad5d205f7d2ec93dba2a6e8d",
+      "destination_global_sha256": "b7e0fdb422d95c3dd35de313638f0d635dbecae2ad5d205f7d2ec93dba2a6e8d",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/pipeline-sdd-sdd.jsonl"
+    },
+    {
+      "name": "pipeline-sdd-redteam",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/cooperatio-redteam-melhoria",
+      "source": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/cooperatio-redteam-melhoria",
+      "selection": "Complete mission and contracts, including failure paths.",
+      "file_count": 9,
+      "regular_files": 9,
+      "bytes": 22202,
+      "symlinks": 0,
+      "source_global_sha256": "667c8f2a57e7cb30edc834eff09041259ab81d2bf7d0d7769f3adee3f6ae940d",
+      "destination_global_sha256": "667c8f2a57e7cb30edc834eff09041259ab81d2bf7d0d7769f3adee3f6ae940d",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/pipeline-sdd-redteam.jsonl"
+    },
+    {
+      "name": "architecture-reference",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/architecture-reference",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs",
+      "selection": "Two requested architecture documents.",
+      "file_count": 2,
+      "regular_files": 2,
+      "bytes": 37985,
+      "symlinks": 0,
+      "source_global_sha256": "74d2d07a60871ba2af89866b8a49d4c3aed6a7e538f21ad5d487660b01c6eb99",
+      "destination_global_sha256": "74d2d07a60871ba2af89866b8a49d4c3aed6a7e538f21ad5d487660b01c6eb99",
+      "global_digest_match": true,
+      "per_file_content_match": true,
+      "mismatches": [],
+      "checksum_manifest": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/architecture-reference.jsonl"
+    }
+  ],
+  "totals": {
+    "file_count": 7147,
+    "regular_files": 7147,
+    "bytes": 78588483,
+    "symlinks": 0
+  },
+  "digest_algorithm": "SHA-256 over deterministic regular-file path, byte count and content SHA-256 records; symlink path and resolved target records; sorted relative paths; no mtime, uid, gid or inode.",
+  "symlink_normalization": [],
+  "external_symlinks": [],
+  "original_197_snapshot": {
+    "state_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-candidate.json",
+    "declared_file_count": 197,
+    "bytes": 1985618,
+    "declared_manifest_sha256": "fef732070952c15a02894ed9ff3fdeff16a85637314aa3274484510a8885d61a",
+    "per_entry_sha256_and_bytes_verified": true,
+    "content_mismatches": [],
+    "unexpected_non_cache_files": [],
+    "current_complete_file_count_including_caches": 251,
+    "current_cache_regular_files": 54,
+    "current_cache_bytes": 1649308,
+    "interpretation": "Historical fef732 snapshot remains recorded; 196/197 declared entries are unchanged and only test_check_mapper.py carries the approved hotfix. The complete cell still contains the same 54 cache files.",
+    "verification_scope": "pre_hotfix_preservation_only",
+    "current_declared_entries_unchanged": 196,
+    "intentionally_revised_entries": [
+      {
+        "path": "08-validator/test_check_mapper.py",
+        "declared_bytes": 16938,
+        "current_bytes": 17349,
+        "declared_sha256": "ea5a8b13644c9a439677825365dafccd46561ce62841ab7ffa9e246d585ac490",
+        "current_sha256": "1d4e181a15c797ab465cbd78fdbff2b4a68f9073b9cb8cb7527592c0dee64535"
+      }
+    ],
+    "current_declared_manifest_sha256": "b7af9a1338277dab77ebd274e1567fcc6619d4b6a700dadd01eb4bc148fd2516"
+  },
+  "source_current_git": {
+    "branch": "feature/evidence-contracts",
+    "head": "6353e5d3d27862dd8a1f297e849f5d7b836fcb94",
+    "provenance_directory": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/source-current-provenance",
+    "commit_created": false
+  },
+  "verification": {
+    "per_file_source_destination_match": true,
+    "diff_qr_no_differences": [
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/insumos-workspace.diff.log",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current.diff.log",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2.diff.log",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/mission-redteam.diff.log",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/source-current.diff.log"
+    ],
+    "filtered_content_addressed_checks": [
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/pipeline-sdd-sdd.jsonl",
+      "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/architecture-reference.jsonl"
+    ],
+    "final_team_pair_check": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/final-team-pair-diff.log",
+    "process_audit": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/process-audit.json"
+  },
+  "scope": "Local documentary preservation only; no new maps, tests, production, acceptance, commits, pushes, tags or remote actions.",
+  "mapper_gate_a4_t24_history": {
+    "passed": 31,
+    "failed": 3
+  },
+  "hotfix_mapper_provenance_increment": {
+    "captured_at": "2026-11-30T14:23:47.682724-03:00",
+    "record": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/hotfix-mapper-provenance-increment.json",
+    "source_to_destination_modified_regular_files": 1,
+    "source_to_destination_added_regular_files": 22,
+    "source_to_destination_total_regular_files": 23,
+    "pair_diff_exit_codes": {
+      "team-current": 0,
+      "production-v2": 0
+    },
+    "latest_copied_source_mtime": "2026-11-30T14:07:21.788974-03:00",
+    "all_copy_mtimes_preserved": true
+  }
+}

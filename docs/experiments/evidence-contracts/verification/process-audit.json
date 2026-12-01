@@ -1,0 +1,43 @@
+{
+  "a4_t24_closure": {
+    "residual_count": 0,
+    "killed_pids": [],
+    "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/A4-T24-closure.json"
+  },
+  "preservation_process_audit": {
+    "patterns": [
+      "production_preflight.py",
+      "production-cell-mapeamento-v2",
+      "mapeamento/v2/evaluation",
+      "cooperatio-melhoria/p8",
+      "cooperatio-redteam-melhoria",
+      "pilot_gate.py",
+      "evaluate.py execute"
+    ],
+    "self_and_ancestors_excluded": [
+      423994,
+      1731389,
+      1731397
+    ],
+    "residual_producer_processes": [],
+    "residual_count": 0,
+    "killed_pids": [],
+    "note": "The preservation copy command completed in the foreground/background wrapper and was reaped; no producer was launched and no process was killed."
+  },
+  "hotfix_mapper_provenance": {
+    "source_residual_count": 0,
+    "source_process_log": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/residual-processes.log",
+    "packaging_captured_at": "2026-11-30T14:30:57.778627-03:00",
+    "self_and_ancestors_excluded": [
+      1,
+      423994,
+      2821001,
+      2821002
+    ],
+    "residual_producer_processes": [],
+    "residual_count": 0,
+    "killed_pids": [],
+    "producer_processes_launched": 0,
+    "note": "Documentary copy/hash work only; no test, validation producer or map production was launched."
+  }
+}
