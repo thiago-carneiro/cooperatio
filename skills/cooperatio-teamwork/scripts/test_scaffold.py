@@ -122,6 +122,30 @@ def test_layout_json_maps_every_gate_to_the_json_parser(tmp_path: Path) -> None:
     assert set(layout["gates"].values()) == {"builtin-json-canon"}
 
 
+def test_integrity_modules_and_layout_keys_are_distributed(tmp_path: Path) -> None:
+    out = tmp_path / "cell"
+    scaffold.scaffold("Demo", ["writer"], out)
+    names = {relative for _, relative in scaffold.CORPUS_COPIES}
+    assert names >= {
+        "08-validator/content_identity.py", "08-validator/domain_results.py",
+        "08-validator/path_resolution.py", "08-validator/finalization.py",
+        "08-validator/domain_sensitivity.py",
+        "05-contracts/domain-sensitivity.schema.json",
+    }
+    layout = json.loads((out / "layout.json").read_text())
+    assert layout["finalization-max-iterations"] == 3
+    assert "domain-assertions" in layout
+
+
+def test_any_existing_destination_is_refused_before_build(tmp_path: Path) -> None:
+    out = tmp_path / "cell"
+    out.mkdir()
+    with pytest.raises(scaffold.ScaffoldError, match="already exists"):
+        scaffold.scaffold("Demo", ["writer"], out)
+    assert list(out.iterdir()) == []
+    assert not (tmp_path / "02-canon.json").exists()
+
+
 def test_layout_json_carries_only_keys_the_validator_reads(tmp_path: Path) -> None:
     """I12 of the panel: the validator refuses a layout key it does not read
     (exit 2), so the scaffold must emit known keys only — and its embedded
@@ -134,8 +158,9 @@ def test_layout_json_carries_only_keys_the_validator_reads(tmp_path: Path) -> No
     assert set(layout) <= set(validator.LAYOUT_TOP_KEYS)
     assert set(layout["artifacts"]) <= set(validator.LAYOUT_ARTIFACT_KEYS)
     assert set(scaffold.BUILTIN_GATES) == set(validator.BUILTIN_GATES)
-    assert validator.merge_layout(validator.DEFAULT_LAYOUT, layout)["artifacts"]["canon"] == \
-        "02-canon.json"
+    merged = validator.merge_layout(validator.DEFAULT_LAYOUT, layout)
+    assert merged["artifacts"]["canon"] == "02-canon.json"
+    assert merged["finalization-max-iterations"] == 3
 
 
 def test_layout_json_points_the_sensitivity_gate_at_the_cell_report(tmp_path: Path) -> None:
@@ -252,6 +277,16 @@ def test_validator_is_copied_into_the_cell(tmp_path: Path) -> None:
     assert copy.exists()
     assert copy.read_text(encoding="utf-8") == scaffold.VALIDATOR_SRC.read_text(
         encoding="utf-8")
+
+
+@pytest.mark.parametrize("module_name", ["content_identity.py", "domain_results.py"])
+def test_validator_support_modules_are_copied_into_the_cell(
+        tmp_path: Path, module_name: str) -> None:
+    out = tmp_path / "teamwork"
+    scaffold.scaffold("Demo", ["writer"], out)
+    copied = out / "08-validator" / module_name
+    source = scaffold.CORPUS_APPLICATION / "80-validator" / module_name
+    assert copied.read_bytes() == source.read_bytes()
 
 
 def test_sensitivity_script_and_contracts_are_copied_into_the_cell(tmp_path: Path) -> None:
@@ -432,11 +467,21 @@ def test_successful_build_leaves_no_staging_folder(tmp_path: Path) -> None:
     assert [p.name for p in tmp_path.iterdir()] == ["cell"]
 
 
-def test_empty_existing_destination_is_replaced_atomically(tmp_path: Path) -> None:
-    """An existing EMPTY destination is replaced; nothing inside it is
-    merged or kept (the rename swaps the folder in one step)."""
+def test_empty_existing_destination_is_also_refused(tmp_path: Path) -> None:
+    """Any existing destination is refused before the build starts."""
     out = tmp_path / "cell"
     out.mkdir()
-    scaffold.scaffold("Demo", ["writer"], out)
-    assert (out / "00-brief.md").exists()
+    with pytest.raises(scaffold.ScaffoldError, match="already exists"):
+        scaffold.scaffold("Demo", ["writer"], out)
+    assert list(out.iterdir()) == []
     assert [p.name for p in tmp_path.iterdir()] == ["cell"]
+
+
+def test_version_label_is_configurable_without_weakening_path_safety(tmp_path: Path) -> None:
+    out = tmp_path / "cell-v2"
+    scaffold.scaffold("Demo", ["writer"], out, version_label="v2")
+    layout = json.loads((out / "layout.json").read_text(encoding="utf-8"))
+    assert layout["version-label"] == "v2"
+    with pytest.raises(scaffold.ScaffoldError, match="version-label"):
+        scaffold.scaffold("Demo", ["writer"], tmp_path / "escape", version_label="../v2")
+    assert not (tmp_path / "escape").exists()

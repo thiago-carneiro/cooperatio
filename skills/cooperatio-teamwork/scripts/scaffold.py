@@ -25,15 +25,15 @@ report at ``08-validator/sensitivity.md`` and perturbation set at
 ``p-frozen-rubric`` and ``p-sensitivity`` gates read through the
 ``artifacts.rubric``, ``artifacts.sensitivity`` and ``artifacts.perturbations``
 layout keys), a minimal perturbation set of three generic defects, and, when
-the corpus is reachable relative to this script, copies of ``validator.py``
-and ``sensitivity.py`` under ``08-validator/`` and of the note, note state
+the corpus is reachable relative to this script, copies of ``validator.py``,
+its support modules and ``sensitivity.py`` under ``08-validator/`` and of the note, note state
 and round contracts under ``05-contracts/``. The skill needs the corpus for those
 copies: copied alone, it creates the cell without them, says so, and the cell
 has no validator until one is copied in.
 
-Refuses to touch an existing non-empty folder: it never overwrites.
+Refuses to touch any existing destination: it never overwrites.
 
-Exit codes: 0 created; 2 invalid input, destination not empty or I/O error.
+Exit codes: 0 created; 2 invalid input, existing destination or I/O error.
 """
 
 from __future__ import annotations
@@ -95,17 +95,27 @@ VALIDATOR_SRC = CORPUS_APPLICATION / "80-validator" / "validator.py"
 # to the corpus application and to the cell.
 CORPUS_COPIES = (
     ("80-validator/validator.py", "08-validator/validator.py"),
+    ("80-validator/content_identity.py", "08-validator/content_identity.py"),
+    ("80-validator/domain_results.py", "08-validator/domain_results.py"),
+    ("80-validator/path_resolution.py", "08-validator/path_resolution.py"),
+    ("80-validator/finalization.py", "08-validator/finalization.py"),
+    ("80-validator/domain_sensitivity.py", "08-validator/domain_sensitivity.py"),
     ("80-validator/sensitivity.py", "08-validator/sensitivity.py"),
     ("80-validator/perturbation_set.py", "08-validator/perturbation_set.py"),
     ("05-contracts/notes.schema.json", "05-contracts/notes.schema.json"),
     ("05-contracts/notes-status.schema.json", "05-contracts/notes-status.schema.json"),
     ("05-contracts/round-record.schema.json", "05-contracts/round-record.schema.json"),
     ("05-contracts/domain-result.schema.json", "05-contracts/domain-result.schema.json"),
+    ("05-contracts/domain-assertions.json", "05-contracts/domain-assertions.json"),
+    ("05-contracts/domain-assertions.schema.json", "05-contracts/domain-assertions.schema.json"),
+    ("05-contracts/domain-sensitivity.schema.json", "05-contracts/domain-sensitivity.schema.json"),
+    ("05-contracts/finalization.schema.json", "05-contracts/finalization.schema.json"),
 )
 EMPTY_DIRS = ("05-contracts", "08-validator", "09-engine", "review")
 # The contract version the validator reads (since v0.5.0); the canon
 # contract written here declares it like the corpus contracts.
 CONTRACT_VERSION = "1"
+FINALIZATION_MAX_ITERATIONS = 3
 
 
 class ScaffoldError(Exception):
@@ -247,10 +257,9 @@ def artifacts_doc(target: str) -> list:
     }]
 
 
-def layout_doc() -> dict:
-    """The layout the cell ships: the JSON parser for the canon and the
-    artifact list, and the cell's own registry of priors."""
-    return {
+def layout_doc(version_label: str | None = None) -> dict:
+    """The layout the cell ships: JSON inputs and optional versioned outputs."""
+    layout = {
         "version": 1,
         "artifacts": {
             "canon": "02-canon.json",
@@ -265,10 +274,15 @@ def layout_doc() -> dict:
         },
         "gates": {gate: "builtin-json-canon" for gate in BUILTIN_GATES},
         "registry": "priors.json",
+        "domain-assertions": "05-contracts/domain-assertions.json",
+        "finalization-max-iterations": FINALIZATION_MAX_ITERATIONS,
         # The result files the cell's own code writes for its 'd-<name>'
         # gates (contract 05-contracts/domain-result.schema.json, v0.6.0).
         "domain-results": [],
     }
+    if version_label is not None:
+        layout["version-label"] = version_label
+    return layout
 
 
 def role_card_text(role: str) -> str:
@@ -416,8 +430,18 @@ def layout_files(target: str, roles: list[str], out: Path) -> tuple[dict[Path, s
     return files, json_files
 
 
-def build_cell(target: str, roles: list[str], staging: Path) -> list[Path]:
-    """Write the whole cell into the staging folder (atomic scaffold, v0.2.2)."""
+def validate_version_label(version_label: str | None) -> None:
+    """Reject a label that could escape an explicitly versioned output root."""
+    if version_label is None:
+        return
+    if not version_label or version_label == ".." or any(
+            separator in version_label for separator in ("/", "\\")):
+        raise ScaffoldError("version-label must be nonempty and contain no path separators or '..'")
+
+
+def build_cell(target: str, roles: list[str], staging: Path,
+               version_label: str | None = None) -> list[Path]:
+    """Write the whole cell into staging before the atomic destination rename."""
     files, json_files = layout_files(target, roles, staging)
     created: list[Path] = []
     for name in EMPTY_DIRS:
@@ -431,13 +455,15 @@ def build_cell(target: str, roles: list[str], staging: Path) -> list[Path]:
         created.append(path)
     write_json_new(canon_schema_path, canon_schema_doc())
     created.append(canon_schema_path)
-    write_json_new(staging / "layout.json", layout_doc())
+    write_json_new(staging / "layout.json", layout_doc(version_label))
     created.append(staging / "layout.json")
     copy_corpus_files(staging, created)
     return sorted(created)
 
 
-def scaffold(target: str, roles: list[str], out: Path) -> list[Path]:
+def scaffold(target: str, roles: list[str], out: Path,
+             version_label: str | None = None) -> list[Path]:
+    validate_version_label(version_label)
     if not target.strip():
         raise ScaffoldError("--target must not be empty")
     if any(ch in target for ch in "\r\n"):
@@ -455,8 +481,8 @@ def scaffold(target: str, roles: list[str], out: Path) -> list[Path]:
             raise ScaffoldError(f"invalid role id {role!r}: use lowercase letters, digits, hyphens")
     if len(set(roles)) != len(roles):
         raise ScaffoldError("duplicate role ids")
-    if out.exists() and any(out.iterdir()):
-        raise ScaffoldError(f"destination {out} is not empty; refusing to overwrite")
+    if out.exists():
+        raise ScaffoldError(f"destination {out} already exists; refusing to overwrite")
     # Since v0.2.2: the cell is built in a staging folder
     # SIBLING of the destination (same filesystem, so the rename is atomic)
     # and only then renamed into place — a failure in the middle of the
@@ -465,7 +491,7 @@ def scaffold(target: str, roles: list[str], out: Path) -> list[Path]:
     if staging.exists():
         raise ScaffoldError(f"staging folder {staging} already exists; refusing to overwrite")
     try:
-        created = build_cell(target, roles, staging)
+        created = build_cell(target, roles, staging, version_label)
         os.rename(staging, out)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
@@ -484,9 +510,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--target", required=True, help="name of the target")
     parser.add_argument("--roles", nargs="+", required=True, help="role ids, e.g. writer verifier")
     parser.add_argument("--out", required=True, type=Path, help="destination folder")
+    parser.add_argument("--version-label", help="label substituted for {version} in output paths")
     args = parser.parse_args(argv)
     try:
-        created = scaffold(args.target, args.roles, args.out)
+        created = scaffold(args.target, args.roles, args.out, args.version_label)
     except ScaffoldError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
