@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "evidence-handoff.schema.json",
+  "contract_version": "2",
+  "title": "Bidirectional evidence handoff between mapper and dependency graph",
+  "description": "JSON fechado com origem checkout/external, atributos canônicos, direção consumer→provider e classificação explícita de registros extras ou fora de escopo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "handoff_id", "producer", "owner", "library_id", "mapper_catalog", "origin", "records"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["2"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "handoff_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
+    "producer": {"type": "string", "enum": ["dependency-analyst"]},
+    "owner": {"type": "string", "enum": ["dependency-analyst"]},
+    "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "mapper_catalog": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)[^\\s]+\\.mapper-evidence-catalog\\.json$"
+    },
+    "origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "library_id", "checkout", "root_commit"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["checkout"]},
+            "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+            "checkout": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+            "root_commit": {"type": "string", "pattern": "^(?!0{40}$)[0-9a-f]{40}$"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "package_id", "package_version", "version_evidence"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["external_package"]},
+            "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
+            "package_version": {"type": "string", "pattern": ".+"},
+            "version_evidence": {"type": "string", "pattern": ".+"}
+          }
+        }
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "citation", "symbol", "source_kind", "revision", "mode", "sha256", "digest_policy", "scope", "consumer", "provider", "kind", "classification", "classification_reason", "consumers", "unused_reason"],
+        "properties": {
+          "evidence_id": {"type": "string", "pattern": "^evidence:[a-z0-9][a-z0-9_.:-]*[a-z0-9_.-]$"},
+          "citation": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)[^\\s:]+:[1-9][0-9]*$"},
+          "symbol": {"type": ["string", "null"], "pattern": "\\S"},
+          "source_kind": {"type": "string", "enum": ["code-header", "code-source", "build", "binding"]},
+          "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "mode": {"type": "string", "enum": ["head", "working"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "digest_policy": {"type": "string", "enum": ["cooperatio-sha256-utf8-sig-lf-or-raw-v1"]},
+          "scope": {"type": "string", "enum": ["declared-static-mapping", "declared-static-dependencies", "external"]},
+          "consumer": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "provider": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:-]*$"},
+          "kind": {"type": "string", "enum": ["include", "link", "symbol", "import"]},
+          "classification": {"type": "string", "enum": ["mapper", "extra", "offscope"]},
+          "classification_reason": {"type": ["string", "null"], "pattern": "\\S"},
+          "consumers": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./:>-]*$"}
+          },
+          "unused_reason": {"type": ["string", "null"], "pattern": "\\S"},
+          "line": {"type": "integer", "minimum": 1},
+          "imported_module": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"},
+          "import_root": {"type": "string", "enum": ["itp", "numpy"]}
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "classification": {"enum": ["mapper"]},
+              "classification_reason": {"type": "null"},
+              "unused_reason": {"type": "null"}
+            }
+          },
+          {
+            "properties": {
+              "classification": {"enum": ["mapper"]},
+              "classification_reason": {"type": "null"},
+              "consumers": {"enum": [[]]},
+              "unused_reason": {"type": "string"}
+            }
+          },
+          {
+            "properties": {
+              "classification": {"enum": ["extra", "offscope"]},
+              "classification_reason": {"type": "string", "pattern": "\\S"},
+              "unused_reason": {"type": "null"}
+            }
+          },
+          {
+            "properties": {
+              "classification": {"enum": ["extra", "offscope"]},
+              "classification_reason": {"type": "string", "pattern": "\\S"},
+              "consumers": {"enum": [[]]},
+              "unused_reason": {"type": "string"}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

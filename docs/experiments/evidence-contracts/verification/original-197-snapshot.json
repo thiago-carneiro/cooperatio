@@ -1,0 +1,25 @@
+{
+  "state_manifest": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/calibration-candidate.json",
+  "declared_file_count": 197,
+  "bytes": 1985618,
+  "declared_manifest_sha256": "fef732070952c15a02894ed9ff3fdeff16a85637314aa3274484510a8885d61a",
+  "per_entry_sha256_and_bytes_verified": true,
+  "content_mismatches": [],
+  "unexpected_non_cache_files": [],
+  "current_complete_file_count_including_caches": 251,
+  "current_cache_regular_files": 54,
+  "current_cache_bytes": 1649308,
+  "interpretation": "Historical fef732 snapshot remains recorded; 196/197 declared entries are unchanged and only test_check_mapper.py carries the approved hotfix. The complete cell still contains the same 54 cache files.",
+  "verification_scope": "pre_hotfix_preservation_only",
+  "current_declared_entries_unchanged": 196,
+  "intentionally_revised_entries": [
+    {
+      "path": "08-validator/test_check_mapper.py",
+      "declared_bytes": 16938,
+      "current_bytes": 17349,
+      "declared_sha256": "ea5a8b13644c9a439677825365dafccd46561ce62841ab7ffa9e246d585ac490",
+      "current_sha256": "1d4e181a15c797ab465cbd78fdbff2b4a68f9073b9cb8cb7527592c0dee64535"
+    }
+  ],
+  "current_declared_manifest_sha256": "b7af9a1338277dab77ebd274e1567fcc6619d4b6a700dadd01eb4bc148fd2516"
+}

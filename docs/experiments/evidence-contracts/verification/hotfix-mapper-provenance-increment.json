@@ -1,0 +1,352 @@
+{
+  "kind": "approved-hotfix-incremental-preservation",
+  "captured_at": "2026-11-30T14:23:47.682724-03:00",
+  "source_to_destination_copy": {
+    "modified_regular_files": 1,
+    "added_regular_files": 22,
+    "total_regular_files": 23,
+    "bytes_added_or_replaced": 35538
+  },
+  "copied_files": [
+    {
+      "operation": "modified",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/test_check_mapper.py",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/team-current/08-validator/test_check_mapper.py",
+      "bytes": 17349,
+      "sha256": "1d4e181a15c797ab465cbd78fdbff2b4a68f9073b9cb8cb7527592c0dee64535",
+      "source_mtime": "2026-11-30T13:53:21.698720-03:00",
+      "destination_mtime": "2026-11-30T13:53:21.698720-03:00",
+      "source_mtime_ns": 1796057601698720000,
+      "destination_mtime_ns": 1796057601698720000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/after-first-injection.exit",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/after-first-injection.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "source_mtime": "2026-11-30T13:53:41.041044-03:00",
+      "destination_mtime": "2026-11-30T13:53:41.041044-03:00",
+      "source_mtime_ns": 1796057621041044000,
+      "destination_mtime_ns": 1796057621041044000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/after-first-injection.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/after-first-injection.log",
+      "bytes": 1351,
+      "sha256": "e412081ab2cdf2be21a18b65593f978cd39cb4de4df736fd942b73ad21278f9c",
+      "source_mtime": "2026-11-30T13:53:41.029039-03:00",
+      "destination_mtime": "2026-11-30T13:53:41.029039-03:00",
+      "source_mtime_ns": 1796057621029039000,
+      "destination_mtime_ns": 1796057621029039000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/after.exit",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/after.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_mtime": "2026-11-30T13:53:45.441767-03:00",
+      "destination_mtime": "2026-11-30T13:53:45.441767-03:00",
+      "source_mtime_ns": 1796057625441767000,
+      "destination_mtime_ns": 1796057625441767000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/after.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/after.log",
+      "bytes": 98,
+      "sha256": "4a6e9c36d8f59b5f37fea72c93e4df9fc194a7d55658ccade2f5975a987ec522",
+      "source_mtime": "2026-11-30T13:53:45.437769-03:00",
+      "destination_mtime": "2026-11-30T13:53:45.437769-03:00",
+      "source_mtime_ns": 1796057625437769000,
+      "destination_mtime_ns": 1796057625437769000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/before-reconstruction-sha256.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/before-reconstruction-sha256.log",
+      "bytes": 176,
+      "sha256": "220140d6050c2bc2315c61dbb1211bcbab8a3d55b6d4e5fd87e766d31403fe24",
+      "source_mtime": "2026-11-30T13:57:09.665830-03:00",
+      "destination_mtime": "2026-11-30T13:57:09.665830-03:00",
+      "source_mtime_ns": 1796057829665830000,
+      "destination_mtime_ns": 1796057829665830000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/before.exit",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/before.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "source_mtime": "2026-11-30T13:50:52.987784-03:00",
+      "destination_mtime": "2026-11-30T13:50:52.987784-03:00",
+      "source_mtime_ns": 1796057452987784000,
+      "destination_mtime_ns": 1796057452987784000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/before.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/before.log",
+      "bytes": 3333,
+      "sha256": "f9129cc30852d62d47c90756e15ff74ea12b5b5fbaa7586723e064ac0cccf4ae",
+      "source_mtime": "2026-11-30T13:50:52.982799-03:00",
+      "destination_mtime": "2026-11-30T13:50:52.982799-03:00",
+      "source_mtime_ns": 1796057452982799000,
+      "destination_mtime_ns": 1796057452982799000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/checks.exit",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/checks.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_mtime": "2026-11-30T13:55:04.618946-03:00",
+      "destination_mtime": "2026-11-30T13:55:04.618946-03:00",
+      "source_mtime_ns": 1796057704618946000,
+      "destination_mtime_ns": 1796057704618946000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/checks.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/checks.log",
+      "bytes": 819,
+      "sha256": "b0fe89a7a3d9c0b1cdde84296f3fafbe9bfa0bfd37d6818a5312ef8c49ad6d7d",
+      "source_mtime": "2026-11-30T13:55:04.613945-03:00",
+      "destination_mtime": "2026-11-30T13:55:04.613945-03:00",
+      "source_mtime_ns": 1796057704613945000,
+      "destination_mtime_ns": 1796057704613945000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/debug-working.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/debug-working.log",
+      "bytes": 171,
+      "sha256": "d74660a790fb7f6e4be177fc8a50722e08d4a9a35698d79ed63cef575f34fa4f",
+      "source_mtime": "2026-11-30T13:52:53.182968-03:00",
+      "destination_mtime": "2026-11-30T13:52:53.182968-03:00",
+      "source_mtime_ns": 1796057573182968000,
+      "destination_mtime_ns": 1796057573182968000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/diff-check.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_mtime": "2026-11-30T13:55:49.725683-03:00",
+      "destination_mtime": "2026-11-30T13:55:49.725683-03:00",
+      "source_mtime_ns": 1796057749725683000,
+      "destination_mtime_ns": 1796057749725683000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/diff.patch",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/diff.patch",
+      "bytes": 1050,
+      "sha256": "f81b90000740ac51476e4517618925725de1f74044ccf05bddb2c509af29dbc8",
+      "source_mtime": "2026-11-30T13:57:09.673811-03:00",
+      "destination_mtime": "2026-11-30T13:57:09.673811-03:00",
+      "source_mtime_ns": 1796057829673811000,
+      "destination_mtime_ns": 1796057829673811000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/enforcer.json",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/enforcer.json",
+      "bytes": 304,
+      "sha256": "763457dc4b8321684ee2d3ce98aa1b56822639e06bebc5012311c7ce69022b72",
+      "source_mtime": "2026-11-30T13:57:22.101053-03:00",
+      "destination_mtime": "2026-11-30T13:57:22.101053-03:00",
+      "source_mtime_ns": 1796057842101053000,
+      "destination_mtime_ns": 1796057842101053000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/full-suite.exit",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/full-suite.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_mtime": "2026-11-30T14:00:49.002929-03:00",
+      "destination_mtime": "2026-11-30T14:00:49.002929-03:00",
+      "source_mtime_ns": 1796058049002929000,
+      "destination_mtime_ns": 1796058049002929000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/full-suite.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/full-suite.log",
+      "bytes": 99,
+      "sha256": "52cb31d1de59e7e5f71bf8ee43fa477575e7fb8db7ea6c3a217e6042665a2db6",
+      "source_mtime": "2026-11-30T14:00:48.996933-03:00",
+      "destination_mtime": "2026-11-30T14:00:48.996933-03:00",
+      "source_mtime_ns": 1796058048996933000,
+      "destination_mtime_ns": 1796058048996933000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/hotfix-result.json",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/hotfix-result.json",
+      "bytes": 2768,
+      "sha256": "308c19a0cb168bc6fba51129575e743825aa276a38400274f96dce31c4c8a957",
+      "source_mtime": "2026-11-30T13:58:03.806006-03:00",
+      "destination_mtime": "2026-11-30T13:58:03.806006-03:00",
+      "source_mtime_ns": 1796057883806006000,
+      "destination_mtime_ns": 1796057883806006000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/residual-process-count.txt",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/residual-process-count.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "source_mtime": "2026-11-30T14:01:09.484692-03:00",
+      "destination_mtime": "2026-11-30T14:01:09.484692-03:00",
+      "source_mtime_ns": 1796058069484692000,
+      "destination_mtime_ns": 1796058069484692000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/residual-processes.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/residual-processes.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_mtime": "2026-11-30T14:01:09.413684-03:00",
+      "destination_mtime": "2026-11-30T14:01:09.413684-03:00",
+      "source_mtime_ns": 1796058069413684000,
+      "destination_mtime_ns": 1796058069413684000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/review.json",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/review.json",
+      "bytes": 4316,
+      "sha256": "63353061169e70eb6f070be766585a321242470fadf5bd46a9710cd32f0076fb",
+      "source_mtime": "2026-11-30T14:07:21.788974-03:00",
+      "destination_mtime": "2026-11-30T14:07:21.788974-03:00",
+      "source_mtime_ns": 1796058441788974000,
+      "destination_mtime_ns": 1796058441788974000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/sha256.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/sha256.log",
+      "bytes": 531,
+      "sha256": "bee8cf3f07f29affb90ef35ca14db9cb1198af711838300f53283ee79d243c59",
+      "source_mtime": "2026-11-30T13:55:49.819678-03:00",
+      "destination_mtime": "2026-11-30T13:55:49.819678-03:00",
+      "source_mtime_ns": 1796057749819678000,
+      "destination_mtime_ns": 1796057749819678000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/task-reviews/hotfix-mapper-provenance/target-status.log",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/hotfix-mapper-provenance/target-status.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_mtime": "2026-11-30T13:55:49.747681-03:00",
+      "destination_mtime": "2026-11-30T13:55:49.747681-03:00",
+      "source_mtime_ns": 1796057749747681000,
+      "destination_mtime_ns": 1796057749747681000,
+      "mtime_preserved": true
+    },
+    {
+      "operation": "added",
+      "source": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/sdd/task-mapper-hotfix-report.md",
+      "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/sdd/task-mapper-hotfix-report.md",
+      "bytes": 3161,
+      "sha256": "195e503718203f46ac38a3512996f71f38b6130030be18c221320c04e3025424",
+      "source_mtime": "2026-11-30T13:59:25.272043-03:00",
+      "destination_mtime": "2026-11-30T13:59:25.272043-03:00",
+      "source_mtime_ns": 1796057965272043000,
+      "destination_mtime_ns": 1796057965272043000,
+      "mtime_preserved": true
+    }
+  ],
+  "pair_diffs": {
+    "team-current": {
+      "command": [
+        "diff",
+        "-qr",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+        "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/team-current"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "production-v2": {
+      "command": [
+        "diff",
+        "-qr",
+        "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2",
+        "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "pipeline_sdd_filtered_content_check": {
+    "mismatches": [],
+    "file_count": 26,
+    "selection": "task-A*-report.md plus task-mapper-hotfix-report.md"
+  },
+  "global_digest_canonicalization": "sha256(json.dumps([{path,bytes,sha256}], sort_keys=True, separators=(',', ':')))",
+  "team_current_sha256": "a9d85a69c98f5119ff6009601f19aa0051335ac999039870059670a4fbab3477",
+  "production_v2_sha256": "33741c8ef3b5084738ea94e5ba1715e8a5d1bb5f020a419e268eb2c2d9b33cd1",
+  "pipeline_sdd_sdd_sha256": "b7e0fdb422d95c3dd35de313638f0d635dbecae2ad5d205f7d2ec93dba2a6e8d",
+  "historical_197_snapshot": {
+    "declared_sha256": "fef732070952c15a02894ed9ff3fdeff16a85637314aa3274484510a8885d61a",
+    "current_declared_sha256": "b7af9a1338277dab77ebd274e1567fcc6619d4b6a700dadd01eb4bc148fd2516",
+    "unchanged_entries": 196,
+    "approved_revised_entries": 1
+  },
+  "hotfix_evidence": {
+    "before": {
+      "passed": 0,
+      "failed": 3
+    },
+    "focused_after": {
+      "passed": 3,
+      "failed": 0
+    },
+    "full_suite_after": {
+      "passed": 34,
+      "failed": 0
+    },
+    "review_verdict": "approved",
+    "reviewer_family": "D",
+    "enforcer_violations": 0,
+    "producer_residual_processes": 0
+  },
+  "production_state_unchanged": {
+    "maps": 0,
+    "eligible_targets": 10,
+    "p8": "unmeasured",
+    "complete_consistent": false
+  },
+  "new_validations_or_production_launched": false
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "library-inventory.schema.json",
+  "contract_version": "1",
+  "title": "Library inventory",
+  "description": "Universo deduplicado de projetos e seus checkouts; cobertura é resolvida por checker porque regras entre campos exigem comparação entre artefatos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "version", "projects"],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1"]},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["library_id", "canonical_name", "root_commit", "checkouts", "eligibility", "coverage_status", "map_path", "exclusion_kind", "owner_decision", "evidence"],
+        "properties": {
+          "library_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_./-]*$"},
+          "canonical_name": {"type": "string", "pattern": "\\S"},
+          "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "checkouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "worktree", "selected"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+                "worktree": {"type": "boolean"},
+                "selected": {"type": "boolean"}
+              }
+            }
+          },
+          "eligibility": {"type": "string", "enum": ["eligible", "not-library", "duplicate", "pending"]},
+          "coverage_status": {"type": "string", "enum": ["mapped", "excluded-by-rule", "excluded-by-not-library", "excluded-by-owner", "pending"]},
+          "map_path": {"type": ["string", "null"]},
+          "exclusion_kind": {"type": "string", "enum": ["none", "worktree", "same-project", "not-library", "owner"]},
+          "owner_decision": {"type": ["string", "null"]},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citation", "symbol", "source_kind", "root_commit"],
+              "properties": {
+                "citation": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)[^\\s:]+:[1-9][0-9]*$"},
+                "symbol": {"type": ["string", "null"]},
+                "source_kind": {"type": "string", "enum": ["code-header", "code-source", "build", "binding"]},
+                "root_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

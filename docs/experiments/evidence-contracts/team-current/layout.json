@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "artifacts": {
+    "canon": "02-canon.json",
+    "artifacts": "03-artifacts.json",
+    "gates-and-rubric": "06-gates.md",
+    "roles-dir": "04-roles",
+    "rubric": "07-rubric.md",
+    "sensitivity": "08-validator/sensitivity.md",
+    "perturbations": "08-validator/perturbations.json",
+    "report": "08-validator/report.md",
+    "lessons": "lessons.md",
+    "evaluation-protocol": "../mapeamento/{version}/evaluation/answer-key.json",
+    "scenario-fixtures": "../mapeamento/{version}/evaluation/scenario-{scenario}.fixtures.json",
+    "pilot-runs": "../mapeamento/{version}/evaluation/pilot/runs",
+    "objective-grading": "../mapeamento/{version}/evaluation/pilot/objective-summary.json",
+    "manual-inspection": "../mapeamento/{version}/evaluation/pilot/manual-inspection.json",
+    "audit-replay": "../mapeamento/{version}/replay"
+  },
+  "gates": {
+    "p-terms": "builtin-json-canon",
+    "p-canon-link": "builtin-json-canon",
+    "p-anonymity": "builtin-json-canon",
+    "p-form": "builtin-json-canon",
+    "p-size": "builtin-json-canon",
+    "p-table": "builtin-json-canon",
+    "p-sections": "builtin-json-canon",
+    "p-card": "builtin-json-canon",
+    "p-limit": "builtin-json-canon",
+    "p-references": "builtin-json-canon",
+    "p-prior": "builtin-json-canon",
+    "p-prior-mark": "builtin-json-canon",
+    "p-prior-pin": "builtin-json-canon",
+    "p-contract-shape": "builtin-json-canon",
+    "p-recipe": "builtin-json-canon",
+    "p-components": "builtin-json-canon",
+    "p-efficacy-mark": "builtin-json-canon"
+  },
+  "registry": "priors.json",
+  "domain-assertions": "05-contracts/domain-assertions.json",
+  "finalization-max-iterations": 3,
+  "domain-results": [
+    "../mapeamento/{version}/checks/citation-resolution.json",
+    "../mapeamento/{version}/checks/coverage.json",
+    "../mapeamento/{version}/checks/dependency-evidence.json",
+    "../mapeamento/{version}/checks/schema-validation.json",
+    "../mapeamento/{version}/checks/diagram-consistency.json",
+    "../mapeamento/{version}/checks/review-findings.json"
+  ],
+  "version-label": "v2",
+  "external-roots": {
+    "mapping": "../mapeamento/{version}",
+    "handoffs": "../mapeamento/{version}/handoffs",
+    "evaluation": "../mapeamento/{version}/evaluation"
+  }
+}
