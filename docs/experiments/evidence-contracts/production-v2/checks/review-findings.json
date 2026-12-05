@@ -1,0 +1,41 @@
+{
+  "format_version": "2",
+  "gate": "d-review-findings",
+  "magnitude": "uncovered_open_high_blocking=0 note",
+  "limit": "uncovered_open_high_blocking lte 0 note",
+  "measurements": [
+    {
+      "name": "uncovered_open_high_blocking",
+      "value": 0,
+      "unit": "note",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "open-notes.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "state/notes-status.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "state/owner-decisions.jsonl",
+      "sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "../mapeamento/v2/revisao/independente.md",
+      "sha256": "fd67c49897c53e44a0fc4dc5ed16b656fa91b6bfd045f5b0016157a4c3a3873a"
+    }
+  ]
+}

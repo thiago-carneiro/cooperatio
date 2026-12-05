@@ -1,0 +1,157 @@
+{
+  "format_version": "2",
+  "gate": "d-coverage",
+  "magnitude": "accounted_identities=10 identity; eligible_identities=10 identity; incomplete_packages=0 package; invalid_owner_exclusions=0 exclusion; unexplained_eligible=0 identity",
+  "limit": "unexplained_eligible lte 0 identity; incomplete_packages lte 0 package; invalid_owner_exclusions lte 0 exclusion",
+  "measurements": [
+    {
+      "name": "accounted_identities",
+      "value": 10,
+      "unit": "identity",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "eligible_identities",
+      "value": 10,
+      "unit": "identity",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "incomplete_packages",
+      "value": 0,
+      "unit": "package",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "invalid_owner_exclusions",
+      "value": 0,
+      "unit": "exclusion",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "unexplained_eligible",
+      "value": 0,
+      "unit": "identity",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "../mapeamento/v2/bibliotecas/ent_geovation_sai_geovation.map.json",
+      "sha256": "6b863349858fa8be127010370e04448ee984cd4252ca706c1a3fa56f0d925385"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/ent_itp.map.json",
+      "sha256": "e5049722782f37739acb992c66ce2f0192de55ec94b5e8474e01b2186a542823"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/itp-external.map.json",
+      "sha256": "e3d72b7a54d2f8e43e477bc14d4b9e5c58e14bc3f27d0ccfc510db83e38d7e7b"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/itp.map.json",
+      "sha256": "5e38d163443bad7b7e02120c2b185f645fb1dc9a9f87a9857c2395b6083a9ea1"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/pyitp.map.json",
+      "sha256": "36617e7e1a5435c4728f0c3f34c3734e903ead48851fb966d6f2a04ef721114a"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/sai_itp.map.json",
+      "sha256": "11e49ae3a6c5dd5fbb946994f442b1c03d72db5508c440f30317251e53dd04fa"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/templates.map.json",
+      "sha256": "dccc23f003d19f130f5795c564be6f27f13af4f21a85722d28d9d9938e1f80d1"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/tupi.map.json",
+      "sha256": "dc76be91e4a12c9ae2e91ba9228ac8e0ba1499f338e54161c83e1097e95fb493"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/uitp_indexer.map.json",
+      "sha256": "cef084ae613f1416ae6eb525471a77ba671d4a6ca721d4f39b8675332269a633"
+    },
+    {
+      "path": "../mapeamento/v2/bibliotecas/xtplib_c.map.json",
+      "sha256": "b907cd8694821ab8e4b6962d9eb1885f70199184d1952d16ec2c7932535664b7"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/ent_geovation_sai_geovation.completion.json",
+      "sha256": "535f7ed38a9e502a48243d34bb72bd0722474105a3d54a742310a6b46b8c7b07"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/ent_itp.completion.json",
+      "sha256": "a2adb69356ee405c453d9188737f02b4c7f5fcb7f10546d7c6295bf3850163aa"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/itp-external.completion.json",
+      "sha256": "835b94985b8f38e2560cc842f703cace145c72514e90062a95ad5081ccec75cc"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/itp.completion.json",
+      "sha256": "396a48e602823661155011be4e87ddec2af08c3b84130b106e9324eed1b97ed6"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/pyitp.completion.json",
+      "sha256": "9cf42c2dc1c9b497b51c623735b1379178969b907fa98c70c32552ab8668bf92"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/sai_itp.completion.json",
+      "sha256": "147ac884b533d4af29cbf8b2808d0e75b3e53e966c9a653f65e756cc9d410e09"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/templates.completion.json",
+      "sha256": "344f39624b6feea78f40d19b77ada2c20a809d1a33913fe73c36764c9ffa901a"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/tupi.completion.json",
+      "sha256": "d62a4b9a9dee2cb37cb934a3bad9539b305a79e8f8fb8b74222f81eaee49af03"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/uitp_indexer.completion.json",
+      "sha256": "17e20595b7035ed26961430b591894f4a8c4df0f3411e7c6cba884e6518237a8"
+    },
+    {
+      "path": "../mapeamento/v2/handoffs/xtplib_c.completion.json",
+      "sha256": "6a6b7c30056f55fec801cd104145a134a190aa1a7f93f5438e6ef1e428b80430"
+    },
+    {
+      "path": "../mapeamento/v2/inventario/bibliotecas.json",
+      "sha256": "e13449483a5c5eb43e39a5ea5100179bda473d4ca708d16960c808999ad6f34b"
+    },
+    {
+      "path": "02-canon.json",
+      "sha256": "236bfbef17a6c2473ccffa24f2206d36e8e9866a4f17c877bcbfad32c32ddd75"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    },
+    {
+      "path": "05-contracts/library-inventory.schema.json",
+      "sha256": "f841a0f9e7c53950541b78cf91aad6d6198d851c11dcfcc00970037a9bfb24cb"
+    },
+    {
+      "path": "05-contracts/library-map.schema.json",
+      "sha256": "ef072c781e5a027079abbf119e31349c426207d3cf86db1c108b2db3a216e202"
+    },
+    {
+      "path": "state/owner-decisions.jsonl",
+      "sha256": "f665d6d9853b2f3c0984007df8f051b8b3f015b5f36c9705f0b7014f505b1bf2"
+    }
+  ]
+}

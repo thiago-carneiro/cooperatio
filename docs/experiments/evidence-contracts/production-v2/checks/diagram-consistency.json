@@ -1,0 +1,77 @@
+{
+  "format_version": "2",
+  "gate": "d-diagram-consistency",
+  "magnitude": "divergent_edges=0 edge; divergent_ids=0 id; graph_edges=15 edge; graph_nodes=13 node; stale_images=0 image",
+  "limit": "divergent_ids lte 0 id; divergent_edges lte 0 edge; stale_images lte 0 image",
+  "measurements": [
+    {
+      "name": "divergent_edges",
+      "value": 0,
+      "unit": "edge",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "divergent_ids",
+      "value": 0,
+      "unit": "id",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    },
+    {
+      "name": "graph_edges",
+      "value": 15,
+      "unit": "edge",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "graph_nodes",
+      "value": 13,
+      "unit": "node",
+      "scope": "declared-static-mapping"
+    },
+    {
+      "name": "stale_images",
+      "value": 0,
+      "unit": "image",
+      "scope": "declared-static-mapping",
+      "comparison": {
+        "operator": "lte",
+        "value": 0
+      }
+    }
+  ],
+  "result": "pass",
+  "inputs": [
+    {
+      "path": "../mapeamento/v2/dependencias/dependency-graph.json",
+      "sha256": "406a43185c1904bed970f9c2637cd1fdbdb08bfc172d2810551a6975b36c8b2b"
+    },
+    {
+      "path": "../mapeamento/v2/diagramas/camadas.mmd",
+      "sha256": "2e0355f28c269646a8fd90e0c04ba89d7e61c444276bc1b918c56297f993e8e7"
+    },
+    {
+      "path": "../mapeamento/v2/diagramas/camadas.svg",
+      "sha256": "b41057dbd0db1ab904808add6700a19f61648f98cacdd0887566ab2d6ab9f3a6"
+    },
+    {
+      "path": "../mapeamento/v2/diagramas/dependencias.mmd",
+      "sha256": "9ad037938f00f4b7d54790b64f0dc4698eff5828b2aaee25ba4364cecac6ec4f"
+    },
+    {
+      "path": "../mapeamento/v2/diagramas/dependencias.svg",
+      "sha256": "97b86fc3cb416d3616bce2e5ed7f1bc2305a0e0f577c79ff739a4c93d7d6b861"
+    },
+    {
+      "path": "05-contracts/domain-assertions.json",
+      "sha256": "04429fabe10d17f5486cf734f2abae133f5a66c347456955aa9c2e3a386e700f"
+    }
+  ]
+}
