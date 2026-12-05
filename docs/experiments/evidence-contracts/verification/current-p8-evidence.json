@@ -1,0 +1,220 @@
+{
+  "assembly_and_finalization": {
+    "actual_exit_code": 1,
+    "assembly_manifest": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/assembly-manifest.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/assembly-manifest.json",
+      "sha256": "0779f48c81a56def19752187edc903065b5c551a6532040f6012568a349357f7"
+    },
+    "assembly_status_counts": {
+      "current": 70
+    },
+    "complete_report": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2/08-validator/report.md",
+      "sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc"
+    },
+    "converged": true,
+    "cycles": 2,
+    "final_summary": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/final-summary.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/final-summary.json",
+      "sha256": "d1bbb89393c5dfc8102275ca69286a8cdf60d2dbfe303545118619edb9bc2818"
+    },
+    "green_finalization_claimed": false,
+    "residual_adjudication": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-9/out/residual-adjudication.md",
+      "sha256": "f3005bc278e5f0c6961ce394f959f93acacec8762b4a3b03168559f2d83c3e38"
+    },
+    "residual_probes": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-9/out/residual-probes.json",
+      "sha256": "3eba03feda7934040aab92effef9857ca5f63b817c34897f8dd70edcd564809b"
+    }
+  },
+  "consumed_tokens": "unknown",
+  "contract_version": "1",
+  "current_recalculation": {
+    "cross_check": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-8/out/five-run-and-history-check.json",
+      "sha256": "fcfd34deb8fd817beb4edde2793c1ba018f8ff9605e56da8e69a47eb7f8cee48"
+    },
+    "domain_mutants_per_run": "16/16",
+    "note": "Five fresh current runs are distinct from the historical 0/5 pilot and the prior 1/1 observation; no run was repeated in wave 9",
+    "result": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/p8-recalculation-result.json",
+      "sha256": "0ea3debc87f00282f2839789ebb99b0a9d2bbb4045245c2e9a220b8b2e310d31"
+    },
+    "run_accounting": {
+      "answer_key_sha256": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+      "arm": "new",
+      "executed_runs": 5,
+      "final_GO_produced": false,
+      "historical_verdict_replaced": false,
+      "measured_scope": "P4/P7/P8 observations in this scenario; all five runs have empty P8 flags",
+      "new_defect_caught": 5,
+      "passing_runs": 5,
+      "required_runs": 5,
+      "run_ids": [
+        "s2-r01-new",
+        "s2-r02-new",
+        "s2-r03-new",
+        "s2-r04-new",
+        "s2-r05-new"
+      ],
+      "runs_root": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/current-p8-recalculation",
+      "scenario": 2,
+      "scope": "five fresh current scenario-2 new repetitions; no old-arm or scenario-1 rerun",
+      "summary": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/current-p8-runs-summary.json"
+    }
+  },
+  "domain_evidence_separate_not_replayed": {
+    "checks/citation-resolution.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/citation-resolution.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/citation-resolution.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "9a0970d13da13df93d7c64286ffa8200f89ac2ae525d79276b67bb65bebb9071"
+    },
+    "checks/coverage.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/coverage.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/coverage.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "e81dfa4d58001e3932e4c231c4c393eec7296238c485b47ebe3ffbd2fa0db857"
+    },
+    "checks/dependency-evidence.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/dependency-evidence.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/dependency-evidence.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "5423d48058c15d14d9fbb50865552636a1ae7899932604a3120d9a98d2e2ed48"
+    },
+    "checks/diagram-consistency.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/diagram-consistency.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/diagram-consistency.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "bc23baf52f94ec9fad5788676fd0bf7a53bd23b56c9b0973c4f2641bf35bbb4a"
+    },
+    "checks/review-findings.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/review-findings.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/review-findings.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249"
+    },
+    "checks/schema-validation.json": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/schema-validation.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/schema-validation.json",
+      "replayed": false,
+      "result": "pass",
+      "sha256": "f52bd82c068b064822ce3439ee64e68979f6a6b8bc967e48dfd46d2cef759f7d"
+    }
+  },
+  "factual_comparison": {
+    "artifact": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/pilot/comparison-v1-v2.md",
+      "sha256": "2e5fdfd3680913961b85dbe1494a7dc83803c10d140b3fcb8a38ee7540b1d84e"
+    },
+    "conclusion": "Parity on shared quality rates plus scoped v2 provenance/replay additions; global improvement remains unproven",
+    "metrics": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-9/out/comparison-metrics.json",
+      "sha256": "9f67e743f12ca755260a9cbfcdd3d0b2ac82b455df81f694a0e08a62d7841bc8"
+    }
+  },
+  "historical_records_preserved": {
+    "answer_key_sha256": "842fdeb37aa9beacebeb1193d1bebaf251f0f8237ebc086806f5c8543bb68122",
+    "frozen_rubric_sha256": "f5b50d2dcce5bbf2a25c6fae43a166778da0f68f97f6ee860342c91142119c5f",
+    "historical_pilot": {
+      "A4_allowed": false,
+      "arm": "new",
+      "artifact": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+      "new_defect_caught": 0,
+      "observed_runs": 5,
+      "passing_runs": 0,
+      "required_runs": 5,
+      "scenario": 2,
+      "scope": "historical 0/5 preserved verbatim; not overwritten by this result",
+      "status": "blocked",
+      "verdict_sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
+    },
+    "old_verdict_A4_allowed": false,
+    "prior_single_observation": {
+      "artifact": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-4/out/current-p8-observation.json",
+      "evaluated_current_candidates": 1,
+      "flags": [],
+      "new_defect_caught": 1,
+      "observed_runs": 1,
+      "scope": "one earlier current-candidate observation; not a five-run recalculation"
+    }
+  },
+  "independent_review": {
+    "F7_materialized_in_package": true,
+    "individual_D_scores": "unknown",
+    "materialized_review": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/revisao/independente.md",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/revisao/independente.md",
+      "sha256": "fd67c49897c53e44a0fc4dc5ed16b656fa91b6bfd045f5b0016157a4c3a3873a"
+    },
+    "original_GO": {
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-7/review.json",
+      "sha256": "79f3c00938d33f261f465098971f2b40038e6465562c3f4c7724641cea69cb2d"
+    },
+    "p8_recommendation": "GO",
+    "review_findings": {
+      "packaged_path": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/checks/review-findings.json",
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/checks/review-findings.json",
+      "sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249"
+    },
+    "reviewer": "orquestra-reviewer-deepseek-v4-pro-high",
+    "route_effort": "hub-text/deepseek-v4-pro#high",
+    "uncovered_open_high_blocking": 0,
+    "verdict": "approved"
+  },
+  "owner_boundary": {
+    "A4_allowed_current": "unknown; no current acceptance record",
+    "A4_allowed_historical": false,
+    "Cooperatio_behavior_beyond_gate_scope": "not validated or claimed",
+    "acceptance_record_exists": false,
+    "acceptance_status": "pending",
+    "owner_acceptance_declared_by_this_package": false
+  },
+  "replay": {
+    "canonical_comparison": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/replay-canonical-comparison-corrected.json",
+      "sha256": "924595ba69faf66116b4336b269b58d14876512550972a4f283b02177c9ce938"
+    },
+    "executed_gates": [
+      "d-citation-resolution",
+      "d-coverage",
+      "d-schema-validation"
+    ],
+    "external_fallback_detected": false,
+    "not_executed_gates": [
+      "d-dependency-evidence",
+      "d-diagram-consistency",
+      "d-review-findings"
+    ],
+    "note": "Dependency, diagram and review evidence are linked separately and are never marked replayed",
+    "removed_input_control": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/removed-input/replay.json",
+      "sha256": "77b56323534b5c6fac6c91f7ba9a4054e3f1e63088bd204c5017be11832389e5"
+    },
+    "scoped_coverage": {
+      "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/scoped-replay-coverage.json",
+      "sha256": "e55016225d9c9e1490dc669bc41fab9356ddfc5c2faa7f44bd760754f57daca3"
+    },
+    "small_fixture": {
+      "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/replay/valid/replay.json",
+      "sha256": "b5a50a8313db0d964bb2108ba975e6006a6e8feb0c45794b9cc60516b33d13d9"
+    }
+  },
+  "scope": "Current P8/F7 package evidence and owner boundary; not an acceptance record or a replay claim beyond declared gates",
+  "technical_state": {
+    "complete_consistent": false,
+    "complete_consistent_basis": "Complete finalizer converged with exit 1; extended residuals preserved",
+    "improvement_basis": "Factual comparison found parity on common rates and scoped additions only, not global improvement",
+    "improvement_proven": false,
+    "independent_p8_recommendation": "GO",
+    "independent_verdict": "approved"
+  }
+}

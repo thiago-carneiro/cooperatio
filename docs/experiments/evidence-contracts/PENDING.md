@@ -1,6 +1,27 @@
 # Pendências para retomada de P8
 
-## Estado que não pode ser promovido
+## Atualização corrente — medição e revisão técnica concluídas
+
+Coverage **10/10**, citation resolution **183/183**, recomputação corrente **5/5** e revisão independente
+D/high **approved/GO** já estão medidos e ligados ao manifesto atual. Eles permanecem separados do piloto
+histórico **0/5** e da observação anterior **1/1**. A revisão técnica não é aceite de owner.
+
+## Pendências correntes
+
+- [ ] Resolver as inconsistências residuais do grafo estendido, do contrato emitter/validador, do subset de
+      schemas e dos artefatos ausentes; a finalização completa permanece convergida com exit 1 e
+      `complete_consistent=false`.
+- [ ] Reconciliar ou reemitir a cópia production-v2 frente à fonte corrente; o diff atual permanece exit 1.
+- [ ] Obter aceite explícito do owner. Até lá, owner acceptance é `pending` e `A4_allowed` corrente é
+      `unknown`, sem acceptance record.
+- [ ] Autorizar separadamente qualquer integração, commit ou push.
+- [ ] Não promover comparação a melhoria global: há paridade nas taxas comuns e acréscimos v2 limitados,
+      portanto `improvement_proven=false`.
+
+A ordem e os estados abaixo pertencem à retomada histórica e são preservados como registro; os itens de
+medição, recomputação e revisão técnica já realizados não foram desfeitos nem reexecutados nesta onda.
+
+## Estado histórico que não podia ser promovido
 
 - `best_current_candidate=true`; `complete_consistent=false`; `acceptance_allowed=false`.
 - Produção A4-T24: 0/10 mapas, 0/10 guias e 0/10 catálogos; os dez alvos permanecem inacabados.
@@ -24,7 +45,7 @@ O texto preservado informa `31 passed/3 failed`; não são atribuídas aqui caus
 Evidência integral:
 [/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/A4-T24-mapper-provenance-tests.log](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/task-reviews/A4-T24-mapper-provenance-tests.log).
 
-## Ordem obrigatória de retomada
+## Ordem obrigatória da retomada histórica
 
 - [ ] Autorizar explicitamente escopo e orçamento futuro; o consumo anterior adicional é `unknown`.
 - [x] Resolver as três falhas acima e comprovar regression: hotfix aprovado, 3/3 focused e 34/34.

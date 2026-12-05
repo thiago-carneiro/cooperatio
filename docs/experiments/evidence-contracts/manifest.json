@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "status": "PRESERVED_INCOMPLETE_P8_UNMEASURED",
+  "status": "PRESERVED_CURRENT_P8_MEASURED_TECHNICAL_GO_OWNER_PENDING",
   "best_current_candidate": true,
   "complete_consistent": false,
   "improvement_proven": false,
@@ -15,9 +15,9 @@
     "failed": 0
   },
   "p8": {
-    "coverage": "unmeasured",
-    "citation_resolution": "unmeasured",
-    "state": "pending"
+    "coverage": "10/10 measured",
+    "citation_resolution": "183/183 measured",
+    "state": "independent_approved_GO_owner_pending"
   },
   "copies": [
     {
@@ -187,9 +187,20 @@
       "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/architecture-reference.jsonl"
     ],
     "final_team_pair_check": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/final-team-pair-diff.log",
-    "process_audit": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/process-audit.json"
+    "process_audit": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/process-audit.json",
+    "current_p8_evidence": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/current-p8-evidence.json",
+    "current_p8_evidence_sha256": "94ed93083f7f38e2e923d46cacbc140e2b1f00630b435913d3f5035365bdf937",
+    "current_comparison": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/pilot/comparison-v1-v2.md",
+    "current_recalculation": "5/5 passing current scenario-2 new runs; distinct from historical 0/5 and prior 1/1",
+    "current_owner_acceptance": "pending",
+    "current_A4_allowed": "unknown; no current acceptance record",
+    "current_complete_consistent": false,
+    "current_improvement_proven": false,
+    "production_v2_current_pair_diff_exit": 1,
+    "production_v2_current_pair_diff_log": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-9/logs/production-v2-pair-diff.log",
+    "copy_identity_scope": "The seven copy records and digest fields describe their original preservation events; current source equality is not claimed for production-v2."
   },
-  "scope": "Local documentary preservation only; no new maps, tests, production, acceptance, commits, pushes, tags or remote actions.",
+  "scope": "Documentary preservation plus current P8 evidence indexing only; no wave-10 production, replay, independent D/high rerun, owner acceptance, commits, pushes, tags or remote actions. Original copy records and historical evidence remain preserved.",
   "mapper_gate_a4_t24_history": {
     "passed": 31,
     "failed": 3
@@ -206,5 +217,6 @@
     },
     "latest_copied_source_mtime": "2026-11-30T14:07:21.788974-03:00",
     "all_copy_mtimes_preserved": true
-  }
+  },
+  "production_counts_scope": "Historical A4-T24 preservation counts only; current measured P8 evidence is linked under verification.current_p8_evidence."
 }

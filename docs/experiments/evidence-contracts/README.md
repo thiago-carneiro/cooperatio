@@ -1,6 +1,25 @@
 # Evidence Contracts — preservação do best current candidate
 
-## Estado real preservado
+## Atualização corrente P8 — 2026-12-04
+
+O manifesto raiz agora registra `PRESERVED_CURRENT_P8_MEASURED_TECHNICAL_GO_OWNER_PENDING`, com coverage
+**10/10**, citation resolution **183/183** e revisão independente D/high **approved/GO** já existente.
+A recomputação corrente é **5/5**, distinta do piloto histórico **0/5** e da observação anterior **1/1**.
+O sidecar factual é
+[/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/current-p8-evidence.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/current-p8-evidence.json).
+
+Esse GO é técnico, não aceite: **owner acceptance permanece pendente** e `A4_allowed` corrente é
+**unknown**, pois não existe acceptance record. A finalização completa continua convergida com **exit 1**;
+portanto, `complete_consistent=false`. A comparação registra paridade nas taxas comuns e acréscimos v2
+limitados, mas `improvement_proven=false`: melhoria global não foi provada. A cópia production-v2 também
+não é declarada igual à fonte corrente; seu registro de cópia descreve o evento original de preservação e o
+diff corrente permanece exit 1.
+
+As seções seguintes preservam o estado da documentação inicial. Seus valores **0/10** e
+**unmeasured/pending** são históricos, não a leitura corrente de P8. Nenhuma produção, replay ou revisão
+D/high foi repetida para esta reconciliação de schema e pacote.
+
+## Estado histórico da preservação inicial
 
 Esta raiz é exclusivamente documental. O estado é
 `PRESERVED_INCOMPLETE_P8_UNMEASURED`, com `best_current_candidate=true` e
@@ -141,7 +160,7 @@ instalado. Não há bootstrap, import, install, execução de rede ou lançament
 a esta entrega. Uma retomada deve usar a origem no ITP e uma autorização explícita do owner; não
 deve assumir que copiar a célula a torna executável ou aceita.
 
-## P8 como alvo futuro — gate antes da interpretação
+## P8 como alvo futuro no fechamento original (histórico)
 
 1. Validar primeiro `complete_consistent` na produção candidata, mantendo a regressão 34/34 do
    hotfix. Não interpretar uma produção que ainda não passou no gate.

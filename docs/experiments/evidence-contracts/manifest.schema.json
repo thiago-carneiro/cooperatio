@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Evidence Contracts preservation manifest",
+  "description": "Schema version 1 supports the frozen historical profile and the measured current P8 profile without allowing mixed states.",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,9 +13,57 @@
     "digest_algorithm",
     "verification"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "PRESERVED_INCOMPLETE_P8_UNMEASURED"}
+        },
+        "required": ["status", "p8"]
+      },
+      "then": {
+        "properties": {
+          "p8": {
+            "required": ["coverage", "citation_resolution", "state"],
+            "properties": {
+              "coverage": {"const": "unmeasured"},
+              "citation_resolution": {"const": "unmeasured"},
+              "state": {"const": "pending"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "PRESERVED_CURRENT_P8_MEASURED_TECHNICAL_GO_OWNER_PENDING"}
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["p8"],
+        "properties": {
+          "p8": {
+            "required": ["coverage", "citation_resolution", "state"],
+            "properties": {
+              "coverage": {"const": "10/10 measured"},
+              "citation_resolution": {"const": "183/183 measured"},
+              "state": {"const": "independent_approved_GO_owner_pending"}
+            }
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "schema_version": {"const": "1"},
-    "status": {"const": "PRESERVED_INCOMPLETE_P8_UNMEASURED"},
+    "status": {
+      "enum": [
+        "PRESERVED_INCOMPLETE_P8_UNMEASURED",
+        "PRESERVED_CURRENT_P8_MEASURED_TECHNICAL_GO_OWNER_PENDING"
+      ]
+    },
     "best_current_candidate": {"const": true},
     "complete_consistent": {"const": false},
     "improvement_proven": {"const": false},
@@ -62,9 +111,9 @@
       "type": "object",
       "required": ["coverage", "citation_resolution", "state"],
       "properties": {
-        "coverage": {"const": "unmeasured"},
-        "citation_resolution": {"const": "unmeasured"},
-        "state": {"const": "pending"}
+        "coverage": {"enum": ["unmeasured", "10/10 measured"]},
+        "citation_resolution": {"enum": ["unmeasured", "183/183 measured"]},
+        "state": {"enum": ["pending", "independent_approved_GO_owner_pending"]}
       }
     },
     "verification": {"type": "object"}
