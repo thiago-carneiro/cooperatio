@@ -1,0 +1,247 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "itp-external",
+  "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+  "provenance": {
+    "head": 7,
+    "working_delta": 0,
+    "total": 7
+  },
+  "layers": [
+    {
+      "layer_id": "external-itp-core",
+      "responsibility": "Distribuir implementação low-level e checksum para leitura e escrita ITP.",
+      "module_ids": [
+        "libitp"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:crc-type",
+        "evidence:itp-external:libitp-build"
+      ]
+    },
+    {
+      "layer_id": "external-high-level",
+      "responsibility": "Distribuir camada tupi, índices XTP e indexer de alto nível.",
+      "module_ids": [
+        "libtupi",
+        "libxtp",
+        "libindexer"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:libtupi-build",
+        "evidence:itp-external:xtp-build",
+        "evidence:itp-external:indexer-type"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "libitp",
+      "name": "libitp",
+      "responsibility": "Contrato C e checksum do pacote externo.",
+      "visibility": "public",
+      "source_files": [
+        "libitp/itp/data.h",
+        "libitp/checksum.h",
+        "libitp/Makefile"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close",
+        "evidence:itp-external:crc-checksum"
+      ]
+    },
+    {
+      "module_id": "libtupi",
+      "name": "libtupi",
+      "responsibility": "Biblioteca high-level distribuída como libtupi.a.",
+      "visibility": "public",
+      "source_files": [
+        "libtupi/tupi/tupi.h",
+        "libtupi/Makefile"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:libtupi-build"
+      ]
+    },
+    {
+      "module_id": "libxtp",
+      "name": "libxtplib_c",
+      "responsibility": "Suporte a índices XTP distribuído como libxtplib_c.a.",
+      "visibility": "public",
+      "source_files": [
+        "libxtplib_c/Makefile"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:xtp-build"
+      ]
+    },
+    {
+      "module_id": "libindexer",
+      "name": "libuitp_indexer",
+      "responsibility": "Inicializar, alimentar e finalizar índices do pacote externo.",
+      "visibility": "public",
+      "source_files": [
+        "libuitp_indexer/uitp_indexer.h",
+        "libuitp_indexer/Makefile"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish",
+        "evidence:itp-external:indexer-build"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "external-data-open",
+      "symbol": "itp_data_open",
+      "kind": "function",
+      "signature": "itp_data_t *itp_data_open(const char[], itp_configuration_t, const itp_descriptor_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open"
+      ]
+    },
+    {
+      "api_id": "external-data-close",
+      "symbol": "itp_data_close",
+      "kind": "function",
+      "signature": "void itp_data_close(itp_data_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-close"
+      ]
+    },
+    {
+      "api_id": "crc-init",
+      "symbol": "itp_crc_init",
+      "kind": "function",
+      "signature": "itp_crc_t itp_crc_init(void)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:crc-init"
+      ]
+    },
+    {
+      "api_id": "crc-checksum",
+      "symbol": "itp_crc_checksum",
+      "kind": "function",
+      "signature": "itp_crc_t itp_crc_checksum(int, const char *restrict, itp_crc_t)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:crc-checksum"
+      ]
+    },
+    {
+      "api_id": "indexer-init",
+      "symbol": "uitp_indexer_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init"
+      ]
+    },
+    {
+      "api_id": "indexer-add",
+      "symbol": "uitp_indexer_add",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_add(uitp_indexer *, const tupi_trace_header *, tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-add"
+      ]
+    },
+    {
+      "api_id": "indexer-finish",
+      "symbol": "uitp_indexer_finish",
+      "kind": "function",
+      "signature": "void uitp_indexer_finish(uitp_indexer *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-finish"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "external itp_data_t",
+      "mutable_fields": [],
+      "owner": "O caller fecha o handle por itp_data_close.",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "lifetime": "Do open ao close; campos internos opacos não são inventados no mapa.",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close"
+      ]
+    },
+    {
+      "object_name": "uitp_indexer",
+      "mutable_fields": [
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "O caller fornece a struct e finaliza seu conteúdo por uitp_indexer_finish.",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish",
+      "lifetime": "Inicialização, zero ou mais chamadas add e finalização.",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "distribution-modules",
+      "topic": "build",
+      "claim": "Os quatro diretórios produzem archives distintos dentro da mesma project identity externa.",
+      "evidence_refs": [
+        "evidence:itp-external:libitp-build",
+        "evidence:itp-external:libtupi-build",
+        "evidence:itp-external:indexer-build",
+        "evidence:itp-external:xtp-build"
+      ]
+    },
+    {
+      "coupling_id": "indexer-tupi-types",
+      "topic": "public-type",
+      "claim": "As assinaturas do indexer recebem tipos tupi e mantêm XTP_Part no state.",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add"
+      ]
+    }
+  ],
+  "limitations": [
+    "Este target mapeia o checkout de distribuição como identidade própria, sem contar libitp, libtupi, libxtplib_c ou libuitp_indexer como novas project identities.",
+    "A amostra de APIs não está sincronizada por conteúdo com os projetos homônimos; toda citação pertence ao HEAD de itp-external.",
+    "Não há inferência de equivalência de versões, comportamento runtime ou cobertura dos quatro módulos fora dos arquivos citados."
+  ],
+  "evidence_refs": [
+    "evidence:itp-external:crc-checksum",
+    "evidence:itp-external:crc-init",
+    "evidence:itp-external:crc-type",
+    "evidence:itp-external:external-data-close",
+    "evidence:itp-external:external-data-open",
+    "evidence:itp-external:external-data-type",
+    "evidence:itp-external:external-provenance",
+    "evidence:itp-external:indexer-add",
+    "evidence:itp-external:indexer-build",
+    "evidence:itp-external:indexer-finish",
+    "evidence:itp-external:indexer-init",
+    "evidence:itp-external:indexer-type",
+    "evidence:itp-external:libitp-build",
+    "evidence:itp-external:libtupi-build",
+    "evidence:itp-external:xtp-build"
+  ]
+}

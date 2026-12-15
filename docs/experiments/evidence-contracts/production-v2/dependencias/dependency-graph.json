@@ -1,0 +1,414 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "analysis_scope": {
+    "roots": [
+      "ent_geovation",
+      "ent_itp",
+      "itp",
+      "itp-external",
+      "pyitp",
+      "sai_itp",
+      "templates",
+      "tupi",
+      "uitp_indexer",
+      "xtplib_c"
+    ],
+    "artifacts": [
+      "handoffs/ent_geovation_sai_geovation.dependency-evidence.json",
+      "handoffs/ent_itp.dependency-evidence.json",
+      "handoffs/itp-external.dependency-evidence.json",
+      "handoffs/itp.dependency-evidence.json",
+      "handoffs/pyitp.dependency-evidence.json",
+      "handoffs/sai_itp.dependency-evidence.json",
+      "handoffs/templates.dependency-evidence.json",
+      "handoffs/tupi.dependency-evidence.json",
+      "handoffs/uitp_indexer.dependency-evidence.json",
+      "handoffs/xtplib_c.dependency-evidence.json"
+    ],
+    "import_classes": [
+      "import",
+      "import-from"
+    ],
+    "dynamic_complete": false,
+    "consumer_census": "not-run"
+  },
+  "nodes": [
+    {
+      "node_id": "ent_geovation_sai_geovation",
+      "identity": {
+        "kind": "project",
+        "project_id": "ent_geovation_sai_geovation",
+        "library_id": "ent_geovation_sai_geovation",
+        "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab"
+      },
+      "fan_in": 0,
+      "fan_out": 3,
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ]
+    },
+    {
+      "node_id": "ent_itp",
+      "identity": {
+        "kind": "project",
+        "project_id": "ent_itp",
+        "library_id": "ent_itp",
+        "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773"
+      },
+      "fan_in": 0,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ]
+    },
+    {
+      "node_id": "external:itp-bindings",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "itp-bindings",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ]
+    },
+    {
+      "node_id": "external:numpy",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "numpy",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ]
+    },
+    {
+      "node_id": "external:threads",
+      "identity": {
+        "kind": "external_package",
+        "package_id": "threads",
+        "package_version": "unknown",
+        "version_evidence": "unknown"
+      },
+      "fan_in": 1,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ]
+    },
+    {
+      "node_id": "itp",
+      "identity": {
+        "kind": "project",
+        "project_id": "itp",
+        "library_id": "itp",
+        "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e"
+      },
+      "fan_in": 3,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link"
+      ]
+    },
+    {
+      "node_id": "itp-external",
+      "identity": {
+        "kind": "project",
+        "project_id": "itp-external",
+        "library_id": "itp-external",
+        "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7"
+      },
+      "fan_in": 0,
+      "fan_out": 0,
+      "evidence_refs": [
+        "evidence:itp-external:external-provenance"
+      ]
+    },
+    {
+      "node_id": "pyitp",
+      "identity": {
+        "kind": "project",
+        "project_id": "pyitp",
+        "library_id": "pyitp",
+        "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01"
+      },
+      "fan_in": 0,
+      "fan_out": 2,
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import",
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ]
+    },
+    {
+      "node_id": "sai_itp",
+      "identity": {
+        "kind": "project",
+        "project_id": "sai_itp",
+        "library_id": "sai_itp",
+        "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492"
+      },
+      "fan_in": 0,
+      "fan_out": 3,
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ]
+    },
+    {
+      "node_id": "templates",
+      "identity": {
+        "kind": "project",
+        "project_id": "templates",
+        "library_id": "templates",
+        "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8"
+      },
+      "fan_in": 0,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ]
+    },
+    {
+      "node_id": "tupi",
+      "identity": {
+        "kind": "project",
+        "project_id": "tupi",
+        "library_id": "tupi",
+        "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5"
+      },
+      "fan_in": 6,
+      "fan_out": 2,
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link",
+        "evidence:dependency:ent_itp:ent-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:templates:templates-tupi-include",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ]
+    },
+    {
+      "node_id": "uitp_indexer",
+      "identity": {
+        "kind": "project",
+        "project_id": "uitp_indexer",
+        "library_id": "uitp_indexer",
+        "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c"
+      },
+      "fan_in": 1,
+      "fan_out": 2,
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ]
+    },
+    {
+      "node_id": "xtplib_c",
+      "identity": {
+        "kind": "project",
+        "project_id": "xtplib_c",
+        "library_id": "xtplib_c",
+        "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad"
+      },
+      "fan_in": 2,
+      "fan_out": 1,
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include",
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "edge:ent-itp-to-tupi-include",
+      "consumer": "ent_itp",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ]
+    },
+    {
+      "edge_id": "edge:geovation-to-itp-link",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link"
+      ]
+    },
+    {
+      "edge_id": "edge:geovation-to-tupi-include",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include"
+      ]
+    },
+    {
+      "edge_id": "edge:geovation-to-tupi-link",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "tupi",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ]
+    },
+    {
+      "edge_id": "edge:indexer-to-tupi-include",
+      "consumer": "uitp_indexer",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ]
+    },
+    {
+      "edge_id": "edge:indexer-to-xtp-include",
+      "consumer": "uitp_indexer",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ]
+    },
+    {
+      "edge_id": "edge:pyitp-to-itp-bindings-import",
+      "consumer": "pyitp",
+      "provider": "external:itp-bindings",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ]
+    },
+    {
+      "edge_id": "edge:pyitp-to-numpy-import",
+      "consumer": "pyitp",
+      "provider": "external:numpy",
+      "kind": "import",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ]
+    },
+    {
+      "edge_id": "edge:sai-itp-to-indexer-include",
+      "consumer": "sai_itp",
+      "provider": "uitp_indexer",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include"
+      ]
+    },
+    {
+      "edge_id": "edge:sai-itp-to-tupi-include",
+      "consumer": "sai_itp",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-tupi-include"
+      ]
+    },
+    {
+      "edge_id": "edge:sai-itp-to-xtp-include",
+      "consumer": "sai_itp",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ]
+    },
+    {
+      "edge_id": "edge:templates-to-tupi-include",
+      "consumer": "templates",
+      "provider": "tupi",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ]
+    },
+    {
+      "edge_id": "edge:tupi-to-itp-include",
+      "consumer": "tupi",
+      "provider": "itp",
+      "kind": "include",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-include"
+      ]
+    },
+    {
+      "edge_id": "edge:tupi-to-itp-link",
+      "consumer": "tupi",
+      "provider": "itp",
+      "kind": "link",
+      "scope": "internal",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-link"
+      ]
+    },
+    {
+      "edge_id": "edge:xtp-to-threads-link",
+      "consumer": "xtplib_c",
+      "provider": "external:threads",
+      "kind": "link",
+      "scope": "external",
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ]
+    }
+  ],
+  "layers": [
+    [
+      "sai_itp"
+    ],
+    [
+      "ent_geovation_sai_geovation",
+      "ent_itp",
+      "templates",
+      "uitp_indexer"
+    ],
+    [
+      "pyitp",
+      "tupi",
+      "xtplib_c"
+    ],
+    [
+      "external:itp-bindings",
+      "external:numpy",
+      "external:threads",
+      "itp",
+      "itp-external"
+    ]
+  ],
+  "cycles": []
+}

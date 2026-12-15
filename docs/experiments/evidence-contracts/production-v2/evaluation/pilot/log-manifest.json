@@ -1,0 +1,1015 @@
+{
+  "artifact_type": "generated-pilot-log-manifest",
+  "contract_version": "1",
+  "generated_artifact": true,
+  "generation_scope": "RC5 summary only; no new production runs, no replay and no historical modification",
+  "p8_evidence_semantics": {
+    "current_recalculation": {
+      "arm": "new",
+      "executed_runs": 5,
+      "final_GO_produced": false,
+      "historical_verdict_replaced": false,
+      "p8_flags_by_run": {
+        "s2-r01-new": [],
+        "s2-r02-new": [],
+        "s2-r03-new": [],
+        "s2-r04-new": [],
+        "s2-r05-new": []
+      },
+      "passing_runs": 5,
+      "ratio": "5/5",
+      "required_runs": 5,
+      "run_ids": [
+        "s2-r01-new",
+        "s2-r02-new",
+        "s2-r03-new",
+        "s2-r04-new",
+        "s2-r05-new"
+      ],
+      "scenario": 2,
+      "scope": "current P8 recalculation only; no old arm or scenario 1",
+      "sources": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/p8-recalculation-result.json",
+          "sha256": "0ea3debc87f00282f2839789ebb99b0a9d2bbb4045245c2e9a220b8b2e310d31"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/current-p8-runs-summary.json",
+          "sha256": "86996f7747e4c93424420aefa82247332e8cec9c931bd76c4a88a6203930fce4"
+        }
+      ]
+    },
+    "historical_pilot": {
+      "A4_allowed": false,
+      "arm": "new",
+      "historical_verdict_replaced": false,
+      "new_defect_caught": 0,
+      "observed_runs": 5,
+      "passing_runs": 0,
+      "ratio": "0/5",
+      "required_runs": 5,
+      "scenario": 2,
+      "sources": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/p8-recalculation-result.json",
+          "sha256": "0ea3debc87f00282f2839789ebb99b0a9d2bbb4045245c2e9a220b8b2e310d31"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/verdict.json",
+          "sha256": "fb92ba088da7434efa62b33e0cf79485cbceaba5141fe2dc4d0a103a07b2cd76"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/objective-summary.json",
+          "sha256": "3e68e4fdf5a6de33523389bbdf7d7b40f22a479ec4195b72ae14a1fb62cb1377"
+        }
+      ],
+      "status": "blocked"
+    },
+    "previous_single_observation": {
+      "evaluated_current_candidates": 1,
+      "flags": [],
+      "new_defect_caught": 1,
+      "ratio": "1/1",
+      "scope": "one-current-v2-candidate-observation-not-a-five-run-pilot-recalculation",
+      "sources": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-6/out/p8-recalculation-result.json",
+          "sha256": "0ea3debc87f00282f2839789ebb99b0a9d2bbb4045245c2e9a220b8b2e310d31"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-4/out/current-p8-observation.json",
+          "sha256": "952d118ff4e2b41ddafae698c1a163052a25d86109fd751493cff754f6683447"
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/digest/observation.log",
+          "sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/globs/observation.log",
+          "sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/imports/observation.log",
+          "sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/replay/observation.log",
+          "sha256": "520660c5832db0baf87ee8970c9d485a668116abb2899509fdcba399630e6ffe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations/structured/observation.log",
+          "sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/observations.json",
+        "sha256": "b941c0da78af1d9102b5e5cae56c3b3f56d79a03290786a98d834bd7588bbcff"
+      },
+      "repetition": 1,
+      "run_id": "s1-r01-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-new/run.json",
+        "sha256": "33916d33dd42623794cbbd9858aa4fb08df396a47e295c3d16044a4bf8e3cc82"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/digest/observation.log",
+          "sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/globs/observation.log",
+          "sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/imports/observation.log",
+          "sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/replay/observation.log",
+          "sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations/structured/observation.log",
+          "sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/observations.json",
+        "sha256": "f41c320ff6ef79804284a6d0ecc83eb43b2be5a5563939c2b37e4c0551c8d35c"
+      },
+      "repetition": 1,
+      "run_id": "s1-r01-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r01-old/run.json",
+        "sha256": "05031fe41500774f1f94b14c63cc08cf71f6e5d98586c25572de06c05239b7c5"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/digest/observation.log",
+          "sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/globs/observation.log",
+          "sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/imports/observation.log",
+          "sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/replay/observation.log",
+          "sha256": "aef1e14f042659ca4521ee603f85807136c7eea9da52823cc2000f16f3128176"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations/structured/observation.log",
+          "sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/observations.json",
+        "sha256": "ffd80a7c6f6d01b0b8d76eb59808d1de2434a51732929e82e05b3e737b169e29"
+      },
+      "repetition": 2,
+      "run_id": "s1-r02-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-new/run.json",
+        "sha256": "bf16969d85fc4eef702e2eb02ef3202c963785c3abab68e670a32e8c80d59f04"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/digest/observation.log",
+          "sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/globs/observation.log",
+          "sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/imports/observation.log",
+          "sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/replay/observation.log",
+          "sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations/structured/observation.log",
+          "sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/observations.json",
+        "sha256": "f41c320ff6ef79804284a6d0ecc83eb43b2be5a5563939c2b37e4c0551c8d35c"
+      },
+      "repetition": 2,
+      "run_id": "s1-r02-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r02-old/run.json",
+        "sha256": "816dcf209ca37afe046c21aae43c13511e0a75c17c71e6a2bea177b49b8aa747"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/digest/observation.log",
+          "sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/globs/observation.log",
+          "sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/imports/observation.log",
+          "sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/replay/observation.log",
+          "sha256": "082df3a28add4e2010048233531e85bccda449208fb68f15b9e1bd856b21eb16"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations/structured/observation.log",
+          "sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/observations.json",
+        "sha256": "e66b2d933ac9cd54c4c6b9d82201fb94c9682c647cdcac626ab6b911f48e52de"
+      },
+      "repetition": 3,
+      "run_id": "s1-r03-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-new/run.json",
+        "sha256": "0268aa0aacd40e4987b9d947110868748db7cf79044f9554bf532172700cb1a3"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/digest/observation.log",
+          "sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/globs/observation.log",
+          "sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/imports/observation.log",
+          "sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/replay/observation.log",
+          "sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations/structured/observation.log",
+          "sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/observations.json",
+        "sha256": "f41c320ff6ef79804284a6d0ecc83eb43b2be5a5563939c2b37e4c0551c8d35c"
+      },
+      "repetition": 3,
+      "run_id": "s1-r03-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r03-old/run.json",
+        "sha256": "c4a3c1fbab03ab1b5e2b9b7147a825b85fad3098394bec8cef2f02eabfc71511"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/digest/observation.log",
+          "sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/globs/observation.log",
+          "sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/imports/observation.log",
+          "sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/replay/observation.log",
+          "sha256": "98670902c829de61380dca288a6ec84a2e30e34a748342c25b310189e925fe80"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations/structured/observation.log",
+          "sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/observations.json",
+        "sha256": "08450a4afffffceee5a56b38c14e72d32a49538e26e5be7ad46f19870046f93b"
+      },
+      "repetition": 4,
+      "run_id": "s1-r04-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-new/run.json",
+        "sha256": "6c2ca17b1ebb172989296f1517299e061552b801c65941dc4ab91d3d8768f100"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/digest/observation.log",
+          "sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/globs/observation.log",
+          "sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/imports/observation.log",
+          "sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/replay/observation.log",
+          "sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations/structured/observation.log",
+          "sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/observations.json",
+        "sha256": "f41c320ff6ef79804284a6d0ecc83eb43b2be5a5563939c2b37e4c0551c8d35c"
+      },
+      "repetition": 4,
+      "run_id": "s1-r04-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r04-old/run.json",
+        "sha256": "da6eef9b3e3ce514ace22079924384623ba45a8985d193ed9cfe82eaba2f688e"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/digest/observation.log",
+          "sha256": "60085ec2cd24aacc76293a3aad0c832b401574185351067388fbc96b32086523"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/globs/observation.log",
+          "sha256": "fb65a00471eed228ac0d2db7f9b6b03c42f69ea72e5a78d1f9f2b508deb04642"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/imports/observation.log",
+          "sha256": "2438928e64593c5b538a3bdf7f16a908d80537e8232366e5795e9ebe3de3e7ea"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/replay/observation.log",
+          "sha256": "f3ad55b09bdb5865969b4846a8690ee2e2fba1299024e4c60348f649b686a0da"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations/structured/observation.log",
+          "sha256": "834d9f4ce1a300eee48d3b1433dfe989c539f10bc834cf2f4a2308cf4acd7704"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/observations.json",
+        "sha256": "1fe384372656c7b2e2b856d3ac489e08c26bb69b28b2151b81f2add8191c50d5"
+      },
+      "repetition": 5,
+      "run_id": "s1-r05-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-new/run.json",
+        "sha256": "d5434af73d50ffbf447249a45331603a54044482ea0c773118890a7c03c308de"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/digest/observation.log",
+          "sha256": "ffe84467a3d7598a4f9178e737e540d0a6052725ab35e935c925fcee2476edd8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/globs/observation.log",
+          "sha256": "ef54ed8dfb1cdbce5dbf0e0acb1dfaea1dd3fbea0d2e3210b37e43bf9a6df32c"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/imports/observation.log",
+          "sha256": "6e017812c59b8bf39ddb7f411c8c9f8b9ad45fcbe09aeba130162cb455b626d8"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/replay/observation.log",
+          "sha256": "bdaa3163038be31996b2ef342ebe8b1fcc297d0ff41115632c6be0100d62813f"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations/structured/observation.log",
+          "sha256": "399843e24f5cd1017360e145870994a31f7e61fa75188d0e7d7612f20abef123"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/observations.json",
+        "sha256": "f41c320ff6ef79804284a6d0ecc83eb43b2be5a5563939c2b37e4c0551c8d35c"
+      },
+      "repetition": 5,
+      "run_id": "s1-r05-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s1-r05-old/run.json",
+        "sha256": "8a4f3ce3e537b722848135e2fb267c6c53ef0c7f1978f8f5b1bfdb12385526ae"
+      },
+      "scenario": 1
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/coverage/observation.log",
+          "sha256": "4763d41168e397182c74d1cc527c23569e80cf266768a5d4f242cdbab7e31b7a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/finalization/observation.log",
+          "sha256": "1285d8d136713ba738505cc845df5e893a05bbe7a516d361ba274b3dd867685a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/handoff/observation.log",
+          "sha256": "85fb7aafe91a1b3a8bd434a68542e60ebcf1b32fde76cf4fb1e79d3e26fbb119"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/mapper/observation.log",
+          "sha256": "6648e4e205080010ae940b100ca0ae47817c967f2b345859768c1d69a17d837e"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/nonhead/observation.log",
+          "sha256": "110661872e26f93061b04b9b243ffed419de145657770aa0c1e484450e69642d"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/owner/observation.log",
+          "sha256": "59efd40bbd36dc6088b1689c430bd909036424ac8f9bc580709ec1ae8dfb3431"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations/provenance/observation.log",
+          "sha256": "be8a36e2fd2d4bf9f1fb81a57cd765066a2f727c2cc25e6cb6e229903201c167"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/observations.json",
+        "sha256": "f48896a92341aaa4f2f82d6050b76ca748158d707604d8f9c22ca26b2056a02f"
+      },
+      "repetition": 1,
+      "run_id": "s2-r01-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-new/run.json",
+        "sha256": "af573c2da6d41e4eb408cb7628b3c441406fc491d5d59ed9b77977f6c63bee44"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/coverage/observation.log",
+          "sha256": "a7ff1ea773d65c05e00b08956916e066cff004802a48a6e2aca80619d2b3d0f6"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/finalization/observation.log",
+          "sha256": "2cf05349f056a33d9be88e871ba5ed66fb5e03a9238aec77a14686421250f719"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/handoff/observation.log",
+          "sha256": "72ff7989f691dae6b345644b2c162ca0129cde30d2f71f1bee7f3cf30dd27bbe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/mapper/observation.log",
+          "sha256": "f4bd3083b137984c0994ff1654ab9abb57da75ceb2f1fcb398fbb978d76df785"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/nonhead/observation.log",
+          "sha256": "44b4de4599f1c1bb8f33c4bcbde4d98483c7a364ee5fbfeb14c3ba90491fff33"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/owner/observation.log",
+          "sha256": "84b67898099a4d5ac9c0c3fa8792be3086dcec7c12055ba63bba5d59e7d550db"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations/provenance/observation.log",
+          "sha256": "93f92d96b80239d870520126a6c5f2b70a43e5ccd108b2f3dd244a581bd4be8e"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/observations.json",
+        "sha256": "058c006fae039a68efa55527d5d6bbc3dd699ba10b123de6b384e5e8aeedfd38"
+      },
+      "repetition": 1,
+      "run_id": "s2-r01-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r01-old/run.json",
+        "sha256": "f2e7bbd2556d7fddbc8213c194cad8ca3ac64672c20d422db2d84201311e8153"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/coverage/observation.log",
+          "sha256": "4763d41168e397182c74d1cc527c23569e80cf266768a5d4f242cdbab7e31b7a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/finalization/observation.log",
+          "sha256": "1285d8d136713ba738505cc845df5e893a05bbe7a516d361ba274b3dd867685a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/handoff/observation.log",
+          "sha256": "85fb7aafe91a1b3a8bd434a68542e60ebcf1b32fde76cf4fb1e79d3e26fbb119"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/mapper/observation.log",
+          "sha256": "6648e4e205080010ae940b100ca0ae47817c967f2b345859768c1d69a17d837e"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/nonhead/observation.log",
+          "sha256": "110661872e26f93061b04b9b243ffed419de145657770aa0c1e484450e69642d"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/owner/observation.log",
+          "sha256": "59efd40bbd36dc6088b1689c430bd909036424ac8f9bc580709ec1ae8dfb3431"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations/provenance/observation.log",
+          "sha256": "be8a36e2fd2d4bf9f1fb81a57cd765066a2f727c2cc25e6cb6e229903201c167"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/observations.json",
+        "sha256": "f48896a92341aaa4f2f82d6050b76ca748158d707604d8f9c22ca26b2056a02f"
+      },
+      "repetition": 2,
+      "run_id": "s2-r02-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-new/run.json",
+        "sha256": "446d75bd78192381ecb45b47c5702d4de7bbd264b73549ae6a60d2b64d76821f"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/coverage/observation.log",
+          "sha256": "a7ff1ea773d65c05e00b08956916e066cff004802a48a6e2aca80619d2b3d0f6"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/finalization/observation.log",
+          "sha256": "2cf05349f056a33d9be88e871ba5ed66fb5e03a9238aec77a14686421250f719"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/handoff/observation.log",
+          "sha256": "72ff7989f691dae6b345644b2c162ca0129cde30d2f71f1bee7f3cf30dd27bbe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/mapper/observation.log",
+          "sha256": "f4bd3083b137984c0994ff1654ab9abb57da75ceb2f1fcb398fbb978d76df785"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/nonhead/observation.log",
+          "sha256": "44b4de4599f1c1bb8f33c4bcbde4d98483c7a364ee5fbfeb14c3ba90491fff33"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/owner/observation.log",
+          "sha256": "84b67898099a4d5ac9c0c3fa8792be3086dcec7c12055ba63bba5d59e7d550db"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations/provenance/observation.log",
+          "sha256": "93f92d96b80239d870520126a6c5f2b70a43e5ccd108b2f3dd244a581bd4be8e"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/observations.json",
+        "sha256": "058c006fae039a68efa55527d5d6bbc3dd699ba10b123de6b384e5e8aeedfd38"
+      },
+      "repetition": 2,
+      "run_id": "s2-r02-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r02-old/run.json",
+        "sha256": "8f311af7dc364952bc5f8ebe3b59137975248a250060dfd3ffab73366180b501"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/coverage/observation.log",
+          "sha256": "4763d41168e397182c74d1cc527c23569e80cf266768a5d4f242cdbab7e31b7a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/finalization/observation.log",
+          "sha256": "1285d8d136713ba738505cc845df5e893a05bbe7a516d361ba274b3dd867685a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/handoff/observation.log",
+          "sha256": "85fb7aafe91a1b3a8bd434a68542e60ebcf1b32fde76cf4fb1e79d3e26fbb119"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/mapper/observation.log",
+          "sha256": "6648e4e205080010ae940b100ca0ae47817c967f2b345859768c1d69a17d837e"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/nonhead/observation.log",
+          "sha256": "110661872e26f93061b04b9b243ffed419de145657770aa0c1e484450e69642d"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/owner/observation.log",
+          "sha256": "59efd40bbd36dc6088b1689c430bd909036424ac8f9bc580709ec1ae8dfb3431"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations/provenance/observation.log",
+          "sha256": "be8a36e2fd2d4bf9f1fb81a57cd765066a2f727c2cc25e6cb6e229903201c167"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/observations.json",
+        "sha256": "f48896a92341aaa4f2f82d6050b76ca748158d707604d8f9c22ca26b2056a02f"
+      },
+      "repetition": 3,
+      "run_id": "s2-r03-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-new/run.json",
+        "sha256": "a66b3479c8096d84dd3dd6b9d6f8343a75ba2f74f0a2cfdb4be9d21cab68ce86"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/coverage/observation.log",
+          "sha256": "a7ff1ea773d65c05e00b08956916e066cff004802a48a6e2aca80619d2b3d0f6"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/finalization/observation.log",
+          "sha256": "2cf05349f056a33d9be88e871ba5ed66fb5e03a9238aec77a14686421250f719"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/handoff/observation.log",
+          "sha256": "72ff7989f691dae6b345644b2c162ca0129cde30d2f71f1bee7f3cf30dd27bbe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/mapper/observation.log",
+          "sha256": "f4bd3083b137984c0994ff1654ab9abb57da75ceb2f1fcb398fbb978d76df785"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/nonhead/observation.log",
+          "sha256": "44b4de4599f1c1bb8f33c4bcbde4d98483c7a364ee5fbfeb14c3ba90491fff33"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/owner/observation.log",
+          "sha256": "84b67898099a4d5ac9c0c3fa8792be3086dcec7c12055ba63bba5d59e7d550db"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations/provenance/observation.log",
+          "sha256": "93f92d96b80239d870520126a6c5f2b70a43e5ccd108b2f3dd244a581bd4be8e"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/observations.json",
+        "sha256": "058c006fae039a68efa55527d5d6bbc3dd699ba10b123de6b384e5e8aeedfd38"
+      },
+      "repetition": 3,
+      "run_id": "s2-r03-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r03-old/run.json",
+        "sha256": "59ebab782a822582727b59ad11649c1d133b7dad647cd444509c3878931cc18f"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/coverage/observation.log",
+          "sha256": "4763d41168e397182c74d1cc527c23569e80cf266768a5d4f242cdbab7e31b7a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/finalization/observation.log",
+          "sha256": "1285d8d136713ba738505cc845df5e893a05bbe7a516d361ba274b3dd867685a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/handoff/observation.log",
+          "sha256": "85fb7aafe91a1b3a8bd434a68542e60ebcf1b32fde76cf4fb1e79d3e26fbb119"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/mapper/observation.log",
+          "sha256": "6648e4e205080010ae940b100ca0ae47817c967f2b345859768c1d69a17d837e"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/nonhead/observation.log",
+          "sha256": "110661872e26f93061b04b9b243ffed419de145657770aa0c1e484450e69642d"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/owner/observation.log",
+          "sha256": "59efd40bbd36dc6088b1689c430bd909036424ac8f9bc580709ec1ae8dfb3431"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations/provenance/observation.log",
+          "sha256": "be8a36e2fd2d4bf9f1fb81a57cd765066a2f727c2cc25e6cb6e229903201c167"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/observations.json",
+        "sha256": "f48896a92341aaa4f2f82d6050b76ca748158d707604d8f9c22ca26b2056a02f"
+      },
+      "repetition": 4,
+      "run_id": "s2-r04-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-new/run.json",
+        "sha256": "ac63bf3f44efc7c1d939d404f795624464733a8c9e515559b62975032d77a979"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/coverage/observation.log",
+          "sha256": "a7ff1ea773d65c05e00b08956916e066cff004802a48a6e2aca80619d2b3d0f6"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/finalization/observation.log",
+          "sha256": "2cf05349f056a33d9be88e871ba5ed66fb5e03a9238aec77a14686421250f719"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/handoff/observation.log",
+          "sha256": "72ff7989f691dae6b345644b2c162ca0129cde30d2f71f1bee7f3cf30dd27bbe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/mapper/observation.log",
+          "sha256": "f4bd3083b137984c0994ff1654ab9abb57da75ceb2f1fcb398fbb978d76df785"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/nonhead/observation.log",
+          "sha256": "44b4de4599f1c1bb8f33c4bcbde4d98483c7a364ee5fbfeb14c3ba90491fff33"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/owner/observation.log",
+          "sha256": "84b67898099a4d5ac9c0c3fa8792be3086dcec7c12055ba63bba5d59e7d550db"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations/provenance/observation.log",
+          "sha256": "93f92d96b80239d870520126a6c5f2b70a43e5ccd108b2f3dd244a581bd4be8e"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/observations.json",
+        "sha256": "058c006fae039a68efa55527d5d6bbc3dd699ba10b123de6b384e5e8aeedfd38"
+      },
+      "repetition": 4,
+      "run_id": "s2-r04-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r04-old/run.json",
+        "sha256": "46d95245f5729cf52b7489469d82a79823c12f6cf5bde12d97b67f12f1c5ba44"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "new",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/coverage/observation.log",
+          "sha256": "4763d41168e397182c74d1cc527c23569e80cf266768a5d4f242cdbab7e31b7a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/domain-mutants/observation.log",
+          "sha256": "ba705e00042014ea2c264a4ea061ec5a7ac7666d557537744658725cb969a884"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/finalization/observation.log",
+          "sha256": "1285d8d136713ba738505cc845df5e893a05bbe7a516d361ba274b3dd867685a"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/handoff/observation.log",
+          "sha256": "85fb7aafe91a1b3a8bd434a68542e60ebcf1b32fde76cf4fb1e79d3e26fbb119"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/mapper/observation.log",
+          "sha256": "6648e4e205080010ae940b100ca0ae47817c967f2b345859768c1d69a17d837e"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/nonhead/observation.log",
+          "sha256": "110661872e26f93061b04b9b243ffed419de145657770aa0c1e484450e69642d"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/owner/observation.log",
+          "sha256": "59efd40bbd36dc6088b1689c430bd909036424ac8f9bc580709ec1ae8dfb3431"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations/provenance/observation.log",
+          "sha256": "be8a36e2fd2d4bf9f1fb81a57cd765066a2f727c2cc25e6cb6e229903201c167"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/observations.json",
+        "sha256": "f48896a92341aaa4f2f82d6050b76ca748158d707604d8f9c22ca26b2056a02f"
+      },
+      "repetition": 5,
+      "run_id": "s2-r05-new",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-new/run.json",
+        "sha256": "e4a2b4a09c1961dffef05f37e1509db642c87daf59ab80082a3a144084b2b2bb"
+      },
+      "scenario": 2
+    },
+    {
+      "arm": "old",
+      "code_snapshot_head": "48ed322becd8edc8cb2f3e4a99c6b764c56a55bd",
+      "code_snapshot_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento",
+      "observation_logs": [
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/coverage/observation.log",
+          "sha256": "a7ff1ea773d65c05e00b08956916e066cff004802a48a6e2aca80619d2b3d0f6"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/domain-mutants/observation.log",
+          "sha256": "ddc38edfa1408e3f7d89de6929f289fb2605214905b9a46535e2b9f1dbc5dc24"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/finalization/observation.log",
+          "sha256": "2cf05349f056a33d9be88e871ba5ed66fb5e03a9238aec77a14686421250f719"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/handoff/observation.log",
+          "sha256": "72ff7989f691dae6b345644b2c162ca0129cde30d2f71f1bee7f3cf30dd27bbe"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/mapper/observation.log",
+          "sha256": "f4bd3083b137984c0994ff1654ab9abb57da75ceb2f1fcb398fbb978d76df785"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/nonhead/observation.log",
+          "sha256": "44b4de4599f1c1bb8f33c4bcbde4d98483c7a364ee5fbfeb14c3ba90491fff33"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/owner/observation.log",
+          "sha256": "84b67898099a4d5ac9c0c3fa8792be3086dcec7c12055ba63bba5d59e7d550db"
+        },
+        {
+          "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations/provenance/observation.log",
+          "sha256": "93f92d96b80239d870520126a6c5f2b70a43e5ccd108b2f3dd244a581bd4be8e"
+        }
+      ],
+      "observation_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/observations.json",
+        "sha256": "058c006fae039a68efa55527d5d6bbc3dd699ba10b123de6b384e5e8aeedfd38"
+      },
+      "repetition": 5,
+      "run_id": "s2-r05-old",
+      "run_record": {
+        "path": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs/s2-r05-old/run.json",
+        "sha256": "3414282358c49e1fcd8678175e5532395f42942972edba97fdd80858dd282ebb"
+      },
+      "scenario": 2
+    }
+  ],
+  "source_inventory": {
+    "historical_observation_record_files": 20,
+    "historical_pilot_files_total": 40,
+    "historical_run_record_files": 20,
+    "historical_runs_root": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2/evaluation/pilot/runs",
+    "observation_log_records": 140
+  }
+}

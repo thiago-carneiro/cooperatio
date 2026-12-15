@@ -1,0 +1,277 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "pyitp",
+  "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+  "provenance": {
+    "head": 9,
+    "working_delta": 0,
+    "total": 9
+  },
+  "layers": [
+    {
+      "layer_id": "python-model",
+      "responsibility": "Representar Trace, ItpData e o writer no modelo Python.",
+      "module_ids": [
+        "data-model",
+        "partition-writer"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:partition-writer-class"
+      ]
+    },
+    {
+      "layer_id": "native-bindings",
+      "responsibility": "Delegar operações numéricas a numpy e operações ITP ao módulo externo de bindings.",
+      "module_ids": [
+        "bindings"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:bindings-import"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "data-model",
+      "name": "Trace e ItpData",
+      "responsibility": "Gerenciar headers, samples, leitura, escrita e close explícito.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:trace-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ]
+    },
+    {
+      "module_id": "partition-writer",
+      "name": "PartitionWriter",
+      "responsibility": "Escrever em uma partition base 1 e liberar writer/partition no close.",
+      "visibility": "public",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ]
+    },
+    {
+      "module_id": "bindings",
+      "name": "imports estáticos",
+      "responsibility": "Importar numpy e o pacote externo itp-bindings, sem deduzir uma aresta local.",
+      "visibility": "internal",
+      "source_files": [
+        "pyitp.py"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:bindings-import"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "trace-type",
+      "symbol": "Trace",
+      "kind": "type",
+      "signature": "class Trace(header: bytes, samples: numpy.ndarray, descriptor=None)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ]
+    },
+    {
+      "api_id": "partition-writer-type",
+      "symbol": "PartitionWriter",
+      "kind": "type",
+      "signature": "class PartitionWriter(data: ItpData, partition_num: int, ...)",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class"
+      ]
+    },
+    {
+      "api_id": "partition-writer-close",
+      "symbol": "PartitionWriter.close",
+      "kind": "function",
+      "signature": "close(*, last_partition: bool = False) -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close"
+      ]
+    },
+    {
+      "api_id": "data-type",
+      "symbol": "ItpData",
+      "kind": "type",
+      "signature": "class ItpData",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:data-state"
+      ]
+    },
+    {
+      "api_id": "data-open-read",
+      "symbol": "ItpData.open_read",
+      "kind": "function",
+      "signature": "open_read(path: str, *, offline: bool = True, access=...) -> ItpData",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:data-open-read"
+      ]
+    },
+    {
+      "api_id": "data-create-new",
+      "symbol": "ItpData.create_new",
+      "kind": "function",
+      "signature": "create_new(path: str, ...) -> ItpData",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:data-create-new"
+      ]
+    },
+    {
+      "api_id": "data-close",
+      "symbol": "ItpData.close",
+      "kind": "function",
+      "signature": "close() -> None",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:data-close"
+      ]
+    },
+    {
+      "api_id": "read-all-traces",
+      "symbol": "read_all_traces",
+      "kind": "function",
+      "signature": "read_all_traces(path: str) -> tuple[list[Trace], ItpData]",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:read-all-traces"
+      ]
+    },
+    {
+      "api_id": "summary",
+      "symbol": "summary",
+      "kind": "function",
+      "signature": "summary(path: str) -> dict",
+      "binding": "Python",
+      "evidence_refs": [
+        "evidence:pyitp:summary-function"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "Trace",
+      "mutable_fields": [
+        "_header",
+        "samples",
+        "_descriptor"
+      ],
+      "owner": "O objeto Python mantém bytearray do header e o array de amostras.",
+      "create_operation": "Trace(...)",
+      "destroy_operation": null,
+      "lifetime": "Gerenciado pelo runtime Python; não há close nativo nesta classe.",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ]
+    },
+    {
+      "object_name": "PartitionWriter",
+      "mutable_fields": [
+        "_partition",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "O caller ou context manager chama close para liberar writer e partition.",
+      "create_operation": "PartitionWriter(...)",
+      "destroy_operation": "close",
+      "lifetime": "Da abertura da partition ao close idempotente.",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ]
+    },
+    {
+      "object_name": "ItpData",
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_mode",
+        "_reader_iter",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "O caller ou context manager chama close para liberar os recursos nativos.",
+      "create_operation": "open_read ou create_new",
+      "destroy_operation": "close",
+      "lifetime": "Da factory selecionada ao close explícito.",
+      "evidence_refs": [
+        "evidence:pyitp:data-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "numpy-samples",
+      "topic": "public-type",
+      "claim": "Trace e writers usam numpy.ndarray/conversões; a aresta consumer→provider é pyitp→external:numpy.",
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:trace-class"
+      ]
+    },
+    {
+      "coupling_id": "external-bindings",
+      "topic": "other",
+      "claim": "O import `itp as _itp` prova pyitp→external:itp-bindings e não uma dependência pyitp→itp local.",
+      "evidence_refs": [
+        "evidence:pyitp:bindings-import"
+      ]
+    },
+    {
+      "coupling_id": "resource-lifetime",
+      "topic": "shared-state",
+      "claim": " close explicitamente delimita recursos nativos de PartitionWriter e ItpData.",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close",
+        "evidence:pyitp:data-close"
+      ]
+    }
+  ],
+  "limitations": [
+    "A análise cobre imports ast.Import da classe estática declarada em pyitp.py; não afirma completude de imports dinâmicos ou consumers.",
+    "package_version e version_evidence dos pacotes externos permanecem unknown até a projeção global; nenhuma versão foi inferida do ambiente.",
+    "As assinaturas longas são resumidas com reticências; as linhas citadas são a fonte normativa."
+  ],
+  "evidence_refs": [
+    "evidence:pyitp:bindings-import",
+    "evidence:pyitp:data-class",
+    "evidence:pyitp:data-close",
+    "evidence:pyitp:data-create-new",
+    "evidence:pyitp:data-open-read",
+    "evidence:pyitp:data-state",
+    "evidence:pyitp:numpy-import",
+    "evidence:pyitp:partition-writer-class",
+    "evidence:pyitp:partition-writer-close",
+    "evidence:pyitp:read-all-traces",
+    "evidence:pyitp:summary-function",
+    "evidence:pyitp:trace-class",
+    "evidence:pyitp:trace-state"
+  ]
+}

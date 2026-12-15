@@ -1,0 +1,206 @@
+{
+  "captured_at": "2026-12-07T03:41:51.189892+00:00",
+  "role": "Auxiliary validation-log index only; no RC4/RC20 cell code is copied into production-v2 (production-v2 has no code destination by design)",
+  "evidence": [
+    {
+      "artifact": "onda-20/HANDOFF.md",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/HANDOFF.md",
+      "sha256": "cb60b4d20b3c3d4496ba160e6c34cf4cf7ae51650cb658174aa351a93b6a529b",
+      "bytes": 9211
+    },
+    {
+      "artifact": "onda-20/out/verification.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/verification.json",
+      "sha256": "1fe817ef45a075d26c114c6988c986b94d9b68d416dfa895068c652a482c0a5d",
+      "bytes": 2821
+    },
+    {
+      "artifact": "onda-20/out/domain-sensitivity-current.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/domain-sensitivity-current.json",
+      "sha256": "e343a58127d6f5c370ca94d72313b61f80ef955728347cc1ed27aed809da913e",
+      "bytes": 78738
+    },
+    {
+      "artifact": "onda-20/out/collection-inventory.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/collection-inventory.json",
+      "sha256": "5302780b33f26fafcfeb272996528cf29c17480d0ab120aea53eb70047319d5a",
+      "bytes": 10102
+    },
+    {
+      "artifact": "onda-20/out/enforcer.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/enforcer.json",
+      "sha256": "1aa7499c1f33495433e982efe21401380fa3c20b5a4f28155427692a98ab715b",
+      "bytes": 847
+    },
+    {
+      "artifact": "onda-20/out/current-source-provenance.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/current-source-provenance.json",
+      "sha256": "8c8ce71ddd0e0a391984771b54c8838ad3d53718d1552c873884175298ec3238",
+      "bytes": 2863
+    },
+    {
+      "artifact": "onda-20/logs/red-review-regression.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/red-review-regression.stdout.txt",
+      "sha256": "28245bd8305ab06605367f741573e4c38e68dec60129c5d6f39de06c2a4e4c57",
+      "bytes": 2459
+    },
+    {
+      "artifact": "onda-20/logs/green-review-regression.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/green-review-regression.stdout.txt",
+      "sha256": "1161114c8e4df20aa79fd12e6162b0e495a1ceae0281477dd59cdb9dfebdea10",
+      "bytes": 99
+    },
+    {
+      "artifact": "onda-20/logs/final-recursive-full.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/final-recursive-full.stdout.txt",
+      "sha256": "abbc1d8f6702daa6d8297bf3bdca7075bb7d324276af824480202ff6f6fa2ade",
+      "bytes": 432
+    },
+    {
+      "artifact": "onda-20/logs/final-deterministic-source.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/final-deterministic-source.stdout.txt",
+      "sha256": "fa643a37e539376b72fe81af77ceb49f1898e577ee9ade3687422c54e41ca641",
+      "bytes": 432
+    },
+    {
+      "artifact": "onda-20/logs/green-rc4-engine.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/green-rc4-engine.stdout.txt",
+      "sha256": "c448e86072ef05f15398799ce78d7522a20b670d9fbf1b2a23944057065af9b6",
+      "bytes": 179
+    },
+    {
+      "artifact": "onda-20/logs/protection-full.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/protection-full.stdout.txt",
+      "sha256": "b643dfe9951e2abccf5e98dace6dec9b33c78d5bd697bf1d007592dcfd290068",
+      "bytes": 1262
+    },
+    {
+      "artifact": "onda-20/logs/protection-applicable.stdout.txt",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/logs/protection-applicable.stdout.txt",
+      "sha256": "e742c35fe7da5864cd6ab86c9be95381e9947a286f39e628dfda85eaad2ea99a",
+      "bytes": 113
+    },
+    {
+      "artifact": "onda-14/out/erro.md",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/erro.md",
+      "sha256": "17fbdb8e02c7fffc76172861eaa41c80e98b702e503874401dc614c3ed8bf101",
+      "bytes": 14661
+    },
+    {
+      "artifact": "onda-14/out/verification-followup-audit.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/verification-followup-audit.json",
+      "sha256": "90bf2efff3621c17c62621891d313a668bcd73c70037c44e206378b75be048d0",
+      "bytes": 1162
+    },
+    {
+      "artifact": "onda-14/out/verification-followup.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/verification-followup.json",
+      "sha256": "f769765ba03a879e984252297d2b969b0589a32e077007f46ec3eeae9aa81011",
+      "bytes": 5527
+    },
+    {
+      "artifact": "onda-14/out/sensitivity-current-audit.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/sensitivity-current-audit.json",
+      "sha256": "d12dfbe57d1c0d5a35a87d10d5eb5e1fbccc6e8912352f76e37e48cb421e36d6",
+      "bytes": 7624
+    },
+    {
+      "artifact": "onda-14/out/sensitivity-current.md",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/sensitivity-current.md",
+      "sha256": "ffa0c29249af6696c45c7fe981c0e82b89e3cdf76cd99f88dc0fa550b69c3a47",
+      "bytes": 4466
+    },
+    {
+      "artifact": "onda-14/out/findings-delta.json",
+      "path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-14/out/findings-delta.json",
+      "sha256": "69382c21562176fd08e9368d59a75c6667e22fbe85fe1c2a11a5072466d07084",
+      "bytes": 5492
+    }
+  ],
+  "truth_status": {
+    "rc4_scope": {
+      "source": "onda-20/out/verification.json",
+      "re-read": {
+        "status": "RC4_SCOPE_GREEN_RC1_BLOCKED_BY_UNRELATED_SENSITIVITY",
+        "suites": {
+          "recursive": {
+            "passed": 293,
+            "failed": 0,
+            "exit": 0
+          },
+          "deterministic_source": {
+            "passed": 293,
+            "failed": 0,
+            "exit": 0
+          },
+          "rc4_engine": {
+            "passed": 94,
+            "failed": 0,
+            "exit": 0
+          },
+          "protected_full": {
+            "passed": 34,
+            "failed": 1,
+            "exit": 1,
+            "only_failure": "test_current_sensitivity_sources_match_their_header[validator]"
+          },
+          "protected_applicable": {
+            "passed": 34,
+            "deselected": 1,
+            "exit": 0
+          }
+        },
+        "fresh_generic_sensitivity_green": false,
+        "rc1_started": false,
+        "residual_blockers": [
+          "Fresh generic sensitivity remains red at 27/30 caught, 3 MISSED, 2 not measured and 30/188 pairs; rerun/repair belongs to an authorized sensitivity wave.",
+          "The intact protected suite intentionally retains one historical validator-digest failure; 34/34 applicable checks pass and current provenance is recorded separately."
+        ]
+      }
+    },
+    "generic_sensitivity": {
+      "source": "onda-14/out/sensitivity-current-audit.json",
+      "re-read": {
+        "runner_counts": {
+          "MISSED": 3,
+          "caught": 27,
+          "not measured": 2
+        },
+        "caught": 27,
+        "missed": 3,
+        "not_measured": [
+          "rubric-changed after-freeze",
+          "untracked-note-state inserted"
+        ],
+        "pairs_covered": 30,
+        "pairs_total": 188,
+        "coverage_fraction": 0.1595744680851064,
+        "coverage_floor": 0.25,
+        "coverage_floor_met": false,
+        "current_sensitivity_green": false,
+        "reason_not_green": "The runner reports three MISSED rows and pair coverage is below 25%; two of the missed labels are baseline-red classifier false negatives, not missing validator findings."
+      },
+      "resolution": "NOT resolved; below floor; not re-labeled, not re-run in this sync"
+    },
+    "contract_gate_onda14": {
+      "source": "onda-14/out/erro.md (historical FAIL preserved)"
+    },
+    "report_md_drift": {
+      "stored_cell_report_sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc",
+      "rc4_current_run_report_sha256": "a3558a1dc4618e160faadea24ce24894d8ba6fb754c41d8cc26576f2d4353891",
+      "note": "adjudicação necessária; GO não é carregado para além do escopo registrado"
+    }
+  },
+  "excluded_from_copy": [
+    "schema_engine.py",
+    "test_schema_engine.py",
+    "validator.py",
+    "check_inventory.py",
+    "domain-fixtures/valid/cell/08-validator/check_review_findings.py",
+    "test_domain_mutations.py",
+    "domain-fixtures/conftest.py",
+    "test_collection_layout.py",
+    "domain-fixtures/test_conftest.py"
+  ],
+  "exclusion_reason": "designated source (mapeamento/v2) does not contain them; audit bundle excludes them by project (excluded_cell_file); production-v2 has no code destination"
+}

@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "pyitp",
+  "status": "done",
+  "errors": [],
+  "measured": {
+    "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+    "inputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/pyitp.map.json",
+        "sha256": "a6641b9899dde4a5c6b98833cf933668a9305840474f5fc36261eb216fbda4ea"
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/pyitp.md",
+        "sha256": "6cf4d721cedaceb6c15a664c1793cdb9821cb179901baeb7d50a9aa737f6f5da"
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/pyitp.mapper-evidence-catalog.json",
+        "sha256": "e1407859860a4ac92bbe19f4e0faf1039d2f9348b183d0f75b0764a27f802f54"
+      }
+    ],
+    "outputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/pyitp.map.json",
+        "present": true
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/pyitp.md",
+        "present": true
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/pyitp.mapper-evidence-catalog.json",
+        "present": true
+      }
+    ],
+    "missing": [],
+    "evidence_counts": {
+      "map": 13,
+      "guide": 13,
+      "catalog": 13
+    }
+  }
+}

@@ -208,3 +208,43 @@ e o relatório em
 [/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/sdd/task-mapper-hotfix-report.md](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/pipeline-sdd/snapshots/sdd/task-mapper-hotfix-report.md).
 Continuam **0/10 mapas**, P8 futuro e `complete_consistent=false`; nenhum NO-GO ou resultado P1–P7
 foi promovido retroativamente.
+
+
+## Atualização incremental — reconciliação production-v2 (2026-12-07 UTC)
+
+A cópia `production-v2` foi reconciliada com a árvore corrente
+`src/itp/docs/arquitetura/mapeamento/v2` por cópia 1:1 incremental: **65
+arquivos adicionados, 0 modificados, 0 removidos**, com mtimes preservados e os nove diretórios
+de artefatos ausentes (apis, bibliotecas, consolidado, dependencias, diagramas, estado,
+evidencias, handoffs, inventario) mais `evaluation/pilot/log-manifest.json` incorporados. Nada
+foi apagado; a exceção somente-destino `evaluation/pilot/comparison-v1-v2.md` permanece com seu
+digest pinado e o espelho `audit-bundle/` segue congelado pré-RC4 (OQ1 resolvido: **adiar**).
+
+Os **11 pins de digest** de `current-p8-evidence.json` (assembly-manifest, final-summary, seis
+checks de domínio, comparison e revisão independente) batem byte a byte entre fonte, pin GO e
+destino — nenhum GO foi carregado para além do escopo registrado. O drift de digest do relatório
+do validador (`ba2f471d…` armazenado na célula, que segue batendo com o pin; `a3558a1d…` no
+relatório da execução corrente RC4) está documentado como mudança de escopo RC4 validada, com
+adjudicação pendente e **sem** promoção de GO. A sensibilidade genérica **continua vermelha**
+(27 caught / 3 MISSED / 2 não medidas, 30/188 pares, abaixo do piso) — não re-rotulada nem
+re-executada. `complete_consistent=false`, `improvement_proven=false`, aceite do owner pendente e
+A4 corrente `unknown` permanecem; RC1 não iniciado.
+
+Evidência: a saída do diff RED pré-sincronização **não foi preservada** — a mesma captura `diff -qr` foi
+re-executada depois da cópia e sobrescreveu o log original, e a saída perdida não foi reconstruída. O log de
+comparação de pares que ficou no pacote registra apenas o estado pós-sincronização (idêntico ao diff GREEN abaixo)
+e **não é** a captura original. A evidência pré-sincronização verdadeira que sobreviveu é o registro de varredura
+medido em 2026-12-07 (cópia verbatim no pacote:
+[production-v2-sync-drift-before.scan.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-drift-before.scan.json)),
+preservado nos logs da onda de integração e referenciado pelo registro incremental abaixo,
+e as 65 linhas `event:"added"` do JSONL incremental
+[production-v2-sync-20261207T033805Z.jsonl](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/production-v2-sync-20261207T033805Z.jsonl):
+65 somente-fonte, 0 modificados, 1 somente-destino (a exceção declarada). Completam o registro: diff GREEN
+[production-v2-sync.diff.log](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync.diff.log),
+registro incremental
+[production-v2-sync-increment.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json),
+verificação de pins
+[production-v2-digest-pin-check.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-digest-pin-check.json)
+e índice auxiliar RC4/RC20
+[rc4-rc20-current-evidence.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/rc4-rc20-current-evidence.json).
+Nenhum commit ou push foi feito; a integração segue pendente de autorização separada.

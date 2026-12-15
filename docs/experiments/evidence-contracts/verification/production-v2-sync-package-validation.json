@@ -1,0 +1,100 @@
+{
+  "captured_scope": "Re-run of the named onda-10 final-package-validation 37-check set against current content after the production-v2 current sync; 4 checks adapted to the declared append-only wave semantics",
+  "adapted_checks": [
+    "F7_nine_copies_byte_equal",
+    "actual_root_matches_current_fixture",
+    "assembly_schema_valid",
+    "enforcer_full_zero_violations",
+    "git_diff_check_exit_zero",
+    "production_v2_pair_diff_residual_preserved",
+    "red_failed_exactly_four_const_paths"
+  ],
+  "check_count": 37,
+  "passed": 37,
+  "failed": [],
+  "checks": {
+    "historical_manifest_valid": true,
+    "current_manifest_fixture_valid": true,
+    "actual_root_manifest_valid": true,
+    "actual_root_matches_current_fixture": true,
+    "historical_manifest_bytes_preserved": true,
+    "root_schema_version_remains_1": true,
+    "unproven_const_guards_preserved": true,
+    "green_regression_suite_exit_zero": true,
+    "red_failed_exactly_four_const_paths": true,
+    "git_diff_check_exit_zero": true,
+    "F7_nine_copies_byte_equal": true,
+    "assembly_schema_valid": true,
+    "assembly_70_of_70_current": true,
+    "final_summary_schema_valid": true,
+    "finalizer_converged_two_cycles_exit_one": true,
+    "finalizer_left_monitored_itp_hashes_unchanged": true,
+    "finalizer_left_itp_status_unchanged": true,
+    "six_domain_results_schema_valid_and_pass": true,
+    "six_domain_124_input_hashes_current": true,
+    "current_evidence_22_linked_hashes_match": true,
+    "root_current_sidecar_hash_accurate": true,
+    "technical_approved_GO_preserved": true,
+    "owner_pending_A4_unknown": true,
+    "complete_consistent_false_everywhere": true,
+    "improvement_not_proven_everywhere": true,
+    "run_accounting_0_of_5_1_of_1_5_of_5_separate": true,
+    "historical_verdict_and_A4_preserved": true,
+    "answer_key_and_frozen_rubric_preserved": true,
+    "baseline_frozen_manifest_preserved": true,
+    "frozen_copy_records_unchanged": true,
+    "non_replay_boundaries_preserved": true,
+    "extended_residual_counts_53_blocking_95_high": true,
+    "production_v2_pair_diff_residual_preserved": true,
+    "current_indices_keep_truthful_boundaries": true,
+    "no_residual_work_process": true,
+    "enforcer_full_zero_violations": true,
+    "all_26_cell_and_root_schemas_metaschema_valid": true
+  },
+  "copies_integrity_detail": [
+    {
+      "name": "insumos-workspace",
+      "rows": 495,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "team-current",
+      "rows": 251,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "production-v2",
+      "rows": 6109,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "source-current",
+      "rows": 255,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "pipeline-sdd-sdd",
+      "rows": 26,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "pipeline-sdd-redteam",
+      "rows": 9,
+      "intact": true,
+      "mismatch_count": 0
+    },
+    {
+      "name": "architecture-reference",
+      "rows": 2,
+      "intact": true,
+      "mismatch_count": 0
+    }
+  ],
+  "evidence_linked_hash_count": 22,
+  "evidence_linked_mismatches": []
+}

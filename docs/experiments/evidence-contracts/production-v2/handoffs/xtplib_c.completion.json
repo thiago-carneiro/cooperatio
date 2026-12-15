@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "xtplib_c",
+  "status": "done",
+  "errors": [],
+  "measured": {
+    "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+    "inputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/xtplib_c.map.json",
+        "sha256": "57392e43c5933ccf3a35f36e3b51c347f1f93ebb59874f01e0f509134b1ed1f8"
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/xtplib_c.md",
+        "sha256": "cba69cf644e9de31a049e405f7050503e0c3168a3b2bcd089f85c39453ef47e9"
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/xtplib_c.mapper-evidence-catalog.json",
+        "sha256": "2e11e4299311e7b5c4e27ff5e392afc58125605bd360c83d07936852bb21fd61"
+      }
+    ],
+    "outputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/xtplib_c.map.json",
+        "present": true
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/xtplib_c.md",
+        "present": true
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/xtplib_c.mapper-evidence-catalog.json",
+        "present": true
+      }
+    ],
+    "missing": [],
+    "evidence_counts": {
+      "map": 17,
+      "guide": 17,
+      "catalog": 17
+    }
+  }
+}

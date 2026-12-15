@@ -1,0 +1,278 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "itp-external",
+  "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+  "evidence": [
+    {
+      "evidence_id": "evidence:itp-external:external-provenance",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "README.md:11",
+      "symbol": "read and write itp data",
+      "source_kind": "code-source",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "2967fac63067a7c90e11c10bfcb17373ed0c3f51fe885f31dbe2feee387add63"
+    },
+    {
+      "evidence_id": "evidence:itp-external:libitp-build",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/Makefile:8",
+      "symbol": "libitp.a",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "2ba8fe7a4aaed99800229a61e196a6cc3aa874f81b07bb37dca436fe759905a2"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-type",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:27",
+      "symbol": "itp_data_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "e096e3ec0f9374fc011a20cd3cfb5b24a0dda3c06067ce7b5e45bdbebc1671e4"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-open",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:68",
+      "symbol": "itp_data_open",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "e096e3ec0f9374fc011a20cd3cfb5b24a0dda3c06067ce7b5e45bdbebc1671e4"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-close",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:74",
+      "symbol": "itp_data_close",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "e096e3ec0f9374fc011a20cd3cfb5b24a0dda3c06067ce7b5e45bdbebc1671e4"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-type",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:26",
+      "symbol": "itp_crc_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "9f1a86e50bc544b1beeecf458b2c87299e8bba0e186320cda07cac39064f1a55"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-init",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:28",
+      "symbol": "itp_crc_init",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "9f1a86e50bc544b1beeecf458b2c87299e8bba0e186320cda07cac39064f1a55"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-checksum",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:30",
+      "symbol": "itp_crc_checksum",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "9f1a86e50bc544b1beeecf458b2c87299e8bba0e186320cda07cac39064f1a55"
+    },
+    {
+      "evidence_id": "evidence:itp-external:libtupi-build",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libtupi/Makefile:8",
+      "symbol": "libtupi.a",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "34ba19649b272f91f362bc48937a2d41a35bc579bb6f0d0e762a0941ecd210cd"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-type",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:22",
+      "symbol": "uitp_indexer",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-init",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:30",
+      "symbol": "uitp_indexer_init",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-add",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:56",
+      "symbol": "uitp_indexer_add",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-finish",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:60",
+      "symbol": "uitp_indexer_finish",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-build",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/Makefile:8",
+      "symbol": "libuitp_indexer.a",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "691374cd6e718eff2129617125e6f5776a286cdce99e6837bab4a194b5652897"
+    },
+    {
+      "evidence_id": "evidence:itp-external:xtp-build",
+      "library_id": "itp-external",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libxtplib_c/Makefile:8",
+      "symbol": "libxtplib_c.a",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "sha256": "cd67481cc255a66de62ee60b87f5ade7e9849afdf85381199e60aea6cf9f5221"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "itp",
+  "status": "done",
+  "errors": [],
+  "measured": {
+    "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+    "inputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/itp.map.json",
+        "sha256": "627747ce84357a31e8a4d68501346a002b5ee6ca1ba7e2dbcd1a3a09eaa30d10"
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/itp.md",
+        "sha256": "c146f5e32db87e2c1509a2270d85157671f2252f4c3869eb101e38edef02fa1c"
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/itp.mapper-evidence-catalog.json",
+        "sha256": "195b3f67839ceab82f8fb692ab4af28fb3a701f419e42bc8df283b0025004ffa"
+      }
+    ],
+    "outputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/itp.map.json",
+        "present": true
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/itp.md",
+        "present": true
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/itp.mapper-evidence-catalog.json",
+        "present": true
+      }
+    ],
+    "missing": [],
+    "evidence_counts": {
+      "map": 16,
+      "guide": 16,
+      "catalog": 16
+    }
+  }
+}

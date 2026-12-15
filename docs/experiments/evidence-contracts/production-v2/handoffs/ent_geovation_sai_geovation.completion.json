@@ -1,0 +1,50 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "ent_geovation_sai_geovation",
+  "status": "done",
+  "errors": [],
+  "measured": {
+    "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+    "inputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/ent_geovation_sai_geovation.map.json",
+        "sha256": "4de61a3e706c99d15e2963ecda5593ba83f4c8782de9fce720740a981f4842fb"
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/ent_geovation_sai_geovation.md",
+        "sha256": "2a0ff44de6907910df3d8695d69fe16e567b00c18ff507c49ca25495f6a6befd"
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/ent_geovation_sai_geovation.mapper-evidence-catalog.json",
+        "sha256": "88bfdf1f0982680a0209510368eb14f27b2266348ba90c5fa65bfecb5569b418"
+      }
+    ],
+    "outputs": [
+      {
+        "artifact": "library-maps",
+        "path": "bibliotecas/ent_geovation_sai_geovation.map.json",
+        "present": true
+      },
+      {
+        "artifact": "library-map-guides",
+        "path": "bibliotecas/ent_geovation_sai_geovation.md",
+        "present": true
+      },
+      {
+        "artifact": "mapper-evidence-catalogs",
+        "path": "evidencias/catalogs/ent_geovation_sai_geovation.mapper-evidence-catalog.json",
+        "present": true
+      }
+    ],
+    "missing": [],
+    "evidence_counts": {
+      "map": 10,
+      "guide": 10,
+      "catalog": 10
+    }
+  }
+}

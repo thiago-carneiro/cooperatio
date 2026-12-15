@@ -1,0 +1,353 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "handoff_id": "itp-dependency-evidence",
+  "producer": "dependency-analyst",
+  "owner": "dependency-analyst",
+  "library_id": "itp",
+  "mapper_catalog": "evidencias/catalogs/itp.mapper-evidence-catalog.json",
+  "origin": {
+    "kind": "checkout",
+    "library_id": "itp",
+    "checkout": "itp",
+    "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e"
+  },
+  "records": [
+    {
+      "evidence_id": "evidence:itp:data-type",
+      "citation": "Includes/itp/data.h:22",
+      "symbol": "itp_data_t",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:data-open",
+      "citation": "Includes/itp/data.h:63",
+      "symbol": "itp_data_open",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:data-close",
+      "citation": "Includes/itp/data.h:69",
+      "symbol": "itp_data_close",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-type",
+      "citation": "Includes/itp/descriptor.h:43",
+      "symbol": "itp_descriptor_t",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-new",
+      "citation": "Includes/itp/descriptor.h:53",
+      "symbol": "itp_descriptor_new",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-free",
+      "citation": "Includes/itp/descriptor.h:95",
+      "symbol": "itp_descriptor_free",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:partition-type",
+      "citation": "Includes/itp/partition.h:27",
+      "symbol": "itp_partition_t",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open",
+      "citation": "Includes/itp/partition.h:36",
+      "symbol": "itp_partition_open",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:partition-close",
+      "citation": "Includes/itp/partition.h:43",
+      "symbol": "itp_partition_close",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:partition-segment-include",
+      "citation": "Fontes/partition.c:9",
+      "symbol": "itp/segment.h",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open-state",
+      "citation": "Fontes/partition.c:73",
+      "symbol": "part.data",
+      "source_kind": "code-source",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open-state",
+      "citation": "Fontes/segment.c:77",
+      "symbol": "self->part",
+      "source_kind": "code-source",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "fdec38064558f586c24d9d0a98377147dd5008edbdcc9affcc60aaec0fc139db",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:segment-type",
+      "citation": "Includes/itp/segment.h:27",
+      "symbol": "itp_segment_t",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open",
+      "citation": "Includes/itp/segment.h:35",
+      "symbol": "itp_segment_open",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:segment-one-based",
+      "citation": "Includes/itp/segment.h:94",
+      "symbol": "posição 1",
+      "source_kind": "code-header",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:itp:build-library",
+      "citation": "Fontes/CMakeLists.txt:36",
+      "symbol": "add_library",
+      "source_kind": "build",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "5f95dff7cb127d1d5092fe7469c5d35f0b7d7b0d6b474af7f5501b6d2fd57e6f",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "itp",
+      "provider": "itp",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    }
+  ]
+}

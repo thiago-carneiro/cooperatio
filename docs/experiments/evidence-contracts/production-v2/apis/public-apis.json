@@ -1,0 +1,1273 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "provenance": {
+    "head": 78,
+    "working_delta": 0,
+    "total": 78
+  },
+  "targets": [
+    {
+      "library_id": "ent_geovation_sai_geovation",
+      "provenance": {
+        "head": 3,
+        "working_delta": 0,
+        "total": 3
+      }
+    },
+    {
+      "library_id": "ent_itp",
+      "provenance": {
+        "head": 6,
+        "working_delta": 0,
+        "total": 6
+      }
+    },
+    {
+      "library_id": "itp",
+      "provenance": {
+        "head": 7,
+        "working_delta": 0,
+        "total": 7
+      }
+    },
+    {
+      "library_id": "itp-external",
+      "provenance": {
+        "head": 7,
+        "working_delta": 0,
+        "total": 7
+      }
+    },
+    {
+      "library_id": "pyitp",
+      "provenance": {
+        "head": 9,
+        "working_delta": 0,
+        "total": 9
+      }
+    },
+    {
+      "library_id": "sai_itp",
+      "provenance": {
+        "head": 7,
+        "working_delta": 0,
+        "total": 7
+      }
+    },
+    {
+      "library_id": "templates",
+      "provenance": {
+        "head": 8,
+        "working_delta": 0,
+        "total": 8
+      }
+    },
+    {
+      "library_id": "tupi",
+      "provenance": {
+        "head": 9,
+        "working_delta": 0,
+        "total": 9
+      }
+    },
+    {
+      "library_id": "uitp_indexer",
+      "provenance": {
+        "head": 9,
+        "working_delta": 0,
+        "total": 9
+      }
+    },
+    {
+      "library_id": "xtplib_c",
+      "provenance": {
+        "head": 13,
+        "working_delta": 0,
+        "total": 13
+      }
+    }
+  ],
+  "apis": [
+    {
+      "api_key": "ent_geovation_sai_geovation:funcao-ws",
+      "library_id": "ent_geovation_sai_geovation",
+      "module_id": "entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "other"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point"
+      ]
+    },
+    {
+      "api_key": "ent_geovation_sai_geovation:new-trace-filter",
+      "library_id": "ent_geovation_sai_geovation",
+      "module_id": "filter",
+      "symbol": "new_trace_filter",
+      "kind": "function",
+      "signature": "trace_filter *new_trace_filter(const char *key, trace_filter *next)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation"
+      ]
+    },
+    {
+      "api_key": "ent_geovation_sai_geovation:delete-trace-filter",
+      "library_id": "ent_geovation_sai_geovation",
+      "module_id": "filter",
+      "symbol": "delete_trace_filter",
+      "kind": "function",
+      "signature": "void delete_trace_filter(trace_filter *filter)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ]
+    },
+    {
+      "api_key": "ent_itp:compute-grid",
+      "library_id": "ent_itp",
+      "module_id": "grid",
+      "symbol": "compute_grid",
+      "kind": "function",
+      "signature": "void compute_grid(grid_words *, tupi_data *, tupi_trace_header *, PROJ_PARM *, int)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ]
+    },
+    {
+      "api_key": "ent_itp:compute-grid-init",
+      "library_id": "ent_itp",
+      "module_id": "grid",
+      "symbol": "compute_grid_init",
+      "kind": "function",
+      "signature": "void compute_grid_init(grid_words *, tupi_data *, PROJ_PARM *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid-init-declaration"
+      ]
+    },
+    {
+      "api_key": "ent_itp:setup-time-window",
+      "library_id": "ent_itp",
+      "module_id": "window",
+      "symbol": "setup_time_window",
+      "kind": "function",
+      "signature": "void setup_time_window(TIME_WINDOW *, tupi_data *, tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ]
+    },
+    {
+      "api_key": "ent_itp:time-window-write",
+      "library_id": "ent_itp",
+      "module_id": "window",
+      "symbol": "time_window_write",
+      "kind": "function",
+      "signature": "int time_window_write(int, tupi_trace *, tupi_trace *, ...)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:window-write-declaration"
+      ]
+    },
+    {
+      "api_key": "ent_itp:define-trace-filter",
+      "library_id": "ent_itp",
+      "module_id": "filter",
+      "symbol": "define_trace_filter",
+      "kind": "function",
+      "signature": "int define_trace_filter(tupi_data *, TRACE_FILTER **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-define-implementation"
+      ]
+    },
+    {
+      "api_key": "ent_itp:clean-trace-filter",
+      "library_id": "ent_itp",
+      "module_id": "filter",
+      "symbol": "clean_trace_filter",
+      "kind": "function",
+      "signature": "void clean_trace_filter(TRACE_FILTER **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:filter-clean-declaration"
+      ]
+    },
+    {
+      "api_key": "itp:data-open",
+      "library_id": "itp",
+      "module_id": "data",
+      "symbol": "itp_data_open",
+      "kind": "function",
+      "signature": "itp_data_t *itp_data_open(const char[], itp_configuration_t, const itp_descriptor_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-open"
+      ]
+    },
+    {
+      "api_key": "itp:data-close",
+      "library_id": "itp",
+      "module_id": "data",
+      "symbol": "itp_data_close",
+      "kind": "function",
+      "signature": "void itp_data_close(itp_data_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-close"
+      ]
+    },
+    {
+      "api_key": "itp:descriptor-new",
+      "library_id": "itp",
+      "module_id": "descriptor",
+      "symbol": "itp_descriptor_new",
+      "kind": "function",
+      "signature": "itp_descriptor_t *itp_descriptor_new(void)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:descriptor-new"
+      ]
+    },
+    {
+      "api_key": "itp:descriptor-free",
+      "library_id": "itp",
+      "module_id": "descriptor",
+      "symbol": "itp_descriptor_free",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_free(itp_descriptor_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "api_key": "itp:partition-open",
+      "library_id": "itp",
+      "module_id": "partition",
+      "symbol": "itp_partition_open",
+      "kind": "function",
+      "signature": "itp_partition_t *itp_partition_open(const itp_data_t *, int32_t)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-open"
+      ]
+    },
+    {
+      "api_key": "itp:partition-close",
+      "library_id": "itp",
+      "module_id": "partition",
+      "symbol": "itp_partition_close",
+      "kind": "function",
+      "signature": "void itp_partition_close(itp_partition_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-close"
+      ]
+    },
+    {
+      "api_key": "itp:segment-open",
+      "library_id": "itp",
+      "module_id": "segment",
+      "symbol": "itp_segment_open",
+      "kind": "function",
+      "signature": "itp_segment_t *itp_segment_open(const itp_partition_t *, uint32_t)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-open"
+      ]
+    },
+    {
+      "api_key": "itp-external:external-data-open",
+      "library_id": "itp-external",
+      "module_id": "libitp",
+      "symbol": "itp_data_open",
+      "kind": "function",
+      "signature": "itp_data_t *itp_data_open(const char[], itp_configuration_t, const itp_descriptor_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open"
+      ]
+    },
+    {
+      "api_key": "itp-external:external-data-close",
+      "library_id": "itp-external",
+      "module_id": "libitp",
+      "symbol": "itp_data_close",
+      "kind": "function",
+      "signature": "void itp_data_close(itp_data_t *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:external-data-close"
+      ]
+    },
+    {
+      "api_key": "itp-external:crc-init",
+      "library_id": "itp-external",
+      "module_id": "libitp",
+      "symbol": "itp_crc_init",
+      "kind": "function",
+      "signature": "itp_crc_t itp_crc_init(void)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:crc-init"
+      ]
+    },
+    {
+      "api_key": "itp-external:crc-checksum",
+      "library_id": "itp-external",
+      "module_id": "libitp",
+      "symbol": "itp_crc_checksum",
+      "kind": "function",
+      "signature": "itp_crc_t itp_crc_checksum(int, const char *restrict, itp_crc_t)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:crc-checksum"
+      ]
+    },
+    {
+      "api_key": "itp-external:indexer-init",
+      "library_id": "itp-external",
+      "module_id": "libindexer",
+      "symbol": "uitp_indexer_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init"
+      ]
+    },
+    {
+      "api_key": "itp-external:indexer-add",
+      "library_id": "itp-external",
+      "module_id": "libindexer",
+      "symbol": "uitp_indexer_add",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_add(uitp_indexer *, const tupi_trace_header *, tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:indexer-add"
+      ]
+    },
+    {
+      "api_key": "itp-external:indexer-finish",
+      "library_id": "itp-external",
+      "module_id": "libindexer",
+      "symbol": "uitp_indexer_finish",
+      "kind": "function",
+      "signature": "void uitp_indexer_finish(uitp_indexer *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:itp-external:indexer-finish"
+      ]
+    },
+    {
+      "api_key": "pyitp:trace-type",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "Trace",
+      "kind": "type",
+      "signature": "class Trace(header: bytes, samples: numpy.ndarray, descriptor=None)",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ]
+    },
+    {
+      "api_key": "pyitp:partition-writer-type",
+      "library_id": "pyitp",
+      "module_id": "partition-writer",
+      "symbol": "PartitionWriter",
+      "kind": "type",
+      "signature": "class PartitionWriter(data: ItpData, partition_num: int, ...)",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class"
+      ]
+    },
+    {
+      "api_key": "pyitp:partition-writer-close",
+      "library_id": "pyitp",
+      "module_id": "partition-writer",
+      "symbol": "PartitionWriter.close",
+      "kind": "function",
+      "signature": "close(*, last_partition: bool = False) -> None",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close"
+      ]
+    },
+    {
+      "api_key": "pyitp:data-type",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "ItpData",
+      "kind": "type",
+      "signature": "class ItpData",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:data-state"
+      ]
+    },
+    {
+      "api_key": "pyitp:data-open-read",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "ItpData.open_read",
+      "kind": "function",
+      "signature": "open_read(path: str, *, offline: bool = True, access=...) -> ItpData",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:data-open-read"
+      ]
+    },
+    {
+      "api_key": "pyitp:data-create-new",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "ItpData.create_new",
+      "kind": "function",
+      "signature": "create_new(path: str, ...) -> ItpData",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:data-create-new"
+      ]
+    },
+    {
+      "api_key": "pyitp:data-close",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "ItpData.close",
+      "kind": "function",
+      "signature": "close() -> None",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:data-close"
+      ]
+    },
+    {
+      "api_key": "pyitp:read-all-traces",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "read_all_traces",
+      "kind": "function",
+      "signature": "read_all_traces(path: str) -> tuple[list[Trace], ItpData]",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:read-all-traces"
+      ]
+    },
+    {
+      "api_key": "pyitp:summary",
+      "library_id": "pyitp",
+      "module_id": "data-model",
+      "symbol": "summary",
+      "kind": "function",
+      "signature": "summary(path: str) -> dict",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "Python"
+      ],
+      "evidence_refs": [
+        "evidence:pyitp:summary-function"
+      ]
+    },
+    {
+      "api_key": "sai_itp:directory-check",
+      "library_id": "sai_itp",
+      "module_id": "indexed-writer",
+      "symbol": "check_itp_directory",
+      "kind": "function",
+      "signature": "void check_itp_directory(char *, int)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check"
+      ]
+    },
+    {
+      "api_key": "sai_itp:indexer-create",
+      "library_id": "sai_itp",
+      "module_id": "indexed-writer",
+      "symbol": "sai_itp_indexer",
+      "kind": "function",
+      "signature": "sai_itp_indexer_ctx *sai_itp_indexer(int, int, const tupi_data *, char **, char **, int)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-create-implementation"
+      ]
+    },
+    {
+      "api_key": "sai_itp:trace-write",
+      "library_id": "sai_itp",
+      "module_id": "indexed-writer",
+      "symbol": "sai_itp_write",
+      "kind": "function",
+      "signature": "void sai_itp_write(const tupi_trace *, tupi_data *, sai_itp_indexer_ctx *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write"
+      ]
+    },
+    {
+      "api_key": "sai_itp:trace-feed",
+      "library_id": "sai_itp",
+      "module_id": "indexed-writer",
+      "symbol": "sai_itp_feed",
+      "kind": "function",
+      "signature": "void sai_itp_feed(const tupi_trace *, tupi_data *, sai_itp_indexer_ctx *, unsigned long)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:trace-feed"
+      ]
+    },
+    {
+      "api_key": "sai_itp:indexer-finish",
+      "library_id": "sai_itp",
+      "module_id": "indexed-writer",
+      "symbol": "sai_itp_indexer_finish",
+      "kind": "function",
+      "signature": "void sai_itp_indexer_finish(sai_itp_indexer_ctx *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-finish-declaration",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ]
+    },
+    {
+      "api_key": "sai_itp:layout-fill",
+      "library_id": "sai_itp",
+      "module_id": "entry",
+      "symbol": "tupi_fill_layout",
+      "kind": "function",
+      "signature": "int tupi_fill_layout(tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:layout-fill"
+      ]
+    },
+    {
+      "api_key": "sai_itp:websintesi-entry",
+      "library_id": "sai_itp",
+      "module_id": "entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "export_surface": "binding-interface",
+      "bindings": [
+        "other"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry"
+      ]
+    },
+    {
+      "api_key": "templates:reader-type",
+      "library_id": "templates",
+      "module_id": "reader-writer",
+      "symbol": "BaseReaderWriterTupi",
+      "kind": "type",
+      "signature": "class BaseReaderWriterTupi : public BaseReaderWriter",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class"
+      ]
+    },
+    {
+      "api_key": "templates:prepare-read",
+      "library_id": "templates",
+      "module_id": "reader-writer",
+      "symbol": "BaseReaderWriterTupi.prepare_read",
+      "kind": "function",
+      "signature": "virtual int prepare_read(std::string filename)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:prepare-read"
+      ]
+    },
+    {
+      "api_key": "templates:prepare-write",
+      "library_id": "templates",
+      "module_id": "reader-writer",
+      "symbol": "BaseReaderWriterTupi.prepare_write",
+      "kind": "function",
+      "signature": "virtual int prepare_write(std::string filename, BaseReaderWriter *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:prepare-write"
+      ]
+    },
+    {
+      "api_key": "templates:reader-close",
+      "library_id": "templates",
+      "module_id": "reader-writer",
+      "symbol": "BaseReaderWriterTupi.close",
+      "kind": "function",
+      "signature": "virtual int close(int last_partition = 0)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:reader-close"
+      ]
+    },
+    {
+      "api_key": "templates:sequential-type",
+      "library_id": "templates",
+      "module_id": "reader-writer",
+      "symbol": "ReaderWriterTupiSeqTrace",
+      "kind": "type",
+      "signature": "class ReaderWriterTupiSeqTrace : public BaseReaderWriterTupi",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:sequential-class"
+      ]
+    },
+    {
+      "api_key": "templates:parallel-type",
+      "library_id": "templates",
+      "module_id": "environment",
+      "symbol": "BaseParallelEnvironment",
+      "kind": "type",
+      "signature": "class BaseParallelEnvironment : public BaseEnvironment",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:parallel-class"
+      ]
+    },
+    {
+      "api_key": "templates:parallel-process",
+      "library_id": "templates",
+      "module_id": "environment",
+      "symbol": "BaseParallelEnvironment.process",
+      "kind": "function",
+      "signature": "virtual int process()",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:parallel-process"
+      ]
+    },
+    {
+      "api_key": "templates:function-type",
+      "library_id": "templates",
+      "module_id": "function",
+      "symbol": "SeismicFunction",
+      "kind": "type",
+      "signature": "class SeismicFunction : public BaseFunction",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C++"
+      ],
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure"
+      ]
+    },
+    {
+      "api_key": "tupi:new-data",
+      "library_id": "tupi",
+      "module_id": "data",
+      "symbol": "tupi_new_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_data(tupi_data *, const char *, const tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:new-data"
+      ]
+    },
+    {
+      "api_key": "tupi:delete-data",
+      "library_id": "tupi",
+      "module_id": "data",
+      "symbol": "tupi_delete_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_data(tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:delete-data"
+      ]
+    },
+    {
+      "api_key": "tupi:open-read",
+      "library_id": "tupi",
+      "module_id": "data",
+      "symbol": "tupi_open_read",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_read(tupi_data *, int, bool)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:open-read"
+      ]
+    },
+    {
+      "api_key": "tupi:open-write",
+      "library_id": "tupi",
+      "module_id": "data",
+      "symbol": "tupi_open_write",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_write(tupi_data *, int, bool)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:open-write"
+      ]
+    },
+    {
+      "api_key": "tupi:data-close",
+      "library_id": "tupi",
+      "module_id": "data",
+      "symbol": "tupi_close",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_close(tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:data-close"
+      ]
+    },
+    {
+      "api_key": "tupi:new-trace",
+      "library_id": "tupi",
+      "module_id": "trace",
+      "symbol": "tupi_new_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace(tupi_trace *, tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:new-trace"
+      ]
+    },
+    {
+      "api_key": "tupi:delete-trace",
+      "library_id": "tupi",
+      "module_id": "trace",
+      "symbol": "tupi_delete_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace(tupi_trace *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:delete-trace"
+      ]
+    },
+    {
+      "api_key": "tupi:new-trace-header",
+      "library_id": "tupi",
+      "module_id": "trace",
+      "symbol": "tupi_new_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace_header(tupi_trace_header *, tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:new-trace-header"
+      ]
+    },
+    {
+      "api_key": "tupi:delete-trace-header",
+      "library_id": "tupi",
+      "module_id": "trace",
+      "symbol": "tupi_delete_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace_header(tupi_trace_header *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:delete-trace-header"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:indexer-init",
+      "library_id": "uitp_indexer",
+      "module_id": "indexer",
+      "symbol": "uitp_indexer_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:indexer-add",
+      "library_id": "uitp_indexer",
+      "module_id": "indexer",
+      "symbol": "uitp_indexer_add",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_add(uitp_indexer *, const tupi_trace_header *, tupi_data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-add"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:indexer-finish",
+      "library_id": "uitp_indexer",
+      "module_id": "indexer",
+      "symbol": "uitp_indexer_finish",
+      "kind": "function",
+      "signature": "void uitp_indexer_finish(uitp_indexer *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:indexer-finish-status",
+      "library_id": "uitp_indexer",
+      "module_id": "indexer",
+      "symbol": "uitp_indexer_finish_status",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_finish_status(uitp_indexer *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:iterator-init",
+      "library_id": "uitp_indexer",
+      "module_id": "iterator",
+      "symbol": "uitp_indexed_iterator_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_init(uitp_indexed_iterator *, size_t, const tupi_header_word *, const tupi_data *, struct trace_filter *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:iterator-has-next",
+      "library_id": "uitp_indexer",
+      "module_id": "iterator",
+      "symbol": "uitp_indexed_iterator_has_next",
+      "kind": "function",
+      "signature": "bool uitp_indexed_iterator_has_next(uitp_indexed_iterator *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-has-next"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:iterator-next",
+      "library_id": "uitp_indexer",
+      "module_id": "iterator",
+      "symbol": "uitp_indexed_iterator_next",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next(uitp_indexed_iterator *, tupi_trace *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:iterator-next-header",
+      "library_id": "uitp_indexer",
+      "module_id": "iterator",
+      "symbol": "uitp_indexed_iterator_next_header",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next_header(uitp_indexed_iterator *, tupi_trace_header *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next-header"
+      ]
+    },
+    {
+      "api_key": "uitp_indexer:iterator-finish",
+      "library_id": "uitp_indexer",
+      "module_id": "iterator",
+      "symbol": "uitp_indexed_iterator_finish",
+      "kind": "function",
+      "signature": "void uitp_indexed_iterator_finish(uitp_indexed_iterator *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:writer-type",
+      "library_id": "xtplib_c",
+      "module_id": "writer",
+      "symbol": "XTP_Part_Writer",
+      "kind": "type",
+      "signature": "typedef struct XTP_Part_Writer XTP_Part_Writer",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:writer-create",
+      "library_id": "xtplib_c",
+      "module_id": "writer",
+      "symbol": "xtp_part_writer_create",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_create(const char *, int, size_t, XTP_Part_Writer **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:writer-destroy",
+      "library_id": "xtplib_c",
+      "module_id": "writer",
+      "symbol": "xtp_part_writer_destroy",
+      "kind": "function",
+      "signature": "void xtp_part_writer_destroy(XTP_Part_Writer **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-destroy"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:writer-feed-begin",
+      "library_id": "xtplib_c",
+      "module_id": "writer",
+      "symbol": "xtp_part_writer_feed_begin",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_begin(XTP_Part_Writer *, int, ...)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:writer-feed-put",
+      "library_id": "xtplib_c",
+      "module_id": "writer",
+      "symbol": "xtp_part_writer_feed_put",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_put(XTP_Part_Writer *, int, size_t, ...)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-put"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-type",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "XTP_Read_Data",
+      "kind": "type",
+      "signature": "typedef struct XTP_Read_Data XTP_Read_Data",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-open",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "xtp_read_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_open(const char *, size_t, XTP_Read_Data **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-destroy",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "xtp_read_destroy",
+      "kind": "function",
+      "signature": "void xtp_read_destroy(XTP_Read_Data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-destroy"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-indexes",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "xtp_read_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_trace_indexes(const XTP_Read_Data *, const char *, double, size_t *, XTP_Index **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-min-max",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "xtp_read_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_min_max(const XTP_Read_Data *, const char *, double *, double *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-min-max"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:read-query",
+      "library_id": "xtplib_c",
+      "module_id": "reader",
+      "symbol": "xtp_read_query_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_query_trace_indexes(const XTP_Read_Data *, size_t, const char *const *, size_t, const XTP_Read_Filter *, size_t *, XTP_Index **)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-query"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:legacy-open",
+      "library_id": "xtplib_c",
+      "module_id": "legacy",
+      "symbol": "xtp_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_open(const char *, size_t, XTP_Data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open"
+      ]
+    },
+    {
+      "api_key": "xtplib_c:legacy-destroy",
+      "library_id": "xtplib_c",
+      "module_id": "legacy",
+      "symbol": "xtp_destroy",
+      "kind": "function",
+      "signature": "void xtp_destroy(XTP_Data *)",
+      "export_surface": "installed-header",
+      "bindings": [
+        "C"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ]
+}

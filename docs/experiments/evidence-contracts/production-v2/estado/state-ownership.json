@@ -1,0 +1,506 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "objects": [
+    {
+      "object_key": "ent_geovation_sai_geovation:trace_filter",
+      "library_id": "ent_geovation_sai_geovation",
+      "object_name": "trace_filter",
+      "opaque": false,
+      "mutable_fields": [
+        "key",
+        "range",
+        "next"
+      ],
+      "owner": "O caller recebe a cadeia alocada e a libera por delete_trace_filter.",
+      "create_operation": "new_trace_filter",
+      "destroy_operation": "delete_trace_filter",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ]
+    },
+    {
+      "object_key": "ent_itp:time_window",
+      "library_id": "ent_itp",
+      "object_name": "TIME_WINDOW",
+      "opaque": false,
+      "mutable_fields": [
+        "val_begin",
+        "val_end",
+        "idx_begin",
+        "idx_end",
+        "samp_rate",
+        "num_samp",
+        "flag_idx",
+        "tape_t0"
+      ],
+      "owner": "O caller fornece o objeto e os datasets de entrada/saída.",
+      "create_operation": "setup_time_window",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration"
+      ]
+    },
+    {
+      "object_key": "ent_itp:trace_filter",
+      "library_id": "ent_itp",
+      "object_name": "TRACE_FILTER",
+      "opaque": false,
+      "mutable_fields": [
+        "idx",
+        "word_key",
+        "ranges"
+      ],
+      "owner": "O caller mantém o ponteiro e solicita limpeza por clean_trace_filter.",
+      "create_operation": "define_trace_filter",
+      "destroy_operation": "clean_trace_filter",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ]
+    },
+    {
+      "object_key": "itp:itp_data_t",
+      "library_id": "itp",
+      "object_name": "itp_data_t",
+      "opaque": false,
+      "mutable_fields": [
+        "configuration",
+        "descriptor",
+        "partition metadata"
+      ],
+      "owner": "O caller fecha o handle retornado por itp_data_open.",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:data-close",
+        "evidence:itp:partition-open"
+      ]
+    },
+    {
+      "object_key": "itp:itp_descriptor_t",
+      "library_id": "itp",
+      "object_name": "itp_descriptor_t",
+      "opaque": false,
+      "mutable_fields": [
+        "words",
+        "record kinds",
+        "version",
+        "revision"
+      ],
+      "owner": "O usuário desaloca por itp_descriptor_free.",
+      "create_operation": "itp_descriptor_new",
+      "destroy_operation": "itp_descriptor_free",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "object_key": "itp:itp_partition_t",
+      "library_id": "itp",
+      "object_name": "itp_partition_t",
+      "opaque": false,
+      "mutable_fields": [
+        "data",
+        "part_num",
+        "segment_count"
+      ],
+      "owner": "O caller fecha a partition; a implementação associa data e part_num no open.",
+      "create_operation": "itp_partition_open",
+      "destroy_operation": "itp_partition_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-open-state"
+      ]
+    },
+    {
+      "object_key": "itp:itp_segment_t",
+      "library_id": "itp",
+      "object_name": "itp_segment_t",
+      "opaque": false,
+      "mutable_fields": [
+        "part",
+        "desc",
+        "config",
+        "segment files"
+      ],
+      "owner": "A partition fornece o contexto e o caller usa o fechamento apropriado ao modo.",
+      "create_operation": "itp_segment_open",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-open-state"
+      ]
+    },
+    {
+      "object_key": "itp-external:external-itp_data_t",
+      "library_id": "itp-external",
+      "object_name": "external itp_data_t",
+      "opaque": true,
+      "mutable_fields": [],
+      "owner": "O caller fecha o handle por itp_data_close.",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close"
+      ]
+    },
+    {
+      "object_key": "itp-external:uitp_indexer",
+      "library_id": "itp-external",
+      "object_name": "uitp_indexer",
+      "opaque": false,
+      "mutable_fields": [
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "O caller fornece a struct e finaliza seu conteúdo por uitp_indexer_finish.",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish"
+      ]
+    },
+    {
+      "object_key": "pyitp:trace",
+      "library_id": "pyitp",
+      "object_name": "Trace",
+      "opaque": false,
+      "mutable_fields": [
+        "_header",
+        "samples",
+        "_descriptor"
+      ],
+      "owner": "O objeto Python mantém bytearray do header e o array de amostras.",
+      "create_operation": "Trace(...)",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ]
+    },
+    {
+      "object_key": "pyitp:partitionwriter",
+      "library_id": "pyitp",
+      "object_name": "PartitionWriter",
+      "opaque": false,
+      "mutable_fields": [
+        "_partition",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "O caller ou context manager chama close para liberar writer e partition.",
+      "create_operation": "PartitionWriter(...)",
+      "destroy_operation": "close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ]
+    },
+    {
+      "object_key": "pyitp:itpdata",
+      "library_id": "pyitp",
+      "object_name": "ItpData",
+      "opaque": false,
+      "mutable_fields": [
+        "_data",
+        "_descriptor",
+        "_mode",
+        "_reader_iter",
+        "_writer_iter",
+        "_closed"
+      ],
+      "owner": "O caller ou context manager chama close para liberar os recursos nativos.",
+      "create_operation": "open_read ou create_new",
+      "destroy_operation": "close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:pyitp:data-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ]
+    },
+    {
+      "object_key": "sai_itp:sai_itp_indexer_ctx",
+      "library_id": "sai_itp",
+      "object_name": "sai_itp_indexer_ctx",
+      "opaque": false,
+      "mutable_fields": [
+        "indexer",
+        "partition",
+        "feeding",
+        "feed_threads",
+        "words_per_trace",
+        "traces_per_round",
+        "pending_count",
+        "pending_reg",
+        "pending_header",
+        "pending_itp_data_out"
+      ],
+      "owner": "O contexto é criado por sai_itp_indexer e liberado com recursos pendentes por sai_itp_indexer_finish.",
+      "create_operation": "sai_itp_indexer",
+      "destroy_operation": "sai_itp_indexer_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:sai_itp:context-declaration",
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ]
+    },
+    {
+      "object_key": "templates:basereaderwritertupi",
+      "library_id": "templates",
+      "object_name": "BaseReaderWriterTupi",
+      "opaque": false,
+      "mutable_fields": [
+        "data_read",
+        "data_write",
+        "traces"
+      ],
+      "owner": "A classe mantém handles tupi e vector de traces até close.",
+      "create_operation": "prepare_read/prepare_write",
+      "destroy_operation": "close",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:traces-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ]
+    },
+    {
+      "object_key": "templates:seismicfunction",
+      "library_id": "templates",
+      "object_name": "SeismicFunction",
+      "opaque": false,
+      "mutable_fields": [
+        "params",
+        "io"
+      ],
+      "owner": "Os ponteiros são configurados pelo caller; o header não declara ownership destrutiva.",
+      "create_operation": "SeismicFunction(params, io) ou configure",
+      "destroy_operation": null,
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_data",
+      "library_id": "tupi",
+      "object_name": "tupi_data",
+      "opaque": false,
+      "mutable_fields": [
+        "descriptor",
+        "itp",
+        "current_partition",
+        "current_segment",
+        "num_partition",
+        "num_segment",
+        "num_record",
+        "data_state",
+        "data_mode",
+        "access_mode",
+        "map",
+        "layout"
+      ],
+      "owner": "O caller inicializa por tupi_new_data e libera por tupi_delete_data; handles derivados são delimitados pelas operações de I/O.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:data-type",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ]
+    },
+    {
+      "object_key": "tupi:tupi_trace",
+      "library_id": "tupi",
+      "object_name": "tupi_trace",
+      "opaque": false,
+      "mutable_fields": [
+        "header",
+        "samples"
+      ],
+      "owner": "O caller cria e apaga trace por tupi_new_trace/tupi_delete_trace; headers têm par próprio.",
+      "create_operation": "tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexer",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexer",
+      "opaque": false,
+      "mutable_fields": [
+        "new_words_size",
+        "has_index",
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "O caller inicializa a struct e libera seu conteúdo por finish ou finish_status.",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish ou uitp_indexer_finish_status",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-finish",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "object_key": "uitp_indexer:uitp_indexed_iterator",
+      "library_id": "uitp_indexer",
+      "object_name": "uitp_indexed_iterator",
+      "opaque": false,
+      "mutable_fields": [
+        "partition",
+        "trace_list",
+        "trace_len",
+        "current"
+      ],
+      "owner": "finish fecha a partition, libera trace_list e zera a struct; free externo só depois de finish.",
+      "create_operation": "uitp_indexed_iterator_init",
+      "destroy_operation": "uitp_indexed_iterator_finish",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next",
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_part_writer",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Part_Writer",
+      "opaque": true,
+      "mutable_fields": [],
+      "owner": "O caller passa um ponteiro de saída ao create e um ponteiro para o handle ao destroy.",
+      "create_operation": "xtp_part_writer_create",
+      "destroy_operation": "xtp_part_writer_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_read_data",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Read_Data",
+      "opaque": true,
+      "mutable_fields": [],
+      "owner": "O handle alocado por xtp_read_open pertence à sessão e é liberado por xtp_read_destroy.",
+      "create_operation": "xtp_read_open",
+      "destroy_operation": "xtp_read_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes"
+      ]
+    },
+    {
+      "object_key": "xtplib_c:xtp_data",
+      "library_id": "xtplib_c",
+      "object_name": "XTP_Data",
+      "opaque": false,
+      "mutable_fields": [
+        "itp_path",
+        "word_list"
+      ],
+      "owner": "O caller fornece a struct a xtp_open e a libera em cascata por xtp_destroy.",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "borrowed_references": [],
+      "thread_safety": "not-established",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ]
+}

@@ -92,3 +92,15 @@ falho seguem rejeitando. Evidência:
 
 Isso fecha somente o item de regression. Não houve produção de mapas: 0/10 permanece, P8 continua
 futuro/unmeasured e `complete_consistent=false`; NO-GO e medições P1–P7 não foram alterados.
+
+
+## Atualização incremental (2026-12-07 UTC) — reconciliação production-v2 executada
+
+O item "Reconciliar ou reemitir a cópia production-v2" foi **executado** nesta data: 65 arquivos
+adicionados, 0 modificados, 0 removidos, pins de digest íntegros (11/11) e diff pós-sinc com
+apenas a exceção declarada. Seguem **abertos**: o espelho `audit-bundle/` pré-RC4 (adiado por
+adjudicação — OQ1), a adjudicação do relatório corrente RC4 (`a3558a1d…`) frente ao pin GO
+(`ba2f471d…`), a sensibilidade genérica vermelha (27/30, 30/188 pares), RC1 (não iniciado), o
+aceite do owner (pendente), A4 corrente (`unknown`) e a integração/commit da cópia atualizada
+(nenhum commit/push nesta onda). Evidência:
+[/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json).

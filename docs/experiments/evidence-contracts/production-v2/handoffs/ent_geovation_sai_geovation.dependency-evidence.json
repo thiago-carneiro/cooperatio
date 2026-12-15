@@ -1,0 +1,293 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "handoff_id": "ent_geovation_sai_geovation-dependency-evidence",
+  "producer": "dependency-analyst",
+  "owner": "dependency-analyst",
+  "library_id": "ent_geovation_sai_geovation",
+  "mapper_catalog": "evidencias/catalogs/ent_geovation_sai_geovation.mapper-evidence-catalog.json",
+  "origin": {
+    "kind": "checkout",
+    "library_id": "ent_geovation_sai_geovation",
+    "checkout": "ent_geovation",
+    "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab"
+  },
+  "records": [
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-type",
+      "citation": "Websintesi/Fontes/trace_filter.h:11",
+      "symbol": "trace_filter",
+      "source_kind": "code-header",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "3241ef7282aa435227cd882a7660265d509421b6202a087aae7d6f7ec4b6a204",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+      "citation": "Websintesi/Fontes/trace_filter.h:17",
+      "symbol": "new_trace_filter",
+      "source_kind": "code-header",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "3241ef7282aa435227cd882a7660265d509421b6202a087aae7d6f7ec4b6a204",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+      "citation": "Websintesi/Fontes/trace_filter.h:19",
+      "symbol": "delete_trace_filter",
+      "source_kind": "code-header",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "3241ef7282aa435227cd882a7660265d509421b6202a087aae7d6f7ec4b6a204",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+      "citation": "Websintesi/Fontes/trace_filter.c:17",
+      "symbol": "new_trace_filter",
+      "source_kind": "code-source",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "70cb5e95ec96aae42e5f9db964bdf750eaf888140570cc847eb95ace8b42d5d5",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-delete-implementation",
+      "citation": "Websintesi/Fontes/trace_filter.c:25",
+      "symbol": "delete_trace_filter",
+      "source_kind": "code-source",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "70cb5e95ec96aae42e5f9db964bdf750eaf888140570cc847eb95ace8b42d5d5",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-query-implementation",
+      "citation": "Websintesi/Fontes/trace_filter.c:117",
+      "symbol": "extract_query",
+      "source_kind": "code-source",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "70cb5e95ec96aae42e5f9db964bdf750eaf888140570cc847eb95ace8b42d5d5",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:entry-point",
+      "citation": "Websintesi/Fontes/ent_geovation.c:31",
+      "symbol": "FUNCAO_WS",
+      "source_kind": "code-source",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:tupi-include",
+      "citation": "Websintesi/Fontes/ent_geovation.c:17",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:tupi-data-create",
+      "citation": "Websintesi/Fontes/ent_geovation.c:214",
+      "symbol": "tupi_new_data",
+      "source_kind": "code-source",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:build-tupi-link",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:51",
+      "symbol": "-ltupi",
+      "source_kind": "build",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "ent_geovation_sai_geovation",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+      "citation": "Websintesi/Fontes/ent_geovation.c:17",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "tupi",
+      "kind": "include",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:geovation-to-tupi-include",
+        "ent_geovation_sai_geovation",
+        "tupi"
+      ],
+      "unused_reason": null,
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839"
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:51",
+      "symbol": "-ltupi",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "tupi",
+      "kind": "link",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:geovation-to-tupi-link",
+        "ent_geovation_sai_geovation",
+        "tupi"
+      ],
+      "unused_reason": null,
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503"
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:50",
+      "symbol": "-litp",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "ent_geovation_sai_geovation",
+      "provider": "itp",
+      "kind": "link",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:geovation-to-itp-link",
+        "ent_geovation_sai_geovation",
+        "itp"
+      ],
+      "unused_reason": null,
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503"
+    }
+  ]
+}

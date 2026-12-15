@@ -1,0 +1,159 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "ent_geovation_sai_geovation",
+  "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+  "provenance": {
+    "head": 3,
+    "working_delta": 0,
+    "total": 3
+  },
+  "layers": [
+    {
+      "layer_id": "websintesi-entry",
+      "responsibility": "Adaptar parâmetros e leitura Geovation à escrita por tupi.",
+      "module_ids": [
+        "entry"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point",
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:tupi-data-create"
+      ]
+    },
+    {
+      "layer_id": "selection-filter",
+      "responsibility": "Representar filtros ligados e serializar seus intervalos na query de seleção.",
+      "module_ids": [
+        "filter"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-query-implementation"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "entry",
+      "name": "ent_geovation",
+      "responsibility": "Ponto de entrada FUNCAO_WS e integração com tupi.",
+      "visibility": "public",
+      "source_files": [
+        "Websintesi/Fontes/ent_geovation.c",
+        "Websintesi/Fontes/ent_geovation.h"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point",
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:build-tupi-link"
+      ]
+    },
+    {
+      "module_id": "filter",
+      "name": "trace_filter",
+      "responsibility": "Criar, destruir e converter filtros de seleção em query.",
+      "visibility": "public",
+      "source_files": [
+        "Websintesi/Fontes/trace_filter.c",
+        "Websintesi/Fontes/trace_filter.h"
+      ],
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "funcao-ws",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "binding": "other",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point"
+      ]
+    },
+    {
+      "api_id": "new-trace-filter",
+      "symbol": "new_trace_filter",
+      "kind": "function",
+      "signature": "trace_filter *new_trace_filter(const char *key, trace_filter *next)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation"
+      ]
+    },
+    {
+      "api_id": "delete-trace-filter",
+      "symbol": "delete_trace_filter",
+      "kind": "function",
+      "signature": "void delete_trace_filter(trace_filter *filter)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "trace_filter",
+      "mutable_fields": [
+        "key",
+        "range",
+        "next"
+      ],
+      "owner": "O caller recebe a cadeia alocada e a libera por delete_trace_filter.",
+      "create_operation": "new_trace_filter",
+      "destroy_operation": "delete_trace_filter",
+      "lifetime": "A cadeia e seus ranges permanecem alocados até a destruição iterativa.",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "tupi-output",
+      "topic": "public-type",
+      "claim": "O ponto de entrada inclui tupi/tupi.h, cria tupi_data e o build liga -ltupi.",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:tupi-data-create",
+        "evidence:ent_geovation_sai_geovation:build-tupi-link"
+      ]
+    },
+    {
+      "coupling_id": "filter-representation",
+      "topic": "format",
+      "claim": "A lista ligada de ranges determina a query produzida por extract_query.",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-query-implementation"
+      ]
+    }
+  ],
+  "limitations": [
+    "Cobertura HEAD apenas do checkout ent_geovation; o perfil sai_geovation permanece registrado no inventário, mas não foi misturado nesta revisão.",
+    "A superfície pública listada é a encontrada nos headers inspecionados; não há claim de completude dinâmica ou consumer census.",
+    "extract_query foi lido como implementação, sem promovê-lo a public API porque sua declaração não aparece no header inspecionado."
+  ],
+  "evidence_refs": [
+    "evidence:ent_geovation_sai_geovation:build-tupi-link",
+    "evidence:ent_geovation_sai_geovation:entry-point",
+    "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+    "evidence:ent_geovation_sai_geovation:filter-delete-implementation",
+    "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+    "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+    "evidence:ent_geovation_sai_geovation:filter-query-implementation",
+    "evidence:ent_geovation_sai_geovation:filter-type",
+    "evidence:ent_geovation_sai_geovation:tupi-data-create",
+    "evidence:ent_geovation_sai_geovation:tupi-include"
+  ]
+}

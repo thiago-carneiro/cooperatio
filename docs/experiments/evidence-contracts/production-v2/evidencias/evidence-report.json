@@ -1,0 +1,5016 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "evidence": [
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+      "checkout": "ent_geovation",
+      "root_commit": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:50",
+      "symbol": "-litp",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+      "checkout": "ent_geovation",
+      "root_commit": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "citation": "Websintesi/Fontes/ent_geovation.c:17",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link",
+      "checkout": "ent_geovation",
+      "root_commit": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:51",
+      "symbol": "-ltupi",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:ent_itp:ent-itp-tupi-include",
+      "checkout": "ent_itp",
+      "root_commit": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "citation": "Comum/itp_grid.c:2",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp-bindings-import",
+      "checkout": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "citation": "pyitp.py:30",
+      "symbol": "import itp",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:pyitp:pyitp-numpy-import",
+      "checkout": "pyitp",
+      "root_commit": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "citation": "pyitp.py:28",
+      "symbol": "import numpy",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:sai_itp:sai-itp-indexer-include",
+      "checkout": "sai_itp",
+      "root_commit": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "citation": "Comum/sai_itp.h:12",
+      "symbol": "uitp_indexer.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:sai_itp:sai-itp-tupi-include",
+      "checkout": "sai_itp",
+      "root_commit": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "citation": "Websintesi/Fontes/sai_itp.c:19",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:sai_itp:sai-itp-xtp-include",
+      "checkout": "sai_itp",
+      "root_commit": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "citation": "Websintesi/Fontes/sai_itp.c:20",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:templates:templates-tupi-include",
+      "checkout": "templates",
+      "root_commit": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "citation": "includes/io/BaseReaderWriterTupi.h:8",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:tupi:tupi-itp-include",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Includes/tupi/tupi_types.h:12",
+      "symbol": "itp/word.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:tupi:tupi-itp-link",
+      "checkout": "tupi",
+      "root_commit": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "citation": "Fontes/CMakeLists.txt:95",
+      "symbol": "itp::itp",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:uitp_indexer:indexer-tupi-include",
+      "checkout": "uitp_indexer",
+      "root_commit": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "citation": "Includes/uitp_indexer.h:13",
+      "symbol": "tupi/tupi_types.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:uitp_indexer:indexer-xtp-include",
+      "checkout": "uitp_indexer",
+      "root_commit": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "citation": "Includes/uitp_indexer.h:14",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:dependency:xtplib_c:xtp-threads-link",
+      "checkout": "xtplib_c",
+      "root_commit": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "citation": "Fontes/CMakeLists.txt:53",
+      "symbol": "Threads::Threads",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:build-tupi-link",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/set_ambiente.sh:51",
+      "symbol": "-ltupi",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:entry-point",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/ent_geovation.c:31",
+      "symbol": "FUNCAO_WS",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.h:19",
+      "symbol": "delete_trace_filter",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-delete-implementation",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.c:25",
+      "symbol": "delete_trace_filter",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.h:17",
+      "symbol": "new_trace_filter",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.c:17",
+      "symbol": "new_trace_filter",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-query-implementation",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.c:117",
+      "symbol": "extract_query",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:filter-type",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/trace_filter.h:11",
+      "symbol": "trace_filter",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:tupi-data-create",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/ent_geovation.c:214",
+      "symbol": "tupi_new_data",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_geovation_sai_geovation:tupi-include",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/ent_geovation.c:17",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:filter-clean-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_trace_filter.h:39",
+      "symbol": "clean_trace_filter",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:filter-define-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_trace_filter.h:36",
+      "symbol": "define_trace_filter",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:filter-define-implementation",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_trace_filter.c:97",
+      "symbol": "define_trace_filter",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:filter-type",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_trace_filter.h:22",
+      "symbol": "TRACE_FILTER",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:grid-compute-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.h:62",
+      "symbol": "compute_grid",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:grid-compute-implementation",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.c:71",
+      "symbol": "compute_grid",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:grid-init-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.h:63",
+      "symbol": "compute_grid_init",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:grid-tupi-include",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.c:2",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:grid-types",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.h:14",
+      "symbol": "PARM_DEFGRID",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:window-setup-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_time_window.h:22",
+      "symbol": "setup_time_window",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:window-setup-implementation",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_time_window.c:10",
+      "symbol": "setup_time_window",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:window-type",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_time_window.h:10",
+      "symbol": "TIME_WINDOW",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:ent_itp:window-write-declaration",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_time_window.h:24",
+      "symbol": "time_window_write",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:docs:1",
+      "checkout": "docs",
+      "root_commit": "9fefd2b511e7f6265f6b3cecc583e9829253cfb8",
+      "citation": "README.md:1",
+      "symbol": null,
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:ent_geovation_sai_geovation:1",
+      "checkout": "ent_geovation",
+      "root_commit": "cb2d1f381149185d0062da14b1bc5a54a68f85ab",
+      "citation": "Websintesi/Fontes/ent_geovation.h:1",
+      "symbol": null,
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:ent_itp:1",
+      "checkout": "ent_itp",
+      "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+      "citation": "Comum/itp_grid.h:1",
+      "symbol": null,
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:itp-cli-tools:1",
+      "checkout": "itp-cli-tools",
+      "root_commit": "f17ae1efc020a63a9faf7d92803c332a87ca8c14",
+      "citation": "Makefile:39",
+      "symbol": "all",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:itp-external:1",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "README.md:1",
+      "symbol": null,
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:itp:1",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "CMakeLists.txt:3",
+      "symbol": "project",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:makeover:1",
+      "checkout": "makeover",
+      "root_commit": "a53c9357ea2be5abad63b14f83aaebf3ebd9173c",
+      "citation": "CMakeLists.txt:41",
+      "symbol": null,
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:pyitp:1",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:30",
+      "symbol": "import itp",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:sai_itp:1",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:1",
+      "symbol": null,
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:templates:1",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "src/Makefile:97",
+      "symbol": null,
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:tupi:1",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "CMakeLists.txt:3",
+      "symbol": "project",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:uitp_indexer:1",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "CMakeLists.txt:6",
+      "symbol": "project",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:inventory:xtplib_c:1",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "CMakeLists.txt:6",
+      "symbol": "project",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-checksum",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:30",
+      "symbol": "itp_crc_checksum",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-init",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:28",
+      "symbol": "itp_crc_init",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:crc-type",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/checksum.h:26",
+      "symbol": "itp_crc_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-close",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:74",
+      "symbol": "itp_data_close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-open",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:68",
+      "symbol": "itp_data_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-data-type",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/itp/data.h:27",
+      "symbol": "itp_data_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:external-provenance",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "README.md:11",
+      "symbol": "read and write itp data",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-add",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:56",
+      "symbol": "uitp_indexer_add",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-build",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/Makefile:8",
+      "symbol": "libuitp_indexer.a",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-finish",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:60",
+      "symbol": "uitp_indexer_finish",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-init",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:30",
+      "symbol": "uitp_indexer_init",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:indexer-type",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libuitp_indexer/uitp_indexer.h:22",
+      "symbol": "uitp_indexer",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:libitp-build",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libitp/Makefile:8",
+      "symbol": "libitp.a",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:libtupi-build",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libtupi/Makefile:8",
+      "symbol": "libtupi.a",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp-external:xtp-build",
+      "checkout": "itp-external",
+      "root_commit": "aeb1c3fc79999918e65020782df1532e52a613e7",
+      "citation": "libxtplib_c/Makefile:8",
+      "symbol": "libxtplib_c.a",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:build-library",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/CMakeLists.txt:36",
+      "symbol": "add_library",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:data-close",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:69",
+      "symbol": "itp_data_close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:data-open",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:63",
+      "symbol": "itp_data_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:data-type",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:22",
+      "symbol": "itp_data_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-free",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:95",
+      "symbol": "itp_descriptor_free",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-new",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:53",
+      "symbol": "itp_descriptor_new",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-type",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:43",
+      "symbol": "itp_descriptor_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-close",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:43",
+      "symbol": "itp_partition_close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:36",
+      "symbol": "itp_partition_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open-state",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/partition.c:73",
+      "symbol": "part.data",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-segment-include",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/partition.c:9",
+      "symbol": "itp/segment.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-type",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:27",
+      "symbol": "itp_partition_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-one-based",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:94",
+      "symbol": "posição 1",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:35",
+      "symbol": "itp_segment_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open-state",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/segment.c:77",
+      "symbol": "self->part",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-type",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:27",
+      "symbol": "itp_segment_t",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:bindings-import",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:30",
+      "symbol": "import itp",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-class",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:224",
+      "symbol": "class ItpData",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-close",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1318",
+      "symbol": "def close",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-create-new",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:432",
+      "symbol": "def create_new",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-open-read",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:252",
+      "symbol": "def open_read",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-state",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:234",
+      "symbol": "def __init__",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:numpy-import",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:28",
+      "symbol": "import numpy",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:partition-writer-class",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:97",
+      "symbol": "class PartitionWriter",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:partition-writer-close",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:149",
+      "symbol": "def close",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:read-all-traces",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1352",
+      "symbol": "def read_all_traces",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:summary-function",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1450",
+      "symbol": "def summary",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:trace-class",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:44",
+      "symbol": "class Trace",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:pyitp:trace-state",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:51",
+      "symbol": "__slots__",
+      "source_kind": "binding",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:context-declaration",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:27",
+      "symbol": "sai_itp_indexer_ctx",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:context-state",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.c:106",
+      "symbol": "struct sai_itp_indexer_ctx",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:directory-check",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:20",
+      "symbol": "check_itp_directory",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:indexer-create",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:29",
+      "symbol": "sai_itp_indexer",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:indexer-create-implementation",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.c:258",
+      "symbol": "sai_itp_indexer",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:indexer-finish-declaration",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:44",
+      "symbol": "sai_itp_indexer_finish",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:indexer-finish-implementation",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.c:228",
+      "symbol": "sai_itp_indexer_finish",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:indexer-include",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:12",
+      "symbol": "uitp_indexer.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:layout-fill",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:46",
+      "symbol": "tupi_fill_layout",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:trace-feed",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:38",
+      "symbol": "sai_itp_feed",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:trace-write",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Comum/sai_itp.h:31",
+      "symbol": "sai_itp_write",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:tupi-include",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Websintesi/Fontes/sai_itp.c:19",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:websintesi-entry",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Websintesi/Fontes/sai_itp.c:51",
+      "symbol": "FUNCAO_WS",
+      "source_kind": "code-source",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:sai_itp:xtp-include",
+      "checkout": "sai_itp",
+      "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+      "citation": "Websintesi/Fontes/sai_itp.c:20",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:function-class",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/function/SeismicFunction.h:12",
+      "symbol": "class SeismicFunction",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:function-configure",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/function/SeismicFunction.h:26",
+      "symbol": "configure",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:function-state",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/function/SeismicFunction.h:78",
+      "symbol": "params",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:library-build",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "src/tgmake_gera.sh:23",
+      "symbol": "make",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-class",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/environment/BaseParallelEnvironment.h:44",
+      "symbol": "class BaseParallelEnvironment",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-close",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/environment/BaseParallelEnvironment.h:115",
+      "symbol": "close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-process",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/environment/BaseParallelEnvironment.h:109",
+      "symbol": "process",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:prepare-read",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:63",
+      "symbol": "prepare_read",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:prepare-write",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:69",
+      "symbol": "prepare_write",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:reader-close",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:115",
+      "symbol": "close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:reader-state",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:39",
+      "symbol": "data_read",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:sequential-class",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/ReaderWriterTupiSeqTrace.h:7",
+      "symbol": "class ReaderWriterTupiSeqTrace",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:traces-state",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:54",
+      "symbol": "traces",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:tupi-include",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:8",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:tupi-reader-class",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:22",
+      "symbol": "class BaseReaderWriterTupi",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:templates:writer-state",
+      "checkout": "templates",
+      "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+      "citation": "includes/io/BaseReaderWriterTupi.h:42",
+      "symbol": "data_write",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:build-itp-link",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Fontes/CMakeLists.txt:95",
+      "symbol": "itp::itp",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:build-library",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Fontes/CMakeLists.txt:23",
+      "symbol": "add_library",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-close",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_io.h:188",
+      "symbol": "tupi_close",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-control-state",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:172",
+      "symbol": "data_state",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-descriptor-state",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:144",
+      "symbol": "descriptor",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-itp-state",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:145",
+      "symbol": "itp",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-one-based",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:155",
+      "symbol": "1-based",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-partition-state",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:146",
+      "symbol": "current_partition",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-segment-state",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:147",
+      "symbol": "current_segment",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:data-type",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:143",
+      "symbol": "tupi_data",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:delete-data",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_io.h:61",
+      "symbol": "tupi_delete_data",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:delete-trace",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_trace.h:50",
+      "symbol": "tupi_delete_trace",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:delete-trace-header",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_trace.h:59",
+      "symbol": "tupi_delete_trace_header",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:itp-word-include",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:12",
+      "symbol": "itp/word.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:new-data",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_io.h:32",
+      "symbol": "tupi_new_data",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:new-trace",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_trace.h:25",
+      "symbol": "tupi_new_trace",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:new-trace-header",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_trace.h:41",
+      "symbol": "tupi_new_trace_header",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:open-read",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_io.h:108",
+      "symbol": "tupi_open_read",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:open-write",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_io.h:156",
+      "symbol": "tupi_open_write",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:tupi:trace-type",
+      "checkout": "tupi",
+      "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+      "citation": "Includes/tupi/tupi_types.h:217",
+      "symbol": "tupi_trace",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-add",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:58",
+      "symbol": "uitp_indexer_add",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-finish",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:77",
+      "symbol": "uitp_indexer_finish",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-finish-status",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:91",
+      "symbol": "uitp_indexer_finish_status",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-flag-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:24",
+      "symbol": "has_index",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-init",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:31",
+      "symbol": "uitp_indexer_init",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-size-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:23",
+      "symbol": "new_words_size",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-type",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:22",
+      "symbol": "uitp_indexer",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-words-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:26",
+      "symbol": "new_words",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-xtp-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:25",
+      "symbol": "xtp_part",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-current-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:26",
+      "symbol": "current",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-finish",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:76",
+      "symbol": "uitp_indexed_iterator_finish",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-has-next",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:63",
+      "symbol": "uitp_indexed_iterator_has_next",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-init",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:60",
+      "symbol": "uitp_indexed_iterator_init",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-length-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:25",
+      "symbol": "trace_len",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-list-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:24",
+      "symbol": "trace_list",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-next",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:65",
+      "symbol": "uitp_indexed_iterator_next",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-next-header",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:67",
+      "symbol": "uitp_indexed_iterator_next_header",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-partition-state",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:23",
+      "symbol": "partition",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-type",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexed_iter.h:22",
+      "symbol": "uitp_indexed_iterator",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:tupi-include",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:13",
+      "symbol": "tupi/tupi_types.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:xtp-include",
+      "checkout": "uitp_indexer",
+      "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+      "citation": "Includes/uitp_indexer.h:14",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:build-thread-link",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Fontes/CMakeLists.txt:53",
+      "symbol": "Threads::Threads",
+      "source_kind": "build",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:legacy-data-path",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP.h:44",
+      "symbol": "itp_path",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:legacy-data-type",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP.h:42",
+      "symbol": "XTP_Data",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:legacy-data-words",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP.h:48",
+      "symbol": "word_list",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:legacy-destroy",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP.h:86",
+      "symbol": "xtp_destroy",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:legacy-open",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP.h:77",
+      "symbol": "xtp_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-destroy",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:118",
+      "symbol": "xtp_read_destroy",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-indexes",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:131",
+      "symbol": "xtp_read_get_trace_indexes",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-min-max",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:181",
+      "symbol": "xtp_read_get_min_max",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-open",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:40",
+      "symbol": "xtp_read_open",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-query",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:264",
+      "symbol": "xtp_read_query_trace_indexes",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:read-type",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_read.h:14",
+      "symbol": "XTP_Read_Data",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:writer-create",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_write.h:45",
+      "symbol": "xtp_part_writer_create",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:writer-destroy",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_write.h:51",
+      "symbol": "xtp_part_writer_destroy",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:writer-feed-begin",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_write.h:276",
+      "symbol": "xtp_part_writer_feed_begin",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:writer-feed-put",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_write.h:279",
+      "symbol": "xtp_part_writer_feed_put",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    },
+    {
+      "evidence_id": "evidence:xtplib_c:writer-type",
+      "checkout": "xtplib_c",
+      "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+      "citation": "Includes/XTP_write.h:29",
+      "symbol": "XTP_Part_Writer",
+      "source_kind": "code-header",
+      "resolution": "verified"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim:consolidated:acoplamento:11",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:12",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:13",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:14",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:15",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:16",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:17",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:18",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:19",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:20",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:21",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:22",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:23",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:24",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:25",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:31",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-query-implementation",
+        "evidence:ent_geovation_sai_geovation:filter-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:32",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:build-tupi-link",
+        "evidence:ent_geovation_sai_geovation:tupi-data-create",
+        "evidence:ent_geovation_sai_geovation:tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:36",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:37",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:41",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp:build-library"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:42",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp:segment-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:43",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp:partition-segment-include",
+        "evidence:itp:segment-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:47",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-build",
+        "evidence:itp-external:libitp-build",
+        "evidence:itp-external:libtupi-build",
+        "evidence:itp-external:xtp-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:48",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:52",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:pyitp:bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:53",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:trace-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:54",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:pyitp:data-close",
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:58",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:59",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:60",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-feed",
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:tupi-include",
+        "evidence:sai_itp:xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:64",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:65",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-close",
+        "evidence:templates:parallel-process"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:66",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:tupi-include",
+        "evidence:templates:writer-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:70",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state",
+        "evidence:tupi:itp-word-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:71",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:tupi:build-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:72",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:tupi:data-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:76",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish",
+        "evidence:uitp_indexer:iterator-partition-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:77",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:78",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:tupi-include",
+        "evidence:uitp_indexer:xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:82",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:83",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:acoplamento:84",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:xtplib_c:build-thread-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:43",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link",
+        "evidence:dependency:ent_itp:ent-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:templates:templates-tupi-include",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:44",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:45",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:46",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:47",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:48",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include",
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:49",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import",
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:50",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:51",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:52",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:53",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:54",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:consolidated:index:55",
+      "artifact": "consolidated-map",
+      "evidence_refs": [
+        "evidence:itp-external:external-provenance"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:ent-itp-to-tupi-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:geovation-to-itp-link",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:geovation-to-tupi-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:geovation-to-tupi-link",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:indexer-to-tupi-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:indexer-to-xtp-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:pyitp-to-itp-bindings-import",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:pyitp-to-numpy-import",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:sai-itp-to-indexer-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:sai-itp-to-tupi-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:sai-itp-to-xtp-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:templates-to-tupi-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:tupi-to-itp-include",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:tupi-to-itp-link",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:tupi:tupi-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:edge:edge:xtp-to-threads-link",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:ent_geovation_sai_geovation",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:ent_itp",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_itp:ent-itp-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:external:itp-bindings",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:external:numpy",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:external:threads",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:itp",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-itp-link",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:itp-external",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:itp-external:external-provenance"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:pyitp",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:pyitp:pyitp-bindings-import",
+        "evidence:dependency:pyitp:pyitp-numpy-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:sai_itp",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:templates",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:templates:templates-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:tupi",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-include",
+        "evidence:dependency:ent_geovation_sai_geovation:geovation-tupi-link",
+        "evidence:dependency:ent_itp:ent-itp-tupi-include",
+        "evidence:dependency:sai_itp:sai-itp-tupi-include",
+        "evidence:dependency:templates:templates-tupi-include",
+        "evidence:dependency:tupi:tupi-itp-include",
+        "evidence:dependency:tupi:tupi-itp-link",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:uitp_indexer",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-indexer-include",
+        "evidence:dependency:uitp_indexer:indexer-tupi-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:dependency:node:xtplib_c",
+      "artifact": "dependency-graph",
+      "evidence_refs": [
+        "evidence:dependency:sai_itp:sai-itp-xtp-include",
+        "evidence:dependency:uitp_indexer:indexer-xtp-include",
+        "evidence:dependency:xtplib_c:xtp-threads-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:api:delete-trace-filter",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:api:funcao-ws",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:api:new-trace-filter",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:coupling:filter-representation",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-query-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:coupling:tupi-output",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:tupi-data-create",
+        "evidence:ent_geovation_sai_geovation:build-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:layer:selection-filter",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-query-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:layer:websintesi-entry",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point",
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:tupi-data-create"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:module:entry",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point",
+        "evidence:ent_geovation_sai_geovation:tupi-include",
+        "evidence:ent_geovation_sai_geovation:build-tupi-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:module:filter",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_geovation_sai_geovation:state:trace_filter",
+      "artifact": "bibliotecas/ent_geovation_sai_geovation.map.json",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:clean-trace-filter",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-clean-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:compute-grid",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:compute-grid-init",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-init-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:define-trace-filter",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-define-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:setup-time-window",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:api:time-window-write",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:window-write-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:coupling:filter-dataset",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:coupling:tupi-grid",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:layer:grid-mapping",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-types",
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:layer:trace-selection",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-write-declaration",
+        "evidence:ent_itp:filter-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:module:filter",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:module:grid",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-types",
+        "evidence:ent_itp:grid-tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:module:window",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:state:time_window",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:ent_itp:state:trace_filter",
+      "artifact": "bibliotecas/ent_itp.map.json",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:docs",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:docs:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:ent_geovation_sai_geovation",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:ent_geovation_sai_geovation:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:ent_itp",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:ent_itp:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:itp",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:itp:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:itp-cli-tools",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:itp-cli-tools:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:itp-external",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:itp-external:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:makeover",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:makeover:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:pyitp",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:pyitp:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:sai_itp",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:sai_itp:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:templates",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:templates:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:tupi",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:tupi:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:uitp_indexer",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:uitp_indexer:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:inventory:xtplib_c",
+      "artifact": "library-inventory",
+      "evidence_refs": [
+        "evidence:inventory:xtplib_c:1"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:crc-checksum",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:crc-checksum"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:crc-init",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:crc-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:external-data-close",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:external-data-open",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:indexer-add",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-add"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:indexer-finish",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:api:indexer-init",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:coupling:distribution-modules",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:libitp-build",
+        "evidence:itp-external:libtupi-build",
+        "evidence:itp-external:indexer-build",
+        "evidence:itp-external:xtp-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:coupling:indexer-tupi-types",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:layer:external-high-level",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi-build",
+        "evidence:itp-external:xtp-build",
+        "evidence:itp-external:indexer-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:layer:external-itp-core",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:crc-type",
+        "evidence:itp-external:libitp-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:module:libindexer",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish",
+        "evidence:itp-external:indexer-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:module:libitp",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close",
+        "evidence:itp-external:crc-checksum"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:module:libtupi",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:libtupi-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:module:libxtp",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:xtp-build"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:state:external-itp_data_t",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp-external:state:uitp_indexer",
+      "artifact": "bibliotecas/itp-external.map.json",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:data-close",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:data-open",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:data-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:descriptor-free",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:descriptor-new",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:descriptor-new"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:partition-close",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:partition-open",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:api:segment-open",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:segment-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:coupling:libitp-build",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:build-library"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:coupling:one-based-records",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:segment-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:coupling:partition-segment",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-segment-include",
+        "evidence:itp:segment-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:layer:dataset-metadata",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:layer:physical-records",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-segment-include",
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:module:data",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:data-open",
+        "evidence:itp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:module:descriptor",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:module:partition",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-segment-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:module:segment",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:state:itp_data_t",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:data-close",
+        "evidence:itp:partition-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:state:itp_descriptor_t",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:state:itp_partition_t",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-open-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:itp:state:itp_segment_t",
+      "artifact": "bibliotecas/itp.map.json",
+      "evidence_refs": [
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-open-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_geovation_sai_geovation:delete-trace-filter",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-delete-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_geovation_sai_geovation:funcao-ws",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:entry-point"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_geovation_sai_geovation:new-trace-filter",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-new-declaration",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:clean-trace-filter",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-clean-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:compute-grid",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:compute-grid-init",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-init-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:define-trace-filter",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-define-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:setup-time-window",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:ent_itp:time-window-write",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:ent_itp:window-write-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:crc-checksum",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:crc-checksum"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:crc-init",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:crc-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:external-data-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:external-data-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:indexer-add",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-add"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:indexer-finish",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp-external:indexer-init",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:data-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:data-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:data-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:descriptor-free",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:descriptor-new",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:descriptor-new"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:partition-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:partition-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:partition-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:partition-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:itp:segment-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:itp:segment-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:data-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:data-create-new",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:data-create-new"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:data-open-read",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:data-open-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:data-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:data-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:partition-writer-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:partition-writer-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:read-all-traces",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:read-all-traces"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:summary",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:summary-function"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:pyitp:trace-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:directory-check",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:indexer-create",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-create-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:indexer-finish",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-finish-declaration",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:layout-fill",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:layout-fill"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:trace-feed",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-feed"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:trace-write",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:sai_itp:websintesi-entry",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:function-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:parallel-process",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:parallel-process"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:parallel-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:parallel-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:prepare-read",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:prepare-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:prepare-write",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:prepare-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:reader-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:reader-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:reader-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:templates:sequential-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:templates:sequential-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:data-close",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:delete-data",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:delete-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:delete-trace",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:delete-trace-header",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:new-data",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:new-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:new-trace",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:new-trace"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:new-trace-header",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:new-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:open-read",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:open-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:tupi:open-write",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:tupi:open-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:indexer-add",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-add"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:indexer-finish",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:indexer-finish-status",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish-status"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:indexer-init",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:iterator-finish",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:iterator-has-next",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-has-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:iterator-init",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:iterator-next",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:uitp_indexer:iterator-next-header",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:legacy-destroy",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:legacy-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-destroy",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-indexes",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-min-max",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-min-max"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-open",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-query",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:read-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:writer-create",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:writer-destroy",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:writer-feed-begin",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:writer-feed-put",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-put"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:public-api:xtplib_c:writer-type",
+      "artifact": "public-api-catalog",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:data-close",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:data-create-new",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:data-create-new"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:data-open-read",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:data-open-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:data-type",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:data-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:partition-writer-close",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:partition-writer-type",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:read-all-traces",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:read-all-traces"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:summary",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:summary-function"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:api:trace-type",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:coupling:external-bindings",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:coupling:numpy-samples",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:trace-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:coupling:resource-lifetime",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-close",
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:layer:native-bindings",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:layer:python-model",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:data-class",
+        "evidence:pyitp:partition-writer-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:module:bindings",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:numpy-import",
+        "evidence:pyitp:bindings-import"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:module:data-model",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:trace-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:module:partition-writer",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:state:itpdata",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:data-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:state:partitionwriter",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:pyitp:state:trace",
+      "artifact": "bibliotecas/pyitp.map.json",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:directory-check",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:indexer-create",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-create-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:indexer-finish",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-finish-declaration",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:layout-fill",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:layout-fill"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:trace-feed",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-feed"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:trace-write",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:api:websintesi-entry",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:coupling:indexer-provider",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-include",
+        "evidence:sai_itp:context-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:coupling:pending-state",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:coupling:tupi-xtp-write",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:tupi-include",
+        "evidence:sai_itp:xtp-include",
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:layer:indexed-write",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed",
+        "evidence:sai_itp:context-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:layer:output-entry",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check",
+        "evidence:sai_itp:layout-fill",
+        "evidence:sai_itp:websintesi-entry"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:module:entry",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry",
+        "evidence:sai_itp:tupi-include",
+        "evidence:sai_itp:xtp-include",
+        "evidence:sai_itp:layout-fill"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:module:indexed-writer",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed",
+        "evidence:sai_itp:indexer-finish-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:sai_itp:state:sai_itp_indexer_ctx",
+      "artifact": "bibliotecas/sai_itp.map.json",
+      "evidence_refs": [
+        "evidence:sai_itp:context-declaration",
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:ent_geovation_sai_geovation:trace_filter",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:ent_geovation_sai_geovation:filter-type",
+        "evidence:ent_geovation_sai_geovation:filter-new-implementation",
+        "evidence:ent_geovation_sai_geovation:filter-delete-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:ent_itp:time_window",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:ent_itp:trace_filter",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp-external:external-itp_data_t",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp-external:external-data-type",
+        "evidence:itp-external:external-data-open",
+        "evidence:itp-external:external-data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp-external:uitp_indexer",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp-external:indexer-type",
+        "evidence:itp-external:indexer-init",
+        "evidence:itp-external:indexer-add",
+        "evidence:itp-external:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp:itp_data_t",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:data-close",
+        "evidence:itp:partition-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp:itp_descriptor_t",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp:itp_partition_t",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-open-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:itp:itp_segment_t",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-open-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:pyitp:itpdata",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:pyitp:data-state",
+        "evidence:pyitp:data-open-read",
+        "evidence:pyitp:data-create-new",
+        "evidence:pyitp:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:pyitp:partitionwriter",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:pyitp:partition-writer-class",
+        "evidence:pyitp:partition-writer-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:pyitp:trace",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:pyitp:trace-class",
+        "evidence:pyitp:trace-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:sai_itp:sai_itp_indexer_ctx",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:sai_itp:context-declaration",
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:templates:basereaderwritertupi",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:traces-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:templates:seismicfunction",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:tupi:tupi_data",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:tupi:data-type",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:tupi:tupi_trace",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:uitp_indexer:uitp_indexed_iterator",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next",
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:uitp_indexer:uitp_indexer",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-finish",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:xtplib_c:xtp_data",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:xtplib_c:xtp_part_writer",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:state:xtplib_c:xtp_read_data",
+      "artifact": "state-ownership-analysis",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:function-type",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:parallel-process",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:parallel-process"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:parallel-type",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:parallel-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:prepare-read",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:prepare-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:prepare-write",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:prepare-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:reader-close",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:reader-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:reader-type",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:api:sequential-type",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:sequential-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:coupling:function-io",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:coupling:parallel-lifecycle",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:parallel-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:coupling:tupi-io",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:tupi-include",
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:layer:execution-templates",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:function-class"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:layer:io-templates",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class",
+        "evidence:templates:sequential-class",
+        "evidence:templates:tupi-include"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:module:environment",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:parallel-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:module:function",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:module:reader-writer",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:state:basereaderwritertupi",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:traces-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:templates:state:seismicfunction",
+      "artifact": "bibliotecas/templates.map.json",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:data-close",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:delete-data",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:delete-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:delete-trace",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:delete-trace-header",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:new-data",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:new-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:new-trace",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:new-trace"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:new-trace-header",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:new-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:open-read",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:open-read"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:api:open-write",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:open-write"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:coupling:itp-foundation",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:itp-word-include",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:coupling:itp-link",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:build-itp-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:coupling:one-based-navigation",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:data-one-based"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:layer:data-io",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:new-data",
+        "evidence:tupi:open-read",
+        "evidence:tupi:open-write",
+        "evidence:tupi:data-close"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:layer:trace-model",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:module:data",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:module:trace",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:state:tupi_data",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:data-type",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:tupi:state:tupi_trace",
+      "artifact": "bibliotecas/tupi.map.json",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:indexer-add",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-add"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:indexer-finish",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:indexer-finish-status",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish-status"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:indexer-init",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:iterator-finish",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:iterator-has-next",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-has-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:iterator-init",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:iterator-next",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:api:iterator-next-header",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next-header"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:coupling:iterator-tupi-owner",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:coupling:ordered-cursor",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:coupling:tupi-xtp-index",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:tupi-include",
+        "evidence:uitp_indexer:xtp-include",
+        "evidence:uitp_indexer:indexer-xtp-state"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:layer:index-production",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-add",
+        "evidence:uitp_indexer:indexer-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:layer:ordered-access",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:module:indexer",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:module:iterator",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:state:uitp_indexed_iterator",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next",
+        "evidence:uitp_indexer:iterator-finish"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:uitp_indexer:state:uitp_indexer",
+      "artifact": "bibliotecas/uitp_indexer.map.json",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-finish",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:legacy-destroy",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:legacy-open",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-destroy",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-indexes",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-min-max",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-min-max"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-open",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-query",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:read-type",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:writer-create",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:writer-destroy",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:writer-feed-begin",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:writer-feed-put",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-put"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:api:writer-type",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:coupling:feed-writer",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:coupling:read-query-model",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:coupling:thread-build",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:build-thread-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:layer:index-reading",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:layer:index-writing",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:layer:legacy-model",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:module:legacy",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:module:reader",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-min-max",
+        "evidence:xtplib_c:read-query"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:module:writer",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy",
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put",
+        "evidence:xtplib_c:build-thread-link"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:state:xtp_data",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:state:xtp_part_writer",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy"
+      ],
+      "resolution": "verified"
+    },
+    {
+      "claim_id": "claim:xtplib_c:state:xtp_read_data",
+      "artifact": "bibliotecas/xtplib_c.map.json",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes"
+      ],
+      "resolution": "verified"
+    }
+  ],
+  "summary": {
+    "evidence_total": 183,
+    "claims_total": 372,
+    "verified": 372,
+    "failed": 0,
+    "pending": 0
+  }
+}

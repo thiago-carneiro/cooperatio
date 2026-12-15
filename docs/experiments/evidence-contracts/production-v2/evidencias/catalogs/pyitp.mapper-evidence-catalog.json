@@ -1,0 +1,242 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "pyitp",
+  "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+  "evidence": [
+    {
+      "evidence_id": "evidence:pyitp:numpy-import",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:28",
+      "symbol": "import numpy",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:bindings-import",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:30",
+      "symbol": "import itp",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:trace-class",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:44",
+      "symbol": "class Trace",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:trace-state",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:51",
+      "symbol": "__slots__",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:partition-writer-class",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:97",
+      "symbol": "class PartitionWriter",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:partition-writer-close",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:149",
+      "symbol": "def close",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-class",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:224",
+      "symbol": "class ItpData",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-state",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:234",
+      "symbol": "def __init__",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-open-read",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:252",
+      "symbol": "def open_read",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-create-new",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:432",
+      "symbol": "def create_new",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:data-close",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1318",
+      "symbol": "def close",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:read-all-traces",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1352",
+      "symbol": "def read_all_traces",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    },
+    {
+      "evidence_id": "evidence:pyitp:summary-function",
+      "library_id": "pyitp",
+      "checkout": "pyitp",
+      "root_commit": "d69dc55f3a55eb38c02ea7c54b1d0b349744ce01",
+      "citation": "pyitp.py:1450",
+      "symbol": "def summary",
+      "source_kind": "binding",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0"
+    }
+  ]
+}

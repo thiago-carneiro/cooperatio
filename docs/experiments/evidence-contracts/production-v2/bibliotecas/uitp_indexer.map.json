@@ -1,0 +1,273 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "uitp_indexer",
+  "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c",
+  "provenance": {
+    "head": 9,
+    "working_delta": 0,
+    "total": 9
+  },
+  "layers": [
+    {
+      "layer_id": "index-production",
+      "responsibility": "Configurar palavras e alimentar a construção de índices XTP.",
+      "module_ids": [
+        "indexer"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-add",
+        "evidence:uitp_indexer:indexer-finish"
+      ]
+    },
+    {
+      "layer_id": "ordered-access",
+      "responsibility": "Percorrer traces na ordem do índice com filtros e posição corrente.",
+      "module_ids": [
+        "iterator"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "indexer",
+      "name": "uitp_indexer",
+      "responsibility": "Manter XTP_Part e palavras novas, adicionar traces e finalizar.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexer.h",
+        "Fontes/uitp_indexer.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "module_id": "iterator",
+      "name": "uitp_indexed_iterator",
+      "responsibility": "Manter partition, lista ordenada e cursor para leitura indexada.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/uitp_indexed_iter.h",
+        "Fontes/uitp_indexed_iter.c"
+      ],
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "indexer-init",
+      "symbol": "uitp_indexer_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_init(uitp_indexer *, size_t, const tupi_header_word *, const tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-init"
+      ]
+    },
+    {
+      "api_id": "indexer-add",
+      "symbol": "uitp_indexer_add",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_add(uitp_indexer *, const tupi_trace_header *, tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-add"
+      ]
+    },
+    {
+      "api_id": "indexer-finish",
+      "symbol": "uitp_indexer_finish",
+      "kind": "function",
+      "signature": "void uitp_indexer_finish(uitp_indexer *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish"
+      ]
+    },
+    {
+      "api_id": "indexer-finish-status",
+      "symbol": "uitp_indexer_finish_status",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexer_finish_status(uitp_indexer *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "api_id": "iterator-init",
+      "symbol": "uitp_indexed_iterator_init",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_init(uitp_indexed_iterator *, size_t, const tupi_header_word *, const tupi_data *, struct trace_filter *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-init"
+      ]
+    },
+    {
+      "api_id": "iterator-has-next",
+      "symbol": "uitp_indexed_iterator_has_next",
+      "kind": "function",
+      "signature": "bool uitp_indexed_iterator_has_next(uitp_indexed_iterator *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-has-next"
+      ]
+    },
+    {
+      "api_id": "iterator-next",
+      "symbol": "uitp_indexed_iterator_next",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next(uitp_indexed_iterator *, tupi_trace *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next"
+      ]
+    },
+    {
+      "api_id": "iterator-next-header",
+      "symbol": "uitp_indexed_iterator_next_header",
+      "kind": "function",
+      "signature": "uitp_indexer_status uitp_indexed_iterator_next_header(uitp_indexed_iterator *, tupi_trace_header *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-next-header"
+      ]
+    },
+    {
+      "api_id": "iterator-finish",
+      "symbol": "uitp_indexed_iterator_finish",
+      "kind": "function",
+      "signature": "void uitp_indexed_iterator_finish(uitp_indexed_iterator *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "uitp_indexer",
+      "mutable_fields": [
+        "new_words_size",
+        "has_index",
+        "xtp_part",
+        "new_words"
+      ],
+      "owner": "O caller inicializa a struct e libera seu conteúdo por finish ou finish_status.",
+      "create_operation": "uitp_indexer_init",
+      "destroy_operation": "uitp_indexer_finish ou uitp_indexer_finish_status",
+      "lifetime": "Da inicialização ao finish; variantes finish preservam ou descartam o status conforme a assinatura.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:indexer-type",
+        "evidence:uitp_indexer:indexer-size-state",
+        "evidence:uitp_indexer:indexer-flag-state",
+        "evidence:uitp_indexer:indexer-xtp-state",
+        "evidence:uitp_indexer:indexer-words-state",
+        "evidence:uitp_indexer:indexer-init",
+        "evidence:uitp_indexer:indexer-finish",
+        "evidence:uitp_indexer:indexer-finish-status"
+      ]
+    },
+    {
+      "object_name": "uitp_indexed_iterator",
+      "mutable_fields": [
+        "partition",
+        "trace_list",
+        "trace_len",
+        "current"
+      ],
+      "owner": "finish fecha a partition, libera trace_list e zera a struct; free externo só depois de finish.",
+      "create_operation": "uitp_indexed_iterator_init",
+      "destroy_operation": "uitp_indexed_iterator_finish",
+      "lifetime": "Da inicialização ao finish; current avança pela lista ordenada.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-type",
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-init",
+        "evidence:uitp_indexer:iterator-next",
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "tupi-xtp-index",
+      "topic": "public-type",
+      "claim": "O indexer inclui tipos tupi e XTP.h e mantém XTP_Part diretamente no state.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:tupi-include",
+        "evidence:uitp_indexer:xtp-include",
+        "evidence:uitp_indexer:indexer-xtp-state"
+      ]
+    },
+    {
+      "coupling_id": "iterator-tupi-owner",
+      "topic": "io",
+      "claim": "O iterator contém uma partition tupi e a fecha no finish antes de qualquer free externo.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-partition-state",
+        "evidence:uitp_indexer:iterator-finish"
+      ]
+    },
+    {
+      "coupling_id": "ordered-cursor",
+      "topic": "format",
+      "claim": "trace_list, trace_len e current determinam a posição da leitura indexada.",
+      "evidence_refs": [
+        "evidence:uitp_indexer:iterator-list-state",
+        "evidence:uitp_indexer:iterator-length-state",
+        "evidence:uitp_indexer:iterator-current-state",
+        "evidence:uitp_indexer:iterator-next"
+      ]
+    }
+  ],
+  "limitations": [
+    "O mapa cobre os contratos de indexer e indexed iterator no HEAD 8c4f3477; outros feed/proc APIs não são declarados inexistentes.",
+    "Precondições documentadas por assert não são avaliadas como runtime checks; NDEBUG e comportamento dinâmico ficam fora do claim.",
+    "Não houve execução de testes C++ nem medição de threads nesta produção documental."
+  ],
+  "evidence_refs": [
+    "evidence:uitp_indexer:indexer-add",
+    "evidence:uitp_indexer:indexer-finish",
+    "evidence:uitp_indexer:indexer-finish-status",
+    "evidence:uitp_indexer:indexer-flag-state",
+    "evidence:uitp_indexer:indexer-init",
+    "evidence:uitp_indexer:indexer-size-state",
+    "evidence:uitp_indexer:indexer-type",
+    "evidence:uitp_indexer:indexer-words-state",
+    "evidence:uitp_indexer:indexer-xtp-state",
+    "evidence:uitp_indexer:iterator-current-state",
+    "evidence:uitp_indexer:iterator-finish",
+    "evidence:uitp_indexer:iterator-has-next",
+    "evidence:uitp_indexer:iterator-init",
+    "evidence:uitp_indexer:iterator-length-state",
+    "evidence:uitp_indexer:iterator-list-state",
+    "evidence:uitp_indexer:iterator-next",
+    "evidence:uitp_indexer:iterator-next-header",
+    "evidence:uitp_indexer:iterator-partition-state",
+    "evidence:uitp_indexer:iterator-type",
+    "evidence:uitp_indexer:tupi-include",
+    "evidence:uitp_indexer:xtp-include"
+  ]
+}

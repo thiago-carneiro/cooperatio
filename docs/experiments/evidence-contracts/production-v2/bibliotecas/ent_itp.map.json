@@ -1,0 +1,229 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "ent_itp",
+  "root_commit": "79a490cb8a33cc09c0be7a711467fbce249dc773",
+  "provenance": {
+    "head": 6,
+    "working_delta": 0,
+    "total": 6
+  },
+  "layers": [
+    {
+      "layer_id": "grid-mapping",
+      "responsibility": "Mapear palavras de header e parâmetros para grid e projeção.",
+      "module_ids": [
+        "grid"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid-types",
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ]
+    },
+    {
+      "layer_id": "trace-selection",
+      "responsibility": "Configurar janela temporal e filtros aplicados aos traces.",
+      "module_ids": [
+        "window",
+        "filter"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-write-declaration",
+        "evidence:ent_itp:filter-type"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "grid",
+      "name": "itp_grid",
+      "responsibility": "Derivar grid e words a partir de dados tupi.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_grid.c",
+        "Comum/itp_grid.h"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:grid-types",
+        "evidence:ent_itp:grid-tupi-include"
+      ]
+    },
+    {
+      "module_id": "window",
+      "name": "itp_time_window",
+      "responsibility": "Converter limites temporais em índices e escrever a janela.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_time_window.c",
+        "Comum/itp_time_window.h"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ]
+    },
+    {
+      "module_id": "filter",
+      "name": "itp_trace_filter",
+      "responsibility": "Definir e limpar filtros por palavras e ranges.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/itp_trace_filter.c",
+        "Comum/itp_trace_filter.h"
+      ],
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "compute-grid",
+      "symbol": "compute_grid",
+      "kind": "function",
+      "signature": "void compute_grid(grid_words *, tupi_data *, tupi_trace_header *, PROJ_PARM *, int)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-compute-implementation"
+      ]
+    },
+    {
+      "api_id": "compute-grid-init",
+      "symbol": "compute_grid_init",
+      "kind": "function",
+      "signature": "void compute_grid_init(grid_words *, tupi_data *, PROJ_PARM *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-init-declaration"
+      ]
+    },
+    {
+      "api_id": "setup-time-window",
+      "symbol": "setup_time_window",
+      "kind": "function",
+      "signature": "void setup_time_window(TIME_WINDOW *, tupi_data *, tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-setup-implementation"
+      ]
+    },
+    {
+      "api_id": "time-window-write",
+      "symbol": "time_window_write",
+      "kind": "function",
+      "signature": "int time_window_write(int, tupi_trace *, tupi_trace *, ...)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:window-write-declaration"
+      ]
+    },
+    {
+      "api_id": "define-trace-filter",
+      "symbol": "define_trace_filter",
+      "kind": "function",
+      "signature": "int define_trace_filter(tupi_data *, TRACE_FILTER **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-define-implementation"
+      ]
+    },
+    {
+      "api_id": "clean-trace-filter",
+      "symbol": "clean_trace_filter",
+      "kind": "function",
+      "signature": "void clean_trace_filter(TRACE_FILTER **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-clean-declaration"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "TIME_WINDOW",
+      "mutable_fields": [
+        "val_begin",
+        "val_end",
+        "idx_begin",
+        "idx_end",
+        "samp_rate",
+        "num_samp",
+        "flag_idx",
+        "tape_t0"
+      ],
+      "owner": "O caller fornece o objeto e os datasets de entrada/saída.",
+      "create_operation": "setup_time_window",
+      "destroy_operation": null,
+      "lifetime": "Inicialização por setup seguida de uso na escrita da janela; não há destruidor declarado.",
+      "evidence_refs": [
+        "evidence:ent_itp:window-type",
+        "evidence:ent_itp:window-setup-declaration",
+        "evidence:ent_itp:window-write-declaration"
+      ]
+    },
+    {
+      "object_name": "TRACE_FILTER",
+      "mutable_fields": [
+        "idx",
+        "word_key",
+        "ranges"
+      ],
+      "owner": "O caller mantém o ponteiro e solicita limpeza por clean_trace_filter.",
+      "create_operation": "define_trace_filter",
+      "destroy_operation": "clean_trace_filter",
+      "lifetime": "Configuração a partir do dataset até clean_trace_filter.",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration",
+        "evidence:ent_itp:filter-clean-declaration"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "tupi-grid",
+      "topic": "public-type",
+      "claim": "grid_words usa tupi_data e tupi_trace_header na derivação de grid.",
+      "evidence_refs": [
+        "evidence:ent_itp:grid-compute-declaration",
+        "evidence:ent_itp:grid-tupi-include"
+      ]
+    },
+    {
+      "coupling_id": "filter-dataset",
+      "topic": "shared-state",
+      "claim": "define_trace_filter recebe o dataset cujas palavras orientam os filtros.",
+      "evidence_refs": [
+        "evidence:ent_itp:filter-type",
+        "evidence:ent_itp:filter-define-declaration"
+      ]
+    }
+  ],
+  "limitations": [
+    "O mapa cobre os três módulos Comum inspecionados no HEAD declarado; não afirma cobertura dos demais componentes Websintesi.",
+    "time_window_write usa assinatura resumida com reticências no texto do mapa; a declaração exata permanece na citação.",
+    "Não há análise dinâmica de concorrência nem consumer census."
+  ],
+  "evidence_refs": [
+    "evidence:ent_itp:filter-clean-declaration",
+    "evidence:ent_itp:filter-define-declaration",
+    "evidence:ent_itp:filter-define-implementation",
+    "evidence:ent_itp:filter-type",
+    "evidence:ent_itp:grid-compute-declaration",
+    "evidence:ent_itp:grid-compute-implementation",
+    "evidence:ent_itp:grid-init-declaration",
+    "evidence:ent_itp:grid-tupi-include",
+    "evidence:ent_itp:grid-types",
+    "evidence:ent_itp:window-setup-declaration",
+    "evidence:ent_itp:window-setup-implementation",
+    "evidence:ent_itp:window-type",
+    "evidence:ent_itp:window-write-declaration"
+  ]
+}

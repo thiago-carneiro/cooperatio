@@ -1,0 +1,297 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "itp",
+  "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+  "provenance": {
+    "head": 7,
+    "working_delta": 0,
+    "total": 7
+  },
+  "layers": [
+    {
+      "layer_id": "dataset-metadata",
+      "responsibility": "Definir dataset, descritor e lifetime do objeto de alto nível.",
+      "module_ids": [
+        "data",
+        "descriptor"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "layer_id": "physical-records",
+      "responsibility": "Navegar a hierarquia partition → segment e seus records.",
+      "module_ids": [
+        "partition",
+        "segment"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-segment-include",
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-one-based"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "data",
+      "name": "itp/data",
+      "responsibility": "Abrir e fechar datasets e consultar metadata.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/data.h",
+        "Fontes/data.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:data-open",
+        "evidence:itp:data-close"
+      ]
+    },
+    {
+      "module_id": "descriptor",
+      "name": "itp/descriptor",
+      "responsibility": "Descrever words, records, versão e formato do dataset.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/descriptor.h",
+        "Fontes/descriptor.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "module_id": "partition",
+      "name": "itp/partition",
+      "responsibility": "Abrir partitions vinculadas ao dataset e enumerar segments.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/partition.h",
+        "Fontes/partition.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-segment-include"
+      ]
+    },
+    {
+      "module_id": "segment",
+      "name": "itp/segment",
+      "responsibility": "Abrir segments e acessar records com posições 1-based.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/itp/segment.h",
+        "Fontes/segment.c"
+      ],
+      "evidence_refs": [
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-one-based"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "data-open",
+      "symbol": "itp_data_open",
+      "kind": "function",
+      "signature": "itp_data_t *itp_data_open(const char[], itp_configuration_t, const itp_descriptor_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:data-open"
+      ]
+    },
+    {
+      "api_id": "data-close",
+      "symbol": "itp_data_close",
+      "kind": "function",
+      "signature": "void itp_data_close(itp_data_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:data-close"
+      ]
+    },
+    {
+      "api_id": "descriptor-new",
+      "symbol": "itp_descriptor_new",
+      "kind": "function",
+      "signature": "itp_descriptor_t *itp_descriptor_new(void)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:descriptor-new"
+      ]
+    },
+    {
+      "api_id": "descriptor-free",
+      "symbol": "itp_descriptor_free",
+      "kind": "function",
+      "signature": "itp_result_t itp_descriptor_free(itp_descriptor_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "api_id": "partition-open",
+      "symbol": "itp_partition_open",
+      "kind": "function",
+      "signature": "itp_partition_t *itp_partition_open(const itp_data_t *, int32_t)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:partition-open"
+      ]
+    },
+    {
+      "api_id": "partition-close",
+      "symbol": "itp_partition_close",
+      "kind": "function",
+      "signature": "void itp_partition_close(itp_partition_t *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:partition-close"
+      ]
+    },
+    {
+      "api_id": "segment-open",
+      "symbol": "itp_segment_open",
+      "kind": "function",
+      "signature": "itp_segment_t *itp_segment_open(const itp_partition_t *, uint32_t)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:itp:segment-open"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "itp_data_t",
+      "mutable_fields": [
+        "configuration",
+        "descriptor",
+        "partition metadata"
+      ],
+      "owner": "O caller fecha o handle retornado por itp_data_open.",
+      "create_operation": "itp_data_open",
+      "destroy_operation": "itp_data_close",
+      "lifetime": "Do open ao close; partitions referenciam o dataset durante uso.",
+      "evidence_refs": [
+        "evidence:itp:data-type",
+        "evidence:itp:data-open",
+        "evidence:itp:data-close",
+        "evidence:itp:partition-open"
+      ]
+    },
+    {
+      "object_name": "itp_descriptor_t",
+      "mutable_fields": [
+        "words",
+        "record kinds",
+        "version",
+        "revision"
+      ],
+      "owner": "O usuário desaloca por itp_descriptor_free.",
+      "create_operation": "itp_descriptor_new",
+      "destroy_operation": "itp_descriptor_free",
+      "lifetime": "Objeto independente criado e liberado pelas APIs do descritor.",
+      "evidence_refs": [
+        "evidence:itp:descriptor-type",
+        "evidence:itp:descriptor-new",
+        "evidence:itp:descriptor-free"
+      ]
+    },
+    {
+      "object_name": "itp_partition_t",
+      "mutable_fields": [
+        "data",
+        "part_num",
+        "segment_count"
+      ],
+      "owner": "O caller fecha a partition; a implementação associa data e part_num no open.",
+      "create_operation": "itp_partition_open",
+      "destroy_operation": "itp_partition_close",
+      "lifetime": "Vinculada ao dataset entre open e close.",
+      "evidence_refs": [
+        "evidence:itp:partition-type",
+        "evidence:itp:partition-open",
+        "evidence:itp:partition-close",
+        "evidence:itp:partition-open-state"
+      ]
+    },
+    {
+      "object_name": "itp_segment_t",
+      "mutable_fields": [
+        "part",
+        "desc",
+        "config",
+        "segment files"
+      ],
+      "owner": "A partition fornece o contexto e o caller usa o fechamento apropriado ao modo.",
+      "create_operation": "itp_segment_open",
+      "destroy_operation": null,
+      "lifetime": "Do segment_open ao close_read ou close_write, cuja escolha fica fora da assinatura resumida.",
+      "evidence_refs": [
+        "evidence:itp:segment-type",
+        "evidence:itp:segment-open",
+        "evidence:itp:segment-open-state"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "partition-segment",
+      "topic": "public-type",
+      "claim": "partition.c inclui o contrato de segment e itp_segment_open recebe itp_partition_t.",
+      "evidence_refs": [
+        "evidence:itp:partition-segment-include",
+        "evidence:itp:segment-open"
+      ]
+    },
+    {
+      "coupling_id": "one-based-records",
+      "topic": "format",
+      "claim": "O header explicita primeiro record na posição 1 e último em get_record_count.",
+      "evidence_refs": [
+        "evidence:itp:segment-one-based"
+      ]
+    },
+    {
+      "coupling_id": "libitp-build",
+      "topic": "build",
+      "claim": "O target estático libitp e seu alias itp::itp são declarados no build.",
+      "evidence_refs": [
+        "evidence:itp:build-library"
+      ]
+    }
+  ],
+  "limitations": [
+    "A lista de sete APIs é uma amostra estrutural dos contratos essenciais, como os demais mapeamentos v2; não substitui o catálogo global do integrator.",
+    "O estado opaco é descrito pelos campos observados nas implementações e tipos públicos, sem expor private_types.h como public API.",
+    "Não há claim de thread safety, comportamento runtime ou cobertura de consumers externos."
+  ],
+  "evidence_refs": [
+    "evidence:itp:build-library",
+    "evidence:itp:data-close",
+    "evidence:itp:data-open",
+    "evidence:itp:data-type",
+    "evidence:itp:descriptor-free",
+    "evidence:itp:descriptor-new",
+    "evidence:itp:descriptor-type",
+    "evidence:itp:partition-close",
+    "evidence:itp:partition-open",
+    "evidence:itp:partition-open-state",
+    "evidence:itp:partition-segment-include",
+    "evidence:itp:partition-type",
+    "evidence:itp:segment-one-based",
+    "evidence:itp:segment-open",
+    "evidence:itp:segment-open-state",
+    "evidence:itp:segment-type"
+  ]
+}

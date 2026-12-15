@@ -1,0 +1,135 @@
+{
+  "captured_at": "2026-12-07T03:41:51.140734+00:00",
+  "pin_source": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/current-p8-evidence.json",
+  "policy": "source==pin and destination==pin required; source!=pin stops the sync",
+  "pins_checked": 11,
+  "source_pin_mismatches": 0,
+  "all_pins_match": true,
+  "pins": [
+    {
+      "label": "assembly_manifest",
+      "packaged_rel": "assembly-manifest.json",
+      "pin_sha256": "0779f48c81a56def19752187edc903065b5c551a6532040f6012568a349357f7",
+      "source_sha256": "0779f48c81a56def19752187edc903065b5c551a6532040f6012568a349357f7",
+      "destination_sha256": "0779f48c81a56def19752187edc903065b5c551a6532040f6012568a349357f7",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "final_summary",
+      "packaged_rel": "checks/final-summary.json",
+      "pin_sha256": "d1bbb89393c5dfc8102275ca69286a8cdf60d2dbfe303545118619edb9bc2818",
+      "source_sha256": "d1bbb89393c5dfc8102275ca69286a8cdf60d2dbfe303545118619edb9bc2818",
+      "destination_sha256": "d1bbb89393c5dfc8102275ca69286a8cdf60d2dbfe303545118619edb9bc2818",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/citation-resolution.json",
+      "packaged_rel": "checks/citation-resolution.json",
+      "pin_sha256": "9a0970d13da13df93d7c64286ffa8200f89ac2ae525d79276b67bb65bebb9071",
+      "source_sha256": "9a0970d13da13df93d7c64286ffa8200f89ac2ae525d79276b67bb65bebb9071",
+      "destination_sha256": "9a0970d13da13df93d7c64286ffa8200f89ac2ae525d79276b67bb65bebb9071",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/coverage.json",
+      "packaged_rel": "checks/coverage.json",
+      "pin_sha256": "e81dfa4d58001e3932e4c231c4c393eec7296238c485b47ebe3ffbd2fa0db857",
+      "source_sha256": "e81dfa4d58001e3932e4c231c4c393eec7296238c485b47ebe3ffbd2fa0db857",
+      "destination_sha256": "e81dfa4d58001e3932e4c231c4c393eec7296238c485b47ebe3ffbd2fa0db857",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/dependency-evidence.json",
+      "packaged_rel": "checks/dependency-evidence.json",
+      "pin_sha256": "5423d48058c15d14d9fbb50865552636a1ae7899932604a3120d9a98d2e2ed48",
+      "source_sha256": "5423d48058c15d14d9fbb50865552636a1ae7899932604a3120d9a98d2e2ed48",
+      "destination_sha256": "5423d48058c15d14d9fbb50865552636a1ae7899932604a3120d9a98d2e2ed48",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/diagram-consistency.json",
+      "packaged_rel": "checks/diagram-consistency.json",
+      "pin_sha256": "bc23baf52f94ec9fad5788676fd0bf7a53bd23b56c9b0973c4f2641bf35bbb4a",
+      "source_sha256": "bc23baf52f94ec9fad5788676fd0bf7a53bd23b56c9b0973c4f2641bf35bbb4a",
+      "destination_sha256": "bc23baf52f94ec9fad5788676fd0bf7a53bd23b56c9b0973c4f2641bf35bbb4a",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/review-findings.json",
+      "packaged_rel": "checks/review-findings.json",
+      "pin_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "source_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "destination_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "domain_evidence:checks/schema-validation.json",
+      "packaged_rel": "checks/schema-validation.json",
+      "pin_sha256": "f52bd82c068b064822ce3439ee64e68979f6a6b8bc967e48dfd46d2cef759f7d",
+      "source_sha256": "f52bd82c068b064822ce3439ee64e68979f6a6b8bc967e48dfd46d2cef759f7d",
+      "destination_sha256": "f52bd82c068b064822ce3439ee64e68979f6a6b8bc967e48dfd46d2cef759f7d",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "comparison_v1_v2",
+      "packaged_rel": "evaluation/pilot/comparison-v1-v2.md",
+      "pin_sha256": "2e5fdfd3680913961b85dbe1494a7dc83803c10d140b3fcb8a38ee7540b1d84e",
+      "source_sha256": null,
+      "destination_sha256": "2e5fdfd3680913961b85dbe1494a7dc83803c10d140b3fcb8a38ee7540b1d84e",
+      "source_matches_pin": false,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "revisao_independente",
+      "packaged_rel": "revisao/independente.md",
+      "pin_sha256": "fd67c49897c53e44a0fc4dc5ed16b656fa91b6bfd045f5b0016157a4c3a3873a",
+      "source_sha256": "fd67c49897c53e44a0fc4dc5ed16b656fa91b6bfd045f5b0016157a4c3a3873a",
+      "destination_sha256": "fd67c49897c53e44a0fc4dc5ed16b656fa91b6bfd045f5b0016157a4c3a3873a",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    },
+    {
+      "label": "review_findings",
+      "packaged_rel": "checks/review-findings.json",
+      "pin_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "source_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "destination_sha256": "c0e669896776938782f56459759f0ee41eb73fc5899f171293781b9bffa0b249",
+      "source_matches_pin": true,
+      "destination_matches_pin": true,
+      "adjudication_required": false
+    }
+  ],
+  "validator_report_digest_drift": {
+    "artifact": "production-cell 08-validator/report.md (validator run report)",
+    "go_pin_sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc",
+    "stored_cell_report_sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc",
+    "stored_cell_report_matches_go_pin": true,
+    "rc4_current_report_path": "/tgdesenv/src/proj0/u4w7/.orquestra/pipeline/p8-evidence-contracts-finalization/04_execucao/onda-20/out/validator-current/report.md",
+    "rc4_current_report_sha256": "a3558a1dc4618e160faadea24ce24894d8ba6fb754c41d8cc26576f2d4353891",
+    "adjudication_note": "Digest change ba2f471d...->a3558a1d... is the documented scoped RC4 validator-run report (onda-14/onda-20 evidence); the cell's stored report.md still matches the GO pin. GO is NOT propagated beyond its recorded scope; adjudication of the RC4 report remains a separate pending item."
+  },
+  "pair_diff_after": {
+    "exit": 1,
+    "note": "single declared destination-only exception",
+    "log": "verification/production-v2-sync.diff.log"
+  },
+  "post_sync_global_digest": "a98b8a7239d316d8b3b4f6d00c0c1968269f616e0601b8b2c44f7f85c494ee7c"
+}

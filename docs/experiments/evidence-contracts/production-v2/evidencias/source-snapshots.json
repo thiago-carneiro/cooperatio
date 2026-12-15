@@ -1,0 +1,517 @@
+{
+  "contract_version": "2",
+  "sources": [
+    {
+      "checkout": "docs",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "README.md",
+      "sha256": "1b34dc24504f6f35d5f7aa19f7e4e20b4a4346a657bf6494514ecb9c3a0cfce1",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/ent_geovation.c",
+      "sha256": "c64638280c2228b1f58c7c7315a8065e72bd66e3b5ee1a12868875a53d385839",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/ent_geovation.h",
+      "sha256": "63b3c9e1fd5243755c30badd9cf6b7d57e200ba7079e9e80e1531887ea516263",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/set_ambiente.sh",
+      "sha256": "652e44cb145a0c2e9d24f45024f7345f77171e3582dd62ccc0fa9c0e0e07b503",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/trace_filter.c",
+      "sha256": "70cb5e95ec96aae42e5f9db964bdf750eaf888140570cc847eb95ace8b42d5d5",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_geovation",
+      "revision": "0bfc01128c93ebb49053ce1fe99f2b3b7cc31554",
+      "mode": "head",
+      "path": "Websintesi/Fontes/trace_filter.h",
+      "sha256": "3241ef7282aa435227cd882a7660265d509421b6202a087aae7d6f7ec4b6a204",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_grid.c",
+      "sha256": "b3cc231ac43d060c9cf29dea1255a0337829b459eb3389208161d0ab57b35b8c",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_grid.h",
+      "sha256": "32b780db7c4eae2aa2e921733ddc02475528e9420867cf74fec3ed00705b44ac",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_time_window.c",
+      "sha256": "34020fd220d6e036df6945bfb8d724e8b05302a0edd2caef99058395c0a1df8c",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_time_window.h",
+      "sha256": "45a23f0f09ef2adf9900831c0244ecb9d456038696a438e408a3576e07b85b9b",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_trace_filter.c",
+      "sha256": "b84e0b2b2a9393be3472096a7a4c4e8039163649ff6234eb678983efe6ec59ed",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "ent_itp",
+      "revision": "39d7a20c239ac1f5d8ec7c1092705655b65ee0ad",
+      "mode": "head",
+      "path": "Comum/itp_trace_filter.h",
+      "sha256": "f72a0e0bdbb8c2d0665e0542bf1e52594f62e9e38ded23e28e32719e6bfc8de6",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "0891d99a2285ad85c4c65761c6b1c939baf5a1c48362e5f10bd780d7e8414621",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "5f95dff7cb127d1d5092fe7469c5d35f0b7d7b0d6b474af7f5501b6d2fd57e6f",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/data.c",
+      "sha256": "572d1644e8fa7ae6fbff32e2151ee738bff2386508b953a1a945121f98322642",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/descriptor.c",
+      "sha256": "a21428d68c459cfaaf701fd216686f4dec384d8939e2f4d6cd78f784f7da3528",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/partition.c",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Fontes/segment.c",
+      "sha256": "fdec38064558f586c24d9d0a98377147dd5008edbdcc9affcc60aaec0fc139db",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/data.h",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/descriptor.h",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/partition.h",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp",
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "path": "Includes/itp/segment.h",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-cli-tools",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "Makefile",
+      "sha256": "be4ad9aff2b5b58b6929ccd4806a20ec5616056d6231c0e2349ebe3bde62dd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "README.md",
+      "sha256": "2967fac63067a7c90e11c10bfcb17373ed0c3f51fe885f31dbe2feee387add63",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/Makefile",
+      "sha256": "2ba8fe7a4aaed99800229a61e196a6cc3aa874f81b07bb37dca436fe759905a2",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/checksum.h",
+      "sha256": "9f1a86e50bc544b1beeecf458b2c87299e8bba0e186320cda07cac39064f1a55",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libitp/itp/data.h",
+      "sha256": "e096e3ec0f9374fc011a20cd3cfb5b24a0dda3c06067ce7b5e45bdbebc1671e4",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/Makefile",
+      "sha256": "34ba19649b272f91f362bc48937a2d41a35bc579bb6f0d0e762a0941ecd210cd",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libtupi/tupi/tupi.h",
+      "sha256": "07f0dab2f3b56f0c3ae6d052a7e70910360ebce1ebab00658e2304ee93956aee",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/Makefile",
+      "sha256": "691374cd6e718eff2129617125e6f5776a286cdce99e6837bab4a194b5652897",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libuitp_indexer/uitp_indexer.h",
+      "sha256": "a1fe8344b8062f96e986f4ba41c150807df7d7bd6eec18c7d6159754c6fc1915",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "itp-external",
+      "revision": "5cf7f7267c32192e339e10e6deddb4d6d810e2c0",
+      "mode": "head",
+      "path": "libxtplib_c/Makefile",
+      "sha256": "cd67481cc255a66de62ee60b87f5ade7e9849afdf85381199e60aea6cf9f5221",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "makeover",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "d2e45c05261188e3ce93e5683a6066fd19aaa4052db9332b793af561a16a589b",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "pyitp",
+      "revision": "306c1e7bed9851f319a0b9cf348a6791d6e54cc6",
+      "mode": "head",
+      "path": "pyitp.py",
+      "sha256": "f8f026aee6b41bca1a8c7ad8699a857de90fd91555de5b49614bae19a73fced0",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/sai_itp.c",
+      "sha256": "7dcfe2edcceeec69212f0a8472b69e07391d56a44bf308799cd5b8e933b5b938",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Comum/sai_itp.h",
+      "sha256": "c2691bfc0cf1aa0887c3b820d4915178c5da5e791ca1949c901fb60acf4d99a1",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "sai_itp",
+      "revision": "a7c24873ec5182cb400f757c68168ea1a5daaac6",
+      "mode": "head",
+      "path": "Websintesi/Fontes/sai_itp.c",
+      "sha256": "67c0f7d0ea450dabacfecbd168ebe7c244c89fac3e3c2c26aa2ca2fdf17e8d30",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/environment/BaseParallelEnvironment.h",
+      "sha256": "806fcca664b43ee352f88d2c1e3d436e7f87ff903d510136a8d153cf003ddf05",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/function/SeismicFunction.h",
+      "sha256": "ce0cf80e88c191d04b8f646782fad943a1883a5164a35d9de39060454e93b91d",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/BaseReaderWriterTupi.h",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "includes/io/ReaderWriterTupiSeqTrace.h",
+      "sha256": "eb0db50d542e4cfa3e490168d1c8982d0e0a571a64f5b905e700c62583c114f9",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "src/Makefile",
+      "sha256": "af1e0e5dbed154177caeb5a27378660a671861a37170a32387ff2c8e21dac068",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/environment/BaseParallelEnvironment.cpp",
+      "sha256": "7143925a668824f28247245a9ffa1803cf0fee2748b1d475ede23089a9017bec",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "templates",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "path": "src/tgmake_gera.sh",
+      "sha256": "3e69d3b0204f48db2bbac834aec00f82401a083b694d81678eda12fc5539ef06",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "377182d4c8450cbac3318368304f12a2dfd04f5ed5069db846c790160965ebd3",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "0e66dd7b3d0d59bddb2d6d1fb1305ae4e93fdd458094a456dbde165a49a9f570",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_io.h",
+      "sha256": "f253be5dfc010fb71ca45181fb4108186891241381e1dd441918aca140b2e9a8",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_trace.h",
+      "sha256": "15f1b6f2f446f5ecfec85baf0c17b6710281490f1882da0cde4b99379542d05f",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "tupi",
+      "revision": "fc30525a444f9dd385e93e9f855d6ae06e85eeff",
+      "mode": "head",
+      "path": "Includes/tupi/tupi_types.h",
+      "sha256": "ace124bd5ef5193a6e75199eea1854607cc9d26fa727a7c4c27eba0d5ecd1985",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "dc4620e10915feeba728ebf701409bdd518341363902183aabb7e39c0205b416",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexed_iter.c",
+      "sha256": "f346b1fec92ebb0a967014efd8654d6479ef52ec318d6e3c5a62bbbbd99d4228",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Fontes/uitp_indexer.c",
+      "sha256": "8978e8ee7892125668bcba2c11a28873c30730e24975cbeb33421366e0496508",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexed_iter.h",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "uitp_indexer",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "path": "Includes/uitp_indexer.h",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "working-tree",
+      "mode": "working-tree",
+      "path": "CMakeLists.txt",
+      "sha256": "b8b325868014eb3286ffdd33ec8f2dce5f71b74e6b5c293eefc5fd14a32a8023",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/CMakeLists.txt",
+      "sha256": "bfec79569e9826e0348d725c795d6fc0e2f235fb5831e5a260825573f67d0e5b",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_common.c",
+      "sha256": "ac34e5dc11a5351496f2a372c087555f5a4b4ff8f04713db6a61f0fff51db5ae",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_read_query.c",
+      "sha256": "f469cea3234ef72da4801c03002996363be76db18999455d546197c4ebc09d06",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_reader.c",
+      "sha256": "3f845695950bb8d770b5a560bd283e0717ce7dabc96e3ea6b71dfe13046e2426",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_writer.c",
+      "sha256": "1eb8c2e042ad5e3f507885e898a0a5decd230cd590cfb42ef5c5e680afbc64fd",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Fontes/xtp_writer_omp.c",
+      "sha256": "7458a68a85eed6ca12f8c6f1d5b8acd58f8ca1b118faa5e1151caee6288a7972",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP.h",
+      "sha256": "713c1f5c04bbac28f07ccd85a056f69472ecaf54044e6befa2c256f4bb602295",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP_read.h",
+      "sha256": "fb2ed8504874ed5129f4d611b349c2c44e96d93665bf6c9a8152a33e9b43c905",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    },
+    {
+      "checkout": "xtplib_c",
+      "revision": "8be9a2b1b959f5a1857d015f1e84fed976d425c3",
+      "mode": "head",
+      "path": "Includes/XTP_write.h",
+      "sha256": "219a14852ac5e771db0d87e4dc43a1b452046b9034bfbfc48286fc79bf3d4c90",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1"
+    }
+  ]
+}

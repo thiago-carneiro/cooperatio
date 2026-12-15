@@ -1,0 +1,375 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "handoff_id": "templates-dependency-evidence",
+  "producer": "dependency-analyst",
+  "owner": "dependency-analyst",
+  "library_id": "templates",
+  "mapper_catalog": "evidencias/catalogs/templates.mapper-evidence-catalog.json",
+  "origin": {
+    "kind": "checkout",
+    "library_id": "templates",
+    "checkout": "templates",
+    "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8"
+  },
+  "records": [
+    {
+      "evidence_id": "evidence:templates:tupi-reader-class",
+      "citation": "includes/io/BaseReaderWriterTupi.h:22",
+      "symbol": "class BaseReaderWriterTupi",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:tupi-include",
+      "citation": "includes/io/BaseReaderWriterTupi.h:8",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:reader-state",
+      "citation": "includes/io/BaseReaderWriterTupi.h:39",
+      "symbol": "data_read",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:writer-state",
+      "citation": "includes/io/BaseReaderWriterTupi.h:42",
+      "symbol": "data_write",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:traces-state",
+      "citation": "includes/io/BaseReaderWriterTupi.h:54",
+      "symbol": "traces",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:prepare-read",
+      "citation": "includes/io/BaseReaderWriterTupi.h:63",
+      "symbol": "prepare_read",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:prepare-write",
+      "citation": "includes/io/BaseReaderWriterTupi.h:69",
+      "symbol": "prepare_write",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:reader-close",
+      "citation": "includes/io/BaseReaderWriterTupi.h:115",
+      "symbol": "close",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:sequential-class",
+      "citation": "includes/io/ReaderWriterTupiSeqTrace.h:7",
+      "symbol": "class ReaderWriterTupiSeqTrace",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "eb0db50d542e4cfa3e490168d1c8982d0e0a571a64f5b905e700c62583c114f9",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-class",
+      "citation": "includes/environment/BaseParallelEnvironment.h:44",
+      "symbol": "class BaseParallelEnvironment",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "806fcca664b43ee352f88d2c1e3d436e7f87ff903d510136a8d153cf003ddf05",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-process",
+      "citation": "includes/environment/BaseParallelEnvironment.h:109",
+      "symbol": "process",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "806fcca664b43ee352f88d2c1e3d436e7f87ff903d510136a8d153cf003ddf05",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:parallel-close",
+      "citation": "includes/environment/BaseParallelEnvironment.h:115",
+      "symbol": "close",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "806fcca664b43ee352f88d2c1e3d436e7f87ff903d510136a8d153cf003ddf05",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:function-class",
+      "citation": "includes/function/SeismicFunction.h:12",
+      "symbol": "class SeismicFunction",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "ce0cf80e88c191d04b8f646782fad943a1883a5164a35d9de39060454e93b91d",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:function-configure",
+      "citation": "includes/function/SeismicFunction.h:26",
+      "symbol": "configure",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "ce0cf80e88c191d04b8f646782fad943a1883a5164a35d9de39060454e93b91d",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:function-state",
+      "citation": "includes/function/SeismicFunction.h:78",
+      "symbol": "params",
+      "source_kind": "code-header",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "ce0cf80e88c191d04b8f646782fad943a1883a5164a35d9de39060454e93b91d",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:templates:library-build",
+      "citation": "src/tgmake_gera.sh:23",
+      "symbol": "make",
+      "source_kind": "build",
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "3e69d3b0204f48db2bbac834aec00f82401a083b694d81678eda12fc5539ef06",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "templates",
+      "provider": "templates",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:dependency:templates:templates-tupi-include",
+      "citation": "includes/io/BaseReaderWriterTupi.h:8",
+      "symbol": "tupi/tupi.h",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "templates",
+      "provider": "tupi",
+      "kind": "include",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:templates-to-tupi-include",
+        "templates",
+        "tupi"
+      ],
+      "unused_reason": null,
+      "revision": "888a07903ba3a369ef0928036ebb19a4114fd0d2",
+      "mode": "head",
+      "sha256": "2cb097b819517f6e5813448f042b0604c83aef2c5b4c473b03e8b6bc30fbfd4a"
+    }
+  ]
+}

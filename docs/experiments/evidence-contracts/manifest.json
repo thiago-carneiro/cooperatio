@@ -218,5 +218,35 @@
     "latest_copied_source_mtime": "2026-11-30T14:07:21.788974-03:00",
     "all_copy_mtimes_preserved": true
   },
-  "production_counts_scope": "Historical A4-T24 preservation counts only; current measured P8 evidence is linked under verification.current_p8_evidence."
+  "production_counts_scope": "Historical A4-T24 preservation counts only; current measured P8 evidence is linked under verification.current_p8_evidence.",
+  "production_v2_current_sync": {
+    "captured_at": "2026-12-07T03:42:10.483295+00:00",
+    "record": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json",
+    "source_tree": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2",
+    "source_to_destination_added_regular_files": 65,
+    "source_to_destination_modified_regular_files": 0,
+    "source_to_destination_removed_regular_files": 0,
+    "exceptions": [
+      "evaluation/pilot/comparison-v1-v2.md"
+    ],
+    "excluded_from_deterministic_scan": [
+      "__pycache__/",
+      ".pytest_cache/"
+    ],
+    "pair_diff_before_exit": 1,
+    "pair_diff_after_exit": 1,
+    "pair_diff_after_note": "single declared destination-only exception line only",
+    "incremental_checksum_manifest": "checksums/production-v2-sync-20261207T033805Z.jsonl",
+    "destination_global_sha256_post_sync": "a98b8a7239d316d8b3b4f6d00c0c1968269f616e0601b8b2c44f7f85c494ee7c",
+    "digest_pin_check": "verification/production-v2-digest-pin-check.json",
+    "all_digest_pins_match": true,
+    "rc4_rc20_auxiliary_index": "verification/rc4-rc20-current-evidence.json",
+    "audit_bundle_mirror": "pre-RC4 frozen; regeneration pending adjudication (OQ1 resolved: adiar audit-bundle)",
+    "mtimes_preserved": true,
+    "complete_consistent_remains_false": true,
+    "improvement_proven_remains_false": true,
+    "owner_acceptance_remains_pending": true,
+    "a4_current_remains_unknown": true,
+    "integration": "pending separate authorization; no commit or push in this wave"
+  }
 }

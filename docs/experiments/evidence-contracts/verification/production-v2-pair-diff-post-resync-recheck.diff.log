@@ -1,0 +1,5 @@
+source=/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2
+destination=/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2
+exit_code=1
+result=differences_found
+Only in /tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2/evaluation/pilot: comparison-v1-v2.md

@@ -1,0 +1,224 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "sai_itp",
+  "root_commit": "c68847ade5270e586db7718a68e78d6cb5ef7492",
+  "provenance": {
+    "head": 7,
+    "working_delta": 0,
+    "total": 7
+  },
+  "layers": [
+    {
+      "layer_id": "output-entry",
+      "responsibility": "Preparar diretório/layout e integrar a saída ao runtime Websintesi.",
+      "module_ids": [
+        "entry"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check",
+        "evidence:sai_itp:layout-fill",
+        "evidence:sai_itp:websintesi-entry"
+      ]
+    },
+    {
+      "layer_id": "indexed-write",
+      "responsibility": "Escrever ou alimentar traces enquanto mantém o contexto de indexação.",
+      "module_ids": [
+        "indexed-writer"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed",
+        "evidence:sai_itp:context-state"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "entry",
+      "name": "saida Websintesi",
+      "responsibility": "Ponto de entrada, includes de tupi/XTP e configuração de layout.",
+      "visibility": "public",
+      "source_files": [
+        "Websintesi/Fontes/sai_itp.c",
+        "Comum/sai_itp.h"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry",
+        "evidence:sai_itp:tupi-include",
+        "evidence:sai_itp:xtp-include",
+        "evidence:sai_itp:layout-fill"
+      ]
+    },
+    {
+      "module_id": "indexed-writer",
+      "name": "sai_itp common",
+      "responsibility": "Criar contexto, escrever/alimentar e finalizar recursos de indexação.",
+      "visibility": "public",
+      "source_files": [
+        "Comum/sai_itp.c",
+        "Comum/sai_itp.h"
+      ],
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed",
+        "evidence:sai_itp:indexer-finish-declaration"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "directory-check",
+      "symbol": "check_itp_directory",
+      "kind": "function",
+      "signature": "void check_itp_directory(char *, int)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:directory-check"
+      ]
+    },
+    {
+      "api_id": "indexer-create",
+      "symbol": "sai_itp_indexer",
+      "kind": "function",
+      "signature": "sai_itp_indexer_ctx *sai_itp_indexer(int, int, const tupi_data *, char **, char **, int)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-create-implementation"
+      ]
+    },
+    {
+      "api_id": "trace-write",
+      "symbol": "sai_itp_write",
+      "kind": "function",
+      "signature": "void sai_itp_write(const tupi_trace *, tupi_data *, sai_itp_indexer_ctx *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-write"
+      ]
+    },
+    {
+      "api_id": "trace-feed",
+      "symbol": "sai_itp_feed",
+      "kind": "function",
+      "signature": "void sai_itp_feed(const tupi_trace *, tupi_data *, sai_itp_indexer_ctx *, unsigned long)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:trace-feed"
+      ]
+    },
+    {
+      "api_id": "indexer-finish",
+      "symbol": "sai_itp_indexer_finish",
+      "kind": "function",
+      "signature": "void sai_itp_indexer_finish(sai_itp_indexer_ctx *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-finish-declaration",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ]
+    },
+    {
+      "api_id": "layout-fill",
+      "symbol": "tupi_fill_layout",
+      "kind": "function",
+      "signature": "int tupi_fill_layout(tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:sai_itp:layout-fill"
+      ]
+    },
+    {
+      "api_id": "websintesi-entry",
+      "symbol": "FUNCAO_WS",
+      "kind": "function",
+      "signature": "void FUNCAO_WS(void)",
+      "binding": "other",
+      "evidence_refs": [
+        "evidence:sai_itp:websintesi-entry"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "sai_itp_indexer_ctx",
+      "mutable_fields": [
+        "indexer",
+        "partition",
+        "feeding",
+        "feed_threads",
+        "words_per_trace",
+        "traces_per_round",
+        "pending_count",
+        "pending_reg",
+        "pending_header",
+        "pending_itp_data_out"
+      ],
+      "owner": "O contexto é criado por sai_itp_indexer e liberado com recursos pendentes por sai_itp_indexer_finish.",
+      "create_operation": "sai_itp_indexer",
+      "destroy_operation": "sai_itp_indexer_finish",
+      "lifetime": "Da criação até finalização de feed/indexer e liberação dos buffers e do contexto.",
+      "evidence_refs": [
+        "evidence:sai_itp:context-declaration",
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-create",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "indexer-provider",
+      "topic": "public-type",
+      "claim": "O contrato inclui uitp_indexer.h e o contexto contém uitp_indexer.",
+      "evidence_refs": [
+        "evidence:sai_itp:indexer-include",
+        "evidence:sai_itp:context-state"
+      ]
+    },
+    {
+      "coupling_id": "tupi-xtp-write",
+      "topic": "io",
+      "claim": "O entry inclui tupi e XTP e as APIs recebem tipos tupi para escrita e indexação.",
+      "evidence_refs": [
+        "evidence:sai_itp:tupi-include",
+        "evidence:sai_itp:xtp-include",
+        "evidence:sai_itp:trace-write",
+        "evidence:sai_itp:trace-feed"
+      ]
+    },
+    {
+      "coupling_id": "pending-state",
+      "topic": "threading",
+      "claim": "O contexto mantém feeding, feed_threads e buffers pendentes até o finish.",
+      "evidence_refs": [
+        "evidence:sai_itp:context-state",
+        "evidence:sai_itp:indexer-finish-implementation"
+      ]
+    }
+  ],
+  "limitations": [
+    "O mapa usa o HEAD a7c24873 e não as modificações working de Comum/sai_itp.c, Comum/sai_itp.h, Testes ou Websintesi.",
+    "A presença do estado de threading não mede o número efetivo de threads nem prova comportamento dinâmico; a configuração runtime está fora do escopo.",
+    "A lista de APIs é uma amostra dos contratos de escrita/indexação, sem consumer census."
+  ],
+  "evidence_refs": [
+    "evidence:sai_itp:context-declaration",
+    "evidence:sai_itp:context-state",
+    "evidence:sai_itp:directory-check",
+    "evidence:sai_itp:indexer-create",
+    "evidence:sai_itp:indexer-create-implementation",
+    "evidence:sai_itp:indexer-finish-declaration",
+    "evidence:sai_itp:indexer-finish-implementation",
+    "evidence:sai_itp:indexer-include",
+    "evidence:sai_itp:layout-fill",
+    "evidence:sai_itp:trace-feed",
+    "evidence:sai_itp:trace-write",
+    "evidence:sai_itp:tupi-include",
+    "evidence:sai_itp:websintesi-entry",
+    "evidence:sai_itp:xtp-include"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "templates",
+  "root_commit": "afe59b9320a94eeb9f6c72ab2594d5da451a83e8",
+  "provenance": {
+    "head": 8,
+    "working_delta": 0,
+    "total": 8
+  },
+  "layers": [
+    {
+      "layer_id": "io-templates",
+      "responsibility": "Generalizar leitura/escrita tupi e estratégias sequenciais.",
+      "module_ids": [
+        "reader-writer"
+      ],
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class",
+        "evidence:templates:sequential-class",
+        "evidence:templates:tupi-include"
+      ]
+    },
+    {
+      "layer_id": "execution-templates",
+      "responsibility": "Compor função sísmica e ambiente de execução paralela.",
+      "module_ids": [
+        "environment",
+        "function"
+      ],
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:function-class"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "reader-writer",
+      "name": "io templates",
+      "responsibility": "Gerenciar handles e traces tupi, preparação, troca de partition e close.",
+      "visibility": "public",
+      "source_files": [
+        "includes/io/BaseReaderWriterTupi.h",
+        "includes/io/ReaderWriterTupiSeqTrace.h"
+      ],
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ]
+    },
+    {
+      "module_id": "environment",
+      "name": "BaseParallelEnvironment",
+      "responsibility": "Configurar processamento local/remoto e seu ciclo prepare/process/close.",
+      "visibility": "public",
+      "source_files": [
+        "includes/environment/BaseParallelEnvironment.h",
+        "src/environment/BaseParallelEnvironment.cpp"
+      ],
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:parallel-close"
+      ]
+    },
+    {
+      "module_id": "function",
+      "name": "SeismicFunction",
+      "responsibility": "Manter parâmetros e IO e oferecer pontos de extensão de processamento.",
+      "visibility": "public",
+      "source_files": [
+        "includes/function/SeismicFunction.h"
+      ],
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "reader-type",
+      "symbol": "BaseReaderWriterTupi",
+      "kind": "type",
+      "signature": "class BaseReaderWriterTupi : public BaseReaderWriter",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:tupi-reader-class"
+      ]
+    },
+    {
+      "api_id": "prepare-read",
+      "symbol": "BaseReaderWriterTupi.prepare_read",
+      "kind": "function",
+      "signature": "virtual int prepare_read(std::string filename)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:prepare-read"
+      ]
+    },
+    {
+      "api_id": "prepare-write",
+      "symbol": "BaseReaderWriterTupi.prepare_write",
+      "kind": "function",
+      "signature": "virtual int prepare_write(std::string filename, BaseReaderWriter *)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:prepare-write"
+      ]
+    },
+    {
+      "api_id": "reader-close",
+      "symbol": "BaseReaderWriterTupi.close",
+      "kind": "function",
+      "signature": "virtual int close(int last_partition = 0)",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:reader-close"
+      ]
+    },
+    {
+      "api_id": "sequential-type",
+      "symbol": "ReaderWriterTupiSeqTrace",
+      "kind": "type",
+      "signature": "class ReaderWriterTupiSeqTrace : public BaseReaderWriterTupi",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:sequential-class"
+      ]
+    },
+    {
+      "api_id": "parallel-type",
+      "symbol": "BaseParallelEnvironment",
+      "kind": "type",
+      "signature": "class BaseParallelEnvironment : public BaseEnvironment",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:parallel-class"
+      ]
+    },
+    {
+      "api_id": "parallel-process",
+      "symbol": "BaseParallelEnvironment.process",
+      "kind": "function",
+      "signature": "virtual int process()",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:parallel-process"
+      ]
+    },
+    {
+      "api_id": "function-type",
+      "symbol": "SeismicFunction",
+      "kind": "type",
+      "signature": "class SeismicFunction : public BaseFunction",
+      "binding": "C++",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "BaseReaderWriterTupi",
+      "mutable_fields": [
+        "data_read",
+        "data_write",
+        "traces"
+      ],
+      "owner": "A classe mantém handles tupi e vector de traces até close.",
+      "create_operation": "prepare_read/prepare_write",
+      "destroy_operation": "close",
+      "lifetime": "Preparação e uso dos handles seguidos de close, que também trata traces remanescentes.",
+      "evidence_refs": [
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state",
+        "evidence:templates:traces-state",
+        "evidence:templates:prepare-read",
+        "evidence:templates:prepare-write",
+        "evidence:templates:reader-close"
+      ]
+    },
+    {
+      "object_name": "SeismicFunction",
+      "mutable_fields": [
+        "params",
+        "io"
+      ],
+      "owner": "Os ponteiros são configurados pelo caller; o header não declara ownership destrutiva.",
+      "create_operation": "SeismicFunction(params, io) ou configure",
+      "destroy_operation": null,
+      "lifetime": "Ponteiros usados durante configuração e processamento; close virtual padrão retorna zero.",
+      "evidence_refs": [
+        "evidence:templates:function-class",
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "tupi-io",
+      "topic": "public-type",
+      "claim": "BaseReaderWriterTupi inclui tupi/tupi.h e mantém tupi_data e tupi_trace no state.",
+      "evidence_refs": [
+        "evidence:templates:tupi-include",
+        "evidence:templates:reader-state",
+        "evidence:templates:writer-state"
+      ]
+    },
+    {
+      "coupling_id": "function-io",
+      "topic": "shared-state",
+      "claim": "SeismicFunction mantém params e IOSeismicFunction, usados pela execução.",
+      "evidence_refs": [
+        "evidence:templates:function-configure",
+        "evidence:templates:function-state"
+      ]
+    },
+    {
+      "coupling_id": "parallel-lifecycle",
+      "topic": "other",
+      "claim": "O ambiente separa prepare, process e close no contrato do template.",
+      "evidence_refs": [
+        "evidence:templates:parallel-class",
+        "evidence:templates:parallel-process",
+        "evidence:templates:parallel-close"
+      ]
+    }
+  ],
+  "limitations": [
+    "O mapa cobre os templates essenciais de IO, função e ambiente; não cataloga o CLI11.hpp de terceiros como API própria.",
+    "Classes abstratas e métodos virtuais são mapeadas estaticamente; despacho dinâmico e implementações externas não estão no escopo.",
+    "Não se presume ownership destrutiva de params/io porque o header não a declara."
+  ],
+  "evidence_refs": [
+    "evidence:templates:function-class",
+    "evidence:templates:function-configure",
+    "evidence:templates:function-state",
+    "evidence:templates:library-build",
+    "evidence:templates:parallel-class",
+    "evidence:templates:parallel-close",
+    "evidence:templates:parallel-process",
+    "evidence:templates:prepare-read",
+    "evidence:templates:prepare-write",
+    "evidence:templates:reader-close",
+    "evidence:templates:reader-state",
+    "evidence:templates:sequential-class",
+    "evidence:templates:traces-state",
+    "evidence:templates:tupi-include",
+    "evidence:templates:tupi-reader-class",
+    "evidence:templates:writer-state"
+  ]
+}

@@ -1,0 +1,37 @@
+flowchart LR
+  subgraph layer_1["layer 1"]
+    sai_itp["sai_itp (sai_itp)"]
+  end
+  subgraph layer_2["layer 2"]
+    ent_geovation_sai_geovation["ent_geovation_sai_geovation (ent_geovation_sai_geovation)"]
+    ent_itp["ent_itp (ent_itp)"]
+    templates["templates (templates)"]
+    uitp_indexer["uitp_indexer (uitp_indexer)"]
+  end
+  subgraph layer_3["layer 3"]
+    pyitp["pyitp (pyitp)"]
+    tupi["tupi (tupi)"]
+    xtplib_c["xtplib_c (xtplib_c)"]
+  end
+  subgraph layer_4["layer 4"]
+    external:itp-bindings["external:itp-bindings (itp-bindings)"]
+    external:numpy["external:numpy (numpy)"]
+    external:threads["external:threads (threads)"]
+    itp["itp (itp)"]
+    itp-external["itp-external (itp-external)"]
+  end
+  ent_itp -->|edge:ent-itp-to-tupi-include| tupi
+  ent_geovation_sai_geovation -->|edge:geovation-to-itp-link| itp
+  ent_geovation_sai_geovation -->|edge:geovation-to-tupi-include| tupi
+  ent_geovation_sai_geovation -->|edge:geovation-to-tupi-link| tupi
+  uitp_indexer -->|edge:indexer-to-tupi-include| tupi
+  uitp_indexer -->|edge:indexer-to-xtp-include| xtplib_c
+  pyitp -->|edge:pyitp-to-itp-bindings-import| external:itp-bindings
+  pyitp -->|edge:pyitp-to-numpy-import| external:numpy
+  sai_itp -->|edge:sai-itp-to-indexer-include| uitp_indexer
+  sai_itp -->|edge:sai-itp-to-tupi-include| tupi
+  sai_itp -->|edge:sai-itp-to-xtp-include| xtplib_c
+  templates -->|edge:templates-to-tupi-include| tupi
+  tupi -->|edge:tupi-to-itp-include| itp
+  tupi -->|edge:tupi-to-itp-link| itp
+  xtplib_c -->|edge:xtp-to-threads-link| external:threads

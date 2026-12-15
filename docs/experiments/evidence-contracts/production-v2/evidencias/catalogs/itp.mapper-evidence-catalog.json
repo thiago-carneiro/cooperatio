@@ -1,0 +1,296 @@
+{
+  "contract_version": "1",
+  "version": "v2",
+  "library_id": "itp",
+  "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+  "evidence": [
+    {
+      "evidence_id": "evidence:itp:data-type",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:22",
+      "symbol": "itp_data_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e"
+    },
+    {
+      "evidence_id": "evidence:itp:data-open",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:63",
+      "symbol": "itp_data_open",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e"
+    },
+    {
+      "evidence_id": "evidence:itp:data-close",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/data.h:69",
+      "symbol": "itp_data_close",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "08c3de124d76f84d2bf14f63cceb5d724fb94918a44aea4185315fe5fa8fb90e"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-type",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:43",
+      "symbol": "itp_descriptor_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-new",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:53",
+      "symbol": "itp_descriptor_new",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77"
+    },
+    {
+      "evidence_id": "evidence:itp:descriptor-free",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/descriptor.h:95",
+      "symbol": "itp_descriptor_free",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "3add55340d87ba0ba6d18d76f5c66fcbe34e7079233a0a4e35aa0835f7ec5d77"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-type",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:27",
+      "symbol": "itp_partition_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:36",
+      "symbol": "itp_partition_open",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-close",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/partition.h:43",
+      "symbol": "itp_partition_close",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "894e6b4a2c167590be431a5fc39b48948637c349fbdc74b72d4233286c11f568"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-segment-include",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/partition.c:9",
+      "symbol": "itp/segment.h",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0"
+    },
+    {
+      "evidence_id": "evidence:itp:partition-open-state",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/partition.c:73",
+      "symbol": "part.data",
+      "source_kind": "code-source",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "a03982f77401f7a0b729b19c234ad002401810a5722c4d0b00fc953f9afb40f0"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open-state",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/segment.c:77",
+      "symbol": "self->part",
+      "source_kind": "code-source",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "fdec38064558f586c24d9d0a98377147dd5008edbdcc9affcc60aaec0fc139db"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-type",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:27",
+      "symbol": "itp_segment_t",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-open",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:35",
+      "symbol": "itp_segment_open",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7"
+    },
+    {
+      "evidence_id": "evidence:itp:segment-one-based",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Includes/itp/segment.h:94",
+      "symbol": "posição 1",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "78dc6a4f9ea6ca2fc791500aa0f48f5aeaf98d30f052349857f178a3e55ef2b7"
+    },
+    {
+      "evidence_id": "evidence:itp:build-library",
+      "library_id": "itp",
+      "checkout": "itp",
+      "root_commit": "2823a4759a1c3893adab361cddce7b6213d3019e",
+      "citation": "Fontes/CMakeLists.txt:36",
+      "symbol": "add_library",
+      "source_kind": "build",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "revision": "595fc12e0fc5e74ff54b46c66f99906e0be857d4",
+      "mode": "head",
+      "sha256": "5f95dff7cb127d1d5092fe7469c5d35f0b7d7b0d6b474af7f5501b6d2fd57e6f"
+    }
+  ]
+}

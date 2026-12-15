@@ -1,0 +1,274 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "tupi",
+  "root_commit": "0647f4acf044c922930405d6af5f5a3162eb5ec5",
+  "provenance": {
+    "head": 9,
+    "working_delta": 0,
+    "total": 9
+  },
+  "layers": [
+    {
+      "layer_id": "data-io",
+      "responsibility": "Configurar datasets tupi e coordenar leitura, escrita e close.",
+      "module_ids": [
+        "data"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:new-data",
+        "evidence:tupi:open-read",
+        "evidence:tupi:open-write",
+        "evidence:tupi:data-close"
+      ]
+    },
+    {
+      "layer_id": "trace-model",
+      "responsibility": "Inicializar e liberar traces e headers sobre os tipos low-level.",
+      "module_ids": [
+        "trace"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "data",
+      "name": "tupi_data e I/O",
+      "responsibility": "Manter handles itp, estado de navegação e operações de dataset.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_types.h",
+        "Includes/tupi/tupi_io.h"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ]
+    },
+    {
+      "module_id": "trace",
+      "name": "tupi_trace",
+      "responsibility": "Compor header e samples e gerenciar sua alocação.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/tupi/tupi_types.h",
+        "Includes/tupi/tupi_trace.h"
+      ],
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "new-data",
+      "symbol": "tupi_new_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_data(tupi_data *, const char *, const tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:new-data"
+      ]
+    },
+    {
+      "api_id": "delete-data",
+      "symbol": "tupi_delete_data",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_data(tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:delete-data"
+      ]
+    },
+    {
+      "api_id": "open-read",
+      "symbol": "tupi_open_read",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_read(tupi_data *, int, bool)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:open-read"
+      ]
+    },
+    {
+      "api_id": "open-write",
+      "symbol": "tupi_open_write",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_open_write(tupi_data *, int, bool)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:open-write"
+      ]
+    },
+    {
+      "api_id": "data-close",
+      "symbol": "tupi_close",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_close(tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:data-close"
+      ]
+    },
+    {
+      "api_id": "new-trace",
+      "symbol": "tupi_new_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace(tupi_trace *, tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:new-trace"
+      ]
+    },
+    {
+      "api_id": "delete-trace",
+      "symbol": "tupi_delete_trace",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace(tupi_trace *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace"
+      ]
+    },
+    {
+      "api_id": "new-trace-header",
+      "symbol": "tupi_new_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_new_trace_header(tupi_trace_header *, tupi_data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:new-trace-header"
+      ]
+    },
+    {
+      "api_id": "delete-trace-header",
+      "symbol": "tupi_delete_trace_header",
+      "kind": "function",
+      "signature": "TUPI_ERR_NUMBER tupi_delete_trace_header(tupi_trace_header *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:tupi:delete-trace-header"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "tupi_data",
+      "mutable_fields": [
+        "descriptor",
+        "itp",
+        "current_partition",
+        "current_segment",
+        "num_partition",
+        "num_segment",
+        "num_record",
+        "data_state",
+        "data_mode",
+        "access_mode",
+        "map",
+        "layout"
+      ],
+      "owner": "O caller inicializa por tupi_new_data e libera por tupi_delete_data; handles derivados são delimitados pelas operações de I/O.",
+      "create_operation": "tupi_new_data",
+      "destroy_operation": "tupi_delete_data",
+      "lifetime": "Da inicialização ao delete, com partitions/segments abertos durante navegação.",
+      "evidence_refs": [
+        "evidence:tupi:data-type",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state",
+        "evidence:tupi:data-control-state",
+        "evidence:tupi:new-data",
+        "evidence:tupi:delete-data"
+      ]
+    },
+    {
+      "object_name": "tupi_trace",
+      "mutable_fields": [
+        "header",
+        "samples"
+      ],
+      "owner": "O caller cria e apaga trace por tupi_new_trace/tupi_delete_trace; headers têm par próprio.",
+      "create_operation": "tupi_new_trace",
+      "destroy_operation": "tupi_delete_trace",
+      "lifetime": "Da inicialização com um tupi_data ao delete; header pode ter lifetime separado.",
+      "evidence_refs": [
+        "evidence:tupi:trace-type",
+        "evidence:tupi:new-trace",
+        "evidence:tupi:delete-trace",
+        "evidence:tupi:new-trace-header",
+        "evidence:tupi:delete-trace-header"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "itp-foundation",
+      "topic": "public-type",
+      "claim": "tupi_types inclui contratos itp e tupi_data contém descriptor/data/partition/segment low-level.",
+      "evidence_refs": [
+        "evidence:tupi:itp-word-include",
+        "evidence:tupi:data-descriptor-state",
+        "evidence:tupi:data-itp-state",
+        "evidence:tupi:data-partition-state",
+        "evidence:tupi:data-segment-state"
+      ]
+    },
+    {
+      "coupling_id": "itp-link",
+      "topic": "build",
+      "claim": "O target tupi liga publicamente itp::itp.",
+      "evidence_refs": [
+        "evidence:tupi:build-itp-link"
+      ]
+    },
+    {
+      "coupling_id": "one-based-navigation",
+      "topic": "format",
+      "claim": "num_partition, num_segment e num_record são posições 1-based no modelo.",
+      "evidence_refs": [
+        "evidence:tupi:data-one-based"
+      ]
+    }
+  ],
+  "limitations": [
+    "Somente o HEAD fc30525a entra neste target; modificações working de Python, SWIG e build ficam fora da contagem e do conteúdo.",
+    "A amostra de nove APIs essenciais não é o catálogo API global do integrator; não se compara seu total com o baseline histórico combinado de 260.",
+    "O mapa estático não prova thread safety, comportamento de retry ou semântica de consumers externos."
+  ],
+  "evidence_refs": [
+    "evidence:tupi:build-itp-link",
+    "evidence:tupi:build-library",
+    "evidence:tupi:data-close",
+    "evidence:tupi:data-control-state",
+    "evidence:tupi:data-descriptor-state",
+    "evidence:tupi:data-itp-state",
+    "evidence:tupi:data-one-based",
+    "evidence:tupi:data-partition-state",
+    "evidence:tupi:data-segment-state",
+    "evidence:tupi:data-type",
+    "evidence:tupi:delete-data",
+    "evidence:tupi:delete-trace",
+    "evidence:tupi:delete-trace-header",
+    "evidence:tupi:itp-word-include",
+    "evidence:tupi:new-data",
+    "evidence:tupi:new-trace",
+    "evidence:tupi:new-trace-header",
+    "evidence:tupi:open-read",
+    "evidence:tupi:open-write",
+    "evidence:tupi:trace-type"
+  ]
+}

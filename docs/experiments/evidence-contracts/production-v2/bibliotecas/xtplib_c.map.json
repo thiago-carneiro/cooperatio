@@ -1,0 +1,338 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "library_id": "xtplib_c",
+  "root_commit": "80a00b0b99671d69c99a6fe25c9c08e3b3ba7bad",
+  "provenance": {
+    "head": 13,
+    "working_delta": 0,
+    "total": 13
+  },
+  "layers": [
+    {
+      "layer_id": "index-writing",
+      "responsibility": "Construir índices por writer e sessões feed com recursos opaque.",
+      "module_ids": [
+        "writer"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put"
+      ]
+    },
+    {
+      "layer_id": "index-reading",
+      "responsibility": "Abrir índices para consulta de palavras, extremos e traces.",
+      "module_ids": [
+        "reader"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-query"
+      ]
+    },
+    {
+      "layer_id": "legacy-model",
+      "responsibility": "Preservar o contrato XTP_Data legado sem confundi-lo com os novos objetos opaque.",
+      "module_ids": [
+        "legacy"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "writer",
+      "name": "XTP writer",
+      "responsibility": "Criar writer, alimentar valores e destruir recursos da sessão.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP_write.h",
+        "Fontes/xtp_writer.c",
+        "Fontes/xtp_writer_omp.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy",
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put",
+        "evidence:xtplib_c:build-thread-link"
+      ]
+    },
+    {
+      "module_id": "reader",
+      "name": "XTP reader",
+      "responsibility": "Abrir, consultar e destruir XTP_Read_Data.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP_read.h",
+        "Fontes/xtp_reader.c",
+        "Fontes/xtp_read_query.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-min-max",
+        "evidence:xtplib_c:read-query"
+      ]
+    },
+    {
+      "module_id": "legacy",
+      "name": "XTP_Data legado",
+      "responsibility": "Manter path e word_list do contrato anterior a xtp_read_*.",
+      "visibility": "public",
+      "source_files": [
+        "Includes/XTP.h",
+        "Fontes/xtp_read_common.c"
+      ],
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ],
+  "public_apis": [
+    {
+      "api_id": "writer-type",
+      "symbol": "XTP_Part_Writer",
+      "kind": "type",
+      "signature": "typedef struct XTP_Part_Writer XTP_Part_Writer",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type"
+      ]
+    },
+    {
+      "api_id": "writer-create",
+      "symbol": "xtp_part_writer_create",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_create(const char *, int, size_t, XTP_Part_Writer **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-create"
+      ]
+    },
+    {
+      "api_id": "writer-destroy",
+      "symbol": "xtp_part_writer_destroy",
+      "kind": "function",
+      "signature": "void xtp_part_writer_destroy(XTP_Part_Writer **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-destroy"
+      ]
+    },
+    {
+      "api_id": "writer-feed-begin",
+      "symbol": "xtp_part_writer_feed_begin",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_begin(XTP_Part_Writer *, int, ...)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin"
+      ]
+    },
+    {
+      "api_id": "writer-feed-put",
+      "symbol": "xtp_part_writer_feed_put",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_part_writer_feed_put(XTP_Part_Writer *, int, size_t, ...)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-put"
+      ]
+    },
+    {
+      "api_id": "read-type",
+      "symbol": "XTP_Read_Data",
+      "kind": "type",
+      "signature": "typedef struct XTP_Read_Data XTP_Read_Data",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type"
+      ]
+    },
+    {
+      "api_id": "read-open",
+      "symbol": "xtp_read_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_open(const char *, size_t, XTP_Read_Data **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-open"
+      ]
+    },
+    {
+      "api_id": "read-destroy",
+      "symbol": "xtp_read_destroy",
+      "kind": "function",
+      "signature": "void xtp_read_destroy(XTP_Read_Data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-destroy"
+      ]
+    },
+    {
+      "api_id": "read-indexes",
+      "symbol": "xtp_read_get_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_trace_indexes(const XTP_Read_Data *, const char *, double, size_t *, XTP_Index **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes"
+      ]
+    },
+    {
+      "api_id": "read-min-max",
+      "symbol": "xtp_read_get_min_max",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_get_min_max(const XTP_Read_Data *, const char *, double *, double *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-min-max"
+      ]
+    },
+    {
+      "api_id": "read-query",
+      "symbol": "xtp_read_query_trace_indexes",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_read_query_trace_indexes(const XTP_Read_Data *, size_t, const char *const *, size_t, const XTP_Read_Filter *, size_t *, XTP_Index **)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-query"
+      ]
+    },
+    {
+      "api_id": "legacy-open",
+      "symbol": "xtp_open",
+      "kind": "function",
+      "signature": "XTP_RET_CODE xtp_open(const char *, size_t, XTP_Data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-open"
+      ]
+    },
+    {
+      "api_id": "legacy-destroy",
+      "symbol": "xtp_destroy",
+      "kind": "function",
+      "signature": "void xtp_destroy(XTP_Data *)",
+      "binding": "C",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "object_name": "XTP_Part_Writer",
+      "mutable_fields": [],
+      "owner": "O caller passa um ponteiro de saída ao create e um ponteiro para o handle ao destroy.",
+      "create_operation": "xtp_part_writer_create",
+      "destroy_operation": "xtp_part_writer_destroy",
+      "lifetime": "Handle opaque criado na escrita e zerado no destroy; campos internos não são inventados.",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-type",
+        "evidence:xtplib_c:writer-create",
+        "evidence:xtplib_c:writer-destroy"
+      ]
+    },
+    {
+      "object_name": "XTP_Read_Data",
+      "mutable_fields": [],
+      "owner": "O handle alocado por xtp_read_open pertence à sessão e é liberado por xtp_read_destroy.",
+      "create_operation": "xtp_read_open",
+      "destroy_operation": "xtp_read_destroy",
+      "lifetime": "Do open ao destroy; consultas usam o handle nesse intervalo.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-type",
+        "evidence:xtplib_c:read-open",
+        "evidence:xtplib_c:read-destroy",
+        "evidence:xtplib_c:read-indexes"
+      ]
+    },
+    {
+      "object_name": "XTP_Data",
+      "mutable_fields": [
+        "itp_path",
+        "word_list"
+      ],
+      "owner": "O caller fornece a struct a xtp_open e a libera em cascata por xtp_destroy.",
+      "create_operation": "xtp_open",
+      "destroy_operation": "xtp_destroy",
+      "lifetime": "Dado e words do modelo legado entre open e destroy.",
+      "evidence_refs": [
+        "evidence:xtplib_c:legacy-data-type",
+        "evidence:xtplib_c:legacy-data-path",
+        "evidence:xtplib_c:legacy-data-words",
+        "evidence:xtplib_c:legacy-open",
+        "evidence:xtplib_c:legacy-destroy"
+      ]
+    }
+  ],
+  "coupling": [
+    {
+      "coupling_id": "feed-writer",
+      "topic": "threading",
+      "claim": "feed_begin e feed_put levam thread_id/slot ao writer; nenhum número efetivo de threads é inferido.",
+      "evidence_refs": [
+        "evidence:xtplib_c:writer-feed-begin",
+        "evidence:xtplib_c:writer-feed-put"
+      ]
+    },
+    {
+      "coupling_id": "thread-build",
+      "topic": "build",
+      "claim": "A biblioteca liga Threads::Threads para o mecanismo de escrita assíncrona.",
+      "evidence_refs": [
+        "evidence:xtplib_c:build-thread-link"
+      ]
+    },
+    {
+      "coupling_id": "read-query-model",
+      "topic": "format",
+      "claim": "A leitura consulta valores e preserva XTP_Index como identificação dos traces retornados.",
+      "evidence_refs": [
+        "evidence:xtplib_c:read-indexes",
+        "evidence:xtplib_c:read-query"
+      ]
+    }
+  ],
+  "limitations": [
+    "O mapa cobre as famílias XTP_write, XTP_read e o modelo legado essencial; outras APIs auxiliares não são declaradas inexistentes.",
+    "Assinaturas longas de feed são resumidas com reticências; as citações são a fonte exata.",
+    "Não há medida de paralelismo efetivo, spill I/O, desempenho ou cobertura dinâmica de consumers."
+  ],
+  "evidence_refs": [
+    "evidence:xtplib_c:build-thread-link",
+    "evidence:xtplib_c:legacy-data-path",
+    "evidence:xtplib_c:legacy-data-type",
+    "evidence:xtplib_c:legacy-data-words",
+    "evidence:xtplib_c:legacy-destroy",
+    "evidence:xtplib_c:legacy-open",
+    "evidence:xtplib_c:read-destroy",
+    "evidence:xtplib_c:read-indexes",
+    "evidence:xtplib_c:read-min-max",
+    "evidence:xtplib_c:read-open",
+    "evidence:xtplib_c:read-query",
+    "evidence:xtplib_c:read-type",
+    "evidence:xtplib_c:writer-create",
+    "evidence:xtplib_c:writer-destroy",
+    "evidence:xtplib_c:writer-feed-begin",
+    "evidence:xtplib_c:writer-feed-put",
+    "evidence:xtplib_c:writer-type"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-12-07T03:42:10.483295+00:00",
+  "source_tree": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/mapeamento/v2",
+  "destination": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/production-v2",
+  "policy": "RC8 incremental reconcile; original copy records unchanged",
+  "added": 65,
+  "modified": 0,
+  "removed": 0,
+  "exceptions": [
+    "evaluation/pilot/comparison-v1-v2.md"
+  ],
+  "excluded_from_deterministic_scan": [
+    "__pycache__/",
+    ".pytest_cache/"
+  ],
+  "pair_diff_before": {
+    "exit": 1,
+    "note": "pre-sync pair diff output was not preserved: the same diff -qr capture was re-run after the copy and overwrote the original output; the lost output was not reconstructed. The surviving pre-sync facts are the wave-4 scan measurement (65 source-only files added, 0 modified, 1 destination-only exception) and the 65 added rows of the incremental checksum manifest below. The older wave-9 pair diff (/tgdesenv/src/proj0/u4w7/home2/tmp/orquestra--cf7766d0/20261203-ses_dd16/onda-9/logs/production-v2-pair-diff.log) predates the log-manifest/cache differences and is only a partial precursor, not a replacement for the pre-sync capture.",
+    "evidence": {
+      "added_rows": "checksums/production-v2-sync-20261207T033805Z.jsonl",
+      "added_rows_count": 65,
+      "scan_record": "verification/production-v2-sync-drift-before.scan.json"
+    }
+  },
+  "pair_diff_after": {
+    "exit": 1,
+    "note": "single declared destination-only exception line only",
+    "log": "verification/production-v2-sync.diff.log"
+  },
+  "incremental_checksum_manifest": "checksums/production-v2-sync-20261207T033805Z.jsonl",
+  "destination_global_sha256_post_sync": "a98b8a7239d316d8b3b4f6d00c0c1968269f616e0601b8b2c44f7f85c494ee7c",
+  "digest_pin_check": "verification/production-v2-digest-pin-check.json",
+  "all_digest_pins_match": true,
+  "rc4_rc20_auxiliary_index": "verification/rc4-rc20-current-evidence.json",
+  "audit_bundle_mirror": "pre-RC4 frozen; regeneration pending adjudication (OQ1 resolved: adiar audit-bundle)",
+  "mtimes_preserved": true,
+  "cache_files_unchanged": true,
+  "history_untouched": true
+}

@@ -1,0 +1,502 @@
+{
+  "contract_version": "2",
+  "version": "v2",
+  "handoff_id": "uitp_indexer-dependency-evidence",
+  "producer": "dependency-analyst",
+  "owner": "dependency-analyst",
+  "library_id": "uitp_indexer",
+  "mapper_catalog": "evidencias/catalogs/uitp_indexer.mapper-evidence-catalog.json",
+  "origin": {
+    "kind": "checkout",
+    "library_id": "uitp_indexer",
+    "checkout": "uitp_indexer",
+    "root_commit": "cd7c4b517a8d04e3663bd41b4101f3a97648b18c"
+  },
+  "records": [
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-type",
+      "citation": "Includes/uitp_indexer.h:22",
+      "symbol": "uitp_indexer",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-size-state",
+      "citation": "Includes/uitp_indexer.h:23",
+      "symbol": "new_words_size",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-flag-state",
+      "citation": "Includes/uitp_indexer.h:24",
+      "symbol": "has_index",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-xtp-state",
+      "citation": "Includes/uitp_indexer.h:25",
+      "symbol": "xtp_part",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-words-state",
+      "citation": "Includes/uitp_indexer.h:26",
+      "symbol": "new_words",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:tupi-include",
+      "citation": "Includes/uitp_indexer.h:13",
+      "symbol": "tupi/tupi_types.h",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:xtp-include",
+      "citation": "Includes/uitp_indexer.h:14",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-init",
+      "citation": "Includes/uitp_indexer.h:31",
+      "symbol": "uitp_indexer_init",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-add",
+      "citation": "Includes/uitp_indexer.h:58",
+      "symbol": "uitp_indexer_add",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-finish",
+      "citation": "Includes/uitp_indexer.h:77",
+      "symbol": "uitp_indexer_finish",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:indexer-finish-status",
+      "citation": "Includes/uitp_indexer.h:91",
+      "symbol": "uitp_indexer_finish_status",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-type",
+      "citation": "Includes/uitp_indexed_iter.h:22",
+      "symbol": "uitp_indexed_iterator",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-partition-state",
+      "citation": "Includes/uitp_indexed_iter.h:23",
+      "symbol": "partition",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-list-state",
+      "citation": "Includes/uitp_indexed_iter.h:24",
+      "symbol": "trace_list",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-length-state",
+      "citation": "Includes/uitp_indexed_iter.h:25",
+      "symbol": "trace_len",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-current-state",
+      "citation": "Includes/uitp_indexed_iter.h:26",
+      "symbol": "current",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-init",
+      "citation": "Includes/uitp_indexed_iter.h:60",
+      "symbol": "uitp_indexed_iterator_init",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-has-next",
+      "citation": "Includes/uitp_indexed_iter.h:63",
+      "symbol": "uitp_indexed_iterator_has_next",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-next",
+      "citation": "Includes/uitp_indexed_iter.h:65",
+      "symbol": "uitp_indexed_iterator_next",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-next-header",
+      "citation": "Includes/uitp_indexed_iter.h:67",
+      "symbol": "uitp_indexed_iterator_next_header",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:uitp_indexer:iterator-finish",
+      "citation": "Includes/uitp_indexed_iter.h:76",
+      "symbol": "uitp_indexed_iterator_finish",
+      "source_kind": "code-header",
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "65c585fad852132f461b67bfc472999b62b9219b9156e0f63536b1ca40d2b32e",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-mapping",
+      "consumers": [
+        "guide",
+        "map"
+      ],
+      "consumer": "uitp_indexer",
+      "provider": "uitp_indexer",
+      "kind": "symbol",
+      "classification": "mapper",
+      "classification_reason": null,
+      "unused_reason": null
+    },
+    {
+      "evidence_id": "evidence:dependency:uitp_indexer:indexer-tupi-include",
+      "citation": "Includes/uitp_indexer.h:13",
+      "symbol": "tupi/tupi_types.h",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "uitp_indexer",
+      "provider": "tupi",
+      "kind": "include",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:indexer-to-tupi-include",
+        "tupi",
+        "uitp_indexer"
+      ],
+      "unused_reason": null,
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a"
+    },
+    {
+      "evidence_id": "evidence:dependency:uitp_indexer:indexer-xtp-include",
+      "citation": "Includes/uitp_indexer.h:14",
+      "symbol": "XTP.h",
+      "source_kind": "code-header",
+      "digest_policy": "cooperatio-sha256-utf8-sig-lf-or-raw-v1",
+      "scope": "declared-static-dependencies",
+      "consumer": "uitp_indexer",
+      "provider": "xtplib_c",
+      "kind": "include",
+      "classification": "extra",
+      "classification_reason": "Static dependency evidence for the later integrator-owned graph.",
+      "consumers": [
+        "edge:indexer-to-xtp-include",
+        "uitp_indexer",
+        "xtplib_c"
+      ],
+      "unused_reason": null,
+      "revision": "8c4f34777c5207570ee62c6de9c05991d1b5f2fb",
+      "mode": "head",
+      "sha256": "856ebdbb1c727e29e09634b82e421fa09e6d296b2a6fa0c557f35ee769f9275a"
+    }
+  ]
+}
