@@ -190,6 +190,30 @@ def test_justified_external_extra_is_valid_without_mapper_root_duplication() -> 
     assert evidence_handoff.reconcile_handoff_graph([handoff], graph) == []
 
 
+def test_mapper_local_records_do_not_require_phantom_graph_consumers() -> None:
+    """Map/guide consumers are outside the graph, unlike dependency evidence ids."""
+    local = handoff_record()
+    local.update({
+        "evidence_id": "evidence:lib:local-declaration",
+        "consumer": "lib",
+        "provider": "lib",
+        "kind": "symbol",
+        "consumers": ["guide", "map"],
+    })
+    extra = external_import_record()
+    handoff = valid_handoff([local, extra])
+    graph = {"nodes": [], "edges": [{
+        "edge_id": "lib->external:numpy:import",
+        "consumer": "lib",
+        "provider": "external:numpy",
+        "kind": "import",
+        "scope": "external",
+        "evidence_refs": [extra["evidence_id"]],
+    }]}
+
+    assert evidence_handoff.reconcile_handoff_graph([handoff], graph) == []
+
+
 def test_unexplained_handoff_extra_is_an_orphan() -> None:
     """An unclassified handoff-only id cannot invent mapper provenance."""
     extra = external_import_record()

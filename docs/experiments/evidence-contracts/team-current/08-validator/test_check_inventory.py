@@ -191,3 +191,46 @@ def test_external_domain_result_paths_avoid_unexpanded_globs() -> None:
 
     assert layout["domain-results"]
     assert all("*" not in path for path in layout["domain-results"])
+
+
+def test_inventory_schema_applies_min_length(tmp_path: Path) -> None:
+    """Inventory document validation does not discard standard string constraints."""
+    inventory_path, tree_root, mapping_root, payload = build_inventory_fixture(tmp_path)
+    payload["projects"][0]["library_id"] = "a"
+    inventory_path.write_text(json.dumps(payload), encoding="utf-8")
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    library_id_schema = schema["properties"]["projects"]["items"]["properties"]["library_id"]
+    del library_id_schema["pattern"]
+    library_id_schema["minLength"] = 2
+    schema_path = tmp_path / "inventory.schema.json"
+    schema_path.write_text(json.dumps(schema), encoding="utf-8")
+
+    report = check_inventory.validate_inventory(
+        inventory_path=inventory_path,
+        tree_root=tree_root,
+        schema_path=schema_path,
+        mapping_root=mapping_root,
+        root_resolver=lambda checkout: ROOT_COMMIT,
+    )
+
+    assert report.schema_errors != ()
+
+
+def test_inventory_invalid_schema_reports_metaschema_not_instance_errors(tmp_path: Path) -> None:
+    """The inventory boundary never uses a malformed schema to validate its document."""
+    inventory_path, tree_root, mapping_root, _ = build_inventory_fixture(tmp_path)
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema["required"] = "projects"
+    schema_path = tmp_path / "inventory.schema.json"
+    schema_path.write_text(json.dumps(schema), encoding="utf-8")
+
+    report = check_inventory.validate_inventory(
+        inventory_path=inventory_path,
+        tree_root=tree_root,
+        schema_path=schema_path,
+        mapping_root=mapping_root,
+        root_resolver=lambda checkout: ROOT_COMMIT,
+    )
+
+    assert any("metaschema" in error for error in report.schema_errors)
+    assert "unknown field" not in " ".join(report.schema_errors)

@@ -36,7 +36,13 @@ SOURCE_KINDS = frozenset({"source", "instrument", "contract", "map-input"})
 AUDIT_SCHEMA_NAME = "audit-manifest.schema.json"
 ROOTS_SCHEMA_NAME = "bundle-roots.schema.json"
 EXCLUDED_DIRECTORIES = frozenset({"__pycache__", ".pytest_cache", "domain-fixtures"})
+REVIEW_TEST_INPUTS = frozenset({
+    "08-validator/test_check_mapping.py",
+    "09-engine/test_audit_bundle.py",
+    "09-engine/test_replay.py",
+})
 INVENTORY_EVIDENCE_PREFIX = "evidence:inventory:"
+WORKING_BUNDLE_DIRECTORY = ".working"
 ROOT_INPUT_NAMES = frozenset({
     "01-brief.md", "02-canon.json", "03-artifacts.json", "06-gates.md",
     "07-rubric.md", "07-rubric.sha256", "layout.json", "open-notes.json", "priors.json",
@@ -410,7 +416,9 @@ def local_record(path: Path, checkout: Path, source_root: str, bundle_root: str,
 
 
 def excluded_cell_file(relative: str) -> bool:
-    """Exclude tests, generated reports and bytecode from replay instruments."""
+    """Exclude generated files while retaining declared review test materials."""
+    if relative in REVIEW_TEST_INPUTS:
+        return False
     name = PurePosixPath(relative).name
     return name.startswith("test_") or name.endswith(".pyc") or name == "report.md"
 
@@ -453,6 +461,12 @@ def collect_fixture_metadata_records(tree_root: Path) -> list[dict]:
     return records
 
 
+def source_bundle_path(checkout: str, path: str, mode: str) -> str:
+    """Keep mutable working bytes physically distinct from their immutable BASE."""
+    working_directory = f"{WORKING_BUNDLE_DIRECTORY}/" if mode == "working" else ""
+    return f"sources/{checkout}/{working_directory}{path}"
+
+
 def evidence_source_record(row: dict, default_checkout: str = "") -> dict:
     """Translate one mapper/handoff evidence row into a unique HEAD/working input."""
     checkout = row.get("checkout") or default_checkout
@@ -461,7 +475,7 @@ def evidence_source_record(row: dict, default_checkout: str = "") -> dict:
     return {
         "id": row["evidence_id"], "kind": "source", "source_root": checkout,
         "source_revision": row["revision"], "path": path, "mode": mode,
-        "bundle_path": f"sources/{checkout}/{path}", "sha256": row["sha256"],
+        "bundle_path": source_bundle_path(checkout, path, mode), "sha256": row["sha256"],
     }
 
 
@@ -471,8 +485,8 @@ def source_records_from_json(path: Path) -> list[dict]:
     if path.name == "source-snapshots.json":
         return [dict(row, id=f"source:{row['checkout']}:{row['path']}", kind="source",
                          source_root=row["checkout"], source_revision=row["revision"],
-                         bundle_path=f"sources/{row['checkout']}/{row['path']}")
-                for row in payload.get("sources", [])]
+                         bundle_path=source_bundle_path(row["checkout"], row["path"], row["mode"]))
+                for row in payload.get("sources", []) if row["mode"] == "head"]
     if path.name.endswith(".dependency-evidence.json"):
         return [evidence_source_record(row, payload["origin"]["checkout"])
                 for row in payload.get("records", [])]
@@ -504,7 +518,7 @@ def inventory_source_record(project: dict, item: dict, index: int) -> dict:
         "id": f"{INVENTORY_EVIDENCE_PREFIX}{project['library_id']}:{index}",
         "kind": "source", "source_root": checkout,
         "source_revision": item["root_commit"], "path": relative_path, "mode": "working",
-        "bundle_path": f"sources/{checkout}/{relative_path}", "sha256": "",
+        "bundle_path": source_bundle_path(checkout, relative_path, "working"), "sha256": "",
     }
 
 

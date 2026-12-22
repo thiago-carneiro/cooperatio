@@ -1,0 +1,89 @@
+{
+  "captured_at": "2026-12-22T13:12:07Z",
+  "scope": "incomplete_current_increment_only",
+  "cycle_state": "open_not_resolved_OQ1_B",
+  "source_repository": "/tgdesenv/src/proj0/u4w7/src/itp/docs",
+  "source_commit": "8c87a0d307f6d98992817cccf065c0ec10211e70",
+  "source_tree_object": "92db0dbb922fce2d68c46289bf7aec3628c2e6c5",
+  "source_tree": "/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2",
+  "destination_tree": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/team-current",
+  "prior_snapshot": {
+    "package_commit": "6530b909a514147f052e6cb38d6927d3699b8147",
+    "prior_manifest_sha256": "30ec6a2f5f54e147b8d05a35050bec8972b39c3f25c916dadd87566ba2abc075",
+    "prior_status": "PRESERVED_CURRENT_P8_MEASURED_TECHNICAL_GO_OWNER_PENDING",
+    "prior_p8_state": "independent_approved_GO_owner_pending",
+    "current_p8_evidence_sha256": "94ed93083f7f38e2e923d46cacbc140e2b1f00630b435913d3f5035365bdf937"
+  },
+  "counts": {
+    "source_non_cache_regular_files": 206,
+    "added_regular_files": 9,
+    "modified_regular_files": 30,
+    "unchanged_regular_files": 167,
+    "removed_regular_files": 0,
+    "destination_only_non_cache_regular_files": 0,
+    "destination_cache_regular_files_preserved": 54
+  },
+  "excluded_from_deterministic_scan": [
+    "__pycache__/",
+    ".pytest_cache/"
+  ],
+  "pair_diff": {
+    "before": {
+      "log": "verification/team-current-sync-before.diff.log",
+      "exit_code": 1,
+      "result": "differences_found"
+    },
+    "after": {
+      "log": "verification/team-current-sync-after.diff.log",
+      "exit_code": 0,
+      "result": "no_differences"
+    }
+  },
+  "incremental_checksum_manifest": "checksums/team-current-sync-20261222T131207Z.jsonl",
+  "incremental_checksum_manifest_sha256": "b2718d6477ea05ec87fe20722f6460574b33761e27880b31b72fd947e462644f",
+  "mirrored_tree_sha256": "c3dc84d4bd394ea3d41a0197dbeeaa212bf855d2d3ff8636cd37bbe0a5f15eb9",
+  "mirrored_tree_digest_algorithm": "SHA-256 over UTF-8 JSON array records [path, bytes, sha256] sorted by path for selected destination non-cache regular files; no mtime, uid, gid or inode; excludes manifest and validation record.",
+  "mtimes_preserved": true,
+  "destination_caches_untouched": true,
+  "history_preservation": {
+    "copies_unchanged": true,
+    "current_p8_evidence_unchanged": true,
+    "old_team_current_checksum_manifest_unchanged": true,
+    "production_v2_unchanged": true,
+    "schema_version_remains_1": true,
+    "existing_manifest_fields_semantically_unchanged": true
+  },
+  "current_state": {
+    "technical_go": false,
+    "finalizer_converged": false,
+    "complete_consistent": false,
+    "improvement_proven": false,
+    "owner_acceptance": "pending",
+    "a4_allowed_current": "unknown",
+    "p_sensitivity": {
+      "status": "blocking_expected",
+      "stored_report_sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc",
+      "stored_sensitivity_sha256": "b0ee1493335d8d27dde8d3d18898bcefbf35ca916cf1f7e385fedd17d81339f2",
+      "fresh_exit_code": 1,
+      "fresh_blocking_gates": [
+        "p-sensitivity"
+      ],
+      "fresh_high_count": 0,
+      "diagnostic_only": true
+    },
+    "d1_p_anonymity": {
+      "state": "deferred_pending_no_row",
+      "row_applied": false
+    },
+    "d4_production_exclusions": {
+      "state": "selected_not_applied",
+      "selected_covers": [],
+      "row_applied": false
+    }
+  },
+  "incremental_validation": {
+    "profile": "team-current-incomplete-increment-validation",
+    "record": "/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-incremental-validation.json",
+    "scope_note": "integrity_only_not_technical_go"
+  }
+}

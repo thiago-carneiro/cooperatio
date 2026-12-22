@@ -25,6 +25,7 @@ RECORD_FIELDS = {
     "symbol", "source_kind", "imported_module", "import_root", "kind", "scope", "sha256",
     "digest_policy", "classification", "classification_reason", "consumers", "unused_reason",
 }
+IMPORT_ONLY_FIELDS = {"line", "imported_module", "import_root"}
 
 
 class DependencyInputError(ValueError):
@@ -212,11 +213,16 @@ def _evidence_index(handoffs: Iterable[dict]) -> tuple[dict[str, dict], list[str
     for handoff in handoffs:
         for record in handoff.get("records", []):
             evidence_id = record.get("evidence_id")
+            if not str(evidence_id).startswith(evidence_handoff.CUSTOM_EVIDENCE_PREFIX):
+                continue
             if evidence_id in records:
                 errors.append(f"unsupported: duplicate import evidence {evidence_id}")
                 continue
-            if set(record) != RECORD_FIELDS:
-                errors.append(f"unsupported: incomplete import evidence {evidence_id}")
+            expected_fields = RECORD_FIELDS if record.get("kind") == "import" else (
+                RECORD_FIELDS - IMPORT_ONLY_FIELDS
+            )
+            if set(record) != expected_fields:
+                errors.append(f"unsupported: incomplete dependency evidence {evidence_id}")
                 continue
             records[evidence_id] = record
     return records, errors
@@ -245,13 +251,15 @@ def _record_edge_errors(edge: dict, record: dict) -> list[str]:
     if record["consumer"] != edge["consumer"] or record["provider"] != edge["provider"]:
         return [f"reversed: {edge_id} disagrees with evidence {record['evidence_id']}"]
     errors = []
-    expected_provider = IMPORT_PROVIDERS.get(record["import_root"])
-    if expected_provider != edge["provider"]:
-        errors.append(f"unsupported: {edge_id} provider does not match imported module")
-    if record["kind"] != edge["kind"] or record["scope"] != edge["scope"]:
+    scopes_differ = record["scope"] not in {edge["scope"], "declared-static-dependencies"}
+    if record["kind"] != edge["kind"] or scopes_differ:
         errors.append(f"unsupported: {edge_id} kind/scope differs from its evidence")
-    if record["imported_module"].split(".", 1)[0] != record["import_root"]:
-        errors.append(f"unsupported: {edge_id} imported root is inconsistent")
+    if record["kind"] == "import":
+        expected_provider = IMPORT_PROVIDERS.get(record["import_root"])
+        if expected_provider != edge["provider"]:
+            errors.append(f"unsupported: {edge_id} provider does not match imported module")
+        if record["imported_module"].split(".", 1)[0] != record["import_root"]:
+            errors.append(f"unsupported: {edge_id} imported root is inconsistent")
     revision = record["revision"]
     if not HEX_REVISION.fullmatch(revision) or revision == ZERO_REVISION:
         errors.append(f"unsupported: {edge_id} has a fake evidence base revision")

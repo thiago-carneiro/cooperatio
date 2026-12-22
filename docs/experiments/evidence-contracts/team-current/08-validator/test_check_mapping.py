@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import posixpath
+import socket
 import subprocess
 
 import pytest
@@ -11,6 +13,8 @@ import pytest
 import check_inventory
 import check_mapping
 import content_identity
+import schema_engine
+import validator
 
 
 ROOT_COMMIT = "a" * 40
@@ -50,6 +54,244 @@ def fake_git_runner(
             return completed(files[relative_path])
         return completed(stderr=b"unexpected command", returncode=2)
     return runner
+
+
+def run_git(repo: Path, *arguments: str) -> str:
+    """Run one git command inside a temporary test repository."""
+    completed = subprocess.run(
+        ["git", "-C", str(repo), *arguments],
+        check=True, capture_output=True, text=True,
+    )
+    return completed.stdout.strip()
+
+
+def init_git_repo(repo: Path) -> None:
+    """Create an isolated git repository configured for test commits."""
+    repo.mkdir(parents=True)
+    run_git(repo, "init", "-q")
+    run_git(repo, "config", "user.email", "test@example.invalid")
+    run_git(repo, "config", "user.name", "Test User")
+    run_git(repo, "config", "commit.gpgsign", "false")
+
+
+def commit_repo_files(repo: Path, files: dict[str, str], message: str) -> str:
+    """Write files and commit them, returning the full 40-hex revision."""
+    for relative_path, text in files.items():
+        target = repo / relative_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    run_git(repo, "add", "-A")
+    run_git(repo, "commit", "-q", "-m", message)
+    revision = run_git(repo, "rev-parse", "HEAD")
+    assert check_mapping.HEX_COMMIT.fullmatch(revision)
+    return revision
+
+
+def moved_checkout_repository(tmp_path: Path) -> tuple[Path, str, str, str]:
+    """Create a repo with declared commit A and moved observed commit B."""
+    repo = tmp_path / "itp"
+    init_git_repo(repo)
+    declared_text = "first\nexpected_symbol(value);\n"
+    declared_revision = commit_repo_files(repo, {"Fontes/example.c": declared_text}, "declared")
+    observed_revision = commit_repo_files(
+        repo, {"Fontes/example.c": "moved line one\nmoved line two\n"}, "observed")
+    (repo / "Fontes" / "example.c").write_text("worktree poison\n", encoding="utf-8")
+    return repo, declared_revision, observed_revision, declared_text
+
+
+def test_declared_revision_policy_reads_declared_head_when_observed_moved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Declared-revision reads return declared commit bytes despite a moved HEAD."""
+    _repo, declared_revision, observed_revision, declared_text = moved_checkout_repository(tmp_path)
+    assert observed_revision != declared_revision
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+
+    source, error = reader.read_evidence(evidence_record())
+
+    assert error == ""
+    assert source is not None
+    assert source.text == declared_text
+    assert source.mode == "head"
+    assert source.revision == declared_revision
+    assert source.sha256 == check_mapping.source_digest(declared_text.encode("utf-8"))
+    assert check_mapping.validate_citation(evidence_record(), source) == ""
+
+
+def test_declared_revision_policy_rejects_missing_path_without_worktree_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A path absent at the declared commit cannot fall back to observed HEAD or disk."""
+    repo = tmp_path / "itp"
+    init_git_repo(repo)
+    declared_revision = commit_repo_files(
+        repo, {"Fontes/example.c": "first\nexpected_symbol(value);\n"}, "declared")
+    observed_revision = commit_repo_files(
+        repo, {"Fontes/only_observed.c": "first\nexpected_symbol(value);\n"}, "observed")
+    assert observed_revision != declared_revision
+    assert (repo / "Fontes" / "only_observed.c").is_file()
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    record = evidence_record()
+    record.citation = "Fontes/only_observed.c:2"
+    reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+
+    source, error = reader.read_evidence(record)
+
+    assert source is None
+    assert f"cannot read {declared_revision}:Fontes/only_observed.c" in error
+
+
+@pytest.mark.parametrize("candidate", ["HEAD", "master", "0123456789ab", "z" * 40, "--help"])
+def test_declared_revision_rejects_non_literal_or_missing_object_revision(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, candidate: str,
+) -> None:
+    """Only literal 40-hex declared commits are read; missing objects stay loud."""
+    repo = tmp_path / "itp"
+    init_git_repo(repo)
+    declared_text = "first\nexpected_symbol(value);\n"
+    declared_revision = commit_repo_files(repo, {"Fontes/example.c": declared_text}, "declared")
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+
+    with pytest.raises(check_mapping.MappingInputError, match="revision"):
+        reader.read_git_object("itp", "Fontes/example.c", candidate)
+    missing = "f" * 40
+    with pytest.raises(check_mapping.MappingInputError, match=f"cannot read {missing}:"):
+        reader.read_git_object("itp", "Fontes/example.c", missing)
+    assert reader.read_git_object("itp", "Fontes/example.c", declared_revision) == declared_text.encode()
+
+
+def test_strict_policy_default_rejects_moved_head_while_declared_policy_accepts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Default strict rejection is unchanged; policy opt-in selects declared reads."""
+    _repo, declared_revision, observed_revision, declared_text = moved_checkout_repository(tmp_path)
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    strict_reader = check_mapping.SourceReader(tmp_path)
+    declared_reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+    assert strict_reader.source_policy == check_mapping.SOURCE_POLICY_STRICT
+    assert check_mapping.selected_source_reader(tmp_path, None).source_policy == check_mapping.DEFAULT_SOURCE_POLICY
+    selected = check_mapping.selected_source_reader(tmp_path, None, source_policy="declared-revision")
+    assert selected.source_policy == check_mapping.SOURCE_POLICY_DECLARED
+
+    strict_source, strict_error = strict_reader.read_evidence(evidence_record())
+    declared_source, declared_error = declared_reader.read_evidence(evidence_record())
+
+    assert strict_source is None
+    assert "stale/wrong checkout 'itp'" in strict_error
+    assert f"observed {observed_revision}" in strict_error
+    assert declared_error == ""
+    assert declared_source is not None
+    assert declared_source.text == declared_text and declared_source.revision == declared_revision
+    with pytest.raises(check_mapping.MappingInputError, match="unknown source policy"):
+        check_mapping.SourceReader(tmp_path, source_policy="unknown")
+
+
+def test_source_policy_bundle_conflict_and_unknown_cli_choice(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Declared policy refuses bundles early; unknown CLI choices stay exit 2."""
+    bundle = tmp_path / "bundle"
+    mapping_root = tmp_path / "missing-map"
+    with pytest.raises(check_mapping.MappingInputError, match="--source-policy cannot be combined with --source-bundle"):
+        check_mapping.selected_source_reader(tmp_path, bundle, source_policy="declared-revision")
+    with pytest.raises(check_mapping.MappingInputError, match="--source-policy cannot be combined with --source-bundle"):
+        check_mapping.validate_mapping(
+            mapping_root, tmp_path, tmp_path, False, bundle, source_policy="declared-revision")
+    exit_code = check_mapping.main([
+        "--mapping-root", str(mapping_root), "--source-bundle", str(bundle),
+        "--source-policy", "declared-revision",
+    ])
+    captured = capsys.readouterr()
+    assert exit_code == 2
+    assert "tool-failure: --source-policy cannot be combined with --source-bundle" in captured.out
+    with pytest.raises(SystemExit) as raised:
+        check_mapping.main(["--source-policy", "bogus"])
+    assert raised.value.code == 2
+
+
+def test_module_source_and_evidence_reads_agree_under_both_policies(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """check_module_sources follows the same declared-revision rule as read_evidence."""
+    _repo, declared_revision, _observed, declared_text = moved_checkout_repository(tmp_path)
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    payload = {"modules": [{"module_id": "core", "source_files": ["Fontes/example.c"]}]}
+    strict_report = check_mapping.MappingReport()
+    strict_report.evidence["evidence:itp:test"] = evidence_record()
+    check_mapping.check_module_sources(
+        strict_report, "itp", payload, check_mapping.SourceReader(tmp_path))
+    assert strict_report.relation_errors == 1
+    assert strict_report.snapshots == {}
+    declared_report = check_mapping.MappingReport()
+    declared_report.evidence["evidence:itp:test"] = evidence_record()
+    declared_reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+    check_mapping.check_module_sources(declared_report, "itp", payload, declared_reader)
+
+    assert declared_report.relation_errors == 0
+    snapshot = declared_report.snapshots["itp:Fontes/example.c"]
+    assert snapshot.mode == "head"
+    assert snapshot.revision == declared_revision
+    assert snapshot.sha256 == check_mapping.source_digest(declared_text.encode("utf-8"))
+
+
+def test_declared_revision_policy_keeps_working_allowlist_on_observed_worktree(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Working-mode evidence stays an explicit working-tree read on the observed HEAD."""
+    repo = tmp_path / "tupi"
+    init_git_repo(repo)
+    declared_revision = commit_repo_files(repo, {"Fontes/example.c": "declared only\n"}, "declared")
+    observed_revision = commit_repo_files(repo, {"Fontes/example.c": "observed head\n"}, "observed")
+    working_text = "first\nexpected_symbol(value);\n"
+    (repo / "Fontes" / "example.c").write_text(working_text, encoding="utf-8")
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "tupi", declared_revision)
+    record = evidence_record(sorted(check_mapping.WORKING_EVIDENCE_IDS)[0])
+    record.checkout = "tupi"
+    record.citation = "Fontes/example.c:2"
+    record.symbol = "expected_symbol"
+    reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+
+    source, error = reader.read_evidence(record)
+
+    assert error == ""
+    assert source is not None
+    assert source.mode == "working"
+    assert source.revision == observed_revision
+    assert source.text == working_text
+    assert check_mapping.validate_citation(record, source) == ""
+
+
+def test_declared_revision_missing_checkout_provenance_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Declared policy rejects a checkout without declared provenance, including external."""
+    _repo, declared_revision, _observed, _declared = moved_checkout_repository(tmp_path)
+    monkeypatch.setitem(check_mapping.DECLARED_HEADS, "itp", declared_revision)
+    reader = check_mapping.SourceReader(tmp_path, source_policy="declared-revision")
+
+    with pytest.raises(check_mapping.MappingInputError, match="no declared evidence provenance"):
+        reader.declared_revision("missing-checkout")
+    assert "no declared evidence provenance" in reader.checkout_error("adaptador_itp")
+
+
+def test_schema_documents_refuse_schema_without_draft(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Missing $schema remains a loud SchemaEngineError (characterization, not a fix)."""
+    contracts = tmp_path / "contracts"
+    contracts.mkdir()
+    schema_path = contracts / "no-draft.schema.json"
+    schema_path.write_text(json.dumps({"type": "object"}))
+    document = tmp_path / "document.json"
+    document.write_text("{}\n")
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", contracts)
+    report = check_mapping.MappingReport()
+    spec = check_mapping.DocumentSpec("library-maps", document, schema_path, "itp")
+
+    with pytest.raises(schema_engine.SchemaEngineError, match="\\$schema"):
+        check_mapping.validate_schema_documents(report, [spec], check_inventory.load_cell_validator())
 
 
 def test_head_evidence_is_resolved_without_reading_dirty_worktree(tmp_path: Path) -> None:
@@ -190,6 +432,22 @@ Referência textual `evidence:geovation:*` sem id.
     assert "evidence:geovation:" not in prose_ids
 
 
+def test_markdown_catalog_accepts_blank_lines_and_skips_separator() -> None:
+    """The production guide's spaced table yields exactly its evidence rows."""
+    text = """| Evidence ID | Checkout | Citation | Symbol | Source kind |
+
+| --- | --- | --- | --- | --- |
+
+| `evidence:lib:first` | lib | `a.c:1` | `one` | code-source |
+
+| `evidence:lib:second` | lib | `b.c:2` | `two` | code-header |
+"""
+
+    records = check_mapping.parse_markdown_catalog(text, "lib", ROOT_COMMIT, "lib", "guide")
+
+    assert [record.evidence_id for record in records] == ["evidence:lib:first", "evidence:lib:second"]
+
+
 def test_unknown_evidence_reference_fails_claim_without_fake_zero() -> None:
     """An unresolved evidence id counts as a failed claim, not as no work."""
     report = check_mapping.MappingReport()
@@ -238,12 +496,18 @@ def test_mapped_inventory_covers_real_eligible_map(tmp_path: Path) -> None:
     assert check_mapping.gate_result("d-coverage", report) == "pass"
 
 
-def test_schema_unknown_field_is_counted_as_invalid_document(tmp_path: Path) -> None:
+def test_schema_unknown_field_is_counted_as_invalid_document(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Closed schemas reject unknown fields without normalizing the input."""
     schema_path = tmp_path / "schema.json"
-    schema_path.write_text(json.dumps({"type": "object", "additionalProperties": False, "properties": {}}))
+    schema_path.write_text(json.dumps({
+        "$schema": schema_engine.DRAFT7, "type": "object",
+        "additionalProperties": False, "properties": {},
+    }))
     document_path = tmp_path / "document.json"
     document_path.write_text('{"unexpected": true}')
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", tmp_path)
     report = check_mapping.MappingReport()
     spec = check_mapping.DocumentSpec("library-maps", document_path, schema_path, "itp")
 
@@ -342,6 +606,279 @@ def test_emitted_result_set_is_exactly_the_three_assigned_gates(tmp_path: Path) 
         assert "contract_version" not in result
         assert any(item["path"].endswith("05-contracts/domain-assertions.json")
                    for item in result["inputs"])
+
+
+def zero_coverage() -> dict:
+    """Return the empty coverage counters needed to build domain results."""
+    return {"eligible_total": 0, "accounted_total": 0, "mapped_total": 0,
+            "owner_excluded_total": 0, "unexplained_total": 0,
+            "incomplete_package_total": 0, "invalid_owner_excluded_total": 0,
+            "not_library_total": 0, "pending_total": 0}
+
+
+def write_evidence_support(mapping_root: Path) -> None:
+    """Create the verifier-owned evidence files referenced as common inputs."""
+    evidence_dir = mapping_root / "evidencias"
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("evidence-report.json", "README.md", "source-snapshots.json"):
+        (evidence_dir / name).write_text("{}\n" if name.endswith(".json") else "evidence\n")
+
+
+def test_schema_domain_inputs_include_measured_assembly_manifest(tmp_path: Path) -> None:
+    """The assigned assembly manifest is measured, not discarded from schema inputs."""
+    report = check_mapping.MappingReport()
+    report.coverage = zero_coverage()
+    manifest = tmp_path / "assembly-manifest.json"
+    manifest.write_text("{}\n", encoding="utf-8")
+    report.input_files["d-schema-validation"].add(manifest)
+    write_evidence_support(tmp_path)
+    validator_module = check_inventory.load_cell_validator()
+
+    check_mapping.write_domain_results(report, tmp_path, True, validator_module)
+
+    result = json.loads((tmp_path / "checks" / "schema-validation.json").read_text(encoding="utf-8"))
+    expected = check_inventory.input_record(check_mapping.CELL_ROOT, manifest, validator_module)
+    assert expected in result["inputs"]
+    assert all(Path(item["path"]).name != "03-artifacts.json" for item in result["inputs"])
+
+
+def test_make_specs_includes_three_new_mapping_groups_and_optional_acceptance(
+    tmp_path: Path,
+) -> None:
+    """Mapper catalogs, completions and dependency handoffs get specs; acceptance stays optional."""
+    mapping_root = tmp_path / "map"
+    for relative in (
+        "evidencias/catalogs/b.mapper-evidence-catalog.json",
+        "evidencias/catalogs/a.mapper-evidence-catalog.json",
+        "handoffs/lib.completion.json",
+        "handoffs/lib.dependency-evidence.json",
+        "assembly-manifest.json",
+    ):
+        path = mapping_root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}\n", encoding="utf-8")
+    args = (mapping_root, tmp_path / "inventory.json", {},
+            tmp_path / "apis.json", tmp_path / "states.json", tmp_path / "evidence.json")
+    specs = check_mapping.make_specs(*args)
+    by_artifact: dict[str, list] = {}
+    for spec in specs:
+        by_artifact.setdefault(spec.artifact, []).append(spec)
+
+    catalog_names = [spec.path.name for spec in by_artifact["mapper-evidence-catalogs"]]
+    assert catalog_names == ["a.mapper-evidence-catalog.json", "b.mapper-evidence-catalog.json"]
+    assert by_artifact["mapper-evidence-catalogs"][0].schema_path.name == "mapper-evidence-catalog.schema.json"
+    assert [spec.path.name for spec in by_artifact["mapper-completions"]] == ["lib.completion.json"]
+    assert by_artifact["mapper-completions"][0].schema_path.name == "mapper-completion.schema.json"
+    dependency = by_artifact["dependency-evidence-handoffs"]
+    assert [spec.path.name for spec in dependency] == ["lib.dependency-evidence.json"]
+    assert dependency[0].schema_path.name == "evidence-handoff.schema.json"
+    assert "assembly-manifest" in by_artifact
+    assert "acceptance-record" not in by_artifact
+    assert not (mapping_root / "owner" / "acceptance.json").exists()
+    assert check_mapping.make_specs(*args) == specs
+
+
+@pytest.mark.parametrize(("relative_path", "artifact"), [
+    ("evidencias/catalogs/bad.mapper-evidence-catalog.json", "mapper-evidence-catalogs"),
+    ("handoffs/bad.completion.json", "mapper-completions"),
+    ("handoffs/bad.dependency-evidence.json", "dependency-evidence-handoffs"),
+])
+def test_newly_included_group_reports_real_schema_findings(
+    tmp_path: Path, relative_path: str, artifact: str,
+) -> None:
+    """A malformed document in a new group becomes a real schema finding."""
+    mapping_root = tmp_path / "map"
+    path = mapping_root / relative_path
+    path.parent.mkdir(parents=True)
+    path.write_text('{"unexpected": true}\n', encoding="utf-8")
+    specs = check_mapping.make_specs(
+        mapping_root, tmp_path / "inventory.json", {},
+        tmp_path / "apis.json", tmp_path / "states.json", tmp_path / "evidence.json")
+    report = check_mapping.MappingReport()
+
+    check_mapping.validate_schema_documents(report, specs, check_inventory.load_cell_validator())
+
+    assert report.schema_documents == 1
+    assert report.schema_invalid_documents == 1
+    assert any(finding.gate == "d-schema-validation" and finding.artifact == artifact
+               for finding in report.findings)
+
+
+def test_schema_documents_resolve_local_sibling_ref_through_engine(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A sibling schema inside the permitted contracts root resolves via the engine."""
+    contracts = tmp_path / "contracts"
+    contracts.mkdir()
+    (contracts / "sibling.schema.json").write_text(
+        json.dumps({"$schema": schema_engine.DRAFT7, "type": "integer"}))
+    root = contracts / "root.schema.json"
+    root.write_text(json.dumps({
+        "$schema": schema_engine.DRAFT7, "type": "object",
+        "properties": {"value": {"$ref": "sibling.schema.json"}}, "required": ["value"],
+    }))
+    document = tmp_path / "document.json"
+    document.write_text('{"value": 1}\n')
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", contracts)
+    report = check_mapping.MappingReport()
+    spec = check_mapping.DocumentSpec("library-maps", document, root, "itp")
+
+    payloads = check_mapping.validate_schema_documents(
+        report, [spec], check_inventory.load_cell_validator())
+
+    assert report.schema_invalid_documents == 0
+    assert payloads["library-maps"] == {"value": 1}
+
+
+def test_schema_documents_reject_schema_outside_permitted_contracts_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A schema outside the permitted contracts root is refused before validation."""
+    permitted = tmp_path / "contracts"
+    permitted.mkdir()
+    outside = tmp_path / "outside.schema.json"
+    outside.write_text(json.dumps({"$schema": schema_engine.DRAFT7, "type": "object"}))
+    document = tmp_path / "document.json"
+    document.write_text("{}\n")
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", permitted)
+    report = check_mapping.MappingReport()
+    spec = check_mapping.DocumentSpec("library-maps", document, outside, "itp")
+
+    with pytest.raises(schema_engine.SchemaEngineError, match="outside|permitted"):
+        check_mapping.validate_schema_documents(
+            report, [spec], check_inventory.load_cell_validator())
+
+
+def test_schema_documents_refuse_remote_ref_without_socket(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A remote schema reference is refused deterministically before any socket call."""
+    def forbidden_socket(*args: object, **kwargs: object) -> None:
+        raise AssertionError("network socket activity is forbidden")
+
+    monkeypatch.setattr(socket, "socket", forbidden_socket)
+    contracts = tmp_path / "contracts"
+    contracts.mkdir()
+    root = contracts / "root.schema.json"
+    root.write_text(json.dumps({
+        "$schema": schema_engine.DRAFT7,
+        "$ref": "https://remote.invalid/forbidden.schema.json",
+    }))
+    document = tmp_path / "document.json"
+    document.write_text("{}\n")
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", contracts)
+    report = check_mapping.MappingReport()
+    spec = check_mapping.DocumentSpec("library-maps", document, root, "itp")
+
+    with pytest.raises(schema_engine.RemoteRefRefused):
+        check_mapping.validate_schema_documents(
+            report, [spec], check_inventory.load_cell_validator())
+
+
+def test_schema_documents_count_metaschema_failure_without_instance_payload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An invalid metaschema is reported and blocks the instance validation."""
+    contracts = tmp_path / "contracts"
+    contracts.mkdir()
+    schema_path = contracts / "broken.schema.json"
+    schema_path.write_text(json.dumps({"$schema": schema_engine.DRAFT7, "type": 7}))
+    document = tmp_path / "document.json"
+    document.write_text('{"value": 1}\n')
+    monkeypatch.setattr(check_mapping, "CONTRACTS_ROOT", contracts)
+    report = check_mapping.MappingReport()
+    spec = check_mapping.DocumentSpec("library-maps", document, schema_path, "itp")
+
+    payloads = check_mapping.validate_schema_documents(
+        report, [spec], check_inventory.load_cell_validator())
+
+    assert payloads == {}
+    assert report.schema_documents == 1
+    assert report.schema_invalid_documents == 1
+
+
+def setup_domain_input_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    """Create a temporary cell/mapping layout and bind the checker's root to it."""
+    cell_root = (tmp_path / "cell").resolve()
+    mapping_root = (tmp_path / "mapeamento" / "v2").resolve()
+    (cell_root / "state").mkdir(parents=True)
+    (cell_root / "state" / "owner-decisions.jsonl").write_text("", encoding="utf-8")
+    (cell_root / "02-canon.json").write_text("{}\n", encoding="utf-8")
+    catalog = mapping_root / "evidencias" / "catalogs" / "pyitp.mapper-evidence-catalog.json"
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text("{}\n", encoding="utf-8")
+    handoffs = mapping_root / "handoffs"
+    handoffs.mkdir(parents=True)
+    (handoffs / "pyitp.completion.json").write_text(json.dumps({
+        "library_id": "pyitp", "status": "pending", "errors": [], "measured": {"missing": []},
+    }), encoding="utf-8")
+    (handoffs / "pyitp.dependency-evidence.json").write_text(
+        json.dumps(dependency_handoff_payload()), encoding="utf-8")
+    graph = mapping_root / "dependencias" / "dependency-graph.json"
+    graph.parent.mkdir(parents=True)
+    graph.write_text(json.dumps(dependency_graph_payload()), encoding="utf-8")
+    (mapping_root / "assembly-manifest.json").write_text("{}\n", encoding="utf-8")
+    write_evidence_support(mapping_root)
+    monkeypatch.setattr(check_mapping, "CELL_ROOT", cell_root)
+    return cell_root, mapping_root
+
+
+def emit_domain_results_for_tree(mapping_root: Path) -> dict[str, dict]:
+    """Run discovery, schema validation and emission over one temporary tree."""
+    report = check_mapping.MappingReport()
+    report.coverage = zero_coverage()
+    check_mapping.load_coverage_state(report, mapping_root)
+    check_mapping.gather_map_catalogs(report, {}, {}, mapping_root, mapping_root.parent)
+    handoffs = sorted((mapping_root / "handoffs").glob(check_mapping.DEPENDENCY_HANDOFF_GLOB))
+    check_mapping.gather_dependency_inputs(
+        report, mapping_root / "dependencias" / "dependency-graph.json", handoffs)
+    specs = check_mapping.make_specs(
+        mapping_root, mapping_root / "inventario" / "bibliotecas.json", {},
+        mapping_root / "apis" / "public-apis.json",
+        mapping_root / "estado" / "state-ownership.json",
+        mapping_root / "evidencias" / "evidence-report.json")
+    validator_module = check_inventory.load_cell_validator()
+    check_mapping.validate_schema_documents(report, specs, validator_module)
+    check_mapping.write_domain_results(report, mapping_root, True, validator_module)
+    return {name: json.loads((mapping_root / "checks" / f"{name}.json").read_text(encoding="utf-8"))
+            for name in ("citation-resolution", "schema-validation")}
+
+
+def required_gate_row_paths(cell_root: Path) -> dict[str, set[str]]:
+    """Resolve assigned row files exactly as validator.domain_result_hits does."""
+    real_cell = Path(__file__).resolve().parents[1]
+    layout = json.loads((real_cell / "layout.json").read_text(encoding="utf-8"))
+    artifacts = validator.with_version(
+        validator.load_artifact_records(
+            json.loads((real_cell / "03-artifacts.json").read_text(encoding="utf-8"))),
+        layout.get("version-label"))
+    roots = validator.layout_external_roots(cell_root, layout)
+    gate_map = validator.declared_gate_map(artifacts)
+    label = layout.get("version-label")
+    return {
+        gate: {
+            posixpath.normpath(path)
+            for art in gate_map.get(gate, [])
+            for path in validator.resolve_patterns(cell_root, artifacts[art].files, roots, label)
+        }
+        for gate in ("d-citation-resolution", "d-schema-validation")
+    }
+
+
+def test_emitted_domain_results_measure_every_assigned_row_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Emitted citation and schema inputs contain every file assigned to their gate rows."""
+    cell_root, mapping_root = setup_domain_input_tree(tmp_path, monkeypatch)
+    emitted = emit_domain_results_for_tree(mapping_root)
+    required = required_gate_row_paths(cell_root)
+    gates = (("d-citation-resolution", "citation-resolution"),
+             ("d-schema-validation", "schema-validation"))
+    assert required["d-citation-resolution"]
+    assert required["d-schema-validation"]
+    for gate, name in gates:
+        measured = {posixpath.normpath(item["path"]) for item in emitted[name]["inputs"]}
+        assert required[gate] - measured == set(), gate
 
 
 def test_open_note_merge_preserves_existing_notes_and_is_idempotent(tmp_path: Path) -> None:
@@ -607,6 +1144,29 @@ def test_manifest_hash_drift_and_declared_stale_entries_stay_visible(tmp_path: P
     assert len(report.manifest["false_current_mismatches"]) == 1
     assert report.relation_errors == 0
     assert report.findings == []
+
+
+def test_manifest_inputs_relocate_to_the_frozen_mapping_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Relocating a bundle cannot make unchanged manifest input bytes look stale."""
+    mapping_root = tmp_path / "mapping"
+    source = mapping_root / "inventario/bibliotecas.json"
+    source.parent.mkdir(parents=True)
+    source.write_text('{"frozen": true}\n', encoding="utf-8")
+    validator = check_inventory.load_cell_validator()
+    monkeypatch.setattr(check_mapping, "CELL_ROOT", tmp_path / "cell")
+    monkeypatch.setattr(check_mapping, "DEFAULT_MAPPING_ROOT", tmp_path / "mapeamento/v2")
+    entry = {
+        "path": "inventario/bibliotecas.json", "status": "current",
+        "inputs": [{"path": "../mapeamento/v2/inventario/bibliotecas.json",
+                    "sha256": validator.content_digest(source)}],
+        "output_sha256": validator.content_digest(source),
+    }
+
+    mismatches = check_mapping.manifest_hash_mismatches(entry, validator, mapping_root)
+
+    assert mismatches == []
 
 
 def test_schema_result_does_not_claim_unmeasured_artifact_graph_input(tmp_path: Path) -> None:

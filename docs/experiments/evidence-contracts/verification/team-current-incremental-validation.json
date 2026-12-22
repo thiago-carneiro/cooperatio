@@ -1,0 +1,42 @@
+{
+  "profile": "team-current-incomplete-increment-validation",
+  "captured_at": "2026-12-22T13:12:07Z",
+  "source_commit": "8c87a0d307f6d98992817cccf065c0ec10211e70",
+  "checks": {
+    "profile_valid": true,
+    "claims_and_boundaries": true,
+    "source_guard": true,
+    "history_semantic_preserved": true,
+    "mirror_and_jsonl_valid": true,
+    "history_files_preserved": true
+  },
+  "failures": [],
+  "integrity_checks_passed": true,
+  "technical_go_claimed": false,
+  "finalizer_converged": false,
+  "complete_consistent": false,
+  "improvement_proven": false,
+  "owner_acceptance": "pending",
+  "a4_allowed_current": "unknown",
+  "cycle_state": "open_not_resolved",
+  "p_sensitivity": {
+    "status": "blocking_expected",
+    "stored_report_sha256": "ba2f471dade9495255752041c9644e6c3b8511e3f0944fe96d6ffbbf333aeadc",
+    "stored_sensitivity_sha256": "b0ee1493335d8d27dde8d3d18898bcefbf35ca916cf1f7e385fedd17d81339f2",
+    "fresh_exit_code": 1,
+    "fresh_blocking_gates": [
+      "p-sensitivity"
+    ],
+    "fresh_high_count": 0,
+    "diagnostic_only": true
+  },
+  "d1": {
+    "state": "deferred_pending_no_row",
+    "row_applied": false
+  },
+  "d4": {
+    "state": "selected_not_applied",
+    "selected_covers": [],
+    "row_applied": false
+  }
+}

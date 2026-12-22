@@ -21,6 +21,7 @@ import check_inventory
 import domain_results as dr
 import evidence_handoff
 import owner_coverage
+import schema_engine
 from content_identity import CONTENT_IDENTITY_POLICY, content_digest_bytes
 
 CELL_ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,8 @@ DEFAULT_AUXILIARY_ROOT = CELL_ROOT.parents[4] / "home2" / "tmp"
 EXTERNAL_CHECKOUT_ROOT = CELL_ROOT.parents[5] / "up21"
 EXTERNAL_CHECKOUTS = {"adaptador_itp", "BaseGeof", "grid", "LibEngine", "cctools-7.4"}
 DEPENDENCY_HANDOFF_GLOB = "*.dependency-evidence.json"
+MAPPER_CATALOG_GLOB = "*.mapper-evidence-catalog.json"
+MAPPER_COMPLETION_GLOB = "*.completion.json"
 CONTRACTS_ROOT = CELL_ROOT / "05-contracts"
 EVIDENCE_ID = re.compile(r"evidence:[a-z0-9][a-z0-9_.:-]*[a-z0-9_.-]")
 HEX_COMMIT = re.compile(r"^[0-9a-f]{40}$")
@@ -40,6 +43,10 @@ WORKING_EVIDENCE_IDS = frozenset({
     "evidence:tupi:working-itpheader-minmax",
     "evidence:tupi:api-python-get_minmax_header_words",
 })
+SOURCE_POLICY_STRICT = "strict-checkout"
+SOURCE_POLICY_DECLARED = "declared-revision"
+SOURCE_POLICIES = (SOURCE_POLICY_STRICT, SOURCE_POLICY_DECLARED)
+DEFAULT_SOURCE_POLICY = SOURCE_POLICY_STRICT
 
 # HEADs declared by the mapper reports. Evidence never silently moves to a
 # different checkout revision. Only the explicit id above is working-tree data.
@@ -69,6 +76,9 @@ SCHEMA_BY_ARTIFACT = {
     "public-api-catalog": "public-api-catalog.schema.json",
     "state-ownership-analysis": "state-ownership.schema.json",
     "dependency-graph": "dependency-graph.schema.json",
+    "mapper-evidence-catalogs": "mapper-evidence-catalog.schema.json",
+    "mapper-completions": "mapper-completion.schema.json",
+    "dependency-evidence-handoffs": "evidence-handoff.schema.json",
     "evidence-report": "evidence-report.schema.json",
     "assembly-manifest": "assembly-manifest.schema.json",
     "acceptance-record": "acceptance-record.schema.json",
@@ -172,12 +182,28 @@ def run_command(argv: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(argv, check=False, capture_output=True)
 
 
+def validate_source_policy(source_policy: str, source_bundle: Path | None) -> None:
+    """Reject unknown policies and the bundle/policy combination early."""
+    if source_policy not in SOURCE_POLICIES:
+        raise MappingInputError(f"unknown source policy '{source_policy}'")
+    if source_bundle is not None and source_policy != DEFAULT_SOURCE_POLICY:
+        raise MappingInputError("--source-policy cannot be combined with --source-bundle")
+
+
 class SourceReader:
     """Resolve frozen HEAD or explicitly declared working-tree source data."""
 
-    def __init__(self, tree_root: Path, runner: CommandRunner = run_command) -> None:
+    def __init__(
+        self,
+        tree_root: Path,
+        runner: CommandRunner = run_command,
+        source_policy: str = DEFAULT_SOURCE_POLICY,
+    ) -> None:
+        if source_policy not in SOURCE_POLICIES:
+            raise MappingInputError(f"unknown source policy '{source_policy}'")
         self.tree_root = tree_root.resolve()
         self.runner = runner
+        self.source_policy = source_policy
         self.cache: dict[tuple[str, str, str, str], SourceText] = {}
         self.checkout_errors: dict[str, str] = {}
         self.current_heads: dict[str, str] = {}
@@ -188,12 +214,30 @@ class SourceReader:
             return EXTERNAL_CHECKOUT_ROOT / checkout
         return self.tree_root / checkout
 
+    def declared_revision(self, checkout: str) -> str:
+        """Return the pinned declared revision or fail loudly."""
+        revision = DECLARED_HEADS.get(checkout)
+        if revision is None:
+            raise MappingInputError(f"checkout '{checkout}' has no declared evidence provenance")
+        return revision
+
+    def head_revision(self, checkout: str) -> str:
+        """Return the revision used for head-mode reads under the active policy."""
+        if self.source_policy == SOURCE_POLICY_DECLARED:
+            return self.declared_revision(checkout)
+        revision = self.current_heads.get(checkout, "")
+        if not revision:
+            raise MappingInputError(f"checkout '{checkout}' has no resolved HEAD")
+        return revision
+
     def checkout_error(self, checkout: str) -> str:
         """Return a cached wrong/stale-checkout diagnosis, if any."""
         if checkout in self.checkout_errors:
             return self.checkout_errors[checkout]
         expected = DECLARED_HEADS.get(checkout)
-        if expected is None and checkout not in EXTERNAL_CHECKOUTS:
+        undeclared = expected is None and (
+            self.source_policy == SOURCE_POLICY_DECLARED or checkout not in EXTERNAL_CHECKOUTS)
+        if undeclared:
             error = f"checkout '{checkout}' has no declared evidence provenance"
             self.checkout_errors[checkout] = error
             return error
@@ -204,7 +248,7 @@ class SourceReader:
         if not HEX_COMMIT.fullmatch(observed):
             detail = completed.stderr.decode("utf-8", errors="replace").strip()
             error = f"cannot resolve HEAD for '{checkout}': {detail}"
-        elif expected is not None and observed != expected:
+        elif expected is not None and observed != expected and self.source_policy == SOURCE_POLICY_STRICT:
             error = f"stale/wrong checkout '{checkout}': declared HEAD {expected}, observed {observed}"
         else:
             error = ""
@@ -219,7 +263,8 @@ class SourceReader:
         error = self.checkout_error(evidence.checkout)
         if error:
             return None, error
-        revision = self.current_heads[evidence.checkout]
+        revision = (self.head_revision(evidence.checkout) if mode == "head"
+                    else self.current_heads[evidence.checkout])
         try:
             source = self.read_path(evidence.checkout, relative_path, mode, revision)
         except (OSError, UnicodeError, MappingInputError) as exc:
@@ -245,6 +290,10 @@ class SourceReader:
 
     def read_git_object(self, checkout: str, relative_path: str, revision: str) -> bytes:
         """Read an immutable source object, never the possibly dirty worktree."""
+        if not HEX_COMMIT.fullmatch(revision):
+            raise MappingInputError(
+                f"invalid source revision '{revision}': expected a literal 40-hex commit"
+            )
         checkout_path = self.checkout_root(checkout)
         command = ["git", "-c", f"safe.directory={checkout_path}", "-C", str(checkout_path),
                    "show", f"{revision}:{relative_path}"]
@@ -327,9 +376,13 @@ def parse_catalog_rows(
     """Parse rows using the actual table's column names."""
     records: list[EvidenceRecord] = []
     for line in lines:
+        if not line.strip():
+            continue
         if not line.lstrip().startswith("|"):
             break
         cells = markdown_cells(line)
+        if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
+            continue
         if len(cells) != len(headings):
             continue
         # Python 3.9 has no zip(strict=); lengths were checked immediately above.
@@ -409,6 +462,8 @@ def gather_map_catalogs(
     auxiliary_root: Path,
 ) -> None:
     """Collect guide catalogs and declared auxiliary fallbacks."""
+    catalogs = (mapping_root / "evidencias" / "catalogs").glob(MAPPER_CATALOG_GLOB)
+    report.input_files["d-citation-resolution"].update(path for path in catalogs if path.is_file())
     for library_id, payload in maps.items():
         guide = guide_path(mapping_root, map_paths[library_id])
         if guide.is_file():
@@ -836,12 +891,14 @@ def validate_schema_documents(
 ) -> dict[str, dict]:
     """Validate whole JSON documents against their closed schemas."""
     payloads: dict[str, dict] = {}
+    permitted_roots = (CONTRACTS_ROOT.resolve(),)
     for spec in specs:
         report.schema_documents += 1
         report.input_files["d-schema-validation"].update({spec.path, spec.schema_path})
         text = spec.path.read_text(encoding="utf-8-sig")
-        schema = json.loads(spec.schema_path.read_text(encoding="utf-8-sig"))
-        errors = validator.validate_data_text(text, schema, spec.path.name)
+        schema = schema_engine.load_local_schema(spec.schema_path, permitted_roots)
+        result = schema_engine.validate_instance(text, schema, spec.path.name)
+        errors = list(result.metaschema_errors) + list(result.instance_errors)
         if errors:
             report.schema_invalid_documents += 1
             report.schema_unknown_fields += sum("unknown field" in error for error in errors)
@@ -891,7 +948,10 @@ def check_module_sources(
                 error = reader.checkout_error(checkout)
                 if not error:
                     try:
-                        source = reader.read_path(checkout, relative_path, "head", DECLARED_HEADS[checkout])
+                        head_revision = getattr(reader, "head_revision", None)
+                        revision = (head_revision(checkout) if head_revision
+                                    else DECLARED_HEADS[checkout])
+                        source = reader.read_path(checkout, relative_path, "head", revision)
                         report.snapshots[f"{checkout}:{relative_path}"] = source
                     except (OSError, UnicodeError, MappingInputError) as exc:
                         error = str(exc)
@@ -1129,9 +1189,24 @@ def make_specs(
                            CONTRACTS_ROOT / SCHEMA_BY_ARTIFACT["state-ownership-analysis"])]
     specs += [DocumentSpec(artifact, path, CONTRACTS_ROOT / SCHEMA_BY_ARTIFACT[artifact])
               for artifact, path, _ in paths if path.is_file()]
+    specs += glob_specs(mapping_root, "mapper-evidence-catalogs", "evidencias/catalogs", MAPPER_CATALOG_GLOB)
+    specs += glob_specs(mapping_root, "mapper-completions", "handoffs", MAPPER_COMPLETION_GLOB)
+    specs += glob_specs(mapping_root, "dependency-evidence-handoffs", "handoffs", DEPENDENCY_HANDOFF_GLOB)
     if evidence_path.is_file():
         specs.append(DocumentSpec("evidence-report", evidence_path, CONTRACTS_ROOT / SCHEMA_BY_ARTIFACT["evidence-report"]))
     return [spec for spec in specs if spec.path.is_file()]
+
+
+def glob_specs(
+    mapping_root: Path,
+    artifact: str,
+    relative_dir: str,
+    pattern: str,
+) -> list[DocumentSpec]:
+    """Build sorted specs for one existing mapping glob group."""
+    schema_path = CONTRACTS_ROOT / SCHEMA_BY_ARTIFACT[artifact]
+    return [DocumentSpec(artifact, path, schema_path)
+            for path in sorted((mapping_root / relative_dir).glob(pattern)) if path.is_file()]
 
 
 def citation_magnitude(report: MappingReport) -> str:
@@ -1402,6 +1477,16 @@ def measure_manifest(report: MappingReport, manifest_path: Path, mapping_root: P
     # unknown field/schema defect. Keep it visible without inventing a gate.
 
 
+def manifest_input_path(declared: str, mapping_root: Path) -> Path:
+    """Relocate mapping inputs while keeping cell-local inputs at the frozen cell."""
+    candidate = (CELL_ROOT / declared).resolve()
+    try:
+        relative = candidate.relative_to(DEFAULT_MAPPING_ROOT)
+    except ValueError:
+        return candidate
+    return mapping_root / relative
+
+
 def manifest_hash_mismatches(entry: dict, validator, mapping_root: Path) -> list[str]:
     """Recompute a current entry's output and every declared input hash."""
     mismatches: list[str] = []
@@ -1409,7 +1494,7 @@ def manifest_hash_mismatches(entry: dict, validator, mapping_root: Path) -> list
     if not output.is_file() or validator.content_digest(output) != entry["output_sha256"]:
         mismatches.append("output file is absent or its sha256 diverges")
     for item in entry["inputs"]:
-        source = CELL_ROOT / item["path"]
+        source = manifest_input_path(item["path"], mapping_root)
         if not source.is_file() or validator.content_digest(source) != item["sha256"]:
             mismatches.append(f"input hash diverges: {item['path']}")
     return mismatches
@@ -1480,16 +1565,22 @@ def load_coverage_state(
     decision_path = CELL_ROOT / "state" / "owner-decisions.jsonl"
     decision_lines = decision_path.read_text(encoding="utf-8-sig").splitlines()
     decisions = owner_coverage.latest_owner_decisions(decision_lines)
-    completion_paths = sorted((mapping_root / "handoffs").glob("*.completion.json"))
+    completion_paths = sorted((mapping_root / "handoffs").glob(MAPPER_COMPLETION_GLOB))
     report.input_files["d-coverage"].update(completion_paths)
+    report.input_files["d-citation-resolution"].update(completion_paths)
     completed = owner_coverage.completed_library_ids(mapping_root)
     return completed, decisions
 
 
-def selected_source_reader(tree_root: Path, source_bundle: Path | None) -> SourceReader:
+def selected_source_reader(
+    tree_root: Path,
+    source_bundle: Path | None,
+    source_policy: str = DEFAULT_SOURCE_POLICY,
+) -> SourceReader:
     """Select original checkouts or the closed bundle reader, never both."""
+    validate_source_policy(source_policy, source_bundle)
     if source_bundle is None:
-        return SourceReader(tree_root)
+        return SourceReader(tree_root, source_policy=source_policy)
     engine_root = str(CELL_ROOT / "09-engine")
     if engine_root not in sys.path:
         sys.path.insert(0, engine_root)
@@ -1503,8 +1594,10 @@ def validate_mapping(
     auxiliary_root: Path,
     emit: bool,
     source_bundle: Path | None = None,
+    source_policy: str = DEFAULT_SOURCE_POLICY,
 ) -> MappingReport:
     """Run all three domains and optionally write their contracted artifacts."""
+    validate_source_policy(source_policy, source_bundle)
     report = MappingReport()
     validator = check_inventory.load_cell_validator()
     completed, decisions = load_coverage_state(report, mapping_root)
@@ -1513,7 +1606,7 @@ def validate_mapping(
     gather_dependency_inputs(report, mapping_root / "dependencias" / "dependency-graph.json",
                              handoff_paths)
     gather_consolidated_claims(report, mapping_root)
-    reader = selected_source_reader(tree_root, source_bundle)
+    reader = selected_source_reader(tree_root, source_bundle, source_policy=source_policy)
     resolve_citations(report, reader)
     gather_map_claims(report, maps, map_paths, mapping_root)
     apis_path, states_path, apis, states = load_projection_inputs(report, mapping_root)
@@ -1591,6 +1684,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tree-root", type=Path, default=DEFAULT_TREE_ROOT)
     parser.add_argument("--auxiliary-root", type=Path, default=DEFAULT_AUXILIARY_ROOT)
     parser.add_argument("--source-bundle", type=Path)
+    parser.add_argument("--source-policy", choices=SOURCE_POLICIES, default=DEFAULT_SOURCE_POLICY)
     parser.add_argument("--emit-results", action="store_true")
     parser.add_argument("--close-note-one", action="store_true")
     parser.add_argument("--summary-json", type=Path)
@@ -1598,7 +1692,8 @@ def main(argv: list[str] | None = None) -> int:
     source_bundle = args.source_bundle.resolve() if args.source_bundle else None
     try:
         report = validate_mapping(args.mapping_root.resolve(), args.tree_root.resolve(),
-                                  args.auxiliary_root.resolve(), args.emit_results, source_bundle)
+                                  args.auxiliary_root.resolve(), args.emit_results, source_bundle,
+                                  source_policy=args.source_policy)
     except (MappingInputError, OSError, KeyError, TypeError, ValueError) as exc:
         print(f"tool-failure: {exc}")
         return 2

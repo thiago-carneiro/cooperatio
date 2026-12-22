@@ -127,15 +127,6 @@ def _custom_graph_references(graph: dict) -> list[tuple[str, str]]:
     return references
 
 
-def _record_origin_errors(evidence_id: str, record: dict, origin: dict) -> list[str]:
-    """Keep a checkout record on the same declared immutable source root."""
-    if origin.get("kind") != "checkout":
-        return []
-    if record.get("mode") == "head" and record.get("revision") != origin.get("root_commit"):
-        return [f"record {evidence_id}: revision differs from origin root_commit"]
-    return []
-
-
 def _direction_errors(evidence_id: str, edge: dict, record: dict) -> list[str]:
     """Require handoff and graph to agree on consumer, provider and relation kind."""
     mismatches = [field for field in ("consumer", "provider", "kind")
@@ -181,7 +172,6 @@ def _consumer_errors(
 def reconcile_handoff_graph(handoffs: Iterable[dict], graph: dict) -> list[str]:
     """Join all handoffs by id and reconcile every graph consumer/reference."""
     records: dict[str, dict] = {}
-    origins: dict[str, dict] = {}
     errors: list[str] = []
     for handoff in handoffs:
         errors.extend(_origin_errors(handoff))
@@ -192,13 +182,14 @@ def reconcile_handoff_graph(handoffs: Iterable[dict], graph: dict) -> list[str]:
                 errors.append(f"duplicate handoff evidence id: {evidence_id}")
                 continue
             records[evidence_id] = record
-            origins[evidence_id] = handoff.get("origin", {})
     objects, object_errors = _graph_objects(graph)
     errors.extend(object_errors)
     actual_by_id = _actual_graph_consumers(graph, records, errors)
     for evidence_id, record in sorted(records.items()):
+        if not evidence_id.startswith(CUSTOM_EVIDENCE_PREFIX):
+            continue
         actual = actual_by_id[evidence_id]
-        errors.extend(_record_origin_errors(evidence_id, record, origins[evidence_id]))
+        # The handoff root_commit identifies the project root, not the source HEAD.
         errors.extend(_unused_errors(evidence_id, record, actual))
         errors.extend(_consumer_errors(evidence_id, record, objects, actual))
     return errors

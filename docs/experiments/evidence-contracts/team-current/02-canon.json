@@ -293,7 +293,9 @@
     "01-sources-of-truth.md",
     "07-rubric.md",
     "lessons.md",
-    "08-validator/*.md"
+    "08-validator/report.md",
+    "08-validator/sensitivity.md",
+    "08-validator/domain-fixtures/valid/"
   ],
   "recorded facts": [],
   "audit_bundle_byte_budget": 268435456

@@ -130,8 +130,11 @@ def write_ledger_fixture(root: Path, notes=None, statuses=None, decisions=None) 
     mapping.mkdir()
     shutil.copyfile(CELL_ROOT / "05-contracts" / "domain-assertions.json",
                     cell / "05-contracts" / "domain-assertions.json")
-    (mapping / "open-notes.json").write_text(json.dumps(notes if notes is not None else []),
-                                             encoding="utf-8")
+    (cell / "open-notes.json").write_text(json.dumps(notes if notes is not None else []),
+                                          encoding="utf-8")
+    (mapping / "revisao").mkdir()
+    (mapping / "revisao" / "independente.md").write_text("# independent review\n",
+                                                         encoding="utf-8")
     for name, rows in (("notes-status.jsonl", statuses or []),
                        ("owner-decisions.jsonl", decisions or [])):
         text = "".join(json.dumps(row) + "\n" for row in rows)
@@ -152,7 +155,7 @@ def test_cli_emits_fresh_v2_result_with_all_required_measured_inputs(tmp_path: P
     assert exit_code == 0
     assert result["format_version"] == "2"
     assert {row["path"] for row in result["inputs"]} == {
-        "../mapping/open-notes.json", "state/notes-status.jsonl",
+        "open-notes.json", "../mapping/revisao/independente.md", "state/notes-status.jsonl",
         "state/owner-decisions.jsonl", "05-contracts/domain-assertions.json",
     }
     for item in result["inputs"]:
@@ -164,7 +167,7 @@ def test_cli_missing_required_ledger_is_exit_two(tmp_path: Path, missing: str) -
     """No missing source file becomes an empty ledger and therefore a fake pass."""
     cell, mapping = write_ledger_fixture(tmp_path, [note()], [status()], [])
     targets = {
-        "notes": mapping / "open-notes.json",
+        "notes": cell / "open-notes.json",
         "statuses": cell / "state" / "notes-status.jsonl",
         "decisions": cell / "state" / "owner-decisions.jsonl",
     }

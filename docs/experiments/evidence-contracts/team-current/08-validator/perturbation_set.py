@@ -33,6 +33,23 @@ SIZE_PADDING = " ".join(["padding"] * SIZE_PADDING_WORDS)
 
 
 @dataclass(frozen=True)
+class ExpectedCrossRow:
+    """Exact secondary report row a perturbation is allowed to change.
+    The identity is the parsed report Document cell, gate cell and the hit
+    text after the 'gate: ' prefix; there is no path or gate-wide fallback."""
+    document: str
+    gate: str
+    reason: str
+
+    def __post_init__(self) -> None:
+        fields = (("document", self.document), ("gate", self.gate), ("reason", self.reason))
+        for name, value in fields:
+            if not isinstance(value, str) or not value.strip():
+                raise PerturbationDataError(
+                    f"expected_cross_row.{name} has to be a nonempty string")
+
+
+@dataclass(frozen=True)
 class Perturbation:
     """One known defect. 'old' -> 'new' is replaced once in 'document'
     (relative to the folder; '../instances/registry.json' is the copied
@@ -61,6 +78,11 @@ class Perturbation:
     # p-prior-pin. Their rows are not counted as noise, and the report
     # prints them, so the cross-talk is declared rather than hidden.
     also: str = ""
+    # Exact target finding observed in the mutant report; empty keeps the
+    # legacy row-only caught() behavior for the original corpus entries.
+    expected_finding: str = ""
+    # Exact secondary row allowed by the defect, never gate-wide.
+    expected_cross_row: ExpectedCrossRow | None = None
 
 
 # Locators of the v0.5.0 perturbations that span whole lines. The date is
@@ -313,6 +335,39 @@ PERTURBATION_FIELDS = {f.name: f.type for f in dataclasses.fields(Perturbation)}
 REQUIRED_FIELDS = ("name", "document", "gate")
 
 
+def validate_cross_row(value: object, where: str) -> ExpectedCrossRow:
+    """Validate one exact expected_cross_row object from the data file."""
+    if not isinstance(value, dict):
+        raise PerturbationDataError(f"{where}: 'expected_cross_row' has to be an object")
+    fields = ("document", "gate", "reason")
+    unknown = sorted(set(value) - set(fields))
+    missing = [key for key in fields if key not in value]
+    if unknown or missing:
+        raise PerturbationDataError(
+            f"{where}: 'expected_cross_row' unknown keys {unknown}, missing keys {missing}")
+    for key in fields:
+        field_value = value[key]
+        if not isinstance(field_value, str) or not field_value.strip():
+            raise PerturbationDataError(
+                f"{where}: 'expected_cross_row.{key}' has to be a nonempty string")
+    return ExpectedCrossRow(**value)
+
+
+def validate_perturbation_value(key: str, value: object, where: str) -> object:
+    """Check one optional field value and return its converted representation."""
+    if key == "expected_cross_row":
+        return validate_cross_row(value, where)
+    if key == "expected_finding":
+        if not isinstance(value, str) or not value.strip():
+            raise PerturbationDataError(
+                f"{where}: 'expected_finding' has to be a nonempty string")
+        return value
+    expected = bool if PERTURBATION_FIELDS[key] == "bool" else str
+    if not isinstance(value, expected):
+        raise PerturbationDataError(f"{where}: '{key}' has to be a {expected.__name__}")
+    return value
+
+
 def perturbation_from(item: object, i: int, source: str) -> Perturbation:
     """One perturbation of a data file, its keys and types checked."""
     where = f"{source}: perturbation {i}"
@@ -324,13 +379,14 @@ def perturbation_from(item: object, i: int, source: str) -> Perturbation:
         missing += [key for key in ("old", "new") if key not in item]
     if unknown or missing:
         raise PerturbationDataError(f"{where}: unknown keys {unknown}, missing keys {missing}")
-    for key, value in item.items():
-        expected = bool if PERTURBATION_FIELDS[key] == "bool" else str
-        if not isinstance(value, expected):
-            raise PerturbationDataError(f"{where}: '{key}' has to be a {expected.__name__}")
-    if item.get("expect", "fail") not in EXPECTED_RESULTS:
+    if item.get("also") and item.get("expected_cross_row") is not None:
+        raise PerturbationDataError(
+            f"{where}: 'also' and 'expected_cross_row' cannot be combined")
+    converted = {key: validate_perturbation_value(key, value, where)
+                 for key, value in item.items()}
+    if converted.get("expect", "fail") not in EXPECTED_RESULTS:
         raise PerturbationDataError(f"{where}: 'expect' is one of {', '.join(EXPECTED_RESULTS)}")
-    if "," in item["name"]:
+    if "," in converted["name"]:
         # The provenance header lists the names comma-separated.
         raise PerturbationDataError(f"{where}: a name carries no comma")
-    return Perturbation(**{"old": "", "new": "", **item})
+    return Perturbation(**{"old": "", "new": "", **converted})

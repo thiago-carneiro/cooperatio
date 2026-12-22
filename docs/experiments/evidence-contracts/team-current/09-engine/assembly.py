@@ -285,6 +285,7 @@ def binding_module(library_id: str, api_id: str) -> str | None:
         ("ent_geovation_sai_geovation", "sai-geovation-entry"): "sai-lifecycle",
         ("ent_itp", "binding-websintesi-entry"): "input-orchestration",
         ("sai_itp", "binding-websintesi-entry"): "websintesi-flow",
+        ("sai_itp", "websintesi-entry"): "entry",
         ("sai_itp", "binding-promax-entry"): "promax-flow",
         ("tupi", "fortran-swig-modules"): "fortran-binding",
     }
@@ -298,21 +299,12 @@ def binding_module(library_id: str, api_id: str) -> str | None:
 
 
 def pyitp_module(api_id: str) -> str:
-    """Assign conceptual pyitp modules from the public symbol's owning class."""
-    if api_id.startswith(("function-", "type-itp-error")):
-        return "functional-utils"
+    """Assign current production APIs to their declared model or writer module."""
     if "partition-writer" in api_id:
-        return "partition-write"
-    if api_id.startswith(("type-trace", "method-trace")):
-        return "trace-model"
-    metadata = ("descriptor", "dimension", "find-", "global-word", "header", "is-complete",
-                "is-empty", "is-pipe", "mode", "num-partitions", "num-samples", "summary")
-    if api_id.startswith("method-itp-data-") and any(x in api_id for x in metadata):
-        return "metadata-read"
-    reading = ("gathers", "partition-traces", "traces", "open-read", "read-all")
-    if any(x in api_id for x in reading):
-        return "sequential-read"
-    return "data-lifecycle"
+        return "partition-writer"
+    if api_id.startswith(("function-", "type-itp-error")):
+        return "bindings"
+    return "data-model"
 
 
 def select_ambiguous_module(library_id: str, api: dict, candidates: list[str]) -> str | None:
@@ -320,7 +312,7 @@ def select_ambiguous_module(library_id: str, api: dict, candidates: list[str]) -
     if library_id == "pyitp":
         return pyitp_module(api["api_id"])
     if library_id == "sai_itp":
-        return "indexing-feed" if "feed" in api["api_id"] or "indexer" in api["api_id"] else "filesystem-output"
+        return "entry" if api["api_id"] in {"layout-fill", "websintesi-entry"} else "indexed-writer"
     if library_id == "uitp_indexer" and set(candidates) == {"feed-indexer", "feed-openmp"}:
         return "feed-openmp" if "openmp" in api["api_id"] else "feed-indexer"
     return None
@@ -1003,6 +995,22 @@ def update_inventory_report(mapping_root: Path) -> bool:
     """Keep inventory prose aligned with real maps and undecided owner scope."""
     path = mapping_root / "inventario" / "README.md"
     text = normalized_text(path.read_bytes())
+    current_pending = (
+        "Há 10 targets elegíveis e três projetos classificados como `not-library`. "
+        "Todos os targets elegíveis começam com `coverage_status=pending`; mapa salvo "
+        "não altera essa medida sem o pacote local validado. Não há exclusão de target "
+        "elegível pelo owner. A decisão `production-exclusions` permanece aberta e não "
+        "há exclusão pendente de autorização."
+    )
+    current_mapped = (
+        "Há 10 targets elegíveis e três projetos classificados como `not-library`. "
+        "Todos os dez targets elegíveis possuem mapa e guia reais e `coverage_status=mapped`. "
+        "Não há exclusão de target elegível pelo owner. A decisão `production-exclusions` "
+        "permanece aberta e não há exclusão pendente de autorização."
+    )
+    if current_pending in text or current_mapped in text:
+        updated = text.replace(current_pending, current_mapped)
+        return write_if_changed(path, updated, owner="inventory-cartographer", artifact="inventory-report", mapping_root=mapping_root)
     replacements = {
         "- 10 alvos são elegíveis e aguardam seus mapas; 3 projetos são excluídos estruturalmente por não serem bibliotecas.":
             "- Os 10 alvos elegíveis possuem mapa e guia reais; 3 projetos são excluídos estruturalmente por não serem bibliotecas.",

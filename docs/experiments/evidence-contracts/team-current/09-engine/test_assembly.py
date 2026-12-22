@@ -11,6 +11,7 @@ import pytest
 
 import assembly
 import check_diagrams
+import check_inventory
 
 ROOT_COMMIT = "a" * 40
 
@@ -127,6 +128,80 @@ def write_mapping(
         catalog = root / "apis" / "public-apis.json"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(assembly.json_text({"apis": existing}), encoding="utf-8")
+
+
+@pytest.mark.parametrize("api_id,expected", [
+    ("trace-type", "data-model"),
+    ("data-open-read", "data-model"),
+    ("summary", "data-model"),
+    ("partition-writer-close", "partition-writer"),
+])
+def test_pyitp_current_api_ids_resolve_to_real_modules(api_id: str, expected: str) -> None:
+    """The production ids select only modules declared by the current map."""
+    api = {"api_id": api_id}
+
+    assert assembly.select_ambiguous_module("pyitp", api, ["data-model", "partition-writer"]) == expected
+
+
+def test_sai_itp_current_entry_and_writer_ids_resolve_to_real_modules() -> None:
+    """Websintesi integration and indexed-writing are not legacy placeholder modules."""
+    candidates = ["entry", "indexed-writer"]
+
+    assert assembly.binding_module("sai_itp", "websintesi-entry") == "entry"
+    assert assembly.select_ambiguous_module("sai_itp", {"api_id": "layout-fill"}, candidates) == "entry"
+    assert assembly.select_ambiguous_module("sai_itp", {"api_id": "trace-write"}, candidates) == "indexed-writer"
+
+
+def test_manifest_schema_accepts_cell_relative_mapping_inputs_only() -> None:
+    """Inputs use the engine's real cell-relative paths without open traversal."""
+    schema = json.loads((assembly.CELL_ROOT / "05-contracts/assembly-manifest.schema.json").read_text())
+    payload = {
+        "contract_version": "2", "version": "v2", "digest_policy": assembly.CONTENT_IDENTITY_POLICY,
+        "topological_order": ["library-inventory"],
+        "entries": [{"artifact": "library-maps", "path": "bibliotecas/lib.map.json",
+                     "position_key": "v2:lib:map",
+                     "inputs": [{"path": "../mapeamento/v2/inventario/bibliotecas.json", "sha256": "a" * 64}],
+                     "output_sha256": "b" * 64, "status": "current"}],
+    }
+    validator = check_inventory.load_cell_validator()
+
+    assert validator.validate_data_text(json.dumps(payload), schema, "manifest") == []
+    payload["entries"][0]["inputs"][0]["path"] = "../../outside.json"
+    assert validator.validate_data_text(json.dumps(payload), schema, "manifest") != []
+
+
+def test_inventory_report_accepts_current_wave_two_narrative(tmp_path: Path) -> None:
+    """The real report is advanced without requiring an obsolete fixed prose template."""
+    paragraph = ("Há 10 targets elegíveis e três projetos classificados como `not-library`. "
+                 "Todos os targets elegíveis começam com `coverage_status=pending`; mapa salvo "
+                 "não altera essa medida sem o pacote local validado. Não há exclusão de target "
+                 "elegível pelo owner. A decisão `production-exclusions` permanece aberta e não "
+                 "há exclusão pendente de autorização.")
+    path = tmp_path / "inventario" / "README.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(f"# Inventário\n\n{paragraph}\n", encoding="utf-8")
+
+    assert assembly.update_inventory_report(tmp_path) is True
+    updated = path.read_text(encoding="utf-8")
+    assert "coverage_status=mapped" in updated
+    assert "production-exclusions` permanece aberta" in updated
+    assert "começam com `coverage_status=pending`" not in updated
+
+
+def test_declaration_parser_ignores_markdown_separator_with_blank_lines() -> None:
+    """Blank lines around a table separator cannot create a fake evidence id."""
+    columns = list(assembly.check_mapper.GUIDE_DECLARATION_FIELDS)
+    values = ["evidence:lib:run", "lib", "lib", ROOT_COMMIT, "api.h:1", "run",
+              "code-header", ROOT_COMMIT, "head", "a" * 64,
+              assembly.CONTENT_IDENTITY_POLICY, "declared-static-mapping", "guide,map"]
+    text = ("| " + " | ".join(columns) + " |\n\n"
+            + "| " + " | ".join(["---"] * len(columns)) + " |\n\n"
+            + "| " + " | ".join(f"`{value}`" for value in values) + " |\n")
+
+    records, errors = assembly.check_mapper.guide_declarations(text)
+
+    assert errors == []
+    assert [record["evidence_id"] for record in records] == ["evidence:lib:run"]
 
 
 def test_catalog_consolidates_each_project_without_merging_external_snapshot(tmp_path: Path) -> None:

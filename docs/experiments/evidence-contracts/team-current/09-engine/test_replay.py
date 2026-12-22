@@ -23,7 +23,7 @@ import validator
 
 BYTE_BUDGET = 268435456
 EXPECTED_CITATIONS = 7
-EXPECTED_SCHEMA_DOCUMENTS = 6
+EXPECTED_SCHEMA_DOCUMENTS = 9
 EXPECTED_ELIGIBLE_IDENTITIES = 1
 
 
@@ -75,7 +75,7 @@ def test_copy_only_replay_recalculates_expected_small_measurements(tmp_path: Pat
     assert code == 0
     assert record["status"] == "pass"
     assert record["external_fallback_detected"] is False
-    assert record["coverage"]["scope"] == "small-fixture"
+    assert record["coverage"]["scope"] == "declared-bundle"
     assert record["coverage"]["full_corpus_replay"] is False
     assert summary["findings_total"] == 0
     assert summary["citation_by_library"]["tupi"]["verified"] == 4
@@ -95,6 +95,23 @@ def test_copy_only_replay_recalculates_expected_small_measurements(tmp_path: Pat
                for command in record["commands"])
 
 
+def test_replay_declares_executed_and_unexecuted_domain_gates(tmp_path: Path) -> None:
+    """Generic replay scope never presents three mapping gates as all six."""
+    isolated = copy_only_bundle(tmp_path)
+    output = tmp_path / "scoped" / "replay.json"
+
+    code = execute_replay(isolated, output)
+
+    coverage = json.loads(output.read_text(encoding="utf-8"))["coverage"]
+    assert code == 0
+    assert coverage["scope"] == "declared-bundle"
+    assert coverage["domain_gate_scope"] == {
+        "executed": ["d-citation-resolution", "d-coverage", "d-schema-validation"],
+        "not_executed": ["d-dependency-evidence", "d-diagram-consistency", "d-review-findings"],
+        "declaration": "Replay and semantic equivalence cover only the three executed gates.",
+    }
+
+
 def test_inventory_and_module_sources_are_frozen_before_replay(tmp_path: Path) -> None:
     """The closed bundle contains every input that a valid replay consumes."""
     isolated = copy_only_bundle(tmp_path)
@@ -102,7 +119,7 @@ def test_inventory_and_module_sources_are_frozen_before_replay(tmp_path: Path) -
     verification = replay.verify_bundle(isolated)
 
     assert verification["declared_source_blobs"] == 4
-    assert verification["declared_payload_files"] == 97
+    assert verification["declared_payload_files"] == 102
     assert verification["head_source_blobs"] == 2
     assert verification["working_source_blobs"] == 2
     assert verification["symlinks"] == 0

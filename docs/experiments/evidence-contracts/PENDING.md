@@ -104,3 +104,23 @@ adjudicação — OQ1), a adjudicação do relatório corrente RC4 (`a3558a1d…
 aceite do owner (pendente), A4 corrente (`unknown`) e a integração/commit da cópia atualizada
 (nenhum commit/push nesta onda). Evidência:
 [/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/production-v2-sync-increment.json).
+
+
+## Incremento incompleto team-current (Onda 29 — 2026-12-22 UTC)
+
+Pendências explícitas deste incremento (sem GO e sem aceite): ciclo
+manifesto/resultados **aberto** (OQ1=B), pins históricos preservados (OQ2=B),
+D1 adiado sem linha, D4 apenas metadado `selected_covers: []` não aplicado,
+aceite do owner pendente, A4 corrente `unknown`, `complete_consistent=false`,
+`improvement_proven=false`, `finalizer_converged=false`,
+`technical_go=false`. O relatório armazenado do validador e a sensibilidade
+armazenada permanecem byte-idênticos; a sensibilidade segue vermelha esperada
+(bloqueio único `p-sensitivity`, sem fingir aprovação). O novo verificador
+reporta somente integridade incremental, não as 37 verificações históricas.
+
+Artefatos: [manifest.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/manifest.json),
+[registro incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-sync-increment.json),
+[validação incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-incremental-validation.json),
+[mapa JSONL](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/team-current-sync-20261222T131207Z.jsonl).
+Integração/commit dependem de verificação independente; push permanece sem
+autorização nova.

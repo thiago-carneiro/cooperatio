@@ -248,3 +248,63 @@ verificação de pins
 e índice auxiliar RC4/RC20
 [rc4-rc20-current-evidence.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/rc4-rc20-current-evidence.json).
 Nenhum commit ou push foi feito; a integração segue pendente de autorização separada.
+
+
+## Incremento incompleto team-current (Onda 29 — 2026-12-22 UTC)
+
+Este pacote espelha o commit literal `8c87a0d307f6d98992817cccf065c0ec10211e70` de
+`/tgdesenv/src/proj0/u4w7/src/itp/docs/arquitetura/production-cell-mapeamento-v2`
+em `team-current/**`: 206 arquivos regulares não-cache na fonte,
+9 adicionados, 30 modificados, 167 inalterados, 0
+removidos e 0 somente-destino; caches de destino preservados. O status atual é
+`PRESERVED_INCOMPLETE_P8_CURRENT_INCREMENT_OWNER_PENDING` e o perfil P8 é `incomplete_increment_non_go_owner_pending`.
+
+Escopo histórico: o GO técnico e os registros de `copies` de nível superior
+valem somente para o snapshot pinado anterior; `current-p8-evidence.json`,
+pins, checksums antigos e verificações congeladas permanecem byte-idênticos.
+OQ1=B mantém o ciclo manifesto/resultados aberto e não declara convergência do
+finalizador; OQ2=B preserva os pins históricos. D1 permanece adiado sem linha
+em `owner-decisions`; D4 registra apenas `selected_covers: []` no metadado,
+sem linha aplicada. Permanecem: `complete_consistent=false`,
+`improvement_proven=false`, aceite do owner `pending`, A4 corrente `unknown`,
+`finalizer_converged=false` e `technical_go=false`. O verificador incremental
+é somente de integridade deste incremento, não um GO técnico nem uma
+reabertura das 37 verificações históricas.
+
+Evidências: [manifest.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/manifest.json),
+[manifest.schema.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/manifest.schema.json),
+[mapa JSONL](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/checksums/team-current-sync-20261222T131207Z.jsonl),
+[registro incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-sync-increment.json),
+[validação incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-incremental-validation.json).
+Nenhum commit, merge, push ou operação de rede foi feito nesta onda.
+
+
+## Escopo do snapshot anterior e do incremento corrente (Onda 30 — 2026-12-22 UTC)
+
+O `GO` técnico de nível superior, os registros de `copies`, os `totals`, os
+valores `p8.coverage` (`10/10 measured`), `p8.citation_resolution`
+(`183/183 measured`) e `best_current_candidate=true` pertencem ao snapshot
+anterior do pacote no commit `6530b909a514147f052e6cb38d6927d3699b8147`, não
+ao incremento `team-current` corrente nem à nova validação incremental. O
+`totals.file_count=7147` histórico inclui os 251 arquivos antigos de
+`team-current` (197 não-cache + 54 caches); o destino corrente tem 206
+arquivos regulares não-cache (`9` adicionados + `30` modificados + `167`
+inalterados, `206=9+30+167`) e 54 caches preservados e excluídos do scan
+determinístico, totalizando 260 arquivos correntes nessa árvore. Não se deve
+ler `7147` como soma atual do pacote nem reinterpretar `copies`/`totals`
+históricos.
+
+O status corrente continua `PRESERVED_INCOMPLETE_P8_CURRENT_INCREMENT_OWNER_PENDING`
+com `p8.state=incomplete_increment_non_go_owner_pending`: o ciclo
+manifesto/resultados permanece aberto (OQ1=B), os pins históricos são
+preservados (OQ2=B), `complete_consistent=false`,
+`improvement_proven=false`, `finalizer_converged=false`,
+`technical_go=false`, aceite do owner `pending` e A4 corrente `unknown`. D1
+segue adiado sem linha em `owner-decisions`; D4 permanece somente metadado com
+`selected_covers: []` não aplicado, sem linha aplicada. A validação
+incremental cobre apenas integridade deste incremento (incluindo bytes e
+mtimes dos 54 caches e identidade byte a byte dos dois registros derivados),
+não constitui GO técnico nem reabre as 37 verificações históricas. Evidência
+do escopo: [manifest.json](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/manifest.json),
+[validação incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-incremental-validation.json)
+e [registro incremental](/tgdesenv/src/proj0/u4w7/src/cooperatio/docs/experiments/evidence-contracts/verification/team-current-sync-increment.json).

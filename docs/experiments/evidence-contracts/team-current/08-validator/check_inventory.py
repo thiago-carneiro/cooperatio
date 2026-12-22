@@ -15,6 +15,7 @@ from types import ModuleType
 from typing import Callable
 
 import domain_results as dr
+import schema_engine
 
 CELL_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MAPPING_ROOT = (CELL_ROOT / "../mapeamento/v2").resolve()
@@ -312,9 +313,11 @@ def validate_inventory(
     """Run schema, structural, citation and currently possible coverage checks."""
     payload = load_inventory(inventory_path)
     validator = load_cell_validator()
-    schema_text = json.dumps(payload, ensure_ascii=False)
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    schema_errors = tuple(validator.validate_data_text(schema_text, schema, schema_path.name))
+    schema_text = inventory_path.read_text(encoding="utf-8")
+    schema = schema_engine.load_local_schema(schema_path, (schema_path.parent.resolve(),))
+    schema_errors = tuple(validator.validate_data_text(
+        schema_text, schema, schema_path.name, schema_path
+    ))
     discovery_errors, selected = check_discovery(payload, tree_root)
     resolver = root_resolver or resolve_root_commit
     discovery_errors += check_selected_identities(payload, selected, resolver)

@@ -442,7 +442,7 @@
   {
     "name": "production-rubric-review",
     "owner": "independent-reviewer",
-    "paths": ["07-rubric.md", "../mapeamento/{version}/revisao/independente.md", "open-notes.json"],
+    "paths": ["07-rubric.md"],
     "depends_on": ["cell-gates"],
     "schema": null,
     "command": null,

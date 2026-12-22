@@ -29,7 +29,7 @@
               "additionalProperties": false,
               "required": ["path", "sha256"],
               "properties": {
-                "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$"},
+                "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\./)\\S+$|^\\.\\./mapeamento/v2/(?!.*(?:^|/)\\.\\./)\\S+$"},
                 "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
               }
             }

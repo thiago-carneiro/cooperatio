@@ -33,6 +33,12 @@ COMMAND_TEMPLATES = ({
     "outputs": (SUMMARY_RELATIVE_PATH,),
 },)
 METADATA_PATHS = ("audit-manifest.json", "audit-manifest.schema.json", "bundle-roots.json")
+DECLARED_BUNDLE_SCOPE = "declared-bundle"
+DOMAIN_GATE_SCOPE = {
+    "executed": ["d-citation-resolution", "d-coverage", "d-schema-validation"],
+    "not_executed": ["d-dependency-evidence", "d-diagram-consistency", "d-review-findings"],
+    "declaration": "Replay and semantic equivalence cover only the three executed gates.",
+}
 
 
 class ReplayError(ValueError):
@@ -182,7 +188,7 @@ def verified_row(root: Path, row: dict) -> None:
 
 
 def source_counts(rows: list[dict]) -> dict[str, int]:
-    """Return explicit small-fixture payload counts for the replay record."""
+    """Return explicit declared-bundle payload counts for the replay record."""
     sources = [row for row in rows if row["kind"] == "source"]
     return {
         "declared_payload_files": len(rows),
@@ -282,7 +288,7 @@ def successful_command(command: dict) -> bool:
 
 
 def replay_bundle(root: Path) -> dict:
-    """Verify every frozen input, then run the complete small-fixture replay."""
+    """Verify every frozen input, then run the declared mapping replay."""
     resolver = BundlePathResolver(root)
     verification = verify_bundle(resolver.bundle_root)
     commands = [run_step(template, resolver) for template in COMMAND_TEMPLATES]
@@ -290,7 +296,9 @@ def replay_bundle(root: Path) -> dict:
     coverage = {name: value for name, value in verification.items()
                 if name not in {"bundle_digest", "logical_roots"}}
     coverage.update({
-        "scope": "small-fixture", "full_corpus_replay": False,
+        "scope": DECLARED_BUNDLE_SCOPE,
+        "domain_gate_scope": DOMAIN_GATE_SCOPE,
+        "full_corpus_replay": False,
         "full_corpus_status": "not-ascertained",
     })
     return {
@@ -314,7 +322,7 @@ def failure_record(root: Path, error: Exception) -> dict:
     return {
         "contract_version": CONTRACT_VERSION, "status": "error", "exit_code": REPLAY_ERROR_EXIT,
         "bundle_digest": digest, "isolated_root": str(bundle_root),
-        "coverage": {"scope": "small-fixture", "full_corpus_replay": False,
+        "coverage": {"scope": DECLARED_BUNDLE_SCOPE, "full_corpus_replay": False,
                      "full_corpus_status": "not-ascertained"},
         "commands": [], "error": {"type": type(error).__name__, "message": str(error)},
         "external_fallback_detected": False,

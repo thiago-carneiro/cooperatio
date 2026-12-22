@@ -97,6 +97,12 @@ def declaration_cells(line: str) -> list[str]:
     return [cell.strip().strip("`").strip() for cell in line.strip().strip("|").split("|")]
 
 
+def is_declaration_separator(line: str) -> bool:
+    """Recognize only Markdown separator cells, never arbitrary malformed rows."""
+    cells = declaration_cells(line)
+    return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
+
+
 def guide_declarations(text: str) -> tuple[list[dict], list[str]]:
     """Parse the one local declaration table required in a complete guide."""
     lines = text.splitlines()
@@ -113,7 +119,7 @@ def guide_declarations(text: str) -> tuple[list[dict], list[str]]:
     if absent:
         return [], [f"guide declaration fields missing: {absent}"]
     records = [declaration_record(line, fields) for line in lines[header_index + 2:]
-               if line.lstrip().startswith("|")]
+               if line.lstrip().startswith("|") and not is_declaration_separator(line)]
     return records, []
 
 

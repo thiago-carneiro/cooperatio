@@ -318,3 +318,60 @@ def test_audit_bundle_main_measures_real_small_fixture_before_freezing(tmp_path:
     assert summary["pre_copy"]["errors"] == []
     assert summary["pre_copy"]["total_bytes"] <= 268435456
     assert (output / "audit-manifest.json").is_file()
+
+
+def test_cell_collection_freezes_relevant_regression_test_materials() -> None:
+    """Independent review receives the tests for every corrected replay contract."""
+    records = audit_bundle.collect_cell_records(CELL_ROOT)
+
+    paths = {record["path"] for record in records}
+
+    assert {
+        "08-validator/test_check_mapping.py",
+        "09-engine/test_audit_bundle.py",
+        "09-engine/test_replay.py",
+    } <= paths
+
+
+def test_snapshot_collection_keeps_only_immutable_head_rows(tmp_path: Path) -> None:
+    """Inventory owns working inputs; a duplicate snapshot cannot invent provenance."""
+    snapshot = tmp_path / "source-snapshots.json"
+    rows = [
+        {"checkout": "itp", "revision": REVISION, "mode": "head",
+         "path": "Fontes/example.c", "sha256": content_digest_bytes(HEAD_DATA)},
+        {"checkout": "itp", "revision": "working-tree", "mode": "working-tree",
+         "path": "CMakeLists.txt", "sha256": content_digest_bytes(WORKING_DATA)},
+    ]
+    snapshot.write_text(json.dumps({"sources": rows}), encoding="utf-8")
+
+    records = audit_bundle.source_records_from_json(snapshot)
+
+    assert [(row["mode"], row["path"]) for row in records] == [("head", "Fontes/example.c")]
+
+
+def test_head_and_working_versions_of_one_path_replay_separately(tmp_path: Path) -> None:
+    """A working delta never overwrites or changes the identity of its BASE bytes."""
+    common = {"source_revision": REVISION, "path": "Fontes/itpheader.h"}
+    head = audit_bundle.evidence_source_record({
+        "evidence_id": "evidence:tupi:head-example", "mode": "head", "revision": REVISION,
+        "citation": "Fontes/itpheader.h:1", "sha256": content_digest_bytes(HEAD_DATA),
+    }, "tupi")
+    working = audit_bundle.evidence_source_record({
+        "evidence_id": WORKING_ID, "mode": "working-tree", "revision": REVISION,
+        "citation": "Fontes/itpheader.h:2", "sha256": content_digest_bytes(WORKING_DATA),
+    }, "tupi")
+
+    records = audit_bundle.merge_source_records([head, working])
+    measured = audit_bundle.measure_sources(
+        records,
+        lambda checkout, path, revision: HEAD_DATA,
+        lambda checkout, path, revision: WORKING_DATA,
+    )
+    output = tmp_path / "bundle"
+    audit_bundle.build_audit_bundle(measured, output, byte_budget=4096)
+    reader = audit_bundle.BundleSourceReader(output)
+
+    assert len(records) == 2
+    assert len({row["bundle_path"] for row in records}) == 2
+    assert reader.read_path("tupi", common["path"], "head", REVISION).text == HEAD_DATA.decode()
+    assert reader.read_path("tupi", common["path"], "working", REVISION).text == WORKING_DATA.decode()

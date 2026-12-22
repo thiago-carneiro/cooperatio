@@ -114,7 +114,7 @@ def load_ledger(path: Path) -> list[dict]:
 
 def result_from_files(cell_root: Path, mapping_root: Path) -> dict:
     """Read all ledgers before hashing the complete measured input set."""
-    notes_path = mapping_root / "open-notes.json"
+    notes_path = cell_root / "open-notes.json"
     status_path = cell_root / "state" / "notes-status.jsonl"
     decision_path = cell_root / "state" / "owner-decisions.jsonl"
     notes = load_notes(notes_path)

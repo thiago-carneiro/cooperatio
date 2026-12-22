@@ -116,6 +116,31 @@ def test_valid_control_is_green_for_all_underlying_domain_checkers(tmp_path: Pat
         assert result["result"] == "pass"
 
 
+def test_review_high_mutation_targets_the_contracted_cell_notes(tmp_path: Path) -> None:
+    """The live review defect mutates the same cell artifact the checker reads."""
+    work = copy_valid_fixture(tmp_path / "review-high-cell-contract")
+    mapping_notes = work / "mapping" / "open-notes.json"
+    original_mapping_notes = mapping_notes.read_bytes()
+
+    exit_code = run_mutation(work, "review-high-open")
+
+    assert exit_code == 0
+    notes = json.loads((work / "cell" / "open-notes.json").read_text(encoding="utf-8"))
+    assert [row["severity"] for row in notes] == ["high"]
+    assert mapping_notes.read_bytes() == original_mapping_notes
+
+
+def test_review_high_mutation_is_caught_from_cell_notes_provenance(tmp_path: Path) -> None:
+    """The copied checker measures the same cell notes the live mutation changes."""
+    work = copy_valid_fixture(tmp_path / "review-high-cell-detection")
+    assert run_mutation(work, "review-high-open") == 0
+
+    exit_code = mutations.run_case(work, "review-high-open")
+    measurement = json.loads((work / "domain-measurement.json").read_text(encoding="utf-8"))
+
+    assert (exit_code, measurement) == (1, {"result": "fail", "defect": "review-high-open"})
+
+
 def test_missing_guide_measures_coverage_failure_not_instrument_failure(tmp_path: Path) -> None:
     work = copy_valid_fixture(tmp_path / "guide-missing")
     assert mutations.run_case(work, "guide-missing") == 0

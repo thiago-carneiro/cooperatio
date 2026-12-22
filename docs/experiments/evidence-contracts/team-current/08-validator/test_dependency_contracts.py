@@ -263,6 +263,89 @@ def test_reversed_record_and_degree_drift_have_distinct_measurements() -> None:
     assert observed["supported_edges"] == 1
 
 
+def nonimport_record() -> dict:
+    """Return a complete link record without Python-only import fields."""
+    return {
+        "evidence_id": "evidence:dependency:pyitp:threads-link",
+        "consumer": "pyitp",
+        "provider": "external:threads",
+        "revision": BASE_REVISION,
+        "mode": "head",
+        "citation": "pyitp.py:1",
+        "symbol": "os",
+        "source_kind": "code-source",
+        "kind": "link",
+        "scope": "declared-static-dependencies",
+        "sha256": dependencies.content_digest_bytes(SUPPORTED_SOURCE),
+        "digest_policy": dependencies.CONTENT_IDENTITY_POLICY,
+        "classification": "extra",
+        "classification_reason": "Measured link dependency.",
+        "consumers": ["pyitp", "external:threads", "pyitp->external:threads:link"],
+        "unused_reason": None,
+    }
+
+
+def test_nonimport_custom_record_does_not_require_python_fields() -> None:
+    """Include/link/symbol evidence is valid without imported_module metadata."""
+    graph, handoffs = graph_and_handoffs()
+    record = nonimport_record()
+    handoffs[0]["records"].append(record)
+    graph["nodes"].append({
+        "node_id": "external:threads",
+        "identity": external_identity("threads"),
+        "fan_in": 1,
+        "fan_out": 0,
+        "evidence_refs": [record["evidence_id"]],
+    })
+    graph["edges"].append({
+        "edge_id": "pyitp->external:threads:link",
+        "consumer": "pyitp",
+        "provider": "external:threads",
+        "kind": "link",
+        "scope": "external",
+        "evidence_refs": [record["evidence_id"]],
+    })
+    graph["nodes"][0]["fan_out"] = 3
+    graph["nodes"][0]["evidence_refs"].append(record["evidence_id"])
+    graph["layers"].append(["external:threads"])
+
+    assert dependencies.validate_graph(graph, handoffs) == []
+
+
+def test_project_root_identity_is_not_the_source_head_revision() -> None:
+    """The oldest-root identity may legitimately differ from immutable HEAD evidence."""
+    graph, handoffs = graph_and_handoffs()
+    handoffs[0]["origin"]["root_commit"] = ROOT_COMMIT
+
+    assert dependencies.validate_graph(graph, handoffs) == []
+
+
+def test_mapper_local_records_are_not_misread_as_import_edges() -> None:
+    """Production handoffs carry local declarations beside custom import evidence."""
+    graph, handoffs = graph_and_handoffs()
+    local = {
+        "evidence_id": "evidence:pyitp:local-declaration",
+        "citation": "pyitp.py:6",
+        "symbol": "value",
+        "source_kind": "code-source",
+        "revision": BASE_REVISION,
+        "mode": "head",
+        "sha256": dependencies.content_digest_bytes(SUPPORTED_SOURCE),
+        "digest_policy": dependencies.CONTENT_IDENTITY_POLICY,
+        "scope": "declared-static-mapping",
+        "consumer": "pyitp",
+        "provider": "pyitp",
+        "kind": "symbol",
+        "classification": "mapper",
+        "classification_reason": None,
+        "consumers": ["guide", "map"],
+        "unused_reason": None,
+    }
+    handoffs[0]["records"].insert(0, local)
+
+    assert dependencies.validate_graph(graph, handoffs) == []
+
+
 def test_unreferenced_handoff_record_cannot_support_another_edge() -> None:
     """Resolution is bidirectional: every import record must belong to its edge."""
     graph, handoffs = graph_and_handoffs()

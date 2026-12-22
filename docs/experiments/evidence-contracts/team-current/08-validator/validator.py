@@ -37,6 +37,7 @@ it into a row (v0.6.0). Requires Python 3.9 or later (exit 2 below that).
 from __future__ import annotations
 
 import argparse
+import ast
 import fnmatch
 import hashlib
 import json
@@ -54,6 +55,8 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+
+import schema_engine
 
 # No bytecode cache in the material (v0.4.2). This module imports the
 # perturbation set at run time (perturbation_set.py, a local module written
@@ -201,6 +204,7 @@ SUPPORTED_KEYWORDS = frozenset(
 # were the shape the code expects.
 CONTRACT_VERSION_KEY = "contract_version"
 CONTRACT_VERSION = "1"
+SUPPORTED_CONTRACT_VERSIONS = frozenset(("1", "2"))
 BUILTIN_GATES = ("p-terms", "p-canon-link", "p-anonymity", "p-form", "p-size",
                  "p-table", "p-sections", "p-card", "p-limit", "p-references",
                  "p-prior", "p-prior-mark", "p-prior-pin", "p-contract-shape",
@@ -279,7 +283,10 @@ DEFAULT_LAYOUT: dict = {
 # the corpus keeps its set in sensitivity.py.
 LAYOUT_TOP_KEYS = ("version", "artifacts", "gates", "registry", "domain-results", "domain-assertions",
                    "external-roots", "version-label", "finalization-max-iterations")
-LAYOUT_ARTIFACT_KEYS = (*DEFAULT_LAYOUT["artifacts"], "rubric", "perturbations")
+LAYOUT_ARTIFACT_KEYS = (
+    *DEFAULT_LAYOUT["artifacts"], "rubric", "perturbations", "evaluation-protocol",
+    "scenario-fixtures", "pilot-runs", "objective-grading", "manual-inspection", "audit-replay",
+)
 # The number formats a registered prior declares (v0.4.0): a token
 # of a prior method document has one value reading, in its own format. The
 # documents of this production are point-decimal (form rule 1, English).
@@ -1188,15 +1195,22 @@ def check_against_schema(value: object, schema: dict, path: str) -> list[str]:
     return hits
 
 
-def validate_data_text(text: str, schema: dict, origin: str) -> list[str]:
-    """Validate one JSON document (or each line of a JSONL file)."""
-    repeated: list[str] = []
-    try:
-        data = json.loads(text, object_pairs_hook=lambda pairs: no_repeated_keys(pairs, repeated))
-    except json.JSONDecodeError as exc:
-        return [f"{origin}: not valid JSON ({exc.msg}, line {exc.lineno})"]
-    hits = [f"{origin}: key '{key}' appears twice in one object" for key in repeated]
-    return hits + [f"{origin}: {hit}" for hit in check_against_schema(data, schema, "$")]
+def validate_data_text(text: str, schema: dict, origin: str,
+                       schema_path: Path | None = None) -> list[str]:
+    """Validate JSON with the full engine, retaining the established hit shape."""
+    schema_origin = str(schema_path) if schema_path is not None else origin
+    if isinstance(schema, dict) and "$schema" not in schema:
+        # Legacy validate_data_text callers predate mandatory draft declarations.
+        schema = {**schema, "$schema": schema_engine.DRAFT7}
+    result = schema_engine.validate_instance(text, schema, schema_origin)
+    metaschema = [f"{origin}: metaschema {error}" for error in result.metaschema_errors]
+    if schema_path is not None and schema_origin != origin:
+        prefix = f"{schema_origin}: "
+        hits = [origin + error.removeprefix(schema_origin) if error.startswith(prefix) else error
+                for error in result.instance_errors]
+    else:
+        hits = list(result.instance_errors)
+    return metaschema + hits
 
 
 def no_repeated_keys(pairs: list[tuple[str, object]], repeated: list[str]) -> dict:
@@ -2470,6 +2484,2754 @@ def command_hits(artifacts: dict[str, Artifact], folder: Path) -> list[str]:
     return hits
 
 
+MACHINE_DOCUMENT_SUFFIXES = (".json", ".py")
+PILOT_RUN_IDS = tuple(
+    sorted(f"s{scenario}-r{repetition:02d}-{arm}"
+           for scenario in (1, 2) for repetition in range(1, 6) for arm in ("old", "new"))
+)
+PILOT_ANALYSIS_MODE_ENV = "VALIDATOR_PILOT_ANALYSIS_MODE"
+PILOT_PROBE_ENV = "VALIDATOR_PILOT_PROBE"
+PILOT_PROBE_TRACE_ENV = "VALIDATOR_PILOT_TRACE"
+PILOT_EXPECTED_DOCUMENTS = 40
+PILOT_EXPECTED_DECLARED_FILES = 180
+PILOT_EXPECTED_COMMAND_RECORDS = 140
+_PILOT_PROBE_COUNTERS: dict[str, int] = {}
+_PILOT_PROBE_TRACE: list[tuple[str, str, object, tuple[tuple[str, object], ...]]] = []
+
+
+def pilot_probe_active() -> bool:
+    """Whether the private diagnostic counters are enabled."""
+    return os.environ.get(PILOT_PROBE_ENV) == "1"
+
+
+def pilot_probe_trace_active() -> bool:
+    """Whether the private diagnostic computation trace is enabled."""
+    return pilot_probe_active() and os.environ.get(PILOT_PROBE_TRACE_ENV) == "1"
+
+
+def pilot_probe_bump(name: str, amount: int = 1) -> None:
+    """Increment one private diagnostic counter when enabled."""
+    if pilot_probe_active():
+        _PILOT_PROBE_COUNTERS[name] = _PILOT_PROBE_COUNTERS.get(name, 0) + amount
+
+
+def pilot_probe_trace(operation: str, target: str, result: object = None,
+                      properties: dict | None = None) -> None:
+    """Append one private diagnostic computation-trace entry when enabled."""
+    if pilot_probe_trace_active():
+        _PILOT_PROBE_TRACE.append((operation, target, result,
+                                   tuple(sorted((properties or {}).items()))))
+
+
+def reset_pilot_probe() -> None:
+    """Reset private diagnostics for one measurement run."""
+    _PILOT_PROBE_COUNTERS.clear()
+    _PILOT_PROBE_TRACE.clear()
+
+
+def pilot_probe_snapshot() -> dict:
+    """Snapshot private diagnostics without changing behavior."""
+    return {"counters": dict(_PILOT_PROBE_COUNTERS), "trace": list(_PILOT_PROBE_TRACE)}
+AUDIT_MANIFEST_FIELDS = (
+    "contract_version", "digest_policy", "byte_budget", "total_bytes",
+    "regular_file_count", "instrument_digests", "working_deltas", "files",
+)
+AUDIT_ROW_FIELDS = (
+    "id", "kind", "source_root", "source_revision", "path", "bundle_path",
+    "mode", "sha256", "bytes",
+)
+AUDIT_KINDS = frozenset(("contract", "instrument", "map-input", "source"))
+EVALUATE_FUNCTIONS = ("build_schedule", "grade_observation", "validate_run_record")
+EVALUATE_ASSIGNMENTS = ("PREDICTION", "EVAL_METADATA", "GRADER", "REQUIRED_RUN_FIELDS")
+PILOT_GATE_FUNCTIONS = ("aggregate_runs", "pilot_verdict", "validate_objective_summary")
+RUN_FIXTURE_FIELDS = (
+    "error", "expected", "false_negative", "false_positive", "flags", "observed",
+    "pass", "prediction", "process_exit",
+)
+OBSERVATION_FIXTURE_FIELDS = ("fixture_id",) + RUN_FIXTURE_FIELDS
+PILOT_PREDICTIONS = {"1": ["P1", "P2", "P3", "P4", "P5", "P6"],
+                     "2": ["P4", "P7", "P8"]}
+ANSWER_KEY_FIELDS = (
+    "prediction_id", "contract_version", "valid_control", "scenario_observations",
+    "scenario_manifests", "manual_inspection", "objective_summary_schema",
+    "arm_sources", "expectations",
+)
+
+
+@dataclass(frozen=True)
+class MachineDocument:
+    """One structured document resolved under the live mapping root."""
+
+    checker: object
+    doc: str
+    relative: str
+    mapping_root: Path
+    evaluation_root: Path
+
+
+def is_machine_document(doc: str) -> bool:
+    """Whether a p-references document uses the JSON/Python structured contract."""
+    return doc.lower().endswith(MACHINE_DOCUMENT_SUFFIXES)
+
+
+def derived_mapping_root(absolute_doc: Path) -> tuple[Path, str] | None:
+    """Resolve the mapping root and handler-relative name from a real doc path."""
+    candidate = Path(os.path.abspath(str(absolute_doc)))
+    for ancestor in (candidate.parent, *candidate.parent.parents):
+        try:
+            relative = candidate.relative_to(ancestor).as_posix()
+        except ValueError:
+            continue
+        if structured_handler(relative) is not None:
+            return ancestor, relative
+    return None
+
+
+def structured_reference_hits(checker, doc: str, text: str) -> list[str]:
+    """Dispatch a machine document to its typed checker under active roots."""
+    roots = checker.external_roots if isinstance(checker.external_roots, dict) else None
+    folder = Path(os.path.abspath(str(checker.folder)))
+    absolute_doc = Path(os.path.abspath(str(folder / doc)))
+    declared_mapping = roots.get("mapping") if roots is not None else None
+    if declared_mapping is not None:
+        mapping_root = Path(os.path.abspath(str(declared_mapping)))
+        evaluation = roots.get("evaluation")
+        evaluation_root = (Path(os.path.abspath(str(evaluation)))
+                           if evaluation is not None else mapping_root / "evaluation")
+        if not within_root(evaluation_root, mapping_root):
+            raise InputError("p-references: evaluation root lies outside the declared mapping root")
+        if not within_root(absolute_doc, mapping_root):
+            return [f"machine document '{doc}' lies outside the declared mapping root"]
+        relative = absolute_doc.relative_to(mapping_root).as_posix()
+    else:
+        derived = derived_mapping_root(absolute_doc)
+        if derived is None:
+            return [f"machine document '{doc}' does not identify a recognized mapping root"]
+        mapping_root, relative = derived
+        evaluation_root = mapping_root / "evaluation"
+    handler = structured_handler(relative)
+    if handler is None:
+        return [f"no structured reference checker for machine document '{doc}'"]
+    context = MachineDocument(checker, doc, relative, mapping_root, evaluation_root)
+    return handler(context, text)
+
+
+def structured_handler(relative: str):
+    """Select the one typed reference handler for a relative document name."""
+    handlers = {
+        "audit-preflight.json": audit_preflight_hits,
+        "replay/valid/replay.json": replay_hits,
+        "replay/removed-input/replay.json": replay_hits,
+        "evaluation/answer-key.json": answer_key_hits,
+        "evaluation/evaluate.py": evaluate_source_hits,
+        "evaluation/objective-summary.schema.json": objective_schema_hits,
+        "evaluation/pilot/objective-summary.json": objective_summary_hits,
+        "evaluation/pilot_gate.py": pilot_gate_source_hits,
+    }
+    if relative in handlers:
+        return handlers[relative]
+    parts = relative.split("/")
+    if (len(parts) == 5 and parts[:3] == ["evaluation", "pilot", "runs"]
+            and parts[4] in ("run.json", "observations.json")):
+        return pilot_record_hits
+    return None
+
+
+def is_text_value(value: object) -> bool:
+    """A nonempty string used as a label or textual value."""
+    return isinstance(value, str) and bool(value.strip())
+
+
+def is_integer_value(value: object) -> bool:
+    """A strict integer, excluding booleans."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def is_sha256_text(value: object) -> bool:
+    """A lowercase 64-character hexadecimal sha256 string."""
+    return isinstance(value, str) and bool(re.fullmatch(r"[0-9a-f]{64}", value))
+
+
+def missing_keys(value: dict, required: tuple[str, ...], label: str) -> list[str]:
+    """Required fields absent from one mapping."""
+    return [f"{label}: required field '{field}' is missing"
+            for field in required if field not in value]
+
+
+def unexpected_keys(value: dict, allowed: tuple[str, ...] | set[str] | frozenset[str],
+                    label: str) -> list[str]:
+    """Unknown fields present in one closed mapping."""
+    return [f"{label}: unexpected field '{field}'"
+            for field in sorted(set(value) - set(allowed))]
+
+
+def within_root(path: Path, root: Path) -> bool:
+    """Lexical containment of a normalized path below one declared root."""
+    try:
+        path.relative_to(root)
+        return True
+    except ValueError:
+        return False
+
+
+def json_object(text: str, label: str) -> dict:
+    """Parse one JSON object strictly, refusing invalid or repeated-key input."""
+    def pairs_hook(pairs: list[tuple[str, object]]) -> dict:
+        keys = [key for key, _value in pairs]
+        repeated = sorted({key for key in keys if keys.count(key) > 1})
+        if repeated:
+            raise InputError(f"{label}: repeated JSON object key {repeated[0]!r}")
+        return dict(pairs)
+    pilot_probe_bump("json_parses")
+    pilot_probe_trace("json_parse", label, None, {"chars": len(text)})
+    try:
+        data = json.loads(text, object_pairs_hook=pairs_hook)
+    except json.JSONDecodeError as exc:
+        raise InputError(f"{label}: invalid JSON ({exc.msg}, line {exc.lineno})") from exc
+    if not isinstance(data, dict):
+        raise InputError(f"{label}: JSON document is not an object")
+    return data
+
+
+def digest_policy_name() -> str:
+    """The material's canonical content-identity policy name."""
+    from content_identity import CONTENT_IDENTITY_POLICY
+    return CONTENT_IDENTITY_POLICY
+
+
+def content_digest_bytes(data: bytes) -> str:
+    """Canonical content digest of bytes under the material's policy."""
+    from content_identity import content_digest_bytes as canonical_digest
+    return canonical_digest(data)
+
+
+def absolute_normalized_path(raw: object) -> Path | None:
+    """An absolute normalized path string, refusing traversal or empty input."""
+    if not isinstance(raw, str) or not raw or "\\" in raw or "\x00" in raw:
+        return None
+    if not os.path.isabs(raw) or os.path.normpath(raw) != raw:
+        return None
+    path = Path(raw)
+    if ".." in path.parts or "." in raw.split("/"):
+        return None
+    return path
+
+
+def safe_relative_path(raw: object) -> str | None:
+    """A normalized POSIX-style relative path without traversal or empties."""
+    if not isinstance(raw, str) or not raw or "\\" in raw or "\x00" in raw:
+        return None
+    parts = raw.split("/")
+    if raw.startswith("/") or any(part in ("", ".", "..") for part in parts):
+        return None
+    normalized = Path(raw).as_posix()
+    return normalized if normalized == raw else None
+
+
+def symlink_free_components(root: Path, relative: str) -> bool:
+    """Whether no component below root (including the leaf) is a symlink."""
+    current = root
+    for part in relative.split("/"):
+        current = current / part
+        if current.is_symlink():
+            return False
+    return True
+
+
+def live_regular_file(root: Path, relative: str) -> tuple[Path | None, str | None]:
+    """Resolve one regular non-symlink file under its live root."""
+    if root.is_symlink():
+        return None, "is behind a symlink"
+    if not symlink_free_components(root, relative):
+        return None, "is behind a symlink"
+    path = root / relative
+    if not path.exists():
+        return None, "is missing"
+    if not path.is_file():
+        return None, "is not a regular file"
+    return path, None
+
+
+def live_required_json(root: Path, relative: str, label: str, hits: list[str]) -> dict | None:
+    """Load a required referenced JSON object, recording absence as a finding."""
+    path, reason = live_regular_file(root, relative)
+    if path is None:
+        hits.append(f"{label}: {relative} {reason}")
+        return None
+    return json_object(read(path), label)
+
+
+def logical_under_root(path: Path, declared_root: Path) -> str | None:
+    """Logical relative suffix of an absolute declared path under its root."""
+    if not within_root(path, declared_root):
+        return None
+    suffix = path.relative_to(declared_root).as_posix()
+    return safe_relative_path(suffix)
+
+
+def schema_values(node: object):
+    """Yield every JSON object node in one schema tree."""
+    if isinstance(node, dict):
+        yield node
+        for value in node.values():
+            yield from schema_values(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from schema_values(item)
+
+
+def schema_document_hits(schema: dict, label: str) -> list[str]:
+    """Validate a JSON Schema document's declared draft, metaschema and refs."""
+    draft = schema.get("$schema")
+    if not isinstance(draft, str) or draft not in schema_engine.SUPPORTED_DRAFTS:
+        return [f"{label}: unsupported or missing $schema draft {draft!r}"]
+    hits = []
+    if schema.get("type") != "object":
+        hits.append(f"{label}: schema type must be 'object'")
+    try:
+        result = schema_engine.check_metaschema(schema)
+    except schema_engine.SchemaEngineError as exc:
+        hits.append(f"{label}: metaschema check failed ({exc})")
+        return hits
+    hits += [f"{label}: metaschema error: {error}" for error in result.metaschema_errors]
+    for node in schema_values(schema):
+        reference = node.get("$ref")
+        if isinstance(reference, str) and not reference.startswith("#"):
+            hits.append(f"{label}: remote schema reference refused: {reference}")
+    return hits
+
+
+def validate_instance_hits(text: str, schema: dict, label: str) -> list[str]:
+    """Run the full local schema engine, turning engine refusals into findings."""
+    try:
+        result = schema_engine.validate_instance(text, schema, label)
+    except schema_engine.SchemaEngineError as exc:
+        return [f"{label}: schema validation refused ({exc})"]
+    hits = [f"{label}: metaschema {error}" for error in result.metaschema_errors]
+    hits += list(result.instance_errors)
+    return hits
+
+
+def audit_preflight_hits(context: MachineDocument, text: str) -> list[str]:
+    """Check the audit preflight inventory arithmetic and policy identity."""
+    data = json_object(text, context.doc)
+    hits = missing_keys(data, ("contract_version", "digest_policy", "measurement_order",
+                               "pre_copy", "frozen_bundle"), "audit-preflight")
+    hits += unexpected_keys(data, ("contract_version", "digest_policy", "measurement_order",
+                                   "pre_copy", "frozen_bundle"), "audit-preflight")
+    if data.get("contract_version") != "1":
+        hits.append("audit-preflight: contract_version must be '1'")
+    if data.get("digest_policy") != digest_policy_name():
+        hits.append("audit-preflight: digest_policy differs from the canonical policy")
+    if not is_text_value(data.get("measurement_order")):
+        hits.append("audit-preflight: measurement_order must be a nonempty string")
+    hits += audit_pre_copy_hits(data.get("pre_copy"))
+    hits += audit_frozen_hits(data.get("frozen_bundle"), data.get("pre_copy"))
+    return hits
+
+
+def inventory_totals(value: object) -> tuple[int, int] | None:
+    """The (file count, total bytes) pair of one typed inventory bucket."""
+    if not isinstance(value, dict):
+        return None
+    count, total = value.get("regular_file_count"), value.get("total_bytes")
+    if not is_integer_value(count) or count < 0:
+        return None
+    if not is_integer_value(total) or total < 0:
+        return None
+    return count, total
+
+
+def inventory_group_hits(rows: object, label: str, count: int | None,
+                         total: int | None) -> list[str]:
+    """Check one by-kind/by-mode grouping sums to the declared pre-copy totals."""
+    if not isinstance(rows, dict) or not rows:
+        return [f"audit-preflight pre_copy.{label} must be a nonempty object"]
+    hits, count_sum, byte_sum = [], 0, 0
+    for name in sorted(rows):
+        bucket = inventory_totals(rows[name])
+        if bucket is None:
+            hits.append(f"audit-preflight pre_copy.{label}.{name} has invalid count or bytes")
+            continue
+        count_sum += bucket[0]
+        byte_sum += bucket[1]
+    if count is not None and count_sum != count:
+        hits.append(f"audit-preflight pre_copy.{label}: regular_file_count {count_sum} "
+                    f"differs from {count}")
+    if total is not None and byte_sum != total:
+        hits.append(f"audit-preflight pre_copy.{label}: total_bytes {byte_sum} differs from {total}")
+    return hits
+
+
+def audit_pre_copy_hits(pre_copy: object) -> list[str]:
+    """Check the pre-copy measurements, grouped totals and budget flag."""
+    if not isinstance(pre_copy, dict):
+        return ["audit-preflight: pre_copy is not an object"]
+    required = ("regular_file_count", "total_bytes", "byte_budget", "within_budget",
+                "by_kind", "by_mode", "errors")
+    hits = missing_keys(pre_copy, required, "audit-preflight pre_copy")
+    hits += unexpected_keys(pre_copy, required, "audit-preflight pre_copy")
+    count, total, budget = (pre_copy.get("regular_file_count"), pre_copy.get("total_bytes"),
+                            pre_copy.get("byte_budget"))
+    if not is_integer_value(count) or count < 0:
+        hits.append("audit-preflight pre_copy: regular_file_count must be a nonnegative integer")
+        count = None
+    if not is_integer_value(total) or total < 0:
+        hits.append("audit-preflight pre_copy: total_bytes must be a nonnegative integer")
+        total = None
+    if not is_integer_value(budget) or budget <= 0:
+        hits.append("audit-preflight pre_copy: byte_budget must be a positive integer")
+        budget = None
+    within = pre_copy.get("within_budget")
+    if not isinstance(within, bool):
+        hits.append("audit-preflight pre_copy: within_budget must be a boolean")
+    elif total is not None and budget is not None and within is not (total <= budget):
+        hits.append("audit-preflight pre_copy: within_budget contradicts total_bytes and byte_budget")
+    hits += inventory_group_hits(pre_copy.get("by_kind"), "by_kind", count, total)
+    hits += inventory_group_hits(pre_copy.get("by_mode"), "by_mode", count, total)
+    errors = pre_copy.get("errors")
+    if not isinstance(errors, list) or errors:
+        hits.append("audit-preflight pre_copy: errors must be an empty array")
+    return hits
+
+
+def audit_frozen_hits(frozen: object, pre_copy: object) -> list[str]:
+    """Check the frozen bundle totals dominate the measured pre-copy totals."""
+    if not isinstance(frozen, dict):
+        return ["audit-preflight: frozen_bundle is not an object"]
+    fields = ("regular_file_count", "total_bytes")
+    hits = missing_keys(frozen, fields, "audit-preflight frozen_bundle")
+    hits += unexpected_keys(frozen, fields, "audit-preflight frozen_bundle")
+    frozen_totals = inventory_totals(frozen)
+    if frozen_totals is None:
+        return hits + ["audit-preflight frozen_bundle: invalid count or bytes"]
+    pre_totals = inventory_totals(pre_copy)
+    if pre_totals is None:
+        return hits
+    if frozen_totals[0] < pre_totals[0] or frozen_totals[1] < pre_totals[1]:
+        hits.append("audit-preflight frozen_bundle: counts or bytes fall below pre_copy totals")
+    return hits
+
+
+def replay_hits(context: MachineDocument, text: str) -> list[str]:
+    """Check one replay record against its declared bundle and live evidence."""
+    case = context.relative.split("/")[1]
+    expected_status = "pass" if case == "valid" else "error"
+    data = json_object(text, context.doc)
+    hits = replay_document_fields_hits(data, expected_status)
+    expected_root = context.mapping_root / "replay" / case / "bundle"
+    root = absolute_normalized_path(data.get("isolated_root"))
+    if root is None:
+        return hits + ["replay: isolated_root is not an absolute normalized path"]
+    if root != expected_root:
+        return hits + [f"replay: isolated_root {root} differs from declared root {expected_root}"]
+    hits += replay_coverage_hits(data)
+    expected_missing, error_hits = (replay_error_message(data) if expected_status == "error"
+                                    else (None, []))
+    if expected_status == "error":
+        hits += error_hits
+    bundle_hits, info = verify_bundle(root, expected_missing)
+    hits += bundle_hits
+    hits += replay_bundle_digest_hits(data, info)
+    if expected_status == "pass":
+        hits += replay_commands_hits(data.get("commands"), root)
+    else:
+        hits += replay_error_presence_hits(data, info, expected_missing)
+    return hits
+
+
+def replay_document_fields_hits(data: dict, expected_status: str) -> list[str]:
+    """Validate the closed top-level replay record fields and status."""
+    required = ("contract_version", "status", "exit_code", "bundle_digest", "isolated_root",
+                "coverage", "commands", "external_fallback_detected")
+    if expected_status == "error":
+        required += ("error",)
+    hits = missing_keys(data, required, "replay")
+    hits += unexpected_keys(data, required, "replay")
+    if data.get("contract_version") != "1":
+        hits.append("replay: contract_version must be '1'")
+    if data.get("status") != expected_status:
+        hits.append(f"replay: status must be {expected_status!r} for this case")
+    exit_code = data.get("exit_code")
+    if not is_integer_value(exit_code):
+        hits.append("replay: exit_code must be an integer")
+    elif (expected_status == "pass" and exit_code != 0) or (expected_status == "error" and exit_code == 0):
+        hits.append(f"replay: exit_code {exit_code} contradicts status {expected_status!r}")
+    if data.get("external_fallback_detected") is not False:
+        hits.append("replay: external_fallback_detected must be false")
+    if not is_sha256_text(data.get("bundle_digest")):
+        hits.append("replay: bundle_digest is not a sha256")
+    return hits
+
+
+def replay_coverage_hits(data: dict) -> list[str]:
+    """Check the declared coverage scope and commands container type."""
+    coverage = data.get("coverage")
+    if not isinstance(coverage, dict):
+        return ["replay: coverage is not an object"]
+    hits = []
+    if coverage.get("scope") != "small-fixture":
+        hits.append("replay: coverage.scope must be 'small-fixture'")
+    if coverage.get("full_corpus_replay") is not False:
+        hits.append("replay: coverage.full_corpus_replay must be false")
+    if coverage.get("full_corpus_status") != "not-ascertained":
+        hits.append("replay: coverage.full_corpus_status must be 'not-ascertained'")
+    if not isinstance(data.get("commands"), list):
+        hits.append("replay: commands must be an array")
+    return hits
+
+
+def replay_error_message(data: dict) -> tuple[str | None, list[str]]:
+    """Validate an error replay's structured failure and named missing file."""
+    error = data.get("error")
+    if not isinstance(error, dict):
+        return None, ["replay error: error must be an object"]
+    hits = missing_keys(error, ("type", "message"), "replay error")
+    hits += unexpected_keys(error, ("type", "message"), "replay error")
+    if not is_text_value(error.get("type")):
+        hits.append("replay error: type must be a nonempty string")
+    message = error.get("message")
+    if not is_text_value(message):
+        return None, hits + ["replay error: message must be a nonempty string"]
+    prefix = "missing regular bundle file: "
+    if not message.startswith(prefix):
+        return None, hits + [f"replay error: unexpected message {message!r}"]
+    relative = safe_relative_path(message[len(prefix):])
+    if relative is None:
+        return None, hits + [f"replay error: unsafe missing path in message {message!r}"]
+    return relative, hits
+
+
+def replay_error_presence_hits(data: dict, info: dict, expected_missing: str | None) -> list[str]:
+    """Check the named missing file agrees with the manifest and live absence."""
+    hits = []
+    commands = data.get("commands")
+    if not isinstance(commands, list) or commands:
+        hits.append("replay: error status requires an empty commands array")
+    if expected_missing is None:
+        return hits
+    if expected_missing not in info["declared_paths"]:
+        hits.append(f"replay error: named missing file {expected_missing} is not declared "
+                    "in the audit manifest")
+    if expected_missing not in info["missing"]:
+        hits.append(f"replay error: named missing file {expected_missing} is present in the bundle")
+    return hits
+
+
+def verify_bundle(root: Path, expected_missing: str | None) -> tuple[list[str], dict]:
+    """Verify bundle metadata, declared payloads and deterministic digest."""
+    info = {"computed_digest": None, "declared_paths": set(), "missing": set(), "declared_bytes": 0}
+    if root.is_symlink() or not root.is_dir():
+        return [f"replay bundle root is not a regular directory: {root}"], info
+    manifest = None
+    for name in ("audit-manifest.json", "audit-manifest.schema.json", "bundle-roots.json"):
+        path, reason = live_regular_file(root, name)
+        if path is None:
+            return [f"replay bundle metadata {name} {reason}"], info
+        payload = json_object(read(path), f"replay bundle {name}")
+        if name == "audit-manifest.json":
+            manifest = payload
+    if manifest is None:
+        return ["replay bundle metadata audit-manifest.json is unavailable"], info
+    header_hits, rows = audit_manifest_header_hits(manifest)
+    if not rows:
+        return header_hits, info
+    payload_hits, info = audit_manifest_payload_hits(root, rows, expected_missing)
+    hits = header_hits + payload_hits + audit_manifest_totals_hits(manifest, info)
+    return hits, info
+
+
+def audit_manifest_header_hits(manifest: dict) -> tuple[list[str], list]:
+    """Validate the closed audit-manifest header and return its file rows."""
+    hits = missing_keys(manifest, AUDIT_MANIFEST_FIELDS, "replay audit manifest")
+    hits += unexpected_keys(manifest, AUDIT_MANIFEST_FIELDS, "replay audit manifest")
+    if manifest.get("contract_version") != "1":
+        hits.append("replay audit manifest: contract_version must be '1'")
+    if manifest.get("digest_policy") != digest_policy_name():
+        hits.append("replay audit manifest: digest_policy differs from the canonical policy")
+    for field in ("byte_budget", "total_bytes", "regular_file_count"):
+        value = manifest.get(field)
+        if not is_integer_value(value) or value < (1 if field == "byte_budget" else 0):
+            hits.append(f"replay audit manifest: {field} has an invalid integer value")
+    instruments = manifest.get("instrument_digests")
+    if not isinstance(instruments, dict) or any(not is_sha256_text(item)
+                                                for item in instruments.values()):
+        hits.append("replay audit manifest: instrument_digests must map names to sha256 values")
+    if not isinstance(manifest.get("working_deltas"), list):
+        hits.append("replay audit manifest: working_deltas must be an array")
+    rows = manifest.get("files")
+    if not isinstance(rows, list) or not rows:
+        return hits + ["replay audit manifest: files must be a nonempty array"], []
+    return hits, rows
+
+
+def audit_row_shape_hits(row: object, index: int) -> tuple[list[str], dict | None]:
+    """Validate one closed audit-manifest file row and its safe identity."""
+    label = f"replay audit manifest row {index}"
+    if not isinstance(row, dict):
+        return [f"{label}: not an object"], None
+    hits = missing_keys(row, AUDIT_ROW_FIELDS, label)
+    hits += unexpected_keys(row, AUDIT_ROW_FIELDS, label)
+    bundle_path = safe_relative_path(row.get("bundle_path"))
+    if bundle_path is None:
+        hits.append(f"{label}: unsafe bundle_path {row.get('bundle_path')!r}")
+    if not is_text_value(row.get("id")):
+        hits.append(f"{label}: id must be a nonempty string")
+    if row.get("kind") not in AUDIT_KINDS:
+        hits.append(f"{label}: unknown kind {row.get('kind')!r}")
+    if row.get("mode") not in ("head", "working"):
+        hits.append(f"{label}: unknown mode {row.get('mode')!r}")
+    for field in ("source_root", "path"):
+        if safe_relative_path(row.get(field)) is None:
+            hits.append(f"{label}: unsafe {field} {row.get(field)!r}")
+    revision = row.get("source_revision")
+    valid_revision = revision == "unknown" or (
+        isinstance(revision, str) and bool(re.fullmatch(r"[0-9a-f]{40}", revision))
+        and revision != "0" * 40)
+    if not valid_revision:
+        hits.append(f"{label}: ambiguous source_revision {revision!r}")
+    if not is_sha256_text(row.get("sha256")):
+        hits.append(f"{label}: sha256 is not a sha256")
+    if not is_integer_value(row.get("bytes")) or row["bytes"] < 0:
+        hits.append(f"{label}: bytes must be a nonnegative integer")
+    if bundle_path is None or not is_sha256_text(row.get("sha256")) or not is_integer_value(row.get("bytes")):
+        return hits, None
+    return hits, {"bundle_path": bundle_path, "bytes": row["bytes"],
+                  "sha256": row["sha256"], "id": row.get("id")}
+
+
+def audit_payload_file_hits(root: Path, row: dict, expected_missing: str | None,
+                            info: dict) -> list[str]:
+    """Verify one declared payload's presence, byte count and content digest."""
+    bundle_path = row["bundle_path"]
+    path, reason = live_regular_file(root, bundle_path)
+    if path is None:
+        info["missing"].add(bundle_path)
+        if bundle_path != expected_missing or reason != "is missing":
+            return [f"replay bundle payload {bundle_path} {reason}"]
+        return []
+    if bundle_path == expected_missing:
+        return [f"replay bundle payload {bundle_path} should be missing"]
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        return [f"replay bundle payload {bundle_path}: unreadable ({exc.strerror})"]
+    hits = []
+    if len(data) != row["bytes"]:
+        hits.append(f"replay bundle payload {bundle_path}: byte count {len(data)} != {row['bytes']}")
+    if content_digest_bytes(data) != row["sha256"]:
+        hits.append(f"replay bundle payload {bundle_path}: content digest differs")
+    return hits
+
+
+def audit_manifest_payload_hits(root: Path, rows: list,
+                                expected_missing: str | None) -> tuple[list[str], dict]:
+    """Verifies every manifest row and computes the declared bundle digest."""
+    info = {"computed_digest": None, "declared_paths": set(), "missing": set(), "declared_bytes": 0}
+    hits, identifiers, digest_rows = [], set(), []
+    for index, row in enumerate(rows):
+        shape_hits, normalized = audit_row_shape_hits(row, index)
+        hits += shape_hits
+        if normalized is None:
+            continue
+        bundle_path = normalized["bundle_path"]
+        if bundle_path in info["declared_paths"]:
+            hits.append(f"replay audit manifest: duplicate bundle path {bundle_path}")
+            continue
+        info["declared_paths"].add(bundle_path)
+        if normalized["id"] in identifiers:
+            hits.append(f"replay audit manifest: duplicate identity {normalized['id']}")
+        identifiers.add(normalized["id"])
+        info["declared_bytes"] += normalized["bytes"]
+        digest_rows.append((bundle_path, normalized["bytes"], normalized["sha256"]))
+        hits += audit_payload_file_hits(root, normalized, expected_missing, info)
+    if digest_rows:
+        digest = hashlib.sha256()
+        for bundle_path, byte_count, sha256_value in sorted(digest_rows):
+            digest.update(f"{bundle_path}\0{byte_count}\0{sha256_value}\n".encode("ascii"))
+        info["computed_digest"] = digest.hexdigest()
+    return hits, info
+
+
+def audit_manifest_totals_hits(manifest: dict, info: dict) -> list[str]:
+    """Cross-check declared regular-file count, total bytes and byte budget."""
+    hits = []
+    if is_integer_value(manifest.get("regular_file_count")):
+        if manifest["regular_file_count"] != len(info["declared_paths"]):
+            hits.append(f"replay audit manifest: regular_file_count {manifest['regular_file_count']} "
+                        f"differs from declared rows {len(info['declared_paths'])}")
+    if is_integer_value(manifest.get("total_bytes")):
+        if manifest["total_bytes"] != info["declared_bytes"]:
+            hits.append(f"replay audit manifest: total_bytes {manifest['total_bytes']} "
+                        f"differs from row sum {info['declared_bytes']}")
+    budget = manifest.get("byte_budget")
+    if is_integer_value(budget) and info["declared_bytes"] > budget:
+        hits.append("replay audit manifest: declared bytes exceed byte_budget")
+    return hits
+
+
+def replay_bundle_digest_hits(data: dict, info: dict) -> list[str]:
+    """Compare the replay bundle_digest with the declared manifest digest."""
+    declared = data.get("bundle_digest")
+    computed = info.get("computed_digest")
+    if not is_sha256_text(declared):
+        return ["replay: bundle_digest is not a sha256"]
+    if computed is None:
+        return ["replay: bundle digest cannot be verified from the audit manifest"]
+    if declared != computed:
+        return [f"replay: bundle_digest {declared} does not match manifest digest {computed}"]
+    return []
+
+
+def replay_commands_hits(commands: object, root: Path) -> list[str]:
+    """Validate every recorded replay command, its streams and outputs."""
+    if not isinstance(commands, list) or not commands:
+        return ["replay: valid status requires a nonempty commands array"]
+    hits = []
+    for index, command in enumerate(commands):
+        hits += replay_command_hits(command, index, root)
+    return hits
+
+
+def replay_command_hits(command: object, index: int, root: Path) -> list[str]:
+    """Validate one recorded command record against the isolated bundle."""
+    label = f"replay command {index}"
+    if not isinstance(command, dict):
+        return [f"{label}: not an object"]
+    required = ("id", "argv", "template_argv", "cwd", "environment", "exit_code", "stdout",
+                "stderr", "stdout_sha256", "stderr_sha256", "outputs")
+    hits = missing_keys(command, required, label)
+    hits += unexpected_keys(command, required, label)
+    if not is_text_value(command.get("id")):
+        hits.append(f"{label}: id must be a nonempty string")
+    hits += replay_argv_hits(command, root, label)
+    cwd = absolute_normalized_path(command.get("cwd"))
+    if cwd is None:
+        hits.append(f"{label}: cwd is not an absolute normalized path")
+    else:
+        hits += bundle_directory_hits(str(cwd), root, label, "cwd")
+    hits += replay_environment_hits(command.get("environment"), root, label)
+    if command.get("exit_code") != 0:
+        hits.append(f"{label}: exit_code must be 0 for a passing replay")
+    hits += replay_stream_hits(command, label)
+    hits += replay_outputs_hits(command.get("outputs"), root, label)
+    return hits
+
+
+def bundle_argument_hits(item: str, root: Path, label: str) -> list[str]:
+    """Require one absolute command path argument to stay inside the bundle."""
+    candidate = Path(os.path.normpath(item))
+    if candidate == root:
+        return [] if root.is_dir() else [f"{label}: bundle argument is not a directory: {item}"]
+    if not within_root(candidate, root):
+        return [f"{label}: absolute argument escapes the bundle: {item}"]
+    relative = candidate.relative_to(root).as_posix()
+    if not symlink_free_components(root, relative):
+        return [f"{label}: absolute argument is behind a symlink: {item}"]
+    if not candidate.exists():
+        return [f"{label}: absolute argument does not exist: {item}"]
+    return []
+
+
+def replay_argv_hits(command: dict, root: Path, label: str) -> list[str]:
+    """Check argv is the template expansion and every absolute argument exists."""
+    argv, template = command.get("argv"), command.get("template_argv")
+    if not isinstance(argv, list) or not argv or any(not isinstance(item, str) for item in argv):
+        return [f"{label}: argv must be a nonempty array of strings"]
+    hits = []
+    if (not isinstance(template, list) or len(template) != len(argv)
+            or any(not isinstance(item, str) for item in template)):
+        hits.append(f"{label}: template_argv must be a string array matching argv")
+    else:
+        expanded = [item.replace("{bundle}", str(root)) for item in template]
+        if any("{" in item or "}" in item for item in expanded):
+            hits.append(f"{label}: template_argv has an unresolved placeholder")
+        elif expanded != argv:
+            hits.append(f"{label}: argv is not the expansion of template_argv")
+    executable = Path(argv[0])
+    if not executable.is_absolute() or not executable.is_file() or not os.access(executable, os.X_OK):
+        hits.append(f"{label}: executable is not an absolute executable file: {argv[0]}")
+    for item in argv[1:]:
+        if item.startswith("/"):
+            hits += bundle_argument_hits(item, root, label)
+    return hits
+
+
+def bundle_directory_hits(raw: object, root: Path, label: str, what: str) -> list[str]:
+    """Require one environment path entry to be an existing bundle directory."""
+    if not isinstance(raw, str) or not raw or not os.path.isabs(raw):
+        return [f"{label}: {what} is not an absolute path: {raw!r}"]
+    candidate = Path(os.path.normpath(raw))
+    if candidate != root:
+        if not within_root(candidate, root) or not symlink_free_components(
+                root, candidate.relative_to(root).as_posix()):
+            return [f"{label}: {what} escapes the bundle: {raw}"]
+    if not candidate.is_dir():
+        return [f"{label}: {what} is not a directory: {raw}"]
+    return []
+
+
+def environment_path_hits(value: object, root: Path, label: str, name: str,
+                          allow_system: bool) -> list[str]:
+    """Validate a declared PATH/PYTHONPATH list against the isolated bundle."""
+    if not isinstance(value, str) or not value:
+        return [f"{label}: environment {name} must be a colon-separated path list"]
+    hits = []
+    for entry in value.split(":"):
+        if allow_system and entry in ("/usr/bin", "/bin"):
+            continue
+        hits += bundle_directory_hits(entry, root, label, f"{name} entry")
+    return hits
+
+
+def replay_environment_hits(environment: object, root: Path, label: str) -> list[str]:
+    """Validate the deterministic replay environment and its rooted paths."""
+    if not isinstance(environment, dict) or any(
+            not isinstance(key, str) or not isinstance(value, str)
+            for key, value in environment.items()):
+        return [f"{label}: environment must be a string mapping"]
+    hits = []
+    expected = {"LC_ALL": "C", "LANG": "C", "TZ": "UTC",
+                "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
+    for key, value in sorted(expected.items()):
+        if environment.get(key) != value:
+            hits.append(f"{label}: environment {key} must be {value!r}")
+    hits += environment_path_hits(environment.get("PATH"), root, label, "PATH", True)
+    hits += environment_path_hits(environment.get("PYTHONPATH"), root, label, "PYTHONPATH", False)
+    return hits
+
+
+def replay_stream_hits(command: dict, label: str) -> list[str]:
+    """Validate captured stdout/stderr text and their declared sha256 values."""
+    hits = []
+    for name in ("stdout", "stderr"):
+        text, recorded = command.get(name), command.get(f"{name}_sha256")
+        if not isinstance(text, str):
+            hits.append(f"{label}: {name} must be a string")
+            continue
+        if not is_sha256_text(recorded):
+            hits.append(f"{label}: {name}_sha256 is not a sha256")
+            continue
+        actual = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        if actual != recorded:
+            hits.append(f"{label}: {name} does not match its recorded sha256")
+    return hits
+
+
+def replay_output_payload_hits(output: dict, path: Path, relative: str, label: str) -> list[str]:
+    """Compare one JSON output's recorded payload with the bytes on disk."""
+    if "payload" not in output:
+        return [f"{label}: JSON output {relative} lacks a payload"]
+    try:
+        actual = json.loads(read(path))
+    except json.JSONDecodeError as exc:
+        return [f"{label}: output {relative} is not valid JSON ({exc.msg})"]
+    if actual != output.get("payload"):
+        return [f"{label}: output {relative} payload differs from file content"]
+    return []
+
+
+def replay_output_hits(output: object, root: Path, index: int, label: str) -> list[str]:
+    """Verify one command output path, byte count, digest and payload."""
+    where = f"{label} output {index}"
+    if not isinstance(output, dict):
+        return [f"{where}: not an object"]
+    hits = ["{0}: carries an error".format(where)] if "error" in output else []
+    absolute = absolute_normalized_path(output.get("path"))
+    if absolute is None:
+        return hits + [f"{where}: path is not absolute normalized"]
+    if not within_root(absolute, root) or absolute == root:
+        return hits + [f"{where}: path escapes the bundle"]
+    relative = absolute.relative_to(root).as_posix()
+    path, reason = live_regular_file(root, relative)
+    if path is None:
+        return hits + [f"{where}: {reason}"]
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        return hits + [f"{where}: unreadable ({exc.strerror})"]
+    if not is_integer_value(output.get("bytes")) or len(data) != output.get("bytes"):
+        hits.append(f"{where}: byte count differs")
+    if not is_sha256_text(output.get("sha256")) or content_digest_bytes(data) != output.get("sha256"):
+        hits.append(f"{where}: sha256 differs")
+    if relative.endswith(".json"):
+        hits += replay_output_payload_hits(output, path, relative, where)
+    return hits
+
+
+def replay_outputs_hits(outputs: object, root: Path, label: str) -> list[str]:
+    """Require a nonempty outputs array and verify every recorded output."""
+    if not isinstance(outputs, list) or not outputs:
+        return [f"{label}: outputs must be a nonempty array"]
+    hits = []
+    for index, output in enumerate(outputs):
+        hits += replay_output_hits(output, root, index, label)
+    return hits
+
+
+def scenario_manifest_shape_hits(manifest: dict, label: str,
+                                 expected_scenario: int | None) -> tuple[list[str], list[tuple[str, str]]]:
+    """Validate one scenario fixture manifest and return (fixture, prediction) pairs."""
+    fields = ("contract_version", "scenario", "full_domain_regression",
+              "legacy_regression", "observations")
+    hits = missing_keys(manifest, fields, label)
+    hits += unexpected_keys(manifest, fields, label)
+    if manifest.get("contract_version") != "1":
+        hits.append(f"{label}: contract_version must be '1'")
+    if expected_scenario is not None and manifest.get("scenario") != expected_scenario:
+        hits.append(f"{label}: scenario {manifest.get('scenario')!r} != {expected_scenario}")
+    if not isinstance(manifest.get("full_domain_regression"), dict):
+        hits.append(f"{label}: full_domain_regression must be an object")
+    if not isinstance(manifest.get("legacy_regression"), dict):
+        hits.append(f"{label}: legacy_regression must be an object")
+    observations = manifest.get("observations")
+    if not isinstance(observations, list) or not observations:
+        return hits + [f"{label}: observations must be a nonempty array"], []
+    pairs, seen = [], set()
+    for index, item in enumerate(observations):
+        item_label = f"{label} observation {index}"
+        if not isinstance(item, dict):
+            hits.append(f"{item_label}: not an object")
+            continue
+        fields = ("fixture_id", "prediction", "kind", "input")
+        hits += missing_keys(item, fields, item_label)
+        hits += unexpected_keys(item, fields, item_label)
+        fixture_id, prediction = item.get("fixture_id"), item.get("prediction")
+        if not is_text_value(fixture_id) or not is_text_value(prediction):
+            hits.append(f"{item_label}: fixture_id and prediction must be nonempty strings")
+            continue
+        if not is_text_value(item.get("kind")) or not isinstance(item.get("input"), dict):
+            hits.append(f"{item_label}: kind must be text and input must be an object")
+        if fixture_id in seen:
+            hits.append(f"{item_label}: duplicate fixture_id {fixture_id}")
+            continue
+        seen.add(fixture_id)
+        pairs.append((fixture_id, prediction))
+    return hits, pairs
+
+
+def answer_key_hits(context: MachineDocument, text: str) -> list[str]:
+    """Check the answer key's closed shape and every declared local reference."""
+    data = json_object(text, context.doc)
+    hits = missing_keys(data, ANSWER_KEY_FIELDS, "answer-key")
+    hits += unexpected_keys(data, ANSWER_KEY_FIELDS, "answer-key")
+    if data.get("contract_version") != "1":
+        hits.append("answer-key: contract_version must be '1'")
+    if not is_text_value(data.get("prediction_id")):
+        hits.append("answer-key: prediction_id must be a nonempty string")
+    if not is_text_value(data.get("valid_control")):
+        hits.append("answer-key: valid_control must be a nonempty string")
+    hits += answer_key_scenarios_hits(context, data)
+    hits += answer_key_manual_hits(context, data.get("manual_inspection"))
+    hits += answer_key_schema_ref_hits(context, data.get("objective_summary_schema"))
+    hits += answer_key_arm_hits(data.get("arm_sources"))
+    hits += answer_key_expectations_hits(data.get("expectations"))
+    return hits
+
+
+def answer_key_scenarios_hits(context: MachineDocument, data: dict) -> list[str]:
+    """Cross-check scenario observations against their fixture manifests."""
+    observations, manifests = data.get("scenario_observations"), data.get("scenario_manifests")
+    if not isinstance(observations, dict) or not observations:
+        return ["answer-key: scenario_observations must be a nonempty object"]
+    if not isinstance(manifests, dict):
+        return ["answer-key: scenario_manifests must be an object"]
+    hits = []
+    if set(observations) != set(manifests):
+        hits.append("answer-key: scenario_observations and scenario_manifests keys differ")
+    if set(observations) != set(PILOT_PREDICTIONS):
+        hits.append(f"answer-key: scenario keys must be {sorted(PILOT_PREDICTIONS)}, "
+                    f"got {sorted(observations)}")
+    for key in sorted(observations):
+        predictions = observations.get(key)
+        if (not isinstance(predictions, list) or not predictions
+                or any(not is_text_value(item) for item in predictions)
+                or len(set(predictions)) != len(predictions)):
+            hits.append(f"answer-key: scenario_observations.{key} must hold unique labels")
+            continue
+        if any(not re.fullmatch(r"P[1-8]", item) for item in predictions):
+            hits.append(f"answer-key: scenario_observations.{key} has a non-prediction label")
+        hits += answer_key_scenario_manifest_hits(context, key, manifests.get(key), predictions)
+    return hits
+
+
+def answer_key_scenario_manifest_hits(context: MachineDocument, key: str,
+                                      declared: object, predictions: list[str]) -> list[str]:
+    """Verify one scenario manifest file, its fixtures and prediction set."""
+    relative = safe_relative_path(declared)
+    if relative is None:
+        return [f"answer-key: scenario_manifests.{key} is not a safe relative path"]
+    path, reason = live_regular_file(context.evaluation_root, relative)
+    if path is None:
+        return [f"answer-key: scenario_manifests.{key} {relative} {reason}"]
+    manifest = json_object(read(path), f"answer-key scenario manifest {relative}")
+    scenario = int(key) if key.isdigit() else None
+    hits, pairs = scenario_manifest_shape_hits(manifest, f"answer-key scenario manifest {relative}",
+                                               scenario)
+    fixture_predictions = {prediction for _fixture_id, prediction in pairs}
+    if fixture_predictions != set(predictions):
+        hits.append(f"answer-key: scenario {key} fixture predictions differ from "
+                    "scenario_observations")
+    return hits
+
+
+def answer_key_manual_hits(context: MachineDocument, manual: object) -> list[str]:
+    """Verify the manual inspection template and schema references exist and parse."""
+    if not isinstance(manual, dict):
+        return ["answer-key: manual_inspection is not an object"]
+    fields = ("template", "schema", "flags")
+    hits = missing_keys(manual, fields, "answer-key manual_inspection")
+    hits += unexpected_keys(manual, fields, "answer-key manual_inspection")
+    for field in ("template", "schema"):
+        relative = safe_relative_path(manual.get(field))
+        if relative is None:
+            hits.append(f"answer-key: manual_inspection.{field} is not a safe relative path")
+            continue
+        path, reason = live_regular_file(context.evaluation_root, relative)
+        if path is None:
+            hits.append(f"answer-key: manual_inspection.{field} {relative} {reason}")
+            continue
+        json_object(read(path), f"answer-key manual_inspection.{field}")
+    flags = manual.get("flags")
+    if (not isinstance(flags, list) or not flags
+            or any(not is_text_value(item) for item in flags)
+            or len(set(flags)) != len(flags)):
+        hits.append("answer-key: manual_inspection.flags must hold unique nonempty labels")
+    return hits
+
+
+def answer_key_schema_ref_hits(context: MachineDocument, declared: object) -> list[str]:
+    """Verify the referenced objective schema exists, parses and is a supported schema."""
+    relative = safe_relative_path(declared)
+    if relative is None:
+        return ["answer-key: objective_summary_schema is not a safe relative path"]
+    path, reason = live_regular_file(context.evaluation_root, relative)
+    if path is None:
+        return [f"answer-key: objective_summary_schema {relative} {reason}"]
+    schema = json_object(read(path), "answer-key objective_summary_schema")
+    return schema_document_hits(schema, "answer-key objective_summary_schema")
+
+
+def answer_key_arm_hits(arm_sources: object) -> list[str]:
+    """Verify old/new arm source directories are absolute existing directories."""
+    if not isinstance(arm_sources, dict):
+        return ["answer-key: arm_sources is not an object"]
+    if set(arm_sources) != {"old", "new"}:
+        return [f"answer-key: arm_sources keys must be old and new, got {sorted(arm_sources)}"]
+    hits = []
+    for arm in ("old", "new"):
+        entries = arm_sources.get(arm)
+        if not isinstance(entries, dict) or not entries:
+            hits.append(f"answer-key: arm_sources.{arm} must be a nonempty object")
+            continue
+        for name in sorted(entries):
+            raw = entries[name]
+            path = absolute_normalized_path(raw)
+            if path is None:
+                hits.append(f"answer-key: arm_sources.{arm}.{name} is not absolute normalized: "
+                            f"{raw!r}")
+                continue
+            if path.is_symlink() or not path.is_dir():
+                hits.append(f"answer-key: arm_sources.{arm}.{name} is not an existing directory: "
+                            f"{path}")
+    return hits
+
+
+def answer_key_expectations_hits(expectations: object) -> list[str]:
+    """Verify the expectation block carries P1..P8 with nonempty old/new forms."""
+    if not isinstance(expectations, dict):
+        return ["answer-key: expectations is not an object"]
+    expected_keys = {f"P{index}" for index in range(1, 9)}
+    hits = []
+    if set(expectations) != expected_keys:
+        hits.append(f"answer-key: expectations keys must be P1..P8, got {sorted(expectations)}")
+    for name in sorted(expectations):
+        if name not in expected_keys:
+            continue
+        row = expectations.get(name)
+        if not isinstance(row, dict) or set(row) != {"old", "new"}:
+            hits.append(f"answer-key: expectations.{name} must have old and new fields")
+            continue
+        if not is_text_value(row.get("old")):
+            hits.append(f"answer-key: expectations.{name}.old must be a nonempty string")
+        new_values = row.get("new")
+        if (not isinstance(new_values, list) or not new_values
+                or any(not is_text_value(item) for item in new_values)
+                or len(set(new_values)) != len(new_values)):
+            hits.append(f"answer-key: expectations.{name}.new must hold unique nonempty labels")
+    return hits
+
+
+def objective_schema_hits(context: MachineDocument, text: str) -> list[str]:
+    """Validate the standalone objective-summary schema document."""
+    schema = json_object(text, context.doc)
+    return schema_document_hits(schema, "objective-summary.schema.json")
+
+
+def objective_summary_hits(context: MachineDocument, text: str) -> list[str]:
+    """Validate the objective aggregate against its schema and the pilot manifest."""
+    data = json_object(text, context.doc)
+    hits = []
+    schema_path, reason = live_regular_file(context.evaluation_root,
+                                           "objective-summary.schema.json")
+    if schema_path is None:
+        hits.append(f"objective-summary: referenced schema objective-summary.schema.json {reason}")
+    else:
+        schema = json_object(read(schema_path), "objective-summary schema")
+        hits += schema_document_hits(schema, "objective-summary schema")
+        hits += validate_instance_hits(text, schema, "objective-summary.json")
+    hits += objective_manifest_link_hits(context, data)
+    return hits
+
+
+def objective_manifest_link_hits(context: MachineDocument, data: dict) -> list[str]:
+    """Bind summary runs/history/divergent ids to the real pilot manifest."""
+    path, reason = live_regular_file(context.evaluation_root, "pilot/log-manifest.json")
+    if path is None:
+        return [f"objective-summary: pilot manifest pilot/log-manifest.json {reason}"]
+    manifest = json_object(read(path), "pilot manifest")
+    runs = manifest.get("runs")
+    if not isinstance(runs, list):
+        return ["objective-summary: pilot manifest runs is not an array"]
+    raw_ids = [row.get("run_id") if isinstance(row, dict) else None for row in runs]
+    hits = []
+    if any(not is_text_value(item) for item in raw_ids) or len(set(raw_ids)) != len(raw_ids):
+        hits.append("objective-summary: pilot manifest run ids are malformed or repeated")
+    manifest_ids = {item for item in raw_ids if isinstance(item, str)}
+    for field in ("runs", "history"):
+        rows = data.get(field)
+        if not isinstance(rows, list):
+            continue
+        ids = [row.get("run_id") if isinstance(row, dict) else None for row in rows]
+        if any(not isinstance(item, str) for item in ids):
+            hits.append(f"objective-summary: {field} entries must carry string run ids")
+        elif len(set(ids)) != len(ids):
+            hits.append(f"objective-summary: {field} has duplicate run ids")
+        elif set(ids) != manifest_ids:
+            hits.append(f"objective-summary: {field} run ids differ from the pilot manifest "
+                        f"(missing={sorted(manifest_ids - set(ids))}, "
+                        f"extra={sorted(set(ids) - manifest_ids)})")
+    hits += objective_divergent_hits(data.get("divergent_cases"), manifest_ids)
+    hits += objective_hash_hits(data.get("full_domain_regression_hashes"))
+    return hits
+
+
+def objective_divergent_hits(value: object, manifest_ids: set[str]) -> list[str]:
+    """Check divergent_cases is a subset of manifest run ids."""
+    if not isinstance(value, list):
+        return []
+    if any(not isinstance(item, str) for item in value):
+        return ["objective-summary: divergent_cases must contain strings"]
+    unknown = sorted(set(value) - manifest_ids)
+    if unknown:
+        return [f"objective-summary: divergent_cases names ids absent from the pilot manifest: "
+                f"{unknown}"]
+    return []
+
+
+def objective_hash_hits(value: object) -> list[str]:
+    """Check full_domain_regression_hashes holds sha256 identities, not paths."""
+    if not isinstance(value, list):
+        return []
+    bad = [item for item in value if not is_sha256_text(item)]
+    if bad:
+        return [f"objective-summary: full_domain_regression_hashes contains non-sha256 "
+                f"values: {bad}"]
+    return []
+
+
+def parse_python_source(text: str, label: str) -> ast.AST:
+    """Parse Python statically; a syntax error is a typed input failure."""
+    pilot_probe_bump("python_parses")
+    pilot_probe_trace("python_parse", label, None, {"chars": len(text)})
+    try:
+        return ast.parse(text, filename=label)
+    except SyntaxError as exc:
+        raise InputError(f"{label}: invalid Python syntax ({exc.msg}, line {exc.lineno})") from exc
+
+
+def module_definitions(tree: ast.AST) -> tuple[dict[str, ast.AST], set[str]]:
+    """Collect top-level constant assignments and function names from a module."""
+    constants, functions = {}, set()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            functions.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    constants[target.id] = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            if node.value is not None:
+                constants[node.target.id] = node.value
+    return constants, functions
+
+
+def literal_constant(constants: dict[str, ast.AST], name: str, label: str,
+                     hits: list[str]) -> object:
+    """Evaluate one assignment only if it is a pure Python literal."""
+    node = constants.get(name)
+    if node is None:
+        hits.append(f"{label}: required assignment {name} is missing")
+        return None
+    try:
+        return ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError) as exc:
+        hits.append(f"{label}: {name} is not a literal constant ({exc})")
+        return None
+
+
+def string_set_constant(constants: dict[str, ast.AST], name: str, label: str,
+                        hits: list[str]) -> set[str] | None:
+    """Read a literal collection of unique nonempty strings, allowing frozenset({...})."""
+    node = constants.get(name)
+    if node is None:
+        hits.append(f"{label}: required assignment {name} is missing")
+        return None
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id in ("frozenset", "set") and len(node.args) == 1
+            and not node.keywords):
+        node = node.args[0]
+    try:
+        value = ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError) as exc:
+        hits.append(f"{label}: {name} is not a literal collection ({exc})")
+        return None
+    if (not isinstance(value, (set, frozenset, list, tuple)) or not value
+            or any(not is_text_value(item) for item in value)
+            or len(set(value)) != len(value)):
+        hits.append(f"{label}: {name} must hold unique nonempty strings")
+        return None
+    return set(value)
+
+
+def imported_module_names(tree: ast.AST) -> set[str]:
+    """Top-level module names imported anywhere in one Python syntax tree."""
+    imported = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                imported.add(alias.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imported.add(node.module.split(".")[0])
+    return imported
+
+
+def local_import_hits(tree: ast.AST, evaluation_root: Path, label: str,
+                      modules: tuple[str, ...]) -> list[str]:
+    """Require statically imported local sibling modules to exist as regular files."""
+    imported = imported_module_names(tree)
+    hits = []
+    for module in modules:
+        if module not in imported:
+            continue
+        relative = f"{module}.py"
+        path, reason = live_regular_file(evaluation_root, relative)
+        if path is None:
+            hits.append(f"{label}: imports local module {module}, but {relative} {reason}")
+    return hits
+
+
+def evaluate_metadata_hits(constants: dict[str, ast.AST]) -> tuple[list[str], str | None]:
+    """Validate the frozen EVAL_METADATA literal and return its prediction id."""
+    hits: list[str] = []
+    metadata = literal_constant(constants, "EVAL_METADATA", "evaluate.py", hits)
+    if not isinstance(metadata, dict):
+        if metadata is not None:
+            hits.append("evaluate.py: EVAL_METADATA must be a literal object")
+        return hits, None
+    fields = ("prediction_id", "scenarios", "arms", "repetitions", "tokens_unavailable",
+              "speed_claim", "full_domain_regression")
+    hits += missing_keys(metadata, fields, "evaluate.py EVAL_METADATA")
+    prediction_id = metadata.get("prediction_id")
+    if not is_text_value(prediction_id):
+        hits.append("evaluate.py: EVAL_METADATA.prediction_id must be a nonempty string")
+        prediction_id = None
+    scenarios, arms = metadata.get("scenarios"), metadata.get("arms")
+    if not isinstance(scenarios, (list, tuple)) or tuple(scenarios) != (1, 2):
+        hits.append("evaluate.py: EVAL_METADATA.scenarios must be (1, 2)")
+    if not isinstance(arms, (list, tuple)) or tuple(arms) != ("old", "new"):
+        hits.append("evaluate.py: EVAL_METADATA.arms must be ('old', 'new')")
+    repetitions = metadata.get("repetitions")
+    if not is_integer_value(repetitions) or repetitions <= 0:
+        hits.append("evaluate.py: EVAL_METADATA.repetitions must be a positive integer")
+    if not is_text_value(metadata.get("tokens_unavailable")):
+        hits.append("evaluate.py: EVAL_METADATA.tokens_unavailable must be text")
+    if not isinstance(metadata.get("speed_claim"), bool):
+        hits.append("evaluate.py: EVAL_METADATA.speed_claim must be a boolean")
+    if not is_text_value(metadata.get("full_domain_regression")):
+        hits.append("evaluate.py: EVAL_METADATA.full_domain_regression must be text")
+    return hits, prediction_id
+
+
+PREDICTION_BEGIN = "PREDICTION BEGIN\n"
+PREDICTION_END = "\nPREDICTION END"
+
+
+def evaluate_prediction_block(tree: ast.AST) -> tuple[str | None, list[str]]:
+    """Extract the exact PREDICTION BEGIN/END block statically."""
+    docstring = ast.get_docstring(tree)
+    if (not isinstance(docstring, str)
+            or not docstring.startswith(PREDICTION_BEGIN)
+            or not docstring.endswith(PREDICTION_END)):
+        return None, ["evaluate.py: PREDICTION block delimiter is missing or malformed "
+                      "in the module docstring"]
+    block = docstring[len(PREDICTION_BEGIN):-len(PREDICTION_END)]
+    if not block:
+        return None, ["evaluate.py: PREDICTION block is empty"]
+    return block, []
+
+
+def restricted_prediction_derivation(node: ast.AST, docstring: str) -> str | None:
+    """Statically evaluate the documented __doc__ removeprefix/removesuffix shape."""
+    if not isinstance(node, ast.BinOp) or not isinstance(node.op, ast.Add):
+        return None
+    if not (isinstance(node.right, ast.Constant) and node.right.value == "\n"):
+        return None
+    suffix_call = node.left
+    if not (isinstance(suffix_call, ast.Call)
+            and isinstance(suffix_call.func, ast.Attribute)
+            and suffix_call.func.attr == "removesuffix"
+            and len(suffix_call.args) == 1 and not suffix_call.keywords):
+        return None
+    if not (isinstance(suffix_call.args[0], ast.Constant)
+            and suffix_call.args[0].value == "\nPREDICTION END"):
+        return None
+    prefix_call = suffix_call.func.value
+    if not (isinstance(prefix_call, ast.Call)
+            and isinstance(prefix_call.func, ast.Attribute)
+            and prefix_call.func.attr == "removeprefix"
+            and len(prefix_call.args) == 1 and not prefix_call.keywords):
+        return None
+    if not (isinstance(prefix_call.args[0], ast.Constant)
+            and prefix_call.args[0].value == "PREDICTION BEGIN\n"):
+        return None
+    doc_node = prefix_call.func.value
+    if not (isinstance(doc_node, ast.Name) and doc_node.id == "__doc__"):
+        return None
+    return docstring.removeprefix("PREDICTION BEGIN\n").removesuffix(
+        "\nPREDICTION END") + "\n"
+
+
+def prediction_binding_hits(node: ast.AST, block: str, docstring: str) -> list[str]:
+    """Accept only a literal equal to block+newline or the documented derivation."""
+    expected = block + "\n"
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        if node.value != expected:
+            return ["evaluate.py: PREDICTION literal differs from the module docstring "
+                    "block plus newline"]
+        return []
+    derived = restricted_prediction_derivation(node, docstring)
+    if derived is None:
+        return ["evaluate.py: PREDICTION binding is not a string literal or the documented "
+                "__doc__ removeprefix/removesuffix derivation"]
+    if derived != expected:
+        return ["evaluate.py: PREDICTION derivation differs from the module docstring "
+                "block plus newline"]
+    return []
+
+
+def evaluate_prediction_hits(constants: dict[str, ast.AST], tree: ast.AST,
+                             prediction_id: str | None) -> list[str]:
+    """Check the static PREDICTION binding and its module docstring block."""
+    hits = []
+    if "PREDICTION" not in constants:
+        hits.append("evaluate.py: required assignment PREDICTION is missing")
+    block, block_hits = evaluate_prediction_block(tree)
+    hits += block_hits
+    docstring = ast.get_docstring(tree) or ""
+    if block is not None:
+        if prediction_id is None:
+            hits.append("evaluate.py: PREDICTION block requires a nonempty metadata "
+                        "prediction_id")
+        else:
+            first_line = block.splitlines()[0] if block.splitlines() else ""
+            expected_first = f"PREDICTION {prediction_id}"
+            if first_line != expected_first:
+                hits.append(f"evaluate.py: PREDICTION block first line {first_line!r} "
+                            f"differs from {expected_first!r}")
+    if block is not None and "PREDICTION" in constants:
+        hits += prediction_binding_hits(constants["PREDICTION"], block, docstring)
+    return hits
+
+
+def evaluate_grader_hits(context: MachineDocument, constants: dict[str, ast.AST]) -> list[str]:
+    """Validate GRADER constants and their manual flag taxonomy linkage."""
+    hits: list[str] = []
+    grader = literal_constant(constants, "GRADER", "evaluate.py", hits)
+    if not isinstance(grader, dict):
+        if grader is not None:
+            hits.append("evaluate.py: GRADER must be a literal object")
+        return hits
+    hits += missing_keys(grader, ("manual_flags", "run_pass", "pilot_pass"), "evaluate.py GRADER")
+    flags = grader.get("manual_flags")
+    if (not isinstance(flags, list) or not flags
+            or any(not is_text_value(item) for item in flags)
+            or len(set(flags)) != len(flags)):
+        hits.append("evaluate.py: GRADER.manual_flags must hold unique nonempty labels")
+    else:
+        hits += evaluate_answer_key_flag_hits(context, flags)
+    for field in ("run_pass", "pilot_pass"):
+        if not is_text_value(grader.get(field)):
+            hits.append(f"evaluate.py: GRADER.{field} must be a nonempty string")
+    return hits
+
+
+def evaluate_answer_key_flag_hits(context: MachineDocument, flags: list[str]) -> list[str]:
+    """Cross-check evaluate.py manual flags with the answer key's flag labels."""
+    key_hits: list[str] = []
+    answer = evaluation_json(context, "answer-key.json", "evaluate.py answer key", key_hits)
+    hits = list(key_hits)
+    manual = answer.get("manual_inspection") if isinstance(answer, dict) else None
+    expected = manual.get("flags") if isinstance(manual, dict) else None
+    if not isinstance(expected, list):
+        hits.append("evaluate.py: answer-key manual_inspection.flags is malformed")
+    elif set(flags) != set(expected):
+        hits.append("evaluate.py: GRADER.manual_flags differs from answer-key manual_inspection.flags")
+    return hits
+
+
+def evaluate_required_fields_hits(constants: dict[str, ast.AST]) -> list[str]:
+    """Validate the literal REQUIRED_RUN_FIELDS declaration."""
+    hits: list[str] = []
+    fields = literal_constant(constants, "REQUIRED_RUN_FIELDS", "evaluate.py", hits)
+    if fields is None and "REQUIRED_RUN_FIELDS" not in constants:
+        return hits
+    if (not isinstance(fields, (list, tuple, set, frozenset)) or not fields
+            or any(not is_text_value(item) for item in fields)
+            or len(set(fields)) != len(fields)):
+        hits.append("evaluate.py: REQUIRED_RUN_FIELDS must hold unique nonempty field names")
+    return hits
+
+
+def evaluate_source_hits(context: MachineDocument, text: str) -> list[str]:
+    """Statically validate evaluate.py without importing or executing it."""
+    tree = parse_python_source(text, context.doc)
+    constants, functions = module_definitions(tree)
+    hits = [f"evaluate.py: required function {name} is missing"
+            for name in EVALUATE_FUNCTIONS if name not in functions]
+    metadata_hits, prediction_id = evaluate_metadata_hits(constants)
+    hits += metadata_hits
+    hits += evaluate_prediction_hits(constants, tree, prediction_id)
+    hits += evaluate_grader_hits(context, constants)
+    hits += evaluate_required_fields_hits(constants)
+    hits += local_import_hits(tree, context.evaluation_root, "evaluate.py", ("run_arm",))
+    return hits
+
+
+def nested_mapping(value: object, *keys: str) -> object:
+    """Walk nested mappings defensively, returning None when a step is absent."""
+    current = value
+    for key in keys:
+        if not isinstance(current, dict):
+            return None
+        current = current.get(key)
+    return current
+
+
+def evaluation_json(context: MachineDocument, relative: str, label: str,
+                    hits: list[str]) -> dict | None:
+    """Load one required evaluation JSON object, recording absence as a finding."""
+    return live_required_json(context.evaluation_root, relative, label, hits)
+
+
+def pilot_gate_summary_fields_hits(context: MachineDocument,
+                                   constants: dict[str, ast.AST]) -> list[str]:
+    """Check SUMMARY_FIELDS equals the objective schema's required fields."""
+    hits: list[str] = []
+    fields = string_set_constant(constants, "SUMMARY_FIELDS", "pilot_gate.py", hits)
+    schema = evaluation_json(context, "objective-summary.schema.json",
+                             "pilot_gate.py objective schema", hits)
+    if not isinstance(schema, dict):
+        return hits
+    required = schema.get("required")
+    if not isinstance(required, list) or any(not is_text_value(item) for item in required):
+        hits.append("pilot_gate.py: objective schema required fields are malformed")
+    elif fields is not None and fields != set(required):
+        hits.append("pilot_gate.py: SUMMARY_FIELDS differs from objective-summary schema "
+                    "required fields")
+    return hits
+
+
+def pilot_gate_manual_fields_hits(context: MachineDocument,
+                                  constants: dict[str, ast.AST]) -> list[str]:
+    """Check MANUAL_FIELDS equals the manual schema's record required fields."""
+    hits: list[str] = []
+    fields = string_set_constant(constants, "MANUAL_FIELDS", "pilot_gate.py", hits)
+    schema = evaluation_json(context, "manual-inspection.schema.json",
+                             "pilot_gate.py manual schema", hits)
+    if not isinstance(schema, dict):
+        return hits
+    required = nested_mapping(schema, "properties", "records", "items", "required")
+    if not isinstance(required, list) or any(not is_text_value(item) for item in required):
+        hits.append("pilot_gate.py: manual schema record required fields are malformed")
+    elif fields is not None and fields != set(required):
+        hits.append("pilot_gate.py: MANUAL_FIELDS differs from manual-inspection schema "
+                    "required fields")
+    return hits
+
+
+def pilot_gate_predictions_hits(context: MachineDocument,
+                                constants: dict[str, ast.AST]) -> list[str]:
+    """Check REQUIRED_PREDICTIONS agrees with the answer key's scenario labels."""
+    hits: list[str] = []
+    predictions = literal_constant(constants, "REQUIRED_PREDICTIONS", "pilot_gate.py", hits)
+    if predictions is None:
+        return hits
+    if not isinstance(predictions, dict):
+        return hits + ["pilot_gate.py: REQUIRED_PREDICTIONS must be a literal object"]
+    normalized = {}
+    for key in sorted(predictions, key=str):
+        value = predictions[key]
+        if (not is_integer_value(key) or not isinstance(value, (list, tuple)) or not value
+                or any(not is_text_value(item) for item in value)
+                or len(set(value)) != len(value)):
+            hits.append(f"pilot_gate.py: REQUIRED_PREDICTIONS entry {key!r} is malformed")
+            continue
+        normalized[str(key)] = list(value)
+    answer = evaluation_json(context, "answer-key.json", "pilot_gate.py answer key", hits)
+    if not isinstance(answer, dict):
+        return hits
+    expected = answer.get("scenario_observations")
+    if not isinstance(expected, dict):
+        hits.append("pilot_gate.py: answer-key scenario_observations is malformed")
+        return hits
+    expected_normalized = {str(key): list(value) for key, value in expected.items()
+                           if isinstance(value, list)}
+    if normalized != expected_normalized:
+        hits.append("pilot_gate.py: REQUIRED_PREDICTIONS differs from answer-key "
+                    "scenario_observations")
+    return hits
+
+
+def pilot_gate_source_hits(context: MachineDocument, text: str) -> list[str]:
+    """Statically validate pilot_gate.py against its sibling modules and schemas."""
+    tree = parse_python_source(text, context.doc)
+    constants, functions = module_definitions(tree)
+    hits = [f"pilot_gate.py: required function {name} is missing"
+            for name in PILOT_GATE_FUNCTIONS if name not in functions]
+    hits += pilot_gate_summary_fields_hits(context, constants)
+    hits += pilot_gate_manual_fields_hits(context, constants)
+    hits += pilot_gate_predictions_hits(context, constants)
+    hits += local_import_hits(tree, context.evaluation_root, "pilot_gate.py", ("evaluate",))
+    return hits
+
+
+PILOT_MANIFEST_FIELDS = (
+    "artifact_type", "contract_version", "generated_artifact", "generation_scope",
+    "p8_evidence_semantics", "runs", "source_inventory",
+)
+PILOT_SOURCE_INVENTORY_FIELDS = (
+    "historical_observation_record_files", "historical_pilot_files_total",
+    "historical_run_record_files", "historical_runs_root", "observation_log_records",
+)
+PILOT_P8_SECTIONS = ("current_recalculation", "historical_pilot", "previous_single_observation")
+
+
+def actual_content_digest(path: Path) -> str | None:
+    """The canonical digest of an existing file, or None when unreadable."""
+    try:
+        return content_digest(path)
+    except InputError:
+        return None
+
+
+def pilot_record_hits(context: MachineDocument, text: str) -> list[str]:
+    """Validate one pilot document's manifest membership and own content/linkage."""
+    parts = context.relative.split("/")
+    run_id, filename = parts[3], parts[4]
+    expected_suffix = f"{run_id}/{filename}"
+    _manifest_hits, info = cached_pilot_manifest_analysis(context)
+    if info is None:
+        return [f"pilot {filename} {expected_suffix} cannot be verified: "
+                "pilot manifest is unavailable"]
+    declared = (info["run_record_paths"] if filename == "run.json"
+                else info["observation_record_paths"])
+    if expected_suffix not in declared:
+        return [f"pilot {filename} {expected_suffix} is not declared in the pilot manifest"]
+    if filename == "run.json":
+        return pilot_run_content_hits(context, text, run_id, info)
+    return pilot_observations_content_hits(context, text, run_id, info)
+
+
+def pilot_record_missing_rows(context: MachineDocument, info: dict) -> None:
+    """Record one synthetic failing row for each declared pilot document absent."""
+    folder = Path(os.path.abspath(str(context.checker.folder)))
+    for suffix in sorted(info["missing_documents"]):
+        live_path = info["live_runs_root"] / suffix
+        try:
+            doc = Path(os.path.relpath(str(live_path), str(folder))).as_posix()
+        except ValueError:
+            doc = suffix
+        text = f"p-references: pilot manifest: declared file is missing: {suffix}"
+        exists = any(row.document == doc and row.gate == "p-references"
+                     for row in context.checker.measurements)
+        if exists:
+            if not any(note.evidence == doc and note.text == text
+                       for note in context.checker.notes):
+                context.checker.notes.append(
+                    Note("pilot-runs", "high", text, doc))
+            continue
+        context.checker.record(doc, "p-references", "1", "0",
+                               [f"pilot manifest: declared file is missing: {suffix}"],
+                               target="pilot-runs")
+
+
+def pilot_manifest_state(context: MachineDocument) -> str:
+    """The manifest cache key component: content digest or explicit absence state."""
+    path = context.evaluation_root / "pilot" / "log-manifest.json"
+    if path.is_symlink():
+        return "symlink"
+    if not path.exists():
+        return "absent"
+    if not path.is_file():
+        return "nonregular"
+    try:
+        stat = path.stat()
+    except OSError:
+        return "unreadable"
+    signature = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+    cache = getattr(context.checker, "_pilot_manifest_state_cache", None)
+    if cache is None:
+        cache = {}
+        setattr(context.checker, "_pilot_manifest_state_cache", cache)
+    key = (str(context.mapping_root), str(context.evaluation_root))
+    cached = cache.get(key)
+    if cached is not None and cached[0] == signature:
+        return cached[1]
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return "unreadable"
+    pilot_probe_bump("cache_key_reads")
+    pilot_probe_bump("cache_key_bytes", len(data))
+    digest = hashlib.sha256(data).hexdigest()
+    cache[key] = (signature, digest)
+    return digest
+
+
+def pilot_manifest_cache(checker) -> dict:
+    """The per-checker manifest analysis cache; never module-global."""
+    cache = getattr(checker, "_pilot_manifest_analysis_cache", None)
+    if cache is None:
+        cache = {}
+        setattr(checker, "_pilot_manifest_analysis_cache", cache)
+    return cache
+
+
+def cached_pilot_manifest_analysis(context: MachineDocument) -> tuple[list[str], dict | None]:
+    """Per-checker, non-global, digest-keyed, order-independent manifest analysis."""
+    pilot_probe_bump("analysis_requests")
+    mode = os.environ.get(PILOT_ANALYSIS_MODE_ENV, "shared").strip().lower()
+    if mode == "legacy":
+        pilot_probe_bump("legacy_analysis_requests")
+        return pilot_manifest_analysis(context)
+    key = (str(context.mapping_root), str(context.evaluation_root),
+           pilot_manifest_state(context))
+    cache = pilot_manifest_cache(context.checker)
+    if key in cache:
+        pilot_probe_bump("analysis_cache_hits")
+        hits, info = cache[key]
+        return list(hits), info
+    pilot_probe_bump("analysis_cache_misses")
+    hits, info = pilot_manifest_analysis(context)
+    cache[key] = (tuple(hits), info)
+    return list(hits), info
+
+
+def pilot_manifest_analysis(context: MachineDocument) -> tuple[list[str], dict | None]:
+    """Validate the pilot manifest aggregate and return its linkage context."""
+    pilot_probe_bump("analysis_computations")
+    target = f"{context.mapping_root}|{context.evaluation_root}"
+    pilot_probe_trace("pilot_analysis_start", target, None, {})
+    hits, info = pilot_manifest_analysis_body(context)
+    pilot_probe_trace("pilot_analysis_end", target, len(hits), {"info": info is not None})
+    return hits, info
+
+
+def pilot_manifest_analysis_body(context: MachineDocument) -> tuple[list[str], dict | None]:
+    """Compute the manifest aggregate hits and linkage context once."""
+    live_runs_root = context.evaluation_root / "pilot" / "runs"
+    manifest_path, reason = live_regular_file(context.evaluation_root, "pilot/log-manifest.json")
+    if manifest_path is None:
+        return [f"pilot manifest pilot/log-manifest.json {reason}"], None
+    manifest_text = read(manifest_path)
+    pilot_probe_bump("manifest_reads")
+    pilot_probe_bump("manifest_read_bytes", len(manifest_text.encode("utf-8")))
+    pilot_probe_trace("manifest_read", str(manifest_path), None,
+                      {"chars": len(manifest_text)})
+    manifest = json_object(manifest_text, "pilot log-manifest.json")
+    info = {
+        "manifest": manifest, "live_runs_root": live_runs_root,
+        "declared_runs_root": None, "declared_eval_root": None,
+        "declared": {}, "declared_kinds": {}, "run_entries": {},
+        "run_record_paths": set(), "observation_record_paths": set(),
+        "declared_logs": set(), "run_logs": {}, "missing_documents": set(),
+        "existing_declared_files": set(), "actual_documents": set(),
+        "pid_count": 0, "unique_pid_count": 0,
+    }
+    hits = pilot_manifest_shape_hits(manifest)
+    hits += pilot_source_inventory_hits(manifest, info)
+    hits += pilot_p8_hits(manifest.get("p8_evidence_semantics"), context, info)
+    hits += pilot_runs_hits(manifest, info)
+    hits += pilot_inventory_counts_hits(manifest, info)
+    hits += pilot_actual_documents_hits(info)
+    hits += pilot_pid_hits(info)
+    return hits, info
+
+
+def pilot_active_roots(checker) -> tuple[Path, Path] | None:
+    """Resolve active mapping/evaluation roots without any live fallback."""
+    roots = getattr(checker, "external_roots", None)
+    if isinstance(roots, dict) and roots.get("mapping") is not None:
+        mapping_root = Path(os.path.abspath(str(roots["mapping"])))
+        evaluation = roots.get("evaluation")
+        evaluation_root = (Path(os.path.abspath(str(evaluation)))
+                           if evaluation is not None else mapping_root / "evaluation")
+        if within_root(evaluation_root, mapping_root):
+            return mapping_root, evaluation_root
+        return None
+    layout = getattr(checker, "layout", None)
+    if not isinstance(layout, dict):
+        return None
+    layout_artifacts = layout.get("artifacts")
+    if not isinstance(layout_artifacts, dict):
+        return None
+    version = layout.get("version-label")
+    if not isinstance(version, str) or not version:
+        return None
+    folder = Path(os.path.abspath(str(checker.folder)))
+    protocol = layout_artifacts.get("evaluation-protocol")
+    if isinstance(protocol, str):
+        protocol_path = Path(os.path.abspath(str(folder / protocol.replace("{version}",
+                                                                            version))))
+        evaluation_root = protocol_path.parent
+        mapping_root = evaluation_root.parent
+        if evaluation_root.name == "evaluation" and within_root(evaluation_root, mapping_root):
+            return mapping_root, evaluation_root
+    pilot_pattern = layout_artifacts.get("pilot-runs")
+    if isinstance(pilot_pattern, str):
+        runs_path = Path(os.path.abspath(str(folder / pilot_pattern.replace("{version}",
+                                                                            version))))
+        evaluation_root = runs_path.parent.parent
+        mapping_root = evaluation_root.parent
+        if (runs_path.name == "runs" and runs_path.parent.name == "pilot"
+                and evaluation_root.name == "evaluation"
+                and within_root(evaluation_root, mapping_root)):
+            return mapping_root, evaluation_root
+    return None
+
+
+def pilot_manifest_context(checker) -> MachineDocument | None:
+    """Build the manifest context when pilot-runs/layout/manifest is in scope."""
+    roots = pilot_active_roots(checker)
+    if roots is None:
+        return None
+    mapping_root, evaluation_root = roots
+    manifest_path = evaluation_root / "pilot" / "log-manifest.json"
+    layout = getattr(checker, "layout", {}) or {}
+    layout_artifacts = layout.get("artifacts") if isinstance(layout, dict) else {}
+    layout_declares = isinstance(layout_artifacts, dict) and "pilot-runs" in layout_artifacts
+    artifacts = getattr(checker, "artifacts", {}) or {}
+    artifacts_declare = isinstance(artifacts, dict) and "pilot-runs" in artifacts
+    manifest_present = manifest_path.exists() or manifest_path.is_symlink()
+    if not (layout_declares or artifacts_declare or manifest_present):
+        return None
+    try:
+        relative = manifest_path.relative_to(mapping_root).as_posix()
+    except ValueError:
+        relative = "evaluation/pilot/log-manifest.json"
+    folder = Path(os.path.abspath(str(checker.folder)))
+    try:
+        doc = Path(os.path.relpath(str(manifest_path), str(folder))).as_posix()
+    except ValueError:
+        doc = str(manifest_path)
+    return MachineDocument(checker, doc, relative, mapping_root, evaluation_root)
+
+
+def check_pilot_manifest_aggregate(checker) -> None:
+    """Record the one aggregate p-references row plus missing-document rows."""
+    context = pilot_manifest_context(checker)
+    if context is None:
+        return
+    artifacts = getattr(checker, "artifacts", {}) or {}
+    artifact = artifacts.get("pilot-runs") if isinstance(artifacts, dict) else None
+    gates = getattr(artifact, "gates", []) if artifact is not None else []
+    if artifact is None or "p-references" not in gates:
+        message = ("pilot-runs artifact assignment is missing from 03-artifacts.json "
+                   "or does not carry p-references")
+        checker.record(context.doc, "p-references", "assignment missing",
+                       "p-references assigned", [message], target="pilot-runs")
+        return
+    manifest_hits, info = cached_pilot_manifest_analysis(context)
+    if info is not None:
+        pilot_record_missing_rows(context, info)
+    hits = list(manifest_hits)
+    actual_docs = len(info.get("actual_documents", set())) if info is not None else 0
+    existing_files = (len(info.get("existing_declared_files", set()))
+                      if info is not None else 0)
+    pid_count = info.get("pid_count", 0) if info is not None else 0
+    if info is not None:
+        if actual_docs != PILOT_EXPECTED_DOCUMENTS:
+            hits.append(f"pilot manifest: actual pilot documents {actual_docs} differ from "
+                        f"{PILOT_EXPECTED_DOCUMENTS}")
+        if existing_files != PILOT_EXPECTED_DECLARED_FILES:
+            hits.append(f"pilot manifest: existing declared files {existing_files} differ from "
+                        f"{PILOT_EXPECTED_DECLARED_FILES}")
+        if pid_count != PILOT_EXPECTED_COMMAND_RECORDS:
+            hits.append(f"pilot manifest: command records {pid_count} differ from "
+                        f"{PILOT_EXPECTED_COMMAND_RECORDS}")
+    magnitude = (f"{actual_docs}/{PILOT_EXPECTED_DOCUMENTS} docs, "
+                 f"{existing_files}/{PILOT_EXPECTED_DECLARED_FILES} declared files, "
+                 f"{pid_count}/{PILOT_EXPECTED_COMMAND_RECORDS} PIDs")
+    checker.record(context.doc, "p-references", magnitude, "0", hits, target="pilot-runs")
+
+
+def pilot_manifest_shape_hits(manifest: dict) -> list[str]:
+    """Validate the closed top-level manifest shape and generation flags."""
+    fields = PILOT_MANIFEST_FIELDS
+    hits = missing_keys(manifest, fields, "pilot manifest")
+    hits += unexpected_keys(manifest, fields + ("merged",), "pilot manifest")
+    if manifest.get("artifact_type") != "generated-pilot-log-manifest":
+        hits.append("pilot manifest: artifact_type must be 'generated-pilot-log-manifest'")
+    if manifest.get("contract_version") != "1":
+        hits.append("pilot manifest: contract_version must be '1'")
+    if manifest.get("generated_artifact") is not True:
+        hits.append("pilot manifest: generated_artifact must be true")
+    if not is_text_value(manifest.get("generation_scope")):
+        hits.append("pilot manifest: generation_scope must be a nonempty string")
+    if not isinstance(manifest.get("p8_evidence_semantics"), dict):
+        hits.append("pilot manifest: p8_evidence_semantics must be an object")
+    if not isinstance(manifest.get("runs"), list):
+        hits.append("pilot manifest: runs must be an array")
+    if not isinstance(manifest.get("source_inventory"), dict):
+        hits.append("pilot manifest: source_inventory must be an object")
+    if "merged" in manifest and manifest["merged"] is not False:
+        hits.append("pilot manifest: merged must be absent or false")
+    return hits
+
+
+def pilot_source_inventory_hits(manifest: dict, info: dict) -> list[str]:
+    """Validate the source inventory fields and declared historical runs root."""
+    inventory = manifest.get("source_inventory")
+    if not isinstance(inventory, dict):
+        return ["pilot manifest: source_inventory is not an object"]
+    fields = PILOT_SOURCE_INVENTORY_FIELDS
+    hits = missing_keys(inventory, fields, "pilot manifest source_inventory")
+    hits += unexpected_keys(inventory, fields, "pilot manifest source_inventory")
+    for field in fields:
+        if field == "historical_runs_root":
+            continue
+        value = inventory.get(field)
+        if not is_integer_value(value) or value < 0:
+            hits.append(f"pilot manifest source_inventory.{field} must be a nonnegative integer")
+    root = absolute_normalized_path(inventory.get("historical_runs_root"))
+    if (root is None or root.name != "runs" or root.parent.name != "pilot"
+            or root.parent.parent.name != "evaluation"):
+        hits.append("pilot manifest: source_inventory.historical_runs_root must be an absolute "
+                    ".../evaluation/pilot/runs path")
+    else:
+        info["declared_runs_root"] = root
+        info["declared_eval_root"] = root.parent.parent
+    return hits
+
+
+def pilot_p8_scalar_hits(section: dict, name: str, expected: dict) -> list[str]:
+    """Compare expected scalar evidence values with strict runtime types."""
+    hits = []
+    for field in sorted(expected):
+        actual = section.get(field)
+        wanted = expected[field]
+        if actual != wanted or type(actual) is not type(wanted):
+            hits.append(f"pilot manifest p8_evidence_semantics.{name}.{field}="
+                        f"{actual!r}, expected {wanted!r}")
+    return hits
+
+
+def pilot_p8_current_hits(section: object) -> list[str]:
+    """Validate the separate current-recalculation 5/5 cohort."""
+    if not isinstance(section, dict):
+        return []
+    hits = pilot_p8_scalar_hits(section, "current_recalculation", {
+        "arm": "new", "executed_runs": 5, "required_runs": 5, "passing_runs": 5,
+        "ratio": "5/5", "final_GO_produced": False, "historical_verdict_replaced": False,
+        "scenario": 2,
+    })
+    if not is_text_value(section.get("scope")):
+        hits.append("pilot manifest current_recalculation.scope must be a nonempty string")
+    expected_runs = [f"s2-r{index:02d}-new" for index in range(1, 6)]
+    run_ids = section.get("run_ids")
+    if (not isinstance(run_ids, list) or any(not isinstance(item, str) for item in run_ids)
+            or sorted(run_ids) != expected_runs or len(set(run_ids)) != len(run_ids)):
+        hits.append("pilot manifest current_recalculation.run_ids must list the five s2 new runs")
+    flags = section.get("p8_flags_by_run")
+    if (not isinstance(flags, dict) or set(flags) != set(expected_runs)
+            or any(not isinstance(value, list) or value for value in flags.values())):
+        hits.append("pilot manifest current_recalculation.p8_flags_by_run must map the five "
+                    "run ids to empty flag lists")
+    return hits
+
+
+def pilot_p8_historical_hits(section: object) -> list[str]:
+    """Validate the distinct historical 0/5 blocked cohort."""
+    if not isinstance(section, dict):
+        return []
+    return pilot_p8_scalar_hits(section, "historical_pilot", {
+        "A4_allowed": False, "arm": "new", "historical_verdict_replaced": False,
+        "new_defect_caught": 0, "observed_runs": 5, "passing_runs": 0, "ratio": "0/5",
+        "required_runs": 5, "scenario": 2, "status": "blocked",
+    })
+
+
+def pilot_p8_single_hits(section: object) -> list[str]:
+    """Validate the separate previous single-observation 1/1 cohort."""
+    if not isinstance(section, dict):
+        return []
+    hits = pilot_p8_scalar_hits(section, "previous_single_observation", {
+        "evaluated_current_candidates": 1, "new_defect_caught": 1, "ratio": "1/1",
+    })
+    if not is_text_value(section.get("scope")):
+        hits.append("pilot manifest previous_single_observation.scope must be a nonempty string")
+    flags = section.get("flags")
+    if not isinstance(flags, list) or any(not is_text_value(item) for item in flags):
+        hits.append("pilot manifest previous_single_observation.flags must hold labels")
+    return hits
+
+
+def pilot_source_file_hits(label: str, path: Path, sha: str, context: MachineDocument,
+                           info: dict) -> list[str]:
+    """Verify one p8 evidence source file and its declared sha256."""
+    declared_eval = info.get("declared_eval_root")
+    if declared_eval is not None and within_root(path, declared_eval):
+        relative = path.relative_to(declared_eval).as_posix()
+        target, reason = live_regular_file(context.evaluation_root, relative)
+        if target is None:
+            return [f"{label}: {relative} {reason}"]
+    else:
+        if path.is_symlink() or not path.is_file():
+            return [f"{label}: {path} is not an existing regular file"]
+        target = path
+    actual = actual_content_digest(target)
+    if actual is None:
+        return [f"{label}: {path} is unreadable"]
+    if actual != sha:
+        return [f"{label}: sha256 mismatch for {path}"]
+    return []
+
+
+def pilot_p8_sources_hits(section: dict, name: str, context: MachineDocument,
+                          info: dict) -> list[str]:
+    """Validate the source references of one p8 evidence slice."""
+    sources = section.get("sources")
+    if not isinstance(sources, list) or not sources:
+        return [f"pilot manifest p8_evidence_semantics.{name}.sources must be a nonempty array"]
+    hits = []
+    for index, source in enumerate(sources):
+        label = f"pilot manifest p8_evidence_semantics.{name}.sources[{index}]"
+        if not isinstance(source, dict):
+            hits.append(f"{label}: not an object")
+            continue
+        fields = ("path", "sha256")
+        hits += missing_keys(source, fields, label)
+        hits += unexpected_keys(source, fields, label)
+        path = absolute_normalized_path(source.get("path"))
+        sha = source.get("sha256")
+        if path is None:
+            hits.append(f"{label}: path is not absolute normalized")
+            continue
+        if not is_sha256_text(sha):
+            hits.append(f"{label}: sha256 is not a sha256")
+            continue
+        hits += pilot_source_file_hits(label, path, sha, context, info)
+    return hits
+
+
+def pilot_p8_hits(semantics: object, context: MachineDocument, info: dict) -> list[str]:
+    """Validate all three independent p8 evidence slices without merging them."""
+    if not isinstance(semantics, dict):
+        return ["pilot manifest: p8_evidence_semantics is not an object"]
+    fields = PILOT_P8_SECTIONS
+    hits = missing_keys(semantics, fields, "pilot manifest p8_evidence_semantics")
+    hits += unexpected_keys(semantics, fields, "pilot manifest p8_evidence_semantics")
+    for name in fields:
+        section = semantics.get(name)
+        if not isinstance(section, dict):
+            hits.append(f"pilot manifest p8_evidence_semantics.{name} is not an object")
+            continue
+        hits += pilot_p8_sources_hits(section, name, context, info)
+    hits += pilot_p8_current_hits(semantics.get("current_recalculation"))
+    hits += pilot_p8_historical_hits(semantics.get("historical_pilot"))
+    hits += pilot_p8_single_hits(semantics.get("previous_single_observation"))
+    return hits
+
+
+def pilot_file_reference(ref: object, label: str) -> tuple[Path | None, str | None, list[str]]:
+    """Validate one {path, sha256} manifest reference and return its normalized path."""
+    if not isinstance(ref, dict):
+        return None, None, [f"{label}: reference is not an object"]
+    fields = ("path", "sha256")
+    hits = missing_keys(ref, fields, label)
+    hits += unexpected_keys(ref, fields, label)
+    path = absolute_normalized_path(ref.get("path"))
+    sha = ref.get("sha256")
+    if path is None:
+        hits.append(f"{label}: path is not absolute normalized: {ref.get('path')!r}")
+    if not is_sha256_text(sha):
+        hits.append(f"{label}: sha256 is not a sha256")
+        sha = None
+    return path, sha, hits
+
+
+def pilot_live_file_hits(info: dict, suffix: str, sha: str, label: str) -> list[str]:
+    """Verify one declared live pilot file exists, is not a symlink and matches its hash."""
+    path, reason = live_regular_file(info["live_runs_root"], suffix)
+    if path is None:
+        if suffix.endswith(("run.json", "observations.json")):
+            info["missing_documents"].add(suffix)
+        return [f"pilot manifest: declared file {suffix} {reason}"]
+    info.setdefault("existing_declared_files", set()).add(suffix)
+    actual = actual_content_digest(path)
+    if actual is None:
+        return [f"pilot manifest: declared file {suffix} is unreadable"]
+    if actual != sha:
+        return [f"pilot manifest: sha256 mismatch for {suffix}"]
+    return []
+
+
+def pilot_declare_file_hits(info: dict, suffix: str, sha: str, label: str) -> list[str]:
+    """Record one declared file identity once and verify its live content."""
+    hits = []
+    if suffix in info["declared"]:
+        hits.append(f"{label}: duplicate declared file identity {suffix}")
+    else:
+        info["declared"][suffix] = sha
+        info["declared_kinds"][suffix] = label
+    return hits + pilot_live_file_hits(info, suffix, sha, label)
+
+
+def pilot_named_reference_hits(ref: object, label: str, expected_suffix: str,
+                               info: dict) -> tuple[list[str], str | None]:
+    """Validate one run/observation record reference and its exact logical suffix."""
+    path, sha, hits = pilot_file_reference(ref, label)
+    if path is None or sha is None:
+        return hits, None
+    declared_root = info.get("declared_runs_root")
+    if declared_root is None:
+        return hits + [f"{label}: historical_runs_root is unavailable"], None
+    suffix = logical_under_root(path, declared_root)
+    if suffix is None:
+        return hits + [f"{label}: path lies outside historical_runs_root: {path}"], None
+    if suffix != expected_suffix:
+        return hits + [f"{label}: declared suffix {suffix} differs from {expected_suffix}"], suffix
+    return hits + pilot_declare_file_hits(info, suffix, sha, label), suffix
+
+
+def pilot_log_reference_hits(ref: object, label: str, run_id: str,
+                             info: dict) -> tuple[list[str], str | None, str | None]:
+    """Validate one observation-log reference and its run-relative shape."""
+    path, sha, hits = pilot_file_reference(ref, label)
+    if path is None or sha is None:
+        return hits, None, None
+    declared_root = info.get("declared_runs_root")
+    if declared_root is None:
+        return hits + [f"{label}: historical_runs_root is unavailable"], None, None
+    suffix = logical_under_root(path, declared_root)
+    if suffix is None:
+        return hits + [f"{label}: path lies outside historical_runs_root: {path}"], None, None
+    parts = suffix.split("/")
+    if (len(parts) < 4 or parts[0] != run_id or parts[1] != "observations"
+            or parts[-1] != "observation.log"):
+        return hits + [f"{label}: suffix {suffix} is not a run observation log path"], suffix, None
+    return hits + pilot_declare_file_hits(info, suffix, sha, label), suffix, sha
+
+
+def pilot_run_record_hits(entry: dict, run_id: str, info: dict) -> list[str]:
+    """Validate the run_record and observation_record references of one run entry."""
+    hits = []
+    for field, expected, bucket in (
+            ("run_record", f"{run_id}/run.json", info["run_record_paths"]),
+            ("observation_record", f"{run_id}/observations.json",
+             info["observation_record_paths"])):
+        label = f"pilot manifest {run_id} {field}"
+        ref_hits, suffix = pilot_named_reference_hits(entry.get(field), label, expected, info)
+        hits += ref_hits
+        if suffix is not None:
+            bucket.add(suffix)
+    return hits
+
+
+def pilot_run_logs_hits(entry: dict, run_id: str, info: dict) -> list[str]:
+    """Validate declared observation_logs and retain their run-relative hashes."""
+    logs = entry.get("observation_logs")
+    if not isinstance(logs, list) or not logs:
+        return [f"pilot manifest {run_id}: observation_logs must be a nonempty array"]
+    hits, relative_logs = [], {}
+    for index, ref in enumerate(logs):
+        label = f"pilot manifest {run_id} observation_logs[{index}]"
+        ref_hits, suffix, sha = pilot_log_reference_hits(ref, label, run_id, info)
+        hits += ref_hits
+        if suffix is None or sha is None:
+            continue
+        relative_logs[suffix.split("/", 1)[1]] = sha
+        info["declared_logs"].add(suffix)
+    info["run_logs"][run_id] = relative_logs
+    return hits
+
+
+def pilot_run_entry_hits(entry: object, index: int, info: dict) -> list[str]:
+    """Validate one closed manifest run entry and its declared file references."""
+    label = f"pilot manifest run {index}"
+    if not isinstance(entry, dict):
+        return [f"{label}: not an object"]
+    run_id = entry.get("run_id")
+    if not is_text_value(run_id):
+        return [f"{label}: run_id must be a nonempty string"]
+    hits = []
+    scenario, arm, repetition = entry.get("scenario"), entry.get("arm"), entry.get("repetition")
+    if not is_integer_value(scenario) or scenario not in (1, 2):
+        hits.append(f"{label}: invalid scenario {scenario!r}")
+    if arm not in ("old", "new"):
+        hits.append(f"{label}: invalid arm {arm!r}")
+    if not is_integer_value(repetition) or not 1 <= repetition <= 5:
+        hits.append(f"{label}: invalid repetition {repetition!r}")
+    if (is_integer_value(scenario) and scenario in (1, 2) and arm in ("old", "new")
+            and is_integer_value(repetition) and 1 <= repetition <= 5):
+        expected = f"s{scenario}-r{repetition:02d}-{arm}"
+        if run_id != expected:
+            hits.append(f"{label}: run_id {run_id!r} differs from identity {expected!r}")
+    fields = ("observation_logs", "observation_record", "repetition", "run_id", "run_record",
+              "scenario")
+    hits += unexpected_keys(entry, fields + ("arm", "code_snapshot_head", "code_snapshot_root"),
+                            label)
+    info["run_entries"][run_id] = entry
+    hits += pilot_run_record_hits(entry, run_id, info)
+    hits += pilot_run_logs_hits(entry, run_id, info)
+    return hits
+
+
+def pilot_runs_hits(manifest: dict, info: dict) -> list[str]:
+    """Validate the 20-entry historical run matrix and each entry's declarations."""
+    runs = manifest.get("runs")
+    if not isinstance(runs, list):
+        return ["pilot manifest: runs is not an array"]
+    hits = []
+    if not runs:
+        hits.append("pilot manifest: runs must contain the 20 historical runs")
+    if len(runs) != 20:
+        hits.append(f"pilot manifest: runs has {len(runs)} entries, expected 20")
+    identifiers = [entry.get("run_id") if isinstance(entry, dict) else None for entry in runs]
+    if any(not is_text_value(item) for item in identifiers):
+        hits.append("pilot manifest: runs entries have malformed run_id values")
+    elif len(set(identifiers)) != len(identifiers):
+        hits.append("pilot manifest: runs has duplicate run_id values")
+    if set(identifiers) != set(PILOT_RUN_IDS):
+        missing = sorted(set(PILOT_RUN_IDS) - set(identifiers))
+        extra = sorted(str(item) for item in set(identifiers) - set(PILOT_RUN_IDS))
+        hits.append(f"pilot manifest: run ids differ from the frozen schedule "
+                    f"(missing={missing}, extra={extra})")
+    for index, entry in enumerate(runs):
+        hits += pilot_run_entry_hits(entry, index, info)
+    return hits
+
+
+def pilot_inventory_counts_hits(manifest: dict, info: dict) -> list[str]:
+    """Check inventory counts agree with both the contract totals and declared entries."""
+    inventory = manifest.get("source_inventory")
+    if not isinstance(inventory, dict):
+        return []
+    run_count = len(info["run_record_paths"])
+    obs_count = len(info["observation_record_paths"])
+    log_count = len(info["declared_logs"])
+    actual = {"historical_run_record_files": run_count,
+              "historical_observation_record_files": obs_count,
+              "historical_pilot_files_total": run_count + obs_count,
+              "observation_log_records": log_count}
+    expected = {"historical_run_record_files": 20, "historical_observation_record_files": 20,
+                "historical_pilot_files_total": 40, "observation_log_records": 140}
+    hits = []
+    for field in sorted(expected):
+        value = inventory.get(field)
+        if value != expected[field]:
+            hits.append(f"pilot manifest source_inventory.{field}={value!r} differs from "
+                        f"expected {expected[field]}")
+        if is_integer_value(value) and value != actual[field]:
+            hits.append(f"pilot manifest source_inventory.{field}={value} differs from declared "
+                        f"entries {actual[field]}")
+    return hits
+
+
+def pilot_actual_documents_hits(info: dict) -> list[str]:
+    """Reject run/observation documents present on disk but absent from the manifest."""
+    live_root = info["live_runs_root"]
+    if live_root.is_symlink():
+        return ["pilot manifest: live pilot runs root is a symlink"]
+    if not live_root.is_dir():
+        return []
+    hits, actual = [], set()
+    try:
+        entries = sorted(os.scandir(live_root), key=lambda entry: entry.name)
+    except OSError:
+        return ["pilot manifest: live pilot runs root is unreadable"]
+    for entry in entries:
+        if entry.is_symlink():
+            hits.append(f"pilot manifest: live pilot runs tree contains symlink {entry.name}")
+            continue
+        if not entry.is_dir(follow_symlinks=False):
+            continue
+        for filename in ("run.json", "observations.json"):
+            candidate = Path(entry.path) / filename
+            suffix = f"{entry.name}/{filename}"
+            if candidate.is_symlink():
+                hits.append(f"pilot manifest: live pilot run document is a symlink: {suffix}")
+                actual.add(suffix)
+            elif candidate.is_file():
+                actual.add(suffix)
+    declared = set(info["run_record_paths"]) | set(info["observation_record_paths"])
+    info["actual_documents"] = actual
+    for suffix in sorted(actual - declared):
+        hits.append(f"pilot run document {suffix} is not declared in the pilot manifest")
+    return hits
+
+
+def pilot_pid_entry_hits(command: object, index: int, suffix: str,
+                         process_ids: dict) -> list[str]:
+    """Validate one command process_id and enforce global uniqueness."""
+    if not isinstance(command, dict):
+        return [f"pilot manifest: {suffix} command {index} is not an object"]
+    process_id = command.get("process_id")
+    if not is_integer_value(process_id) or process_id <= 0:
+        return [f"pilot manifest: {suffix} command {index} has invalid process_id "
+                f"{process_id!r}"]
+    if process_id in process_ids:
+        return [f"pilot manifest: process_id {process_id} repeated in {process_ids[process_id]} "
+                f"and {suffix}"]
+    process_ids[process_id] = suffix
+    return []
+
+
+def pilot_pid_hits(info: dict) -> list[str]:
+    """Check the 140 historical command PIDs are present and globally unique."""
+    hits, process_ids, total = [], {}, 0
+    for suffix in sorted(info["run_record_paths"]):
+        path, _reason = live_regular_file(info["live_runs_root"], suffix)
+        if path is None:
+            continue
+        try:
+            data = json_object(read(path), f"pilot run {suffix}")
+        except InputError as exc:
+            hits.append(f"pilot manifest: {exc}")
+            continue
+        commands = data.get("command_manifest")
+        if not isinstance(commands, list):
+            hits.append(f"pilot manifest: {suffix} command_manifest is not an array")
+            continue
+        for index, command in enumerate(commands):
+            total += 1
+            hits += pilot_pid_entry_hits(command, index, suffix, process_ids)
+    info["pid_count"] = total
+    info["unique_pid_count"] = len(process_ids)
+    if total != 140:
+        hits.append(f"pilot manifest: historical command records total {total}, expected 140")
+    if len(process_ids) != total:
+        hits.append(f"pilot manifest: unique valid process ids {len(process_ids)} differ from {total}")
+    return hits
+
+
+def run_required_fields(context: MachineDocument, hits: list[str]) -> list[str] | None:
+    """Read REQUIRED_RUN_FIELDS statically from the live evaluate.py module."""
+    path, reason = live_regular_file(context.evaluation_root, "evaluate.py")
+    if path is None:
+        hits.append(f"evaluate.py {reason} while reading REQUIRED_RUN_FIELDS")
+        return None
+    tree = parse_python_source(read(path), "evaluate.py")
+    constants, _functions = module_definitions(tree)
+    node = constants.get("REQUIRED_RUN_FIELDS")
+    if node is None:
+        hits.append("evaluate.py: REQUIRED_RUN_FIELDS is missing")
+        return None
+    try:
+        value = ast.literal_eval(node)
+    except (ValueError, TypeError, SyntaxError):
+        hits.append("evaluate.py: REQUIRED_RUN_FIELDS is not a literal")
+        return None
+    if (not isinstance(value, (list, tuple, set, frozenset)) or not value
+            or any(not is_text_value(item) for item in value)):
+        hits.append("evaluate.py: REQUIRED_RUN_FIELDS is malformed")
+        return None
+    return list(value)
+
+
+def pilot_run_required_hits(context: MachineDocument, data: dict) -> list[str]:
+    """Require every run document to carry the statically declared fields."""
+    hits: list[str] = []
+    fields = run_required_fields(context, hits)
+    if fields is None:
+        return hits
+    hits += [f"pilot run: required field '{field}' is missing" for field in fields if field not in data]
+    return hits
+
+
+def pilot_run_identity_hits(data: dict, entry: dict, run_id: str) -> list[str]:
+    """Check one run record's identity, schedule shape and core result markers."""
+    hits = []
+    if data.get("run_id") != run_id:
+        hits.append(f"pilot run {run_id}: run_id differs from its manifest entry")
+    if data.get("scenario") != entry.get("scenario") or not is_integer_value(data.get("scenario")):
+        hits.append(f"pilot run {run_id}: scenario differs from the manifest")
+    if data.get("arm") != entry.get("arm"):
+        hits.append(f"pilot run {run_id}: arm differs from the manifest")
+    if (data.get("repetition") != entry.get("repetition")
+            or not is_integer_value(data.get("repetition"))):
+        hits.append(f"pilot run {run_id}: repetition differs from the manifest")
+    if data.get("contract_version") != "1":
+        hits.append(f"pilot run {run_id}: contract_version must be '1'")
+    order = data.get("order")
+    if not isinstance(order, list) or any(not isinstance(item, str) for item in order):
+        hits.append(f"pilot run {run_id}: order must be an array of strings")
+    for field in ("run_instrument_valid", "run_pass"):
+        if not isinstance(data.get(field), bool):
+            hits.append(f"pilot run {run_id}: {field} must be a boolean")
+    if not is_integer_value(data.get("exit_code")):
+        hits.append(f"pilot run {run_id}: exit_code must be an integer")
+    if not is_text_value(data.get("manual_inspection")):
+        hits.append(f"pilot run {run_id}: manual_inspection must be text")
+    return hits
+
+
+def pilot_run_logs_link_hits(data: dict, info: dict, run_id: str) -> list[str]:
+    """Check run logs keys and hashes exactly match manifest observation_logs."""
+    logs = data.get("logs")
+    if not isinstance(logs, dict):
+        return [f"pilot run {run_id}: logs must be an object"]
+    expected = info["run_logs"].get(run_id, {})
+    hits = []
+    actual_keys, expected_keys = set(logs), set(expected)
+    if actual_keys != expected_keys:
+        hits.append(f"pilot run {run_id}: logs keys differ from manifest observation_logs "
+                    f"(missing={sorted(expected_keys - actual_keys)}, "
+                    f"extra={sorted(actual_keys - expected_keys)})")
+    for key in sorted(expected_keys & actual_keys):
+        if logs[key] != expected[key]:
+            hits.append(f"pilot run {run_id}: logs[{key}] sha256 differs from the manifest")
+    return hits
+
+
+def pilot_command_shape_hits(command: dict, label: str) -> list[str]:
+    """Validate one recorded command entry's closed fields and types."""
+    fields = ("argv", "cwd", "duration_ms", "exit_code", "fixture_id", "log",
+              "log_sha256", "process_id", "timed_out")
+    hits = missing_keys(command, fields, label)
+    hits += unexpected_keys(command, fields, label)
+    if not is_text_value(command.get("fixture_id")):
+        hits.append(f"{label}: fixture_id must be a nonempty string")
+    argv = command.get("argv")
+    if not isinstance(argv, list) or not argv or any(not isinstance(item, str) for item in argv):
+        hits.append(f"{label}: argv must be a nonempty array of strings")
+    if not isinstance(command.get("cwd"), str):
+        hits.append(f"{label}: cwd must be a string")
+    duration = command.get("duration_ms")
+    if not is_integer_value(duration) or duration < 0:
+        hits.append(f"{label}: duration_ms must be a nonnegative integer")
+    if not is_integer_value(command.get("exit_code")):
+        hits.append(f"{label}: exit_code must be an integer")
+    if not is_integer_value(command.get("process_id")) or command["process_id"] <= 0:
+        hits.append(f"{label}: process_id must be a positive integer")
+    if not isinstance(command.get("timed_out"), bool):
+        hits.append(f"{label}: timed_out must be a boolean")
+    return hits
+
+
+def pilot_command_log_hits(command: dict, logs: object, label: str) -> list[str]:
+    """Check one command's log path and hash against the run's logs mapping."""
+    fixture_id = command.get("fixture_id")
+    log, log_sha = command.get("log"), command.get("log_sha256")
+    hits = []
+    if safe_relative_path(log) is None:
+        hits.append(f"{label}: log is not a safe relative path")
+    if not is_sha256_text(log_sha):
+        hits.append(f"{label}: log_sha256 is not a sha256")
+    if isinstance(logs, dict) and isinstance(log, str):
+        if log not in logs:
+            hits.append(f"{label}: log {log} is absent from run logs")
+        elif logs[log] != log_sha:
+            hits.append(f"{label}: log_sha256 differs from run logs[{log}]")
+    if is_text_value(fixture_id) and isinstance(log, str):
+        expected_log = f"observations/{fixture_id}/observation.log"
+        if log != expected_log:
+            hits.append(f"{label}: log {log} differs from fixture path {expected_log}")
+    return hits
+
+
+def pilot_command_entry_hits(command: object, index: int, run_id: str,
+                             logs: object) -> list[str]:
+    """Validate one recorded command entry and its log linkage."""
+    label = f"pilot run {run_id} command {index}"
+    if not isinstance(command, dict):
+        return [f"{label}: not an object"]
+    return (pilot_command_shape_hits(command, label)
+            + pilot_command_log_hits(command, logs, label))
+
+
+def pilot_run_commands_hits(data: dict, run_id: str, info: dict) -> list[str]:
+    """Validate the command manifest list, fixture coverage and log files."""
+    commands, logs = data.get("command_manifest"), data.get("logs")
+    if not isinstance(commands, list) or not commands:
+        return [f"pilot run {run_id}: command_manifest must be a nonempty array"]
+    hits, fixture_ids, command_logs = [], [], set()
+    for index, command in enumerate(commands):
+        hits += pilot_command_entry_hits(command, index, run_id, logs)
+        if isinstance(command, dict):
+            if is_text_value(command.get("fixture_id")):
+                fixture_ids.append(command["fixture_id"])
+            if isinstance(command.get("log"), str):
+                command_logs.add(command["log"])
+    if len(set(fixture_ids)) != len(fixture_ids):
+        hits.append(f"pilot run {run_id}: command_manifest repeats fixture_id values")
+    expected_logs = set(info["run_logs"].get(run_id, {}))
+    if expected_logs and command_logs != expected_logs:
+        hits.append(f"pilot run {run_id}: command_manifest logs differ from manifest "
+                    "observation_logs")
+    return hits
+
+
+def pilot_scenario_manifest(context: MachineDocument, scenario: object,
+                            label: str) -> tuple[list[str], dict | None]:
+    """Load one scenario fixture manifest from the live evaluation root."""
+    if not is_integer_value(scenario) or scenario not in (1, 2):
+        return [f"{label}: scenario {scenario!r} is not 1 or 2"], None
+    relative = f"scenario-{scenario}.fixtures.json"
+    path, reason = live_regular_file(context.evaluation_root, relative)
+    if path is None:
+        return [f"{label}: scenario manifest {relative} {reason}"], None
+    return [], json_object(read(path), f"{label} scenario manifest")
+
+
+def fixture_value_type_hits(fixture: dict, where: str) -> list[str]:
+    """Validate the shared typed fixture observation fields."""
+    hits = []
+    for field in ("pass", "false_negative", "false_positive"):
+        if not isinstance(fixture.get(field), bool):
+            hits.append(f"{where}: {field} must be a boolean")
+    if not isinstance(fixture.get("observed"), dict):
+        hits.append(f"{where}: observed must be an object")
+    expected = fixture.get("expected")
+    valid_expected = (is_text_value(expected)
+                      or (isinstance(expected, list)
+                          and all(isinstance(item, str) for item in expected)))
+    if not valid_expected:
+        hits.append(f"{where}: expected must be text or an array of strings")
+    flags = fixture.get("flags")
+    if not isinstance(flags, list) or any(not isinstance(item, str) for item in flags):
+        hits.append(f"{where}: flags must be an array of strings")
+    if not is_integer_value(fixture.get("process_exit")):
+        hits.append(f"{where}: process_exit must be an integer")
+    if not is_text_value(fixture.get("prediction")):
+        hits.append(f"{where}: prediction must be a nonempty string")
+    error = fixture.get("error")
+    if error is not None and not isinstance(error, (str, dict)):
+        hits.append(f"{where}: error must be null, text or an object")
+    return hits
+
+
+def run_observation_link_hits(info: dict, run_id: str, fixtures: dict) -> list[str]:
+    """Compare run fixture objects with the sibling observations.json records."""
+    path, reason = live_regular_file(info["live_runs_root"], f"{run_id}/observations.json")
+    if path is None:
+        if reason == "is missing":
+            return []
+        return [f"pilot run {run_id}: sibling observations.json {reason}"]
+    try:
+        observations = json_object(read(path), f"pilot observations {run_id}")
+    except InputError as exc:
+        return [f"pilot run {run_id}: {exc}"]
+    obs_fixtures = observations.get("fixtures")
+    if not isinstance(obs_fixtures, list):
+        return [f"pilot run {run_id}: sibling observations fixtures is not an array"]
+    mapped = {}
+    for item in obs_fixtures:
+        if isinstance(item, dict) and is_text_value(item.get("fixture_id")):
+            mapped[item["fixture_id"]] = {key: value for key, value in item.items()
+                                          if key != "fixture_id"}
+    hits = []
+    for fixture_id in sorted(set(fixtures) | set(mapped)):
+        if fixture_id not in fixtures or fixture_id not in mapped:
+            hits.append(f"pilot run {run_id}: fixture {fixture_id} is not paired with "
+                        "observations.json")
+        elif fixtures[fixture_id] != mapped[fixture_id]:
+            hits.append(f"pilot run {run_id}: fixture {fixture_id} differs from observations.json")
+    return hits
+
+
+def run_fixture_values_hits(fixtures: dict, predictions: dict, label: str) -> list[str]:
+    """Validate each run fixture object's closed shape, types and prediction binding."""
+    hits = []
+    for fixture_id in sorted(fixtures):
+        where = f"{label} fixture {fixture_id}"
+        value = fixtures[fixture_id]
+        if not isinstance(value, dict):
+            hits.append(f"{where}: not an object")
+            continue
+        hits += missing_keys(value, RUN_FIXTURE_FIELDS, where)
+        hits += unexpected_keys(value, RUN_FIXTURE_FIELDS, where)
+        hits += fixture_value_type_hits(value, where)
+        if predictions.get(fixture_id) is not None and value.get("prediction") != predictions[fixture_id]:
+            hits.append(f"{where}: prediction differs from the scenario manifest")
+    return hits
+
+
+def pilot_run_fixtures_hits(context: MachineDocument, data: dict, run_id: str,
+                            info: dict) -> list[str]:
+    """Bind run fixtures to the scenario manifest and the sibling observations."""
+    scenario = data.get("scenario")
+    hits, scenario_manifest = pilot_scenario_manifest(context, scenario, f"pilot run {run_id}")
+    fixtures = data.get("fixtures")
+    if not isinstance(fixtures, dict) or not fixtures:
+        return hits + [f"pilot run {run_id}: fixtures must be a nonempty object"]
+    if not isinstance(scenario_manifest, dict):
+        return hits
+    pair_hits, pairs = scenario_manifest_shape_hits(
+        scenario_manifest, f"pilot run {run_id} scenario manifest",
+        scenario if is_integer_value(scenario) else None)
+    hits += pair_hits
+    expected_ids = [fixture_id for fixture_id, _prediction in pairs]
+    if set(fixtures) != set(expected_ids):
+        hits.append(f"pilot run {run_id}: fixture ids differ from the scenario manifest "
+                    f"(missing={sorted(set(expected_ids) - set(fixtures))}, "
+                    f"extra={sorted(set(fixtures) - set(expected_ids))})")
+    hits += run_fixture_values_hits(fixtures, dict(pairs), f"pilot run {run_id}")
+    hits += run_observation_link_hits(info, run_id, fixtures)
+    return hits
+
+
+def run_hash_link_hits(context: MachineDocument, data: dict, run_id: str,
+                       scenario: object) -> list[str]:
+    """Verify run answer-key and input-manifest hashes against live files."""
+    hits = []
+    links = (("answer_key_sha256", "answer-key.json"),
+             ("input_manifest_sha256", f"scenario-{scenario}.fixtures.json"))
+    for field, relative in links:
+        declared = data.get(field)
+        if not is_sha256_text(declared):
+            hits.append(f"pilot run {run_id}: {field} is not a sha256")
+            continue
+        path, reason = live_regular_file(context.evaluation_root, relative)
+        if path is None:
+            hits.append(f"pilot run {run_id}: {relative} {reason}")
+            continue
+        actual = actual_content_digest(path)
+        if actual != declared:
+            hits.append(f"pilot run {run_id}: {field} differs from {relative} content")
+    if not is_sha256_text(data.get("skill_content_sha256")):
+        hits.append(f"pilot run {run_id}: skill_content_sha256 is not a sha256")
+    return hits
+
+
+def run_declared_file_hash_hits(context: MachineDocument, path: Path, sha: str,
+                                declared_eval: Path | None, run_id: str) -> list[str]:
+    """Verify one declared full-domain-regression file and its hash."""
+    if declared_eval is not None and within_root(path, declared_eval):
+        relative = path.relative_to(declared_eval).as_posix()
+        target, reason = live_regular_file(context.evaluation_root, relative)
+        if target is None:
+            return [f"pilot run {run_id}: full_domain_regression {relative} {reason}"]
+    else:
+        if path.is_symlink() or not path.is_file():
+            return [f"pilot run {run_id}: full_domain_regression path is not an existing "
+                    f"regular file: {path}"]
+        target = path
+    actual = actual_content_digest(target)
+    if actual is None:
+        return [f"pilot run {run_id}: full_domain_regression file is unreadable: {target}"]
+    if actual != sha:
+        return [f"pilot run {run_id}: full_domain_regression sha256 differs from {target}"]
+    return []
+
+
+def run_full_domain_hits(context: MachineDocument, data: dict, run_id: str,
+                         info: dict) -> list[str]:
+    """Validate the full-domain-regression block and its declared file hash."""
+    regression = data.get("full_domain_regression")
+    if not isinstance(regression, dict):
+        return [f"pilot run {run_id}: full_domain_regression is not an object"]
+    label = f"pilot run {run_id} full_domain_regression"
+    hits = missing_keys(regression, ("path", "sha256"), label)
+    if "status" in regression and not is_text_value(regression.get("status")):
+        hits.append(f"{label}: status must be a nonempty string")
+    if "domain_sensitivity_sha256" in regression and not is_sha256_text(
+            regression.get("domain_sensitivity_sha256")):
+        hits.append(f"{label}: domain_sensitivity_sha256 is not a sha256")
+    path = absolute_normalized_path(regression.get("path"))
+    sha = regression.get("sha256")
+    if path is None:
+        return hits + [f"{label}: path is not absolute normalized"]
+    if not is_sha256_text(sha):
+        return hits + [f"{label}: sha256 is not a sha256"]
+    return hits + run_declared_file_hash_hits(context, path, sha,
+                                             info.get("declared_eval_root"), run_id)
+
+
+def token_telemetry_hits(tokens: object, run_id: str) -> list[str]:
+    """Accept finite numeric token measurements or the recorded 'unknown'."""
+    if not isinstance(tokens, dict):
+        return []
+    hits = []
+    if set(tokens) != {"input", "output", "reasoning"}:
+        hits.append(f"pilot run {run_id}: tokens keys must be input, output and reasoning")
+    for name in sorted(tokens):
+        value = tokens[name]
+        if value == "unknown":
+            continue
+        if not (isinstance(value, (int, float)) and not isinstance(value, bool)
+                and math.isfinite(value)):
+            hits.append(f"pilot run {run_id}: tokens.{name} must be finite numeric or 'unknown'")
+    return hits
+
+
+def run_typed_fields_hits(data: dict, run_id: str) -> list[str]:
+    """Validate recorded result containers and preserve 'unknown' telemetry values."""
+    hits = []
+    for field in ("tokens", "digests", "environment", "parent_snapshot", "code_snapshot",
+                  "coverage", "domain_mutants", "finalization", "replay", "legacy_regression"):
+        if not isinstance(data.get(field), dict):
+            hits.append(f"pilot run {run_id}: {field} must be an object")
+    for field in ("external_nodes", "external_edges", "instrument_errors"):
+        if not isinstance(data.get(field), list):
+            hits.append(f"pilot run {run_id}: {field} must be an array")
+    if not isinstance(data.get("inputs_unchanged"), bool):
+        hits.append(f"pilot run {run_id}: inputs_unchanged must be a boolean")
+    if not is_text_value(data.get("locale")):
+        hits.append(f"pilot run {run_id}: locale must be a nonempty string")
+    hits += token_telemetry_hits(data.get("tokens"), run_id)
+    cost = data.get("cost_usd")
+    if cost != "unknown" and not (isinstance(cost, (int, float))
+                                  and not isinstance(cost, bool) and math.isfinite(cost)):
+        hits.append(f"pilot run {run_id}: cost_usd must be finite numeric or 'unknown'")
+    duration = data.get("duration_ms")
+    if duration != "unknown" and not (is_integer_value(duration) and duration >= 0):
+        hits.append(f"pilot run {run_id}: duration_ms must be a nonnegative integer or 'unknown'")
+    return hits
+
+
+def pilot_run_content_hits(context: MachineDocument, text: str, run_id: str,
+                           info: dict) -> list[str]:
+    """Validate one run document's required fields, identity and linked evidence."""
+    data = json_object(text, context.doc)
+    entry = info["run_entries"].get(run_id)
+    if not isinstance(entry, dict):
+        return [f"pilot run {run_id}: not declared in the pilot manifest"]
+    hits = pilot_run_required_hits(context, data)
+    hits += pilot_run_identity_hits(data, entry, run_id)
+    hits += pilot_run_logs_link_hits(data, info, run_id)
+    hits += pilot_run_commands_hits(data, run_id, info)
+    hits += pilot_run_fixtures_hits(context, data, run_id, info)
+    hits += run_hash_link_hits(context, data, run_id, data.get("scenario"))
+    hits += run_full_domain_hits(context, data, run_id, info)
+    hits += run_typed_fields_hits(data, run_id)
+    return hits
+
+
+def pilot_observations_header_hits(data: dict, entry: dict, run_id: str) -> list[str]:
+    """Validate the closed observation record header against the manifest entry."""
+    fields = ("arm", "contract_version", "fixtures", "scenario")
+    hits = missing_keys(data, fields, f"pilot observations {run_id}")
+    hits += unexpected_keys(data, fields, f"pilot observations {run_id}")
+    if data.get("contract_version") != "1":
+        hits.append(f"pilot observations {run_id}: contract_version must be '1'")
+    if (data.get("scenario") != entry.get("scenario")
+            or not is_integer_value(data.get("scenario"))):
+        hits.append(f"pilot observations {run_id}: scenario differs from the manifest")
+    if data.get("arm") != entry.get("arm"):
+        hits.append(f"pilot observations {run_id}: arm differs from the manifest")
+    return hits
+
+
+def observation_fixture_hits(fixture: object, index: int, run_id: str) -> list[str]:
+    """Validate one closed observation fixture record and its typed fields."""
+    where = f"pilot observations {run_id} fixture {index}"
+    if not isinstance(fixture, dict):
+        return [f"{where}: not an object"]
+    hits = missing_keys(fixture, OBSERVATION_FIXTURE_FIELDS, where)
+    hits += unexpected_keys(fixture, OBSERVATION_FIXTURE_FIELDS, where)
+    if not is_text_value(fixture.get("fixture_id")):
+        hits.append(f"{where}: fixture_id must be a nonempty string")
+    hits += fixture_value_type_hits(fixture, where)
+    return hits
+
+
+def pilot_observations_fixtures_hits(context: MachineDocument, fixtures: list,
+                                     scenario: object, run_id: str) -> list[str]:
+    """Bind observations fixtures to the scenario manifest and reject omissions."""
+    hits, scenario_manifest = pilot_scenario_manifest(context, scenario,
+                                                     f"pilot observations {run_id}")
+    predictions, expected_ids = {}, None
+    if isinstance(scenario_manifest, dict):
+        pair_hits, pairs = scenario_manifest_shape_hits(
+            scenario_manifest, f"pilot observations {run_id} scenario manifest",
+            scenario if is_integer_value(scenario) else None)
+        hits += pair_hits
+        predictions = dict(pairs)
+        expected_ids = [fixture_id for fixture_id, _prediction in pairs]
+    identifiers = []
+    for index, fixture in enumerate(fixtures):
+        hits += observation_fixture_hits(fixture, index, run_id)
+        if isinstance(fixture, dict) and is_text_value(fixture.get("fixture_id")):
+            fixture_id = fixture["fixture_id"]
+            identifiers.append(fixture_id)
+            if predictions.get(fixture_id) is not None and fixture.get("prediction") != predictions[fixture_id]:
+                hits.append(f"pilot observations {run_id}: fixture {fixture_id} prediction "
+                            "differs from the scenario manifest")
+    if len(set(identifiers)) != len(identifiers):
+        hits.append(f"pilot observations {run_id}: duplicate fixture_id values")
+    if expected_ids is not None and set(identifiers) != set(expected_ids):
+        hits.append(f"pilot observations {run_id}: fixture ids differ from the scenario manifest "
+                    f"(missing={sorted(set(expected_ids) - set(identifiers))}, "
+                    f"extra={sorted(set(identifiers) - set(expected_ids))})")
+    return hits
+
+
+def observations_run_link_hits(info: dict, run_id: str, fixtures: list) -> list[str]:
+    """Compare observations fixture records with the sibling run.json fixtures."""
+    path, reason = live_regular_file(info["live_runs_root"], f"{run_id}/run.json")
+    if path is None:
+        if reason == "is missing":
+            return []
+        return [f"pilot observations {run_id}: sibling run.json {reason}"]
+    try:
+        run_data = json_object(read(path), f"pilot run {run_id}")
+    except InputError as exc:
+        return [f"pilot observations {run_id}: {exc}"]
+    run_fixtures = run_data.get("fixtures")
+    if not isinstance(run_fixtures, dict):
+        return [f"pilot observations {run_id}: sibling run.json fixtures is not an object"]
+    hits = []
+    for fixture in fixtures:
+        if not isinstance(fixture, dict) or not is_text_value(fixture.get("fixture_id")):
+            continue
+        fixture_id = fixture["fixture_id"]
+        stripped = {key: value for key, value in fixture.items() if key != "fixture_id"}
+        if fixture_id not in run_fixtures:
+            hits.append(f"pilot observations {run_id}: fixture {fixture_id} is absent from run.json")
+        elif run_fixtures[fixture_id] != stripped:
+            hits.append(f"pilot observations {run_id}: fixture {fixture_id} differs from "
+                        "run.json fixtures")
+    return hits
+
+
+def pilot_observations_content_hits(context: MachineDocument, text: str, run_id: str,
+                                    info: dict) -> list[str]:
+    """Validate one observations document's header, fixtures and run linkage."""
+    data = json_object(text, context.doc)
+    entry = info["run_entries"].get(run_id)
+    if not isinstance(entry, dict):
+        return [f"pilot observations {run_id}: not declared in the pilot manifest"]
+    hits = pilot_observations_header_hits(data, entry, run_id)
+    fixtures = data.get("fixtures")
+    if not isinstance(fixtures, list) or not fixtures:
+        return hits + [f"pilot observations {run_id}: fixtures must be a nonempty array"]
+    hits += pilot_observations_fixtures_hits(context, fixtures, entry.get("scenario"), run_id)
+    hits += observations_run_link_hits(info, run_id, fixtures)
+    return hits
+
+
 def rubric_digest(folder: Path, layout: dict) -> str:
     """The sha256 of the rubric as the layout resolves it (v0.3.0): the
     dedicated rubric file when the layout names one (a cell's
@@ -2880,9 +5642,18 @@ def content_digest(path: Path) -> str:
     """The sha256 of a file under the material's canonical hash policy."""
     from content_identity import content_digest as canonical_content_digest
     try:
-        return canonical_content_digest(path)
+        digest = canonical_content_digest(path)
     except OSError as exc:
         raise InputError(f"could not read {path.name}: {exc.strerror}") from exc
+    if pilot_probe_active():
+        try:
+            size = path.stat().st_size
+        except OSError:
+            size = 0
+        pilot_probe_bump("file_hash_calls")
+        pilot_probe_bump("file_hash_bytes", size)
+        pilot_probe_trace("hash", str(path), digest, {"bytes": size})
+    return digest
 
 
 def load_domain_result(path: Path, rel: str) -> dict:
@@ -3089,6 +5860,8 @@ class FormGates:
                     + gate_map_hits(self.artifacts, self.gate_table))
         elif doc.startswith(self.roles_dir + "/"):
             hits = note_target_hits(text, set(self.artifacts), doc)
+        elif is_machine_document(doc):
+            hits = structured_reference_hits(self, doc, text)
         else:
             hits = instance_reference_hits(text)
         severity = "blocking" if any(h.startswith("cycle") for h in hits) else "high"
@@ -3348,13 +6121,13 @@ class ContractGates:
             hits = []
             lines = [ln for ln in text.splitlines() if ln.strip()]
             for i, line in enumerate(lines, 1):
-                hits += validate_data_text(line, schema, f"line {i}")
+                hits += validate_data_text(line, schema, f"line {i}", schema_path)
             hits += self.ledger_hits(doc, lines)
             self.record(doc, "p-contract-shape",
                         f"{len(lines)} lines, {len(hits)} violations", "0", hits,
                         advisory=self.round_advisories(doc, lines) or None)
             return
-        hits = validate_data_text(text, schema, "$")
+        hits = validate_data_text(text, schema, "$", schema_path)
         if doc == self.layout["registry"]:
             hits += registry_status_hits(text)
         self.record(doc, "p-contract-shape", f"{len(hits)} violations", "0", hits)
@@ -3386,25 +6159,23 @@ class ContractGates:
         return hits
 
     def check_schema_census(self, doc: str, text: str) -> None:
-        """A contract file has to parse and use only the keywords the
-        stdlib mini-validator applies (a keyword outside the subset is a
-        note, never silently ignored as if fully validated)."""
+        """Check the complete schema and the contract version it declares."""
         try:
             schema = json.loads(text)
         except json.JSONDecodeError as exc:
             self.record(doc, "p-contract-shape", "1 broken", "0 broken",
                         [f"schema is not valid JSON ({exc.msg})"])
             return
-        unsupported = unsupported_keywords(schema)
-        hits = [f"keyword '{kw}' is outside the subset the validator applies"
-                for kw in unsupported]
+        result = schema_engine.check_metaschema(schema)
+        hits = [f"metaschema {error}" for error in result.metaschema_errors]
         declared = schema.get(CONTRACT_VERSION_KEY) if isinstance(schema, dict) else None
-        if declared != CONTRACT_VERSION:
+        if declared not in SUPPORTED_CONTRACT_VERSIONS:
             hits.append(f"the contract declares {CONTRACT_VERSION_KEY} {declared!r}; this "
-                        f"validator reads contract version '{CONTRACT_VERSION}'")
+                        f"validator reads contract versions {sorted(SUPPORTED_CONTRACT_VERSIONS)}")
         self.record(doc, "p-contract-shape",
                     f"{len(schema_keyword_set(schema))} keywords, "
-                    f"{len(unsupported)} unsupported", "0 unsupported", hits)
+                    f"{len(result.metaschema_errors)} metaschema violations",
+                    "0 metaschema violations", hits)
 
     def check_notes(self) -> None:
         """p-notes: the note ledger passed with --notes, and the state
@@ -3603,9 +6374,13 @@ class RecordGates:
     def undeclared_documents(self, owners: dict[str, list[str]]) -> list[str]:
         """The Markdown documents of the folder (hidden folders excepted) no
         artifact declares and the canon does not list as outside the table."""
-        exempt = set(self.resolve(self.canon.exempt_documents))
+        patterns = list(self.canon.exempt_documents)
+        prefixes = tuple(pattern for pattern in patterns if pattern.endswith("/"))
+        exempt = set(self.resolve([pattern for pattern in patterns
+                                   if not pattern.endswith("/")]))
         found = (p.relative_to(self.folder).as_posix() for p in self.folder.rglob("*.md"))
         return sorted(doc for doc in found if doc not in owners and doc not in exempt
+                      and not any(doc.startswith(prefix) for prefix in prefixes)
                       and not any(part.startswith(".") for part in doc.split("/")))
 
     def rubric_doc(self) -> str:
@@ -4095,6 +6870,7 @@ class CheckerCore:
             for gate, art in sorted(doc_gates[doc]):
                 self.current_artifact = art
                 self.check(doc, gate, text)
+        check_pilot_manifest_aggregate(self)
         self.check_global()
         self.check_limit_column()
 
@@ -4494,7 +7270,8 @@ def self_test_schema_and_measurements(t: SelfTest) -> None:
              "keyword outside the supported subset is flagged")
     t.expect(unsupported_keywords({"type": "object", "properties": {"a": {"enum": [1]}}}) == [],
              "supported keywords pass the census")
-    schema = {"type": "object", "additionalProperties": False,
+    schema = {"$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object", "additionalProperties": False,
               "required": ["id", "sha256"],
               "properties": {"id": {"type": "string", "pattern": "^[0-9]{3}-"},
                              "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
@@ -4504,7 +7281,8 @@ def self_test_schema_and_measurements(t: SelfTest) -> None:
     bad = check_against_schema({"id": "x", "sha256": "zz", "round": 0, "extra": 1}, schema, "$")
     t.expect(len(bad) == 4, "type, pattern, minimum and unknown field are violations")
     t.expect(validate_data_text(json.dumps([{"id": "000-x"}]),
-                                {"type": "array", "items": schema}, "$") != [],
+                                {"$schema": "http://json-schema.org/draft-07/schema#",
+                                 "type": "array", "items": schema}, "$") != [],
              "items are validated one by one")
     # p-notes contract fields and rubric hash.
     t.expect(rubric_hash("x\n## Rubric\nA\n## Next\n") == rubric_hash("y\n## Rubric\nA\n"), "rubric hash scope")

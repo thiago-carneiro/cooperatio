@@ -287,7 +287,7 @@ def mutate_diagram_node(work: Path) -> None:
 
 def mutate_review_high(work: Path) -> None:
     """Open one high review finding without decided owner coverage."""
-    notes = mapping_path(work, "open-notes.json")
+    notes = work_path(work, "cell/open-notes.json")
     payload = json.loads(notes.read_text(encoding="utf-8"))
     if payload:
         raise MutationError("review control must start with zero open notes")

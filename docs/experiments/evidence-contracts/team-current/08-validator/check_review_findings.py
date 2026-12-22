@@ -114,7 +114,7 @@ def load_ledger(path: Path) -> list[dict]:
 
 def result_from_files(cell_root: Path, mapping_root: Path) -> dict:
     """Read all ledgers before hashing the complete measured input set."""
-    notes_path = mapping_root / "open-notes.json"
+    notes_path = cell_root / "open-notes.json"
     status_path = cell_root / "state" / "notes-status.jsonl"
     decision_path = cell_root / "state" / "owner-decisions.jsonl"
     notes = load_notes(notes_path)
@@ -122,7 +122,10 @@ def result_from_files(cell_root: Path, mapping_root: Path) -> dict:
     decisions = load_ledger(decision_path)
     validator = check_inventory.load_cell_validator()
     assertions_path = cell_root / "05-contracts" / "domain-assertions.json"
-    paths = (notes_path, status_path, decision_path, assertions_path)
+    paths = [notes_path, status_path, decision_path, assertions_path]
+    review_path = mapping_root / "revisao" / "independente.md"
+    if review_path.is_file():
+        paths.append(review_path)
     inputs = [check_inventory.input_record(cell_root, path, validator) for path in paths]
     return review_result(notes, statuses, decisions, inputs)
 
